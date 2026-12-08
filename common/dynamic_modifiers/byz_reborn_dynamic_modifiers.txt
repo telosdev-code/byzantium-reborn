@@ -1,0 +1,60 @@
+BYZ_imperial_army_dm = {
+	icon = GFX_idea_byz_eagle_head
+	enable = { always = yes }
+
+	land_mastery_gain_factor = BYZ_army_land_mastery_gain_factor
+	experience_gain_army_factor = BYZ_army_xp_gain_factor
+	army_org_factor = BYZ_army_org_factor
+	army_attack_factor = BYZ_army_attack_factor
+	army_defence_factor = BYZ_army_defence_factor
+	max_planning = BYZ_army_max_planning
+	special_forces_cap = BYZ_army_sf_cap
+	supply_consumption_factor = BYZ_army_supply_consumption
+	military_industrial_organization_funds_gain = BYZ_army_mio_funds_gain
+	special_project_speed_factor = BYZ_army_sp_speed
+}
+
+BYZ_imperial_air_force_dm = {
+	icon = GFX_idea_generic_air_bonus
+	enable = { always = yes }
+
+	experience_gain_air_factor = BYZ_air_xp_gain_factor
+	air_accidents_factor = BYZ_air_accidents_factor
+	fighter_aircraft_track_mastery_gain_factor = BYZ_air_fighter_mastery_gain
+	strike_aircraft_track_mastery_gain_factor = BYZ_air_strike_mastery_gain
+	medium_aircraft_track_mastery_gain_factor = BYZ_air_medium_mastery_gain
+	air_mission_efficiency = BYZ_air_mission_efficiency
+	air_ace_generation_chance_factor = BYZ_air_ace_chance
+}
+
+BYZ_imperial_navy_dm = {
+	icon = GFX_idea_generic_navy_bonus
+	enable = { always = yes }
+
+	naval_mastery_gain_factor = BYZ_navy_mastery_gain_factor
+	experience_gain_navy_factor = BYZ_navy_xp_gain_factor
+	industrial_capacity_dockyard = BYZ_navy_dockyard_output
+	refit_speed = BYZ_navy_refit_speed
+	navy_screen_attack_factor = BYZ_navy_screen_attack
+	navy_capital_ship_attack_factor = BYZ_navy_capital_attack
+	navy_submarine_attack_factor = BYZ_navy_sub_attack
+	positioning = BYZ_navy_positioning
+}
+
+BYZ_imperial_economy_dm = {
+	icon = GFX_idea_byz_basileia_romaion
+	enable = { always = yes }
+
+	production_speed_buildings_factor = BYZ_econ_construction_speed
+	consumer_goods_factor = BYZ_econ_consumer_goods_factor
+	industrial_capacity_factory = BYZ_econ_factory_output
+	production_factory_max_efficiency_factor = BYZ_econ_efficiency_cap
+	production_factory_efficiency_gain_factor = BYZ_econ_efficiency_gain
+	local_resources_coal_factor = BYZ_econ_coal_factor
+	factory_energy_consumption = BYZ_econ_energy_consumption
+	local_resources_factor = BYZ_econ_resources_factor
+	fuel_gain_factor_from_states = BYZ_econ_fuel_gain
+	military_industrial_organization_funds_gain = BYZ_econ_mio_funds_gain
+	military_industrial_organization_research_bonus = BYZ_econ_mio_research_bonus
+	special_project_speed_factor = BYZ_econ_sp_speed
+}

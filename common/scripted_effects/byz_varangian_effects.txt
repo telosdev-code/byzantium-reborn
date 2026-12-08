@@ -1,0 +1,239 @@
+# Varangian Guard Template & Spawn Helpers (1.20.1 NSB + Vanilla Compatible)
+
+byz_varangian_update_templates = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = byz_varangian_infantry }
+		}
+		set_country_flag = byz_varangian_infantry
+		division_template = {
+			name = "Varangon Pezikou"
+			priority = 2
+			division_names_group = GRE_VG_01
+			is_locked = no
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				infantry = { x = 2 y = 0 }
+				artillery_brigade = { x = 2 y = 1 }
+				artillery_brigade = { x = 2 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				recon = { x = 0 y = 2 }
+			}
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = byz_varangian_motorized }
+			has_tech = motorised_infantry
+		}
+		set_country_flag = byz_varangian_motorized
+		division_template = {
+			name = "Varangon Michanopoiimeni"
+			priority = 2
+			division_names_group = GRE_VG_01
+			is_locked = no
+			regiments = {
+				motorized = { x = 0 y = 0 }
+				motorized = { x = 0 y = 1 }
+				motorized = { x = 0 y = 2 }
+				motorized = { x = 0 y = 3 }
+				motorized = { x = 1 y = 0 }
+				motorized = { x = 1 y = 1 }
+				motorized = { x = 1 y = 2 }
+				motorized = { x = 2 y = 0 }
+				motorized = { x = 2 y = 1 }
+				motorized = { x = 2 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				recon = { x = 0 y = 2 }
+			}
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = byz_varangian_armored }
+			has_tech = motorised_infantry
+			OR = {
+				has_tech = improved_light_tank
+				has_tech = improved_light_tank_chassis
+			}
+		}
+		set_country_flag = byz_varangian_armored
+		division_template = {
+			name = "Varangon Tethorakismeni"
+			priority = 2
+			division_names_group = GRE_VG_01
+			is_locked = no
+			regiments = {
+				light_armor = { x = 0 y = 0 }
+				light_armor = { x = 0 y = 1 }
+				light_armor = { x = 0 y = 2 }
+				light_armor = { x = 0 y = 3 }
+				motorized = { x = 1 y = 0 }
+				motorized = { x = 1 y = 1 }
+				motorized = { x = 1 y = 2 }
+				motorized = { x = 2 y = 0 }
+				motorized = { x = 2 y = 1 }
+				motorized = { x = 2 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				recon = { x = 0 y = 2 }
+			}
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = byz_varangian_armored_upg }
+			has_tech = motorised_infantry
+			OR = {
+				has_tech = basic_medium_tank
+				has_tech = basic_medium_tank_chassis
+			}
+		}
+		set_country_flag = byz_varangian_armored_upg
+		division_template = {
+			name = "Varangon Tethorakismeni Anav"
+			priority = 2
+			division_names_group = GRE_VG_01
+			is_locked = no
+			regiments = {
+				medium_armor = { x = 0 y = 0 }
+				medium_armor = { x = 0 y = 1 }
+				medium_armor = { x = 0 y = 2 }
+				medium_armor = { x = 0 y = 3 }
+				motorized = { x = 1 y = 0 }
+				motorized = { x = 1 y = 1 }
+				motorized = { x = 1 y = 2 }
+				motorized = { x = 2 y = 0 }
+				motorized = { x = 2 y = 1 }
+				motorized = { x = 2 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				recon = { x = 0 y = 2 }
+			}
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = byz_varangian_mechanized }
+			has_tech = mechanised_infantry
+		}
+		set_country_flag = byz_varangian_mechanized
+		division_template = {
+			name = "Varangon Michanokiniti"
+			priority = 2
+			division_names_group = GRE_VG_01
+			is_locked = no
+			regiments = {
+				mechanized = { x = 0 y = 0 }
+				mechanized = { x = 0 y = 1 }
+				mechanized = { x = 0 y = 2 }
+				mechanized = { x = 0 y = 3 }
+				mechanized = { x = 1 y = 0 }
+				mechanized = { x = 1 y = 1 }
+				mechanized = { x = 1 y = 2 }
+				mechanized = { x = 2 y = 0 }
+				mechanized = { x = 2 y = 1 }
+				mechanized = { x = 2 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				recon = { x = 0 y = 2 }
+			}
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = byz_varangian_armored_imp }
+			has_tech = mechanised_infantry2
+			OR = {
+				has_tech = basic_medium_tank
+				has_tech = basic_medium_tank_chassis
+			}
+		}
+		set_country_flag = byz_varangian_armored_imp
+		division_template = {
+			name = "Varangon Tethorakismeni Velti"
+			priority = 2
+			division_names_group = GRE_VG_01
+			is_locked = no
+			regiments = {
+				medium_armor = { x = 0 y = 0 }
+				medium_armor = { x = 0 y = 1 }
+				medium_armor = { x = 0 y = 2 }
+				medium_armor = { x = 0 y = 3 }
+				mechanized = { x = 1 y = 0 }
+				mechanized = { x = 1 y = 1 }
+				mechanized = { x = 1 y = 2 }
+				mechanized = { x = 2 y = 0 }
+				mechanized = { x = 2 y = 1 }
+				mechanized = { x = 2 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				recon = { x = 0 y = 2 }
+			}
+		}
+	}
+}
+
+# Must be executed in target state scope where PREV is GRE (country)
+byz_spawn_varangian_unit_in_state = {
+	if = {
+		limit = { PREV = { has_country_flag = byz_varangian_armored_imp } }
+		create_unit = {
+			division = "division_template = \"Varangon Tethorakismeni Velti\" start_experience_factor = 0.8 start_equipment_factor = 0.85"
+			owner = PREV
+		}
+	}
+	else_if = {
+		limit = { PREV = { has_country_flag = byz_varangian_mechanized } }
+		create_unit = {
+			division = "division_template = \"Varangon Michanokiniti\" start_experience_factor = 0.8 start_equipment_factor = 0.85"
+			owner = PREV
+		}
+	}
+	else_if = {
+		limit = { PREV = { has_country_flag = byz_varangian_armored_upg } }
+		create_unit = {
+			division = "division_template = \"Varangon Tethorakismeni Anav\" start_experience_factor = 0.8 start_equipment_factor = 0.85"
+			owner = PREV
+		}
+	}
+	else_if = {
+		limit = { PREV = { has_country_flag = byz_varangian_armored } }
+		create_unit = {
+			division = "division_template = \"Varangon Tethorakismeni\" start_experience_factor = 0.8 start_equipment_factor = 0.85"
+			owner = PREV
+		}
+	}
+	else_if = {
+		limit = { PREV = { has_country_flag = byz_varangian_motorized } }
+		create_unit = {
+			division = "division_template = \"Varangon Michanopoiimeni\" start_experience_factor = 0.8 start_equipment_factor = 0.85"
+			owner = PREV
+		}
+	}
+	else = {
+		create_unit = {
+			division = "division_template = \"Varangon Pezikou\" start_experience_factor = 0.8 start_equipment_factor = 0.85"
+			owner = PREV
+		}
+	}
+}

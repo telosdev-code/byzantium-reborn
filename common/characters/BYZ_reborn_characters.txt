@@ -1,0 +1,151 @@
+characters = {
+
+	BYZ_emperor_george_ii = {
+		name = BYZ_emperor_george_ii
+		portraits = {
+			civilian = {
+				large = "GFX_Portrait_BYZ_George_II"
+				small = "GFX_idea_byz_george_ii"
+			}
+		}
+	}
+
+	BYZ_konstantinos_tsaldaris = {
+		name = BYZ_konstantinos_tsaldaris
+		portraits = {
+			civilian = {
+				large = "GFX_Portrait_BYZ_Konstantinos_Tsaldaris"
+			}
+		}
+		country_leader = {
+			ideology = oligarchism
+			traits = { staunch_traditionalist }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	BYZ_themistoklis_sofoulis = {
+		name = BYZ_themistoklis_sofoulis
+		portraits = {
+			civilian = {
+				large = "GFX_Portrait_BYZ_Themistoklis_Sofoulis"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	BYZ_patriarch_benjamin = {
+		name = BYZ_patriarch_benjamin
+		portraits = {
+			civilian = {
+				small = "GFX_idea_byz_orth_sup"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = BYZ_patriarch_benjamin
+			allowed = {
+				original_tag = GRE
+			}
+			available = {
+				NOT = { has_idea = BYZ_church_oppose }
+			}
+			traits = {
+				staunch_traditionalist
+			}
+			cost = 150
+			ai_will_do = {
+				factor = 1.0
+			}
+		}
+	}
+
+	BYZ_alexander_papadopoulos = {
+		name = BYZ_alexander_papadopoulos
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_2"
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = BYZ_alexander_papadopoulos
+			ledger = army
+			allowed = {
+				original_tag = GRE
+			}
+			traits = {
+				mobile_warfare_expert
+			}
+			cost = 150
+		}
+	}
+
+	BYZ_philip_georgiou = {
+		name = BYZ_philip_georgiou
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = BYZ_philip_georgiou
+			ledger = navy
+			allowed = {
+				original_tag = GRE
+			}
+			traits = {
+				naval_theorist
+			}
+			cost = 100
+		}
+	}
+
+	BYZ_anastasios_kriezis = {
+		name = BYZ_anastasios_kriezis
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = BYZ_anastasios_kriezis
+			ledger = army
+			allowed = {
+				original_tag = GRE
+			}
+			traits = {
+				superior_firepower_expert
+			}
+			cost = 150
+		}
+	}
+
+	BYZ_konstantinos_gonatas = {
+		name = BYZ_konstantinos_gonatas
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = BYZ_konstantinos_gonatas
+			ledger = navy
+			allowed = {
+				original_tag = GRE
+			}
+			traits = {
+				submarine_specialist
+			}
+			cost = 150
+		}
+	}
+}

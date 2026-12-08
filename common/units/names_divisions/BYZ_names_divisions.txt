@@ -1,0 +1,46 @@
+GRE_VG_01 = {
+	name = "Varángōn Merarchía" # Varangian Guard
+
+	for_countries = { GRE }
+
+	can_use = {
+		has_completed_focus = BYZ_varangian_guard
+	}
+
+	division_types = { "infantry" "motorized" "light_armor" "medium_armor" "mechanized" }
+
+	fallback_name = "%s Varángōn Merarchía"
+
+	ordered = {
+		1 = { "%s Varángōn Merarchía" }
+		2 = { "%s Varángōn Merarchía" }
+		3 = { "%s Varángōn Merarchía" }
+		4 = { "%s Varángōn Merarchía" }
+		5 = { "%s Varángōn Merarchía" }
+		6 = { "%s Varángōn Merarchía" }
+		7 = { "%s Varángōn Merarchía" }
+		8 = { "%s Varángōn Merarchía" }
+		9 = { "%s Varángōn Merarchía" }
+		10 = { "%s Varángōn Merarchía" }
+		11 = { "%s Varángōn Merarchía" }
+		12 = { "%s Varángōn Merarchía" }
+		13 = { "%s Varángōn Merarchía" }
+		14 = { "%s Varángōn Merarchía" }
+		15 = { "%s Varángōn Merarchía" }
+		16 = { "%s Varángōn Merarchía" }
+		17 = { "%s Varángōn Merarchía" }
+		18 = { "%s Varángōn Merarchía" }
+		19 = { "%s Varángōn Merarchía" }
+		20 = { "%s Varángōn Merarchía" }
+		21 = { "%s Varángōn Merarchía" }
+		22 = { "%s Varángōn Merarchía" }
+		23 = { "%s Varángōn Merarchía" }
+		24 = { "%s Varángōn Merarchía" }
+		25 = { "%s Varángōn Merarchía" }
+		26 = { "%s Varángōn Merarchía" }
+		27 = { "%s Varángōn Merarchía" }
+		28 = { "%s Varángōn Merarchía" }
+		29 = { "%s Varángōn Merarchía" }
+		30 = { "%s Varángōn Merarchía" }
+	}
+}

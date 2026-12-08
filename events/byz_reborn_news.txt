@@ -1,0 +1,383 @@
+###########################
+### BYZANTIUM REBORN NEWS
+###########################
+
+add_namespace = byznews
+
+# Welcome Event (GRE player only)
+news_event = {
+	id = byznews.0
+	title = byznews.0.t
+	desc = byznews.0.d
+	picture = GFX_news_event_byz0
+
+	is_triggered_only = yes
+
+	option = {
+		name = byznews.0.a
+	}
+}
+
+# Territorial Claims Not Pressed
+news_event = {
+	id = byznews.1
+	title = byznews.1.t
+	desc = byznews.1.d
+	picture = GFX_news_event_byz1
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = byznews.1.a
+		trigger = { original_tag = GRE }
+	}
+	option = {
+		name = byznews.1.b
+		trigger = { NOT = { original_tag = GRE } }
+	}
+}
+
+# Territory Surrendered
+news_event = {
+	id = byznews.2
+	title = byznews.2.t
+	desc = byznews.2.d
+	picture = GFX_news_event_byz2
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = byznews.2.a
+		trigger = { original_tag = GRE }
+	}
+	option = {
+		name = byznews.2.b
+		trigger = { NOT = { original_tag = GRE } }
+	}
+}
+
+# Justinian's Dream
+news_event = {
+	id = byznews.4
+	title = byznews.4.t
+	desc = byznews.4.d
+	picture = GFX_news_event_byz4
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = byznews.4.a
+		trigger = { original_tag = GRE }
+	}
+	option = {
+		name = byznews.4.b
+		trigger = { NOT = { original_tag = GRE } }
+	}
+}
+
+# New Romans Faction
+news_event = {
+	id = byznews.7
+	title = byznews.7.t
+	desc = byznews.7.d
+	picture = GFX_news_event_byz7
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = byznews.7.a
+		trigger = { original_tag = GRE }
+	}
+	option = {
+		name = byznews.7.b
+		trigger = { NOT = { original_tag = GRE } }
+	}
+}
+
+# George II Exiled (Democratic transition)
+news_event = {
+	id = byznews.27
+	title = byznews.27.t
+	desc = byznews.27.d
+	picture = GFX_news_event_byz27
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = byznews.27.a
+		trigger = { original_tag = GRE }
+	}
+	option = {
+		name = byznews.27.b
+		trigger = { NOT = { original_tag = GRE } }
+	}
+}
+
+# Rome Restored
+news_event = {
+	id = byznews.32
+	title = byznews.32.t
+	desc = byznews.32.d
+	picture = GFX_news_event_byz32
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = byznews.32.a
+		trigger = { original_tag = GRE }
+	}
+	option = {
+		name = byznews.32.b
+		trigger = { original_tag = ITA }
+	}
+	option = {
+		name = byznews.32.c
+		trigger = { NOT = { original_tag = GRE original_tag = ITA } }
+	}
+}
+
+# Jerusalem Taken
+news_event = {
+	id = byznews.34
+	title = byznews.34.t
+	desc = byznews.34.d
+	picture = GFX_news_event_byz34
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = byznews.34.a
+		trigger = { original_tag = GRE }
+	}
+	option = {
+		name = byznews.34.b
+		trigger = { NOT = { original_tag = GRE } }
+	}
+}
+
+# Hagia Sophia Restored
+news_event = {
+	id = byznews.35
+	title = byznews.35.t
+	desc = byznews.35.d
+	picture = GFX_news_event_byz35
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = byznews.35.a
+		trigger = { original_tag = GRE }
+	}
+	option = {
+		name = byznews.35.b
+		trigger = { NOT = { original_tag = GRE } }
+	}
+}
+
+# British Naval Mission
+news_event = {
+	id = byznews.40
+	title = byznews.40.t
+	desc = byznews.40.d
+	picture = GFX_news_event_byz40
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = byznews.40.a
+		trigger = { original_tag = GRE }
+	}
+	option = {
+		name = byznews.40.b
+		trigger = { NOT = { original_tag = GRE } }
+	}
+}
+
+# German Naval Mission
+news_event = {
+	id = byznews.41
+	title = byznews.41.t
+	desc = byznews.41.d
+	picture = GFX_news_event_byz41
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = byznews.41.a
+		trigger = { original_tag = GRE }
+	}
+	option = {
+		name = byznews.41.b
+		trigger = { NOT = { original_tag = GRE } }
+	}
+}
+
+# Russian Naval Mission
+news_event = {
+	id = byznews.42
+	title = byznews.42.t
+	desc = byznews.42.d
+	picture = GFX_news_event_byz42
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = byznews.42.a
+		trigger = { original_tag = GRE }
+	}
+	option = {
+		name = byznews.42.b
+		trigger = { NOT = { original_tag = GRE } }
+	}
+}
+
+# Venizelism / Megali Idea
+news_event = {
+	id = byznews.46
+	title = byznews.46.t
+	desc = byznews.46.d
+	picture = GFX_news_event_byz46
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = byznews.46.a
+		trigger = { original_tag = GRE }
+	}
+	option = {
+		name = byznews.46.b
+		trigger = { NOT = { original_tag = GRE } }
+	}
+}
+
+# Moscow Mission
+news_event = {
+	id = byznews.47
+	title = byznews.47.t
+	desc = byznews.47.d
+	picture = GFX_news_event_byz47
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = byznews.47.a
+		trigger = { original_tag = GRE }
+	}
+	option = {
+		name = byznews.47.b
+		trigger = { NOT = { original_tag = GRE } }
+	}
+}
+
+# Washington Mission
+news_event = {
+	id = byznews.48
+	title = byznews.48.t
+	desc = byznews.48.d
+	picture = GFX_news_event_byz48
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = byznews.48.a
+		trigger = { original_tag = GRE }
+	}
+	option = {
+		name = byznews.48.b
+		trigger = { NOT = { original_tag = GRE } }
+	}
+}
+
+# Stand Byzantium
+news_event = {
+	id = byznews.49
+	title = byznews.49.t
+	desc = byznews.49.d
+	picture = GFX_news_event_byz49
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = byznews.49.a
+		trigger = { original_tag = GRE }
+	}
+	option = {
+		name = byznews.49.b
+		trigger = { NOT = { original_tag = GRE } }
+	}
+}
+
+# Berlin Mission
+news_event = {
+	id = byznews.50
+	title = byznews.50.t
+	desc = byznews.50.d
+	picture = GFX_news_event_byz50
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = byznews.50.a
+		trigger = { original_tag = GRE }
+	}
+	option = {
+		name = byznews.50.b
+		trigger = { NOT = { original_tag = GRE } }
+	}
+}
+
+# Byzantine Phoenix
+news_event = {
+	id = byznews.52
+	title = byznews.52.t
+	desc = byznews.52.d
+	picture = GFX_news_event_byz52
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = byznews.52.a
+		trigger = { original_tag = GRE }
+	}
+	option = {
+		name = byznews.52.b
+		trigger = { NOT = { original_tag = GRE } }
+	}
+}
+
+# Emperor Dismisses PM
+news_event = {
+	id = byznews.53
+	title = byznews.53.t
+	desc = byznews.53.d
+	picture = GFX_news_event_byz53
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = byznews.53.a
+		trigger = { original_tag = GRE }
+	}
+	option = {
+		name = byznews.53.b
+		trigger = { NOT = { original_tag = GRE } }
+	}
+}

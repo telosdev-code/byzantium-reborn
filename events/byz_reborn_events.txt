@@ -1,0 +1,890 @@
+###########################
+### BYZANTIUM REBORN EVENTS
+###########################
+
+add_namespace = byz_reborn
+
+### RECLAIMING THRACIA - BULGARIA (1-3)
+
+country_event = {
+	id = byz_reborn.1
+	title = byz_reborn.1.t
+	desc = byz_reborn.1.d
+	picture = GFX_report_event_second_vienna_award_pact
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.1.a
+		ai_chance = {
+			factor = 90
+			modifier = {
+				factor = 0
+				any_other_country = {
+					OR = { owns_state = 48 owns_state = 211 owns_state = 212 owns_state = 801 }
+					strength_ratio = { tag = GRE ratio > 1.5 }
+				}
+			}
+			modifier = {
+				factor = 0
+				any_other_country = {
+					is_major = yes
+					has_guaranteed = BUL
+				}
+			}
+		}
+		every_other_country = {
+			limit = {
+				OR = { owns_state = 48 owns_state = 211 owns_state = 212 owns_state = 801 }
+				NOT = { tag = GRE is_in_faction_with = GRE is_subject_of = GRE }
+			}
+			country_event = { id = byz_reborn.2 days = 1 }
+		}
+	}
+
+	option = {
+		name = byz_reborn.1.b
+		ai_chance = { factor = 10 }
+		hidden_effect = { news_event = { id = byznews.1 days = 1 } }
+	}
+}
+
+country_event = {
+	id = byz_reborn.2
+	title = byz_reborn.2.t
+	desc = byz_reborn.2.d
+	picture = GFX_report_event_polish_tanks_01
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.2.a
+		ai_chance = {
+			factor = 85
+			modifier = { factor = 0.5 strength_ratio = { tag = GRE ratio < 0.5 } }
+			modifier = { factor = 0.2 strength_ratio = { tag = GRE ratio < 0.25 } }
+		}
+		effect_tooltip = {
+			GRE = {
+				create_wargoal = { type = take_core_state target = ROOT }
+			}
+		}
+		hidden_effect = {
+			GRE = { country_event = { id = byz_reborn.3 days = 1 } }
+		}
+	}
+
+	option = {
+		name = byz_reborn.2.b
+		ai_chance = {
+			factor = 15
+			modifier = { factor = 0 has_war_with = GRE }
+			modifier = { factor = 3 strength_ratio = { tag = GRE ratio < 0.5 } }
+			modifier = { factor = 6 strength_ratio = { tag = GRE ratio < 0.25 } }
+		}
+		every_owned_state = {
+			limit = { OR = { state = 48 state = 211 state = 212 state = 801 } }
+			GRE = { transfer_state = PREV }
+		}
+		hidden_effect = { news_event = { id = byznews.2 days = 1 } }
+	}
+}
+
+country_event = {
+	id = byz_reborn.3
+	title = byz_reborn.3.t
+	desc = byz_reborn.3.d
+	picture = GFX_report_event_polish_tanks_01
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.3.a
+		create_wargoal = {
+			type = take_core_state
+			target = FROM
+			generator = { 48 211 212 801 }
+		}
+	}
+}
+
+### RECLAIMING MACEDONIA - YUGOSLAVIA (4-6)
+
+country_event = {
+	id = byz_reborn.4
+	title = byz_reborn.4.t
+	desc = byz_reborn.4.d
+	picture = GFX_report_event_second_vienna_award_pact
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.1.a
+		ai_chance = {
+			factor = 90
+			modifier = {
+				factor = 0
+				any_other_country = {
+					OR = { owns_state = 105 owns_state = 106 owns_state = 108 }
+					strength_ratio = { tag = GRE ratio > 1.5 }
+				}
+			}
+			modifier = {
+				factor = 0
+				any_other_country = {
+					is_major = yes
+					has_guaranteed = YUG
+				}
+			}
+		}
+		every_other_country = {
+			limit = {
+				OR = { owns_state = 105 owns_state = 106 owns_state = 108 owns_state = 802 owns_state = 803 owns_state = 970 }
+				NOT = { tag = GRE is_in_faction_with = GRE is_subject_of = GRE }
+			}
+			country_event = { id = byz_reborn.5 days = 1 }
+		}
+	}
+
+	option = {
+		name = byz_reborn.1.b
+		ai_chance = { factor = 10 }
+		hidden_effect = { news_event = { id = byznews.1 days = 1 } }
+	}
+}
+
+country_event = {
+	id = byz_reborn.5
+	title = byz_reborn.5.t
+	desc = byz_reborn.5.d
+	picture = GFX_report_event_polish_tanks_01
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.2.a
+		ai_chance = {
+			factor = 85
+			modifier = { factor = 0.5 strength_ratio = { tag = GRE ratio < 0.5 } }
+			modifier = { factor = 0.2 strength_ratio = { tag = GRE ratio < 0.25 } }
+		}
+		effect_tooltip = {
+			GRE = { create_wargoal = { type = take_core_state target = ROOT } }
+		}
+		hidden_effect = {
+			GRE = { country_event = { id = byz_reborn.6 days = 1 } }
+		}
+	}
+
+	option = {
+		name = byz_reborn.2.b
+		ai_chance = {
+			factor = 15
+			modifier = { factor = 0 has_war_with = GRE }
+			modifier = { factor = 3 strength_ratio = { tag = GRE ratio < 0.5 } }
+		}
+		every_owned_state = {
+			limit = { OR = { state = 105 state = 106 state = 108 state = 802 state = 803 state = 970 } }
+			GRE = { transfer_state = PREV }
+		}
+		hidden_effect = { news_event = { id = byznews.2 days = 1 } }
+	}
+}
+
+country_event = {
+	id = byz_reborn.6
+	title = byz_reborn.6.t
+	desc = byz_reborn.6.d
+	picture = GFX_report_event_polish_tanks_01
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.3.a
+		create_wargoal = {
+			type = take_core_state
+			target = FROM
+			generator = { 105 106 108 802 803 970 }
+		}
+	}
+}
+
+### RECLAIMING MOESIA - DOBRUDJA (7-9)
+
+country_event = {
+	id = byz_reborn.7
+	title = byz_reborn.7.t
+	desc = byz_reborn.7.d
+	picture = GFX_report_event_second_vienna_award_pact
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.1.a
+		ai_chance = { factor = 85 }
+		every_other_country = {
+			limit = {
+				OR = { owns_state = 77 owns_state = 971 }
+				NOT = { tag = GRE is_in_faction_with = GRE is_subject_of = GRE }
+			}
+			country_event = { id = byz_reborn.8 days = 1 }
+		}
+	}
+
+	option = {
+		name = byz_reborn.1.b
+		ai_chance = { factor = 15 }
+		hidden_effect = { news_event = { id = byznews.1 days = 1 } }
+	}
+}
+
+country_event = {
+	id = byz_reborn.8
+	title = byz_reborn.8.t
+	desc = byz_reborn.8.d
+	picture = GFX_report_event_polish_tanks_01
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.2.a
+		ai_chance = { factor = 85 }
+		effect_tooltip = {
+			GRE = { create_wargoal = { type = take_core_state target = ROOT } }
+		}
+		hidden_effect = {
+			GRE = { country_event = { id = byz_reborn.9 days = 1 } }
+		}
+	}
+
+	option = {
+		name = byz_reborn.2.b
+		ai_chance = {
+			factor = 15
+			modifier = { factor = 0 has_war_with = GRE }
+		}
+		every_owned_state = {
+			limit = { OR = { state = 77 state = 971 } }
+			GRE = { transfer_state = PREV }
+		}
+		hidden_effect = { news_event = { id = byznews.2 days = 1 } }
+	}
+}
+
+country_event = {
+	id = byz_reborn.9
+	title = byz_reborn.9.t
+	desc = byz_reborn.9.d
+	picture = GFX_report_event_polish_tanks_01
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.3.a
+		create_wargoal = {
+			type = take_core_state
+			target = FROM
+			generator = { 77 971 }
+		}
+	}
+}
+
+### RECLAIMING ILLYRIA - ALBANIA (10-12)
+
+country_event = {
+	id = byz_reborn.10
+	title = byz_reborn.10.t
+	desc = byz_reborn.10.d
+	picture = GFX_report_event_second_vienna_award_pact
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.1.a
+		ai_chance = {
+			factor = 90
+			modifier = {
+				factor = 0
+				any_other_country = {
+					is_major = yes
+					has_guaranteed = ALB
+				}
+			}
+		}
+		every_other_country = {
+			limit = {
+				OR = { owns_state = 44 owns_state = 805 owns_state = 934 }
+				NOT = { tag = GRE is_in_faction_with = GRE is_subject_of = GRE }
+			}
+			country_event = { id = byz_reborn.11 days = 1 }
+		}
+	}
+
+	option = {
+		name = byz_reborn.1.b
+		ai_chance = { factor = 10 }
+		hidden_effect = { news_event = { id = byznews.1 days = 1 } }
+	}
+}
+
+country_event = {
+	id = byz_reborn.11
+	title = byz_reborn.11.t
+	desc = byz_reborn.11.d
+	picture = GFX_report_event_polish_tanks_01
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.2.a
+		ai_chance = {
+			factor = 70
+			modifier = { factor = 0.2 strength_ratio = { tag = GRE ratio < 0.25 } }
+		}
+		effect_tooltip = {
+			GRE = { create_wargoal = { type = take_core_state target = ROOT } }
+		}
+		hidden_effect = {
+			GRE = { country_event = { id = byz_reborn.12 days = 1 } }
+		}
+	}
+
+	option = {
+		name = byz_reborn.2.b
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 0 has_war_with = GRE }
+			modifier = { factor = 4 strength_ratio = { tag = GRE ratio < 0.25 } }
+		}
+		every_owned_state = {
+			limit = { OR = { state = 44 state = 805 state = 934 } }
+			GRE = { transfer_state = PREV }
+		}
+		hidden_effect = { news_event = { id = byznews.2 days = 1 } }
+	}
+}
+
+country_event = {
+	id = byz_reborn.12
+	title = byz_reborn.12.t
+	desc = byz_reborn.12.d
+	picture = GFX_report_event_polish_tanks_01
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.3.a
+		create_wargoal = {
+			type = take_core_state
+			target = FROM
+			generator = { 44 805 934 }
+		}
+	}
+}
+
+### RECLAIMING ANATOLIA - TURKEY (13-15)
+
+country_event = {
+	id = byz_reborn.13
+	title = byz_reborn.13.t
+	desc = byz_reborn.13.d
+	picture = GFX_report_event_second_vienna_award_pact
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.1.a
+		ai_chance = { factor = 95 }
+		every_other_country = {
+			limit = {
+				OR = { owns_state = 49 owns_state = 342 owns_state = 345 owns_state = 346 owns_state = 354 owns_state = 355 owns_state = 356 }
+				NOT = { tag = GRE is_in_faction_with = GRE is_subject_of = GRE }
+			}
+			country_event = { id = byz_reborn.14 days = 1 }
+		}
+	}
+
+	option = {
+		name = byz_reborn.1.b
+		ai_chance = { factor = 5 }
+		hidden_effect = { news_event = { id = byznews.1 days = 1 } }
+	}
+}
+
+country_event = {
+	id = byz_reborn.14
+	title = byz_reborn.14.t
+	desc = byz_reborn.14.d
+	picture = GFX_report_event_polish_tanks_01
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.2.a
+		ai_chance = { factor = 95 }
+		effect_tooltip = {
+			GRE = { create_wargoal = { type = take_claimed_state target = ROOT } }
+		}
+		hidden_effect = {
+			GRE = { country_event = { id = byz_reborn.15 days = 1 } }
+		}
+	}
+
+	option = {
+		name = byz_reborn.2.b
+		ai_chance = {
+			factor = 5
+			modifier = { factor = 0 has_war_with = GRE }
+		}
+		every_owned_state = {
+			limit = { OR = { state = 342 state = 345 state = 346 state = 354 state = 355 state = 356 } }
+			GRE = { transfer_state = PREV }
+		}
+		hidden_effect = { news_event = { id = byznews.2 days = 1 } }
+	}
+}
+
+country_event = {
+	id = byz_reborn.15
+	title = byz_reborn.15.t
+	desc = byz_reborn.15.d
+	picture = GFX_report_event_polish_tanks_01
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.3.a
+		create_wargoal = {
+			type = take_claimed_state
+			target = FROM
+			generator = { 49 342 345 346 354 355 356 }
+		}
+	}
+}
+
+### RECLAIMING RHODOS (16-18)
+
+country_event = {
+	id = byz_reborn.16
+	title = byz_reborn.16.t
+	desc = byz_reborn.16.d
+	picture = GFX_report_event_second_vienna_award_pact
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.1.a
+		ai_chance = { factor = 85 }
+		every_other_country = {
+			limit = {
+				owns_state = 164
+				NOT = { tag = GRE is_in_faction_with = GRE is_subject_of = GRE }
+			}
+			country_event = { id = byz_reborn.17 days = 1 }
+		}
+	}
+
+	option = {
+		name = byz_reborn.1.b
+		ai_chance = { factor = 15 }
+		hidden_effect = { news_event = { id = byznews.1 days = 1 } }
+	}
+}
+
+country_event = {
+	id = byz_reborn.17
+	title = byz_reborn.17.t
+	desc = byz_reborn.17.d
+	picture = GFX_report_event_polish_tanks_01
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.2.a
+		ai_chance = { factor = 80 }
+		effect_tooltip = {
+			GRE = { create_wargoal = { type = take_core_state target = ROOT } }
+		}
+		hidden_effect = {
+			GRE = { country_event = { id = byz_reborn.18 days = 1 } }
+		}
+	}
+
+	option = {
+		name = byz_reborn.2.b
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 0 has_war_with = GRE }
+		}
+		GRE = { transfer_state = 164 }
+		hidden_effect = { news_event = { id = byznews.2 days = 1 } }
+	}
+}
+
+country_event = {
+	id = byz_reborn.18
+	title = byz_reborn.18.t
+	desc = byz_reborn.18.d
+	picture = GFX_report_event_polish_tanks_01
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.3.a
+		create_wargoal = {
+			type = take_core_state
+			target = FROM
+			generator = { 164 }
+		}
+	}
+}
+
+### RECLAIMING CYPRUS (19-21)
+
+country_event = {
+	id = byz_reborn.19
+	title = byz_reborn.19.t
+	desc = byz_reborn.19.d
+	picture = GFX_report_event_second_vienna_award_pact
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.1.a
+		ai_chance = { factor = 80 }
+		every_other_country = {
+			limit = {
+				owns_state = 183
+				NOT = { tag = GRE is_in_faction_with = GRE is_subject_of = GRE }
+			}
+			country_event = { id = byz_reborn.20 days = 1 }
+		}
+	}
+
+	option = {
+		name = byz_reborn.1.b
+		ai_chance = { factor = 20 }
+		hidden_effect = { news_event = { id = byznews.1 days = 1 } }
+	}
+}
+
+country_event = {
+	id = byz_reborn.20
+	title = byz_reborn.20.t
+	desc = byz_reborn.20.d
+	picture = GFX_report_event_polish_tanks_01
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.2.a
+		ai_chance = { factor = 85 }
+		effect_tooltip = {
+			GRE = { create_wargoal = { type = take_core_state target = ROOT } }
+		}
+		hidden_effect = {
+			GRE = { country_event = { id = byz_reborn.21 days = 1 } }
+		}
+	}
+
+	option = {
+		name = byz_reborn.2.b
+		ai_chance = {
+			factor = 15
+			modifier = { factor = 0 has_war_with = GRE }
+		}
+		GRE = { transfer_state = 183 }
+		hidden_effect = { news_event = { id = byznews.2 days = 1 } }
+	}
+}
+
+country_event = {
+	id = byz_reborn.21
+	title = byz_reborn.21.t
+	desc = byz_reborn.21.d
+	picture = GFX_report_event_polish_tanks_01
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.3.a
+		create_wargoal = {
+			type = take_core_state
+			target = FROM
+			generator = { 183 }
+		}
+	}
+}
+
+### VARANGIAN GUARD RECRUITMENT (70-75)
+
+country_event = {
+	id = byz_reborn.70
+	title = byz_reborn.70.t
+	desc = byz_reborn.70.d
+	picture = GFX_report_event_german_volunteers
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.70.a
+		ai_chance = { base = 100 }
+		byz_varangian_update_templates = yes
+		random_owned_controlled_state = {
+			limit = { ROOT = { has_full_control_of_state = PREV } }
+			prioritize = { 797 47 }
+			byz_spawn_varangian_unit_in_state = yes
+		}
+	}
+}
+
+country_event = {
+	id = byz_reborn.71
+	title = byz_reborn.71.t
+	desc = byz_reborn.71.d
+	picture = GFX_report_event_german_volunteers
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.71.a
+		ai_chance = { base = 100 }
+		byz_varangian_update_templates = yes
+		random_owned_controlled_state = {
+			limit = { ROOT = { has_full_control_of_state = PREV } }
+			prioritize = { 47 }
+			byz_spawn_varangian_unit_in_state = yes
+		}
+	}
+}
+
+country_event = {
+	id = byz_reborn.72
+	title = byz_reborn.72.t
+	desc = byz_reborn.72.d
+	picture = GFX_report_event_german_volunteers
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.72.a
+		ai_chance = { base = 100 }
+		byz_varangian_update_templates = yes
+		random_owned_controlled_state = {
+			limit = { ROOT = { has_full_control_of_state = PREV } }
+			prioritize = { 211 }
+			byz_spawn_varangian_unit_in_state = yes
+		}
+	}
+}
+
+country_event = {
+	id = byz_reborn.73
+	title = byz_reborn.73.t
+	desc = byz_reborn.73.d
+	picture = GFX_report_event_german_volunteers
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.73.a
+		ai_chance = { base = 100 }
+		byz_varangian_update_templates = yes
+		random_owned_controlled_state = {
+			limit = { ROOT = { has_full_control_of_state = PREV } }
+			prioritize = { 106 }
+			byz_spawn_varangian_unit_in_state = yes
+		}
+	}
+}
+
+country_event = {
+	id = byz_reborn.74
+	title = byz_reborn.74.t
+	desc = byz_reborn.74.d
+	picture = GFX_report_event_german_volunteers
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.74.a
+		ai_chance = { base = 100 }
+		byz_varangian_update_templates = yes
+		random_owned_controlled_state = {
+			limit = { ROOT = { has_full_control_of_state = PREV } }
+			prioritize = { 354 }
+			byz_spawn_varangian_unit_in_state = yes
+		}
+	}
+}
+
+country_event = {
+	id = byz_reborn.75
+	title = byz_reborn.75.t
+	desc = byz_reborn.75.d
+	picture = GFX_report_event_german_volunteers
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.75.a
+		ai_chance = { base = 100 }
+		byz_varangian_update_templates = yes
+		random_owned_controlled_state = {
+			limit = { ROOT = { has_full_control_of_state = PREV } }
+			prioritize = { 339 }
+			byz_spawn_varangian_unit_in_state = yes
+		}
+	}
+}
+
+### FLAG PICKER (BYZMART) (76-80)
+
+country_event = {
+	id = byz_reborn.76
+	title = byz_reborn.76.t
+	desc = byz_reborn.76.d
+	picture = GFX_report_event_byzflag1
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.76.a
+		ai_chance = { factor = 25 }
+		country_event = byz_reborn.77
+	}
+
+	option = {
+		name = byz_reborn.76.b
+		ai_chance = { factor = 25 }
+		country_event = byz_reborn.78
+	}
+
+	option = {
+		name = byz_reborn.76.c
+		ai_chance = { factor = 25 }
+		country_event = byz_reborn.79
+	}
+
+	option = {
+		name = byz_reborn.76.e
+		ai_chance = { factor = 25 }
+		set_cosmetic_tag = BYZ_REBORN
+	}
+}
+
+country_event = {
+	id = byz_reborn.77
+	title = byz_reborn.77.t
+	desc = byz_reborn.77.d
+	picture = GFX_report_event_byzflag2
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.77.a
+		set_cosmetic_tag = BYZ_1A
+	}
+
+	option = {
+		name = byz_reborn.77.b
+		set_cosmetic_tag = BYZ_1B
+	}
+
+	option = {
+		name = byz_reborn.77.c
+		set_cosmetic_tag = BYZ_1C
+	}
+
+	option = {
+		name = byz_reborn.77.e
+		country_event = byz_reborn.76
+	}
+}
+
+country_event = {
+	id = byz_reborn.78
+	title = byz_reborn.78.t
+	desc = byz_reborn.78.d
+	picture = GFX_report_event_byzflag3
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.78.a
+		set_cosmetic_tag = BYZ_2A
+	}
+
+	option = {
+		name = byz_reborn.78.b
+		set_cosmetic_tag = BYZ_2B
+	}
+
+	option = {
+		name = byz_reborn.78.c
+		set_cosmetic_tag = BYZ_2C
+	}
+
+	option = {
+		name = byz_reborn.78.e
+		country_event = byz_reborn.80
+	}
+}
+
+country_event = {
+	id = byz_reborn.79
+	title = byz_reborn.79.t
+	desc = byz_reborn.79.d
+	picture = GFX_report_event_byzflag5
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.79.a
+		set_cosmetic_tag = BYZ_3A
+	}
+
+	option = {
+		name = byz_reborn.79.b
+		set_cosmetic_tag = BYZ_3B
+	}
+
+	option = {
+		name = byz_reborn.79.c
+		set_cosmetic_tag = BYZ_3C
+	}
+
+	option = {
+		name = byz_reborn.77.e
+		country_event = byz_reborn.76
+	}
+}
+
+country_event = {
+	id = byz_reborn.80
+	title = byz_reborn.80.t
+	desc = byz_reborn.80.d
+	picture = GFX_report_event_byzflag4
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.80.a
+		set_cosmetic_tag = BYZ_2D1
+	}
+
+	option = {
+		name = byz_reborn.80.b
+		set_cosmetic_tag = BYZ_2D2
+	}
+
+	option = {
+		name = byz_reborn.80.c
+		set_cosmetic_tag = BYZ_2D3
+	}
+
+	option = {
+		name = byz_reborn.77.e
+		country_event = byz_reborn.76
+	}
+}

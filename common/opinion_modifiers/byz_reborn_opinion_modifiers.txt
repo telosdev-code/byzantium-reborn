@@ -1,0 +1,26 @@
+opinion_modifiers = {
+
+	BYZ_diplomatic_mission = {
+		value = 40
+	}
+
+	BYZ_left_rhetoric_pos = {
+		value = 25
+	}
+
+	BYZ_left_rhetoric_neg = {
+		value = -25
+	}
+
+	BYZ_right_rhetoric_pos = {
+		value = 25
+	}
+
+	BYZ_right_rhetoric_neg = {
+		value = -25
+	}
+
+	BYZ_roman_rivalry = {
+		value = -30
+	}
+}

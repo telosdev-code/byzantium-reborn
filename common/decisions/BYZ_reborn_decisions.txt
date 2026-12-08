@@ -1,0 +1,860 @@
+#########################
+#### BYZANTIUM REBORN  ####
+#########################
+
+the_byz_category = {
+
+	byz_proclaim_byzantium = {
+		icon = generic_form_nation
+
+		allowed = {
+			original_tag = GRE
+		}
+
+		available = {
+			is_subject = no
+			OR = {
+				has_completed_focus = BYZ_megali_idea
+				controls_state = 797
+			}
+		}
+
+		visible = {
+			NOT = { has_country_flag = byz_reborn_proclaimed }
+		}
+
+		cost = 25
+		fire_only_once = yes
+
+		complete_effect = {
+			set_cosmetic_tag = BYZ_REBORN
+			set_country_flag = byz_reborn_proclaimed
+			set_global_flag = form_byzantine_empire_flag
+			add_stability = 0.05
+			add_war_support = 0.05
+		}
+
+		ai_will_do = {
+			factor = 200
+		}
+	}
+
+	byz_restore_constantinople = {
+		icon = generic_form_nation
+
+		allowed = {
+			original_tag = GRE
+		}
+
+		available = {
+			is_subject = no
+			controls_state = 797
+		}
+
+		visible = {
+			NOT = { has_country_flag = byz_constantinople_restored }
+		}
+
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			set_country_flag = byz_constantinople_restored
+			add_stability = 0.05
+			add_war_support = 0.05
+			hidden_effect = {
+				news_event = { id = byznews.35 days = 1 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 200
+		}
+	}
+
+	byz_change_flag = {
+		icon = generic_form_nation
+
+		allowed = {
+			original_tag = GRE
+		}
+
+		visible = {
+			is_ai = no
+			has_country_flag = byz_reborn_proclaimed
+		}
+
+		complete_effect = {
+			country_event = byz_reborn.76
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	byz_core_anatolia = {
+		icon = generic_form_nation
+
+		allowed = { original_tag = GRE }
+
+		available = {
+			is_subject = no
+			controls_state = 49
+			controls_state = 342
+			controls_state = 343
+			controls_state = 344
+			controls_state = 345
+			controls_state = 346
+			controls_state = 347
+			controls_state = 348
+			controls_state = 349
+			controls_state = 350
+			controls_state = 352
+			controls_state = 353
+			controls_state = 354
+			controls_state = 355
+			controls_state = 356
+			controls_state = 798
+			controls_state = 800
+		}
+
+		visible = {
+			has_completed_focus = BYZ_anatolia
+		}
+
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			49 = { add_core_of = ROOT }
+			339 = { add_core_of = ROOT }
+			340 = { add_core_of = ROOT }
+			341 = { add_core_of = ROOT }
+			342 = { add_core_of = ROOT }
+			343 = { add_core_of = ROOT }
+			344 = { add_core_of = ROOT }
+			345 = { add_core_of = ROOT }
+			346 = { add_core_of = ROOT }
+			347 = { add_core_of = ROOT }
+			348 = { add_core_of = ROOT }
+			349 = { add_core_of = ROOT }
+			350 = { add_core_of = ROOT }
+			352 = { add_core_of = ROOT }
+			353 = { add_core_of = ROOT }
+			354 = { add_core_of = ROOT }
+			355 = { add_core_of = ROOT }
+			356 = { add_core_of = ROOT }
+			797 = { add_core_of = ROOT }
+			798 = { add_core_of = ROOT }
+			800 = { add_core_of = ROOT }
+		}
+
+		ai_will_do = { factor = 200 }
+	}
+
+	byz_core_dalmatia = {
+		icon = generic_form_nation
+
+		allowed = { original_tag = GRE }
+
+		available = {
+			is_subject = no
+			controls_state = 45
+			controls_state = 102
+			controls_state = 103
+			controls_state = 104
+			controls_state = 107
+			controls_state = 109
+			controls_state = 163
+			controls_state = 764
+			controls_state = 804
+			controls_state = 853
+		}
+
+		visible = { has_completed_focus = BYZ_dalmatia }
+
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			45 = { add_core_of = ROOT }
+			102 = { add_core_of = ROOT }
+			103 = { add_core_of = ROOT }
+			104 = { add_core_of = ROOT }
+			107 = { add_core_of = ROOT }
+			109 = { add_core_of = ROOT }
+			163 = { add_core_of = ROOT }
+			764 = { add_core_of = ROOT }
+			804 = { add_core_of = ROOT }
+			853 = { add_core_of = ROOT }
+		}
+
+		ai_will_do = { factor = 200 }
+	}
+
+	byz_core_palestina = {
+		icon = generic_form_nation
+
+		allowed = { original_tag = GRE }
+
+		available = {
+			is_subject = no
+			controls_state = 453
+			controls_state = 454
+			controls_state = 455
+			controls_state = 553
+			controls_state = 554
+			controls_state = 677
+			controls_state = 680
+			controls_state = 799
+		}
+
+		visible = { has_completed_focus = BYZ_palestina }
+
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			453 = { add_core_of = ROOT }
+			454 = { add_core_of = ROOT }
+			455 = { add_core_of = ROOT }
+			553 = { add_core_of = ROOT }
+			554 = { add_core_of = ROOT }
+			677 = { add_core_of = ROOT }
+			680 = { add_core_of = ROOT }
+			799 = { add_core_of = ROOT }
+		}
+
+		ai_will_do = { factor = 200 }
+	}
+
+	byz_core_romi = {
+		icon = generic_form_nation
+
+		allowed = { original_tag = GRE }
+
+		available = {
+			is_subject = no
+			controls_state = 2
+			controls_state = 39
+			controls_state = 157
+			controls_state = 158
+			controls_state = 159
+			controls_state = 160
+			controls_state = 161
+			controls_state = 162
+			controls_state = 736
+			controls_state = 849
+			controls_state = 850
+			controls_state = 852
+		}
+
+		visible = { has_completed_focus = BYZ_romi }
+
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			2 = { add_core_of = ROOT }
+			39 = { add_core_of = ROOT }
+			157 = { add_core_of = ROOT }
+			158 = { add_core_of = ROOT }
+			159 = { add_core_of = ROOT }
+			160 = { add_core_of = ROOT }
+			161 = { add_core_of = ROOT }
+			162 = { add_core_of = ROOT }
+			736 = { add_core_of = ROOT }
+			849 = { add_core_of = ROOT }
+			850 = { add_core_of = ROOT }
+			852 = { add_core_of = ROOT }
+		}
+
+		ai_will_do = { factor = 200 }
+	}
+
+	byz_core_napoli = {
+		icon = generic_form_nation
+
+		allowed = { original_tag = GRE }
+
+		available = {
+			is_subject = no
+			controls_state = 114
+			controls_state = 115
+			controls_state = 116
+			controls_state = 117
+			controls_state = 156
+		}
+
+		visible = { has_completed_focus = BYZ_napoli }
+
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			114 = { add_core_of = ROOT }
+			115 = { add_core_of = ROOT }
+			116 = { add_core_of = ROOT }
+			117 = { add_core_of = ROOT }
+			156 = { add_core_of = ROOT }
+		}
+
+		ai_will_do = { factor = 200 }
+	}
+
+	byz_core_aegyptus = {
+		icon = generic_form_nation
+
+		allowed = { original_tag = GRE }
+
+		available = {
+			is_subject = no
+			controls_state = 446
+			controls_state = 447
+			controls_state = 452
+			controls_state = 456
+			controls_state = 457
+			controls_state = 551
+			controls_state = 552
+			controls_state = 907
+		}
+
+		visible = { has_completed_focus = BYZ_aegyptus }
+
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			446 = { add_core_of = ROOT }
+			447 = { add_core_of = ROOT }
+			452 = { add_core_of = ROOT }
+			456 = { add_core_of = ROOT }
+			457 = { add_core_of = ROOT }
+			551 = { add_core_of = ROOT }
+			552 = { add_core_of = ROOT }
+			907 = { add_core_of = ROOT }
+		}
+
+		ai_will_do = { factor = 200 }
+	}
+
+	byz_core_tynidos = {
+		icon = generic_form_nation
+
+		allowed = { original_tag = GRE }
+
+		available = {
+			is_subject = no
+			controls_state = 273
+			controls_state = 448
+			controls_state = 449
+			controls_state = 450
+			controls_state = 451
+			controls_state = 458
+			controls_state = 661
+			controls_state = 662
+			controls_state = 663
+			controls_state = 665
+		}
+
+		visible = { has_completed_focus = BYZ_tynidos }
+
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			273 = { add_core_of = ROOT }
+			448 = { add_core_of = ROOT }
+			449 = { add_core_of = ROOT }
+			450 = { add_core_of = ROOT }
+			451 = { add_core_of = ROOT }
+			458 = { add_core_of = ROOT }
+			661 = { add_core_of = ROOT }
+			662 = { add_core_of = ROOT }
+			663 = { add_core_of = ROOT }
+			665 = { add_core_of = ROOT }
+		}
+
+		ai_will_do = { factor = 200 }
+	}
+
+	byz_core_notios = {
+		icon = generic_form_nation
+
+		allowed = { original_tag = GRE }
+
+		available = {
+			is_subject = no
+			controls_state = 1
+			controls_state = 19
+			controls_state = 20
+			controls_state = 21
+			controls_state = 22
+			controls_state = 25
+			controls_state = 26
+			controls_state = 31
+			controls_state = 32
+			controls_state = 735
+			controls_state = 851
+		}
+
+		visible = { has_completed_focus = BYZ_notios_gallia }
+
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			1 = { add_core_of = ROOT }
+			19 = { add_core_of = ROOT }
+			20 = { add_core_of = ROOT }
+			21 = { add_core_of = ROOT }
+			22 = { add_core_of = ROOT }
+			25 = { add_core_of = ROOT }
+			26 = { add_core_of = ROOT }
+			31 = { add_core_of = ROOT }
+			32 = { add_core_of = ROOT }
+			735 = { add_core_of = ROOT }
+			851 = { add_core_of = ROOT }
+		}
+
+		ai_will_do = { factor = 200 }
+	}
+
+	byz_core_afrika = {
+		icon = generic_form_nation
+
+		allowed = { original_tag = GRE }
+
+		available = {
+			is_subject = no
+			controls_state = 178
+			controls_state = 290
+			controls_state = 459
+			controls_state = 460
+			controls_state = 461
+			controls_state = 462
+			controls_state = 513
+			controls_state = 514
+			controls_state = 697
+		}
+
+		visible = { has_completed_focus = BYZ_afrika }
+
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			178 = { add_core_of = ROOT }
+			290 = { add_core_of = ROOT }
+			459 = { add_core_of = ROOT }
+			460 = { add_core_of = ROOT }
+			461 = { add_core_of = ROOT }
+			462 = { add_core_of = ROOT }
+			513 = { add_core_of = ROOT }
+			514 = { add_core_of = ROOT }
+			697 = { add_core_of = ROOT }
+		}
+
+		ai_will_do = { factor = 200 }
+	}
+
+	byz_core_boreios = {
+		icon = generic_form_nation
+
+		allowed = { original_tag = GRE }
+
+		available = {
+			is_subject = no
+			controls_state = 14
+			controls_state = 15
+			controls_state = 16
+			controls_state = 17
+			controls_state = 18
+			controls_state = 23
+			controls_state = 24
+			controls_state = 27
+			controls_state = 28
+			controls_state = 29
+			controls_state = 30
+			controls_state = 33
+		}
+
+		visible = { has_completed_focus = BYZ_boreios_gallia }
+
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			14 = { add_core_of = ROOT }
+			15 = { add_core_of = ROOT }
+			16 = { add_core_of = ROOT }
+			17 = { add_core_of = ROOT }
+			18 = { add_core_of = ROOT }
+			23 = { add_core_of = ROOT }
+			24 = { add_core_of = ROOT }
+			27 = { add_core_of = ROOT }
+			28 = { add_core_of = ROOT }
+			29 = { add_core_of = ROOT }
+			30 = { add_core_of = ROOT }
+			33 = { add_core_of = ROOT }
+		}
+
+		ai_will_do = { factor = 200 }
+	}
+
+	byz_core_ispania = {
+		icon = generic_form_nation
+
+		allowed = { original_tag = GRE }
+
+		available = {
+			is_subject = no
+			controls_state = 41
+			controls_state = 112
+			controls_state = 118
+			controls_state = 165
+			controls_state = 166
+			controls_state = 167
+			controls_state = 168
+			controls_state = 169
+			controls_state = 170
+			controls_state = 171
+			controls_state = 172
+			controls_state = 173
+			controls_state = 174
+			controls_state = 175
+			controls_state = 176
+			controls_state = 177
+			controls_state = 179
+			controls_state = 180
+			controls_state = 181
+			controls_state = 698
+			controls_state = 788
+			controls_state = 789
+			controls_state = 790
+			controls_state = 791
+			controls_state = 792
+			controls_state = 793
+			controls_state = 794
+			controls_state = 795
+		}
+
+		visible = { has_completed_focus = BYZ_ispania }
+
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			41 = { add_core_of = ROOT }
+			112 = { add_core_of = ROOT }
+			118 = { add_core_of = ROOT }
+			165 = { add_core_of = ROOT }
+			166 = { add_core_of = ROOT }
+			167 = { add_core_of = ROOT }
+			168 = { add_core_of = ROOT }
+			169 = { add_core_of = ROOT }
+			170 = { add_core_of = ROOT }
+			171 = { add_core_of = ROOT }
+			172 = { add_core_of = ROOT }
+			173 = { add_core_of = ROOT }
+			174 = { add_core_of = ROOT }
+			175 = { add_core_of = ROOT }
+			176 = { add_core_of = ROOT }
+			177 = { add_core_of = ROOT }
+			179 = { add_core_of = ROOT }
+			180 = { add_core_of = ROOT }
+			181 = { add_core_of = ROOT }
+			698 = { add_core_of = ROOT }
+			788 = { add_core_of = ROOT }
+			789 = { add_core_of = ROOT }
+			790 = { add_core_of = ROOT }
+			791 = { add_core_of = ROOT }
+			792 = { add_core_of = ROOT }
+			793 = { add_core_of = ROOT }
+			794 = { add_core_of = ROOT }
+			795 = { add_core_of = ROOT }
+		}
+
+		ai_will_do = { factor = 200 }
+	}
+
+	byz_core_bretania = {
+		icon = generic_form_nation
+
+		allowed = { original_tag = GRE }
+
+		available = {
+			is_subject = no
+			controls_state = 122
+			controls_state = 123
+			controls_state = 125
+			controls_state = 126
+			controls_state = 127
+			controls_state = 128
+			controls_state = 129
+			controls_state = 130
+			controls_state = 131
+			controls_state = 132
+			controls_state = 338
+		}
+
+		visible = { has_completed_focus = BYZ_bretania }
+
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			122 = { add_core_of = ROOT }
+			123 = { add_core_of = ROOT }
+			125 = { add_core_of = ROOT }
+			126 = { add_core_of = ROOT }
+			127 = { add_core_of = ROOT }
+			128 = { add_core_of = ROOT }
+			129 = { add_core_of = ROOT }
+			130 = { add_core_of = ROOT }
+			131 = { add_core_of = ROOT }
+			132 = { add_core_of = ROOT }
+			338 = { add_core_of = ROOT }
+		}
+
+		ai_will_do = { factor = 200 }
+	}
+
+	byz_core_belgica = {
+		icon = generic_form_nation
+
+		allowed = { original_tag = GRE }
+
+		available = {
+			is_subject = no
+			controls_state = 6
+			controls_state = 7
+			controls_state = 8
+			controls_state = 34
+			controls_state = 35
+			controls_state = 36
+		}
+
+		visible = { has_completed_focus = BYZ_belgica }
+
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			6 = { add_core_of = ROOT }
+			7 = { add_core_of = ROOT }
+			8 = { add_core_of = ROOT }
+			34 = { add_core_of = ROOT }
+			35 = { add_core_of = ROOT }
+			36 = { add_core_of = ROOT }
+		}
+
+		ai_will_do = { factor = 200 }
+	}
+}
+
+#########################
+#### TURK INTEGRATION ###
+#########################
+
+political_actions = {
+
+	byz_end_turk_opposition = {
+		icon = generic_political_discourse
+
+		allowed = { original_tag = GRE }
+
+		available = {
+			has_stability > 0.6
+		}
+
+		visible = {
+			has_idea = BYZ_turk_opposition
+		}
+
+		fire_only_once = yes
+		cost = 50
+
+		complete_effect = {
+			swap_ideas = {
+				remove_idea = BYZ_turk_opposition
+				add_idea = BYZ_turk_discontent
+			}
+		}
+
+		ai_will_do = { factor = 100 }
+	}
+
+	byz_end_turk_discontent = {
+		icon = generic_political_discourse
+
+		allowed = { original_tag = GRE }
+
+		available = {
+			OR = {
+				TUR = { exists = no }
+				TUR = { is_subject_of = ROOT }
+				has_stability > 0.75
+			}
+		}
+
+		visible = {
+			has_idea = BYZ_turk_discontent
+		}
+
+		fire_only_once = yes
+		cost = 50
+
+		complete_effect = {
+			remove_ideas = BYZ_turk_discontent
+			set_country_flag = byz_turks_integrated
+		}
+
+		ai_will_do = { factor = 100 }
+	}
+}
+
+#########################
+#### VARANGIAN GUARD ####
+#########################
+
+varangian_category = {
+
+	varangian_greek = {
+		icon = generic_nationalism
+
+		allowed = { original_tag = GRE }
+
+		available = {
+			is_subject = no
+			controls_state = 47
+			controls_state = 185
+			controls_state = 186
+		}
+
+		fire_only_once = yes
+		cost = 25
+
+		complete_effect = {
+			add_manpower = 5000
+			country_event = byz_reborn.71
+		}
+
+		ai_will_do = { factor = 50 }
+	}
+
+	varangian_thraki = {
+		icon = generic_nationalism
+
+		allowed = { original_tag = GRE }
+
+		available = {
+			is_subject = no
+			controls_state = 797
+			controls_state = 341
+		}
+
+		fire_only_once = yes
+		cost = 25
+
+		complete_effect = {
+			add_manpower = 5000
+			country_event = byz_reborn.70
+		}
+
+		ai_will_do = { factor = 50 }
+	}
+
+	varangian_bulgar = {
+		icon = generic_nationalism
+
+		allowed = { original_tag = GRE }
+
+		available = {
+			is_subject = no
+			controls_state = 48
+			controls_state = 211
+			controls_state = 212
+		}
+
+		fire_only_once = yes
+		cost = 25
+
+		complete_effect = {
+			add_manpower = 5000
+			country_event = byz_reborn.72
+		}
+
+		ai_will_do = { factor = 50 }
+	}
+
+	varangian_macedon = {
+		icon = generic_nationalism
+
+		allowed = { original_tag = GRE }
+
+		available = {
+			is_subject = no
+			controls_state = 105
+			controls_state = 106
+			controls_state = 108
+		}
+
+		fire_only_once = yes
+		cost = 25
+
+		complete_effect = {
+			add_manpower = 5000
+			country_event = byz_reborn.73
+		}
+
+		ai_will_do = { factor = 50 }
+	}
+
+	varangian_pontic = {
+		icon = generic_nationalism
+
+		allowed = { original_tag = GRE }
+
+		available = {
+			is_subject = no
+			controls_state = 354
+			controls_state = 355
+			controls_state = 356
+		}
+
+		fire_only_once = yes
+		cost = 25
+
+		complete_effect = {
+			add_manpower = 5000
+			country_event = byz_reborn.74
+		}
+
+		ai_will_do = { factor = 50 }
+	}
+
+	varangian_cibyrr = {
+		icon = generic_nationalism
+
+		allowed = { original_tag = GRE }
+
+		available = {
+			is_subject = no
+			controls_state = 339
+			controls_state = 342
+			controls_state = 345
+		}
+
+		fire_only_once = yes
+		cost = 25
+
+		complete_effect = {
+			add_manpower = 5000
+			country_event = byz_reborn.75
+		}
+
+		ai_will_do = { factor = 50 }
+	}
+}

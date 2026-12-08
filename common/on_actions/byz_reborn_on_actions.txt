@@ -1,0 +1,74 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			797 = { set_state_name = "Constantinople" }
+			set_province_name = { id = 9833 name = "Constantinople" }
+			GRE = {
+				clr_country_flag = GRE_factions_unlocked
+				clear_variable = GRE_monarchist_loyalty
+				clear_variable = GRE_republican_loyalty
+				clear_variable = GRE_communist_loyalty
+				clear_variable = GRE_fascist_loyalty
+				remove_ideas = {
+					GRE_loyal_monarchists
+					GRE_friendly_monarchists
+					GRE_hostile_monarchists
+					GRE_loyal_republicans
+					GRE_friendly_republicans
+					GRE_hostile_republicans
+					GRE_loyal_communists
+					GRE_friendly_communists
+					GRE_hostile_communists
+					GRE_loyal_fascists
+					GRE_friendly_fascists
+					GRE_hostile_fascists
+				}
+				if = {
+					limit = { is_ai = no }
+					news_event = { id = byznews.0 days = 1 }
+				}
+			}
+		}
+	}
+
+	on_ruling_party_change = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = GRE
+					has_country_flag = byz_reborn_proclaimed
+					OR = {
+						has_cosmetic_tag = GRE_communism
+						has_cosmetic_tag = GRE_democratic
+						has_cosmetic_tag = GRE_fascism
+						has_cosmetic_tag = GRE_neutrality
+					}
+				}
+				set_cosmetic_tag = BYZ_REBORN
+			}
+		}
+	}
+
+	on_state_control_changed = {
+		effect = {
+			if = {
+				limit = {
+					ROOT = { original_tag = GRE }
+					FROM.FROM = { state = 2 }
+					NOT = { has_global_flag = byz_rome_restored_news }
+				}
+				set_global_flag = byz_rome_restored_news
+				news_event = { id = byznews.32 days = 1 }
+			}
+			if = {
+				limit = {
+					ROOT = { original_tag = GRE }
+					FROM.FROM = { state = 454 }
+					NOT = { has_global_flag = byz_jerusalem_taken_news }
+				}
+				set_global_flag = byz_jerusalem_taken_news
+				news_event = { id = byznews.34 days = 1 }
+			}
+		}
+	}
+}
