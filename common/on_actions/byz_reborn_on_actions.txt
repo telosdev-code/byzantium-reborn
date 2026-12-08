@@ -34,6 +34,10 @@ on_actions = {
 					}
 				}
 				if = {
+					limit = { has_start_date < 1939.1.1 }
+					BYZ_init_debt_system_effect = yes
+				}
+				if = {
 					limit = { is_ai = no }
 					news_event = { id = byznews.0 days = 1 }
 				}
@@ -54,7 +58,31 @@ on_actions = {
 						has_cosmetic_tag = GRE_neutrality
 					}
 				}
-				set_cosmetic_tag = BYZ_REBORN
+				if = {
+					limit = { has_country_flag = BYZ_subordinated_regime }
+					if = {
+						limit = { has_country_flag = BYZ_route_soc_soviet }
+						set_cosmetic_tag = BYZ_SOV_DEPENDENCY
+					}
+					else_if = {
+						limit = { has_country_flag = BYZ_route_democracy }
+						set_cosmetic_tag = BYZ_DOMINION
+					}
+					else_if = {
+						limit = { is_subject_of = GER }
+						set_cosmetic_tag = BYZ_GER_RK
+					}
+					else_if = {
+						limit = { is_subject_of = ITA }
+						set_cosmetic_tag = BYZ_ITA_COLONY
+					}
+					else = {
+						set_cosmetic_tag = BYZ_REBORN
+					}
+				}
+				else = {
+					set_cosmetic_tag = BYZ_REBORN
+				}
 			}
 		}
 	}

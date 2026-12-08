@@ -119,6 +119,9 @@ set_convoys = 80
 	add_command_power = 100
 
 	complete_national_focus = BYZ_political_effort
+	complete_national_focus = BYZ_support_monarchism
+	complete_national_focus = BYZ_constitutional_george
+	complete_national_focus = BYZ_crown_anatolia_settlement
 	complete_national_focus = BYZ_megali_idea
 	complete_national_focus = BYZ_army_effort
 	complete_national_focus = BYZ_doctrine_effort
@@ -135,12 +138,35 @@ set_convoys = 80
 	complete_national_focus = BYZ_production_effort
 	complete_national_focus = BYZ_steel_effort
 
+	set_country_flag = BYZ_debt_initialized
+	set_country_flag = BYZ_route_monarchy
+	set_country_flag = BYZ_route_const_george
+	set_variable = { BYZ_debt_balance = 30 }
+	set_variable = { BYZ_credit_score = 60 }
+	set_variable = { BYZ_debt_missed_payments = 0 }
+	set_variable = { BYZ_debt_extensions_used = 0 }
+	set_variable = { BYZ_imperial_integrations_count = 0 }
+	set_variable = { BYZ_foreign_bailouts = 0 }
+	set_variable = { BYZ_parliament_backing = 65 }
+	set_variable = { BYZ_soviet_leverage = 0 }
+	set_variable = { BYZ_consolidation_done = 0 }
+	add_dynamic_modifier = { modifier = BYZ_credit_standing_dm }
+	BYZ_update_credit_modifier_effect = yes
+	activate_mission = BYZ_debt_installment_mission
+
+	remove_ideas = {
+		BYZ_george_ii
+		BYZ_turk_opposition
+	}
+
 	add_ideas = {
 		partial_economic_mobilisation
 		export_focus
 		limited_conscription
-		BYZ_george_ii
 		BYZ_polemiko_aeto
+		BYZ_church_support
+		BYZ_constitutional_crown_idea
+		BYZ_imperial_charter
 	}
 
 	oob = "GRE_1939"
@@ -237,6 +263,7 @@ set_war_support = 0.25
 
 # Byzantium Reborn characters
 recruit_character = BYZ_emperor_george_ii
+recruit_character = BYZ_king_alexander
 recruit_character = BYZ_konstantinos_tsaldaris
 recruit_character = BYZ_themistoklis_sofoulis
 recruit_character = BYZ_patriarch_benjamin
@@ -252,6 +279,19 @@ promote_character = {
 promote_character = {
 	character = BYZ_themistoklis_sofoulis
 	ideology = liberalism
+}
+
+1939.1.1 = {
+	BYZ_emperor_george_ii = {
+		add_country_leader_role = {
+			country_leader = {
+				ideology = despotism
+				traits = { byz_imperial_restorer }
+				expire = "1965.1.1.1"
+			}
+			promote_leader = yes
+		}
+	}
 }
 
 if = {

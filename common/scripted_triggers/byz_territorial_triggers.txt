@@ -1,0 +1,103 @@
+# Centralized territorial eligibility triggers for Byzantium Reborn
+
+BYZ_has_settled_politics = {
+	OR = {
+		has_country_flag = BYZ_route_democracy
+		has_country_flag = BYZ_route_monarchy
+		has_country_flag = BYZ_route_soc_autonomous
+		has_country_flag = BYZ_route_soc_soviet
+	}
+}
+
+# Democratic Byzantium may core only Rhodes (164), Cyprus (183), and Northern Epirus (805)
+BYZ_is_democratic_core_state = {
+	OR = {
+		state = 164
+		state = 183
+		state = 805
+	}
+}
+
+# Coastal states (plus islands 164 & 183) inside the Balkan/Anatolian socialist claim area
+# Verified against HOI4 1.20.1 definition.csv coastal flags: 15 states total
+BYZ_is_socialist_coastal_core_state = {
+	OR = {
+		state = 44   # Albania (coastal)
+		state = 77   # Dobrogea (coastal)
+		state = 105  # Montenegro (coastal)
+		state = 164  # Dodecanese / Rhodes
+		state = 183  # Cyprus
+		state = 211  # Burgas (coastal)
+		state = 342  # Antalya (coastal)
+		state = 344  # Adana (coastal)
+		state = 345  # Mersin (coastal)
+		state = 354  # Trabzon (coastal)
+		state = 355  # Samsun (coastal)
+		state = 356  # Sinop (coastal)
+		state = 805  # Northern Epirus (coastal)
+		state = 934  # Shkoder (coastal)
+		state = 971  # Northern Dobruja (coastal)
+	}
+}
+
+# Inland states inside the Balkan/Anatolian socialist claim area: 18 states total
+# Soviet-dependent socialism may claim and suppress these, but NEVER core them
+BYZ_is_socialist_inland_claim_state = {
+	OR = {
+		state = 48   # Sofia / Bulgaria
+		state = 49   # Ankara
+		state = 106  # Macedonia
+		state = 108  # Eastern Serbia
+		state = 212  # Plovdiv
+		state = 343  # Afyon
+		state = 346  # Konya
+		state = 348  # Kayseri
+		state = 349  # Sivas
+		state = 350  # Diyarbekir
+		state = 352  # Hakkari
+		state = 353  # Erzurum
+		state = 798  # Amasya
+		state = 800  # Van
+		state = 801  # Moesia
+		state = 802  # Kosovo
+		state = 803  # Southern Serbia
+		state = 970  # Western Macedonia
+	}
+}
+
+# Full socialist claim region shared by Autonomous Socialism and Soviet-Dependent Socialism (33 states)
+BYZ_is_socialist_claim_state = {
+	OR = {
+		BYZ_is_socialist_coastal_core_state = yes
+		BYZ_is_socialist_inland_claim_state = yes
+	}
+}
+
+# Master state-scope eligibility check enforcing political route limits
+# Must be called from STATE scope when ROOT is GRE/Byzantium
+BYZ_state_eligible_for_core = {
+	if = {
+		limit = { ROOT = { has_country_flag = BYZ_route_democracy } }
+		BYZ_is_democratic_core_state = yes
+	}
+	else_if = {
+		limit = { ROOT = { has_country_flag = BYZ_route_soc_soviet } }
+		BYZ_is_socialist_coastal_core_state = yes
+	}
+	else_if = {
+		limit = { ROOT = { has_country_flag = BYZ_route_soc_autonomous } }
+		BYZ_is_socialist_claim_state = yes
+	}
+	else_if = {
+		limit = {
+			ROOT = {
+				has_country_flag = BYZ_route_monarchy
+				NOT = { has_country_flag = BYZ_subordinated_regime }
+			}
+		}
+		always = yes
+	}
+	else = {
+		always = no
+	}
+}

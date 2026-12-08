@@ -93,13 +93,293 @@ the_byz_category = {
 		}
 	}
 
+	byz_core_northern_epirus = {
+		icon = generic_form_nation
+		allowed = { original_tag = GRE }
+		visible = {
+			BYZ_has_settled_politics = yes
+			805 = { NOT = { is_core_of = ROOT } }
+		}
+		available = {
+			controls_state = 805
+			805 = { BYZ_state_eligible_for_core = yes }
+		}
+		cost = 35
+		fire_only_once = yes
+		complete_effect = {
+			805 = { add_core_of = ROOT }
+			BYZ_apply_escalating_imperial_cost_effect = yes
+		}
+		ai_will_do = { factor = 200 }
+	}
+
+	byz_core_rhodos = {
+		icon = generic_form_nation
+		allowed = { original_tag = GRE }
+		visible = {
+			BYZ_has_settled_politics = yes
+			164 = { NOT = { is_core_of = ROOT } }
+		}
+		available = {
+			controls_state = 164
+			164 = { BYZ_state_eligible_for_core = yes }
+		}
+		cost = 35
+		fire_only_once = yes
+		complete_effect = {
+			164 = { add_core_of = ROOT }
+			BYZ_apply_escalating_imperial_cost_effect = yes
+		}
+		ai_will_do = { factor = 200 }
+	}
+
+	byz_core_cyprus = {
+		icon = generic_form_nation
+		allowed = { original_tag = GRE }
+		visible = {
+			BYZ_has_settled_politics = yes
+			183 = { NOT = { is_core_of = ROOT } }
+		}
+		available = {
+			controls_state = 183
+			183 = { BYZ_state_eligible_for_core = yes }
+		}
+		cost = 35
+		fire_only_once = yes
+		complete_effect = {
+			183 = { add_core_of = ROOT }
+			BYZ_apply_escalating_imperial_cost_effect = yes
+		}
+		ai_will_do = { factor = 200 }
+	}
+
+	byz_core_thracia = {
+		icon = generic_form_nation
+		allowed = { original_tag = GRE }
+		visible = {
+			OR = {
+				AND = {
+					has_country_flag = BYZ_route_monarchy
+					NOT = { has_country_flag = BYZ_subordinated_regime }
+				}
+				has_country_flag = BYZ_route_soc_autonomous
+			}
+			OR = {
+				has_completed_focus = BYZ_thracia
+				has_completed_focus = BYZ_balkan_socialist_federation
+			}
+		}
+		available = {
+			controls_state = 48
+			controls_state = 211
+			controls_state = 212
+			controls_state = 801
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			48 = { add_core_of = ROOT }
+			211 = { add_core_of = ROOT }
+			212 = { add_core_of = ROOT }
+			801 = { add_core_of = ROOT }
+			BYZ_apply_escalating_imperial_cost_effect = yes
+		}
+		ai_will_do = { factor = 200 }
+	}
+
+	byz_core_macedonia = {
+		icon = generic_form_nation
+		allowed = { original_tag = GRE }
+		visible = {
+			OR = {
+				AND = {
+					has_country_flag = BYZ_route_monarchy
+					NOT = { has_country_flag = BYZ_subordinated_regime }
+				}
+				has_country_flag = BYZ_route_soc_autonomous
+			}
+			OR = {
+				has_completed_focus = BYZ_macedonia
+				has_completed_focus = BYZ_balkan_socialist_federation
+			}
+		}
+		available = {
+			controls_state = 105
+			controls_state = 106
+			controls_state = 108
+			controls_state = 802
+			controls_state = 803
+			controls_state = 970
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			105 = { add_core_of = ROOT }
+			106 = { add_core_of = ROOT }
+			108 = { add_core_of = ROOT }
+			802 = { add_core_of = ROOT }
+			803 = { add_core_of = ROOT }
+			970 = { add_core_of = ROOT }
+			BYZ_apply_escalating_imperial_cost_effect = yes
+		}
+		ai_will_do = { factor = 200 }
+	}
+
+	byz_core_illyria_north = {
+		icon = generic_form_nation
+		allowed = { original_tag = GRE }
+		visible = {
+			OR = {
+				AND = {
+					has_country_flag = BYZ_route_monarchy
+					NOT = { has_country_flag = BYZ_subordinated_regime }
+				}
+				has_country_flag = BYZ_route_soc_autonomous
+			}
+			OR = {
+				has_completed_focus = BYZ_illyria
+				has_completed_focus = BYZ_balkan_socialist_federation
+			}
+		}
+		available = {
+			controls_state = 44
+			controls_state = 934
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			44 = { add_core_of = ROOT }
+			934 = { add_core_of = ROOT }
+			BYZ_apply_escalating_imperial_cost_effect = yes
+		}
+		ai_will_do = { factor = 200 }
+	}
+
+	byz_core_moesia = {
+		icon = generic_form_nation
+		allowed = { original_tag = GRE }
+		visible = {
+			OR = {
+				AND = {
+					has_country_flag = BYZ_route_monarchy
+					NOT = { has_country_flag = BYZ_subordinated_regime }
+				}
+				has_country_flag = BYZ_route_soc_autonomous
+			}
+			OR = {
+				has_completed_focus = BYZ_moesia
+				has_completed_focus = BYZ_balkan_socialist_federation
+			}
+		}
+		available = {
+			controls_state = 77
+			controls_state = 971
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			77 = { add_core_of = ROOT }
+			971 = { add_core_of = ROOT }
+			BYZ_apply_escalating_imperial_cost_effect = yes
+		}
+		ai_will_do = { factor = 200 }
+	}
+
+	byz_soc_soviet_core_balkan_coast = {
+		icon = generic_form_nation
+		allowed = { original_tag = GRE }
+		visible = {
+			has_country_flag = BYZ_route_soc_soviet
+			has_completed_focus = BYZ_soviet_regional_claims
+		}
+		available = {
+			controls_state = 44
+			controls_state = 77
+			controls_state = 105
+			controls_state = 211
+			controls_state = 805
+			controls_state = 934
+			controls_state = 971
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			every_controlled_state = {
+				limit = {
+					OR = { state = 44 state = 77 state = 105 state = 211 state = 805 state = 934 state = 971 }
+					BYZ_is_socialist_coastal_core_state = yes
+				}
+				add_core_of = ROOT
+			}
+		}
+		ai_will_do = { factor = 150 }
+	}
+
+	byz_soc_soviet_core_anatolian_coast = {
+		icon = generic_form_nation
+		allowed = { original_tag = GRE }
+		visible = {
+			has_country_flag = BYZ_route_soc_soviet
+			has_completed_focus = BYZ_soviet_regional_claims
+		}
+		available = {
+			controls_state = 342
+			controls_state = 344
+			controls_state = 345
+			controls_state = 354
+			controls_state = 355
+			controls_state = 356
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			every_controlled_state = {
+				limit = {
+					OR = { state = 342 state = 344 state = 345 state = 354 state = 355 state = 356 }
+					BYZ_is_socialist_coastal_core_state = yes
+				}
+				add_core_of = ROOT
+			}
+		}
+		ai_will_do = { factor = 150 }
+	}
+
+	byz_soc_federation_integrate = {
+		icon = generic_communism
+		allowed = { original_tag = GRE }
+		visible = {
+			has_country_flag = BYZ_route_soc_autonomous
+			has_completed_focus = BYZ_balkan_socialist_federation
+		}
+		available = {
+			is_subject = no
+			any_other_country = {
+				OR = { tag = BUL tag = YUG tag = ALB tag = ROM tag = TUR }
+				has_government = communism
+				OR = { is_in_faction_with = ROOT is_subject_of = ROOT }
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			every_other_country = {
+				limit = {
+					OR = { tag = BUL tag = YUG tag = ALB tag = ROM tag = TUR }
+					has_government = communism
+					OR = { is_in_faction_with = ROOT is_subject_of = ROOT }
+				}
+				country_event = { id = byz_reborn.145 days = 1 }
+			}
+		}
+		ai_will_do = { factor = 80 }
+	}
+
 	byz_core_anatolia = {
 		icon = generic_form_nation
 
 		allowed = { original_tag = GRE }
 
 		available = {
-			is_subject = no
 			controls_state = 49
 			controls_state = 342
 			controls_state = 343
@@ -120,7 +400,17 @@ the_byz_category = {
 		}
 
 		visible = {
-			has_completed_focus = BYZ_anatolia
+			OR = {
+				AND = {
+					has_country_flag = BYZ_route_monarchy
+					NOT = { has_country_flag = BYZ_subordinated_regime }
+				}
+				has_country_flag = BYZ_route_soc_autonomous
+			}
+			OR = {
+				has_completed_focus = BYZ_anatolia
+				has_completed_focus = BYZ_balkan_socialist_federation
+			}
 		}
 
 		cost = 50
@@ -148,6 +438,7 @@ the_byz_category = {
 			797 = { add_core_of = ROOT }
 			798 = { add_core_of = ROOT }
 			800 = { add_core_of = ROOT }
+			BYZ_apply_escalating_imperial_cost_effect = yes
 		}
 
 		ai_will_do = { factor = 200 }
@@ -172,7 +463,11 @@ the_byz_category = {
 			controls_state = 853
 		}
 
-		visible = { has_completed_focus = BYZ_dalmatia }
+		visible = {
+			has_country_flag = BYZ_route_monarchy
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+			has_completed_focus = BYZ_dalmatia
+		}
 
 		cost = 50
 		fire_only_once = yes
@@ -188,6 +483,7 @@ the_byz_category = {
 			764 = { add_core_of = ROOT }
 			804 = { add_core_of = ROOT }
 			853 = { add_core_of = ROOT }
+			BYZ_apply_escalating_imperial_cost_effect = yes
 		}
 
 		ai_will_do = { factor = 200 }
@@ -210,7 +506,11 @@ the_byz_category = {
 			controls_state = 799
 		}
 
-		visible = { has_completed_focus = BYZ_palestina }
+		visible = {
+			has_country_flag = BYZ_route_monarchy
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+			has_completed_focus = BYZ_palestina
+		}
 
 		cost = 50
 		fire_only_once = yes
@@ -224,6 +524,7 @@ the_byz_category = {
 			677 = { add_core_of = ROOT }
 			680 = { add_core_of = ROOT }
 			799 = { add_core_of = ROOT }
+			BYZ_apply_escalating_imperial_cost_effect = yes
 		}
 
 		ai_will_do = { factor = 200 }
@@ -250,7 +551,11 @@ the_byz_category = {
 			controls_state = 852
 		}
 
-		visible = { has_completed_focus = BYZ_romi }
+		visible = {
+			has_country_flag = BYZ_route_monarchy
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+			has_completed_focus = BYZ_romi
+		}
 
 		cost = 50
 		fire_only_once = yes
@@ -268,6 +573,7 @@ the_byz_category = {
 			849 = { add_core_of = ROOT }
 			850 = { add_core_of = ROOT }
 			852 = { add_core_of = ROOT }
+			BYZ_apply_escalating_imperial_cost_effect = yes
 		}
 
 		ai_will_do = { factor = 200 }
@@ -287,7 +593,11 @@ the_byz_category = {
 			controls_state = 156
 		}
 
-		visible = { has_completed_focus = BYZ_napoli }
+		visible = {
+			has_country_flag = BYZ_route_monarchy
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+			has_completed_focus = BYZ_napoli
+		}
 
 		cost = 50
 		fire_only_once = yes
@@ -298,6 +608,7 @@ the_byz_category = {
 			116 = { add_core_of = ROOT }
 			117 = { add_core_of = ROOT }
 			156 = { add_core_of = ROOT }
+			BYZ_apply_escalating_imperial_cost_effect = yes
 		}
 
 		ai_will_do = { factor = 200 }
@@ -320,7 +631,11 @@ the_byz_category = {
 			controls_state = 907
 		}
 
-		visible = { has_completed_focus = BYZ_aegyptus }
+		visible = {
+			has_country_flag = BYZ_route_monarchy
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+			has_completed_focus = BYZ_aegyptus
+		}
 
 		cost = 50
 		fire_only_once = yes
@@ -334,6 +649,7 @@ the_byz_category = {
 			551 = { add_core_of = ROOT }
 			552 = { add_core_of = ROOT }
 			907 = { add_core_of = ROOT }
+			BYZ_apply_escalating_imperial_cost_effect = yes
 		}
 
 		ai_will_do = { factor = 200 }
@@ -358,7 +674,11 @@ the_byz_category = {
 			controls_state = 665
 		}
 
-		visible = { has_completed_focus = BYZ_tynidos }
+		visible = {
+			has_country_flag = BYZ_route_monarchy
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+			has_completed_focus = BYZ_tynidos
+		}
 
 		cost = 50
 		fire_only_once = yes
@@ -374,6 +694,7 @@ the_byz_category = {
 			662 = { add_core_of = ROOT }
 			663 = { add_core_of = ROOT }
 			665 = { add_core_of = ROOT }
+			BYZ_apply_escalating_imperial_cost_effect = yes
 		}
 
 		ai_will_do = { factor = 200 }
@@ -399,7 +720,11 @@ the_byz_category = {
 			controls_state = 851
 		}
 
-		visible = { has_completed_focus = BYZ_notios_gallia }
+		visible = {
+			has_country_flag = BYZ_route_monarchy
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+			has_completed_focus = BYZ_notios_gallia
+		}
 
 		cost = 50
 		fire_only_once = yes
@@ -416,6 +741,7 @@ the_byz_category = {
 			32 = { add_core_of = ROOT }
 			735 = { add_core_of = ROOT }
 			851 = { add_core_of = ROOT }
+			BYZ_apply_escalating_imperial_cost_effect = yes
 		}
 
 		ai_will_do = { factor = 200 }
@@ -439,7 +765,11 @@ the_byz_category = {
 			controls_state = 697
 		}
 
-		visible = { has_completed_focus = BYZ_afrika }
+		visible = {
+			has_country_flag = BYZ_route_monarchy
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+			has_completed_focus = BYZ_afrika
+		}
 
 		cost = 50
 		fire_only_once = yes
@@ -454,6 +784,7 @@ the_byz_category = {
 			513 = { add_core_of = ROOT }
 			514 = { add_core_of = ROOT }
 			697 = { add_core_of = ROOT }
+			BYZ_apply_escalating_imperial_cost_effect = yes
 		}
 
 		ai_will_do = { factor = 200 }
@@ -480,7 +811,11 @@ the_byz_category = {
 			controls_state = 33
 		}
 
-		visible = { has_completed_focus = BYZ_boreios_gallia }
+		visible = {
+			has_country_flag = BYZ_route_monarchy
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+			has_completed_focus = BYZ_boreios_gallia
+		}
 
 		cost = 50
 		fire_only_once = yes
@@ -498,6 +833,7 @@ the_byz_category = {
 			29 = { add_core_of = ROOT }
 			30 = { add_core_of = ROOT }
 			33 = { add_core_of = ROOT }
+			BYZ_apply_escalating_imperial_cost_effect = yes
 		}
 
 		ai_will_do = { factor = 200 }
@@ -540,7 +876,11 @@ the_byz_category = {
 			controls_state = 795
 		}
 
-		visible = { has_completed_focus = BYZ_ispania }
+		visible = {
+			has_country_flag = BYZ_route_monarchy
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+			has_completed_focus = BYZ_ispania
+		}
 
 		cost = 50
 		fire_only_once = yes
@@ -574,6 +914,7 @@ the_byz_category = {
 			793 = { add_core_of = ROOT }
 			794 = { add_core_of = ROOT }
 			795 = { add_core_of = ROOT }
+			BYZ_apply_escalating_imperial_cost_effect = yes
 		}
 
 		ai_will_do = { factor = 200 }
@@ -599,7 +940,11 @@ the_byz_category = {
 			controls_state = 338
 		}
 
-		visible = { has_completed_focus = BYZ_bretania }
+		visible = {
+			has_country_flag = BYZ_route_monarchy
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+			has_completed_focus = BYZ_bretania
+		}
 
 		cost = 50
 		fire_only_once = yes
@@ -616,6 +961,7 @@ the_byz_category = {
 			131 = { add_core_of = ROOT }
 			132 = { add_core_of = ROOT }
 			338 = { add_core_of = ROOT }
+			BYZ_apply_escalating_imperial_cost_effect = yes
 		}
 
 		ai_will_do = { factor = 200 }
@@ -636,7 +982,11 @@ the_byz_category = {
 			controls_state = 36
 		}
 
-		visible = { has_completed_focus = BYZ_belgica }
+		visible = {
+			has_country_flag = BYZ_route_monarchy
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+			has_completed_focus = BYZ_belgica
+		}
 
 		cost = 50
 		fire_only_once = yes
@@ -648,70 +998,10 @@ the_byz_category = {
 			34 = { add_core_of = ROOT }
 			35 = { add_core_of = ROOT }
 			36 = { add_core_of = ROOT }
+			BYZ_apply_escalating_imperial_cost_effect = yes
 		}
 
 		ai_will_do = { factor = 200 }
-	}
-}
-
-#########################
-#### TURK INTEGRATION ###
-#########################
-
-political_actions = {
-
-	byz_end_turk_opposition = {
-		icon = generic_political_discourse
-
-		allowed = { original_tag = GRE }
-
-		available = {
-			has_stability > 0.6
-		}
-
-		visible = {
-			has_idea = BYZ_turk_opposition
-		}
-
-		fire_only_once = yes
-		cost = 50
-
-		complete_effect = {
-			swap_ideas = {
-				remove_idea = BYZ_turk_opposition
-				add_idea = BYZ_turk_discontent
-			}
-		}
-
-		ai_will_do = { factor = 100 }
-	}
-
-	byz_end_turk_discontent = {
-		icon = generic_political_discourse
-
-		allowed = { original_tag = GRE }
-
-		available = {
-			OR = {
-				TUR = { exists = no }
-				TUR = { is_subject_of = ROOT }
-				has_stability > 0.75
-			}
-		}
-
-		visible = {
-			has_idea = BYZ_turk_discontent
-		}
-
-		fire_only_once = yes
-		cost = 50
-
-		complete_effect = {
-			remove_ideas = BYZ_turk_discontent
-			set_country_flag = byz_turks_integrated
-		}
-
-		ai_will_do = { factor = 100 }
 	}
 }
 

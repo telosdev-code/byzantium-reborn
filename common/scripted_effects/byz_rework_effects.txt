@@ -1,0 +1,209 @@
+# Scripted effects for Byzantium Reborn reconstruction debt, Anatolian unrest, consolidation, and fail states
+
+BYZ_init_debt_system_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = BYZ_debt_initialized } }
+		set_country_flag = BYZ_debt_initialized
+		set_variable = { BYZ_debt_balance = 80 }
+		set_variable = { BYZ_credit_score = 35 }
+		set_variable = { BYZ_debt_missed_payments = 0 }
+		set_variable = { BYZ_debt_extensions_used = 0 }
+		set_variable = { BYZ_imperial_integrations_count = 0 }
+		set_variable = { BYZ_foreign_bailouts = 0 }
+		set_variable = { BYZ_parliament_backing = 60 }
+		set_variable = { BYZ_soviet_leverage = 0 }
+		set_variable = { BYZ_consolidation_done = 0 }
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = BYZ_credit_standing_dm } } }
+			add_dynamic_modifier = { modifier = BYZ_credit_standing_dm }
+		}
+		BYZ_update_credit_modifier_effect = yes
+		if = {
+			limit = { NOT = { has_active_mission = BYZ_debt_installment_mission } }
+			activate_mission = BYZ_debt_installment_mission
+		}
+		339 = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm } } }
+				add_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm }
+			}
+		}
+		340 = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm } } }
+				add_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm }
+			}
+		}
+		347 = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm } } }
+				add_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm }
+			}
+		}
+	}
+}
+
+BYZ_update_credit_modifier_effect = {
+	clamp_variable = { var = BYZ_credit_score min = 0 max = 100 }
+	clamp_variable = { var = BYZ_debt_balance min = 0 max = 200 }
+	if = {
+		limit = { check_variable = { BYZ_credit_score >= 75 } }
+		set_variable = { BYZ_credit_cg_mod = -0.05 }
+		set_variable = { BYZ_credit_build_mod = 0.08 }
+		set_variable = { BYZ_credit_trade_mod = 0.25 }
+	}
+	else_if = {
+		limit = { check_variable = { BYZ_credit_score >= 50 } }
+		set_variable = { BYZ_credit_cg_mod = -0.02 }
+		set_variable = { BYZ_credit_build_mod = 0.04 }
+		set_variable = { BYZ_credit_trade_mod = 0.10 }
+	}
+	else_if = {
+		limit = { check_variable = { BYZ_credit_score >= 20 } }
+		set_variable = { BYZ_credit_cg_mod = 0.04 }
+		set_variable = { BYZ_credit_build_mod = -0.04 }
+		set_variable = { BYZ_credit_trade_mod = -0.10 }
+	}
+	else = {
+		set_variable = { BYZ_credit_cg_mod = 0.10 }
+		set_variable = { BYZ_credit_build_mod = -0.10 }
+		set_variable = { BYZ_credit_trade_mod = -0.30 }
+	}
+
+	if = {
+		limit = {
+			check_variable = { BYZ_debt_balance <= 0 }
+			NOT = { has_country_flag = BYZ_debt_resolved }
+			NOT = { has_country_flag = BYZ_debt_repudiated }
+			NOT = { has_country_flag = BYZ_debt_defaulted }
+		}
+		set_country_flag = BYZ_debt_resolved
+		clr_country_flag = BYZ_debt_payment_in_progress
+		if = {
+			limit = { has_active_mission = BYZ_debt_installment_mission }
+			remove_mission = BYZ_debt_installment_mission
+		}
+		if = {
+			limit = { has_active_mission = BYZ_last_chance_settlement_mission }
+			remove_mission = BYZ_last_chance_settlement_mission
+		}
+		add_to_variable = { BYZ_credit_score = 10 }
+		clamp_variable = { var = BYZ_credit_score min = 0 max = 100 }
+		set_variable = { BYZ_credit_cg_mod = -0.05 }
+		set_variable = { BYZ_credit_build_mod = 0.08 }
+		set_variable = { BYZ_credit_trade_mod = 0.25 }
+		add_stability = 0.05
+		if = {
+			limit = { has_country_flag = BYZ_route_democracy NOT = { has_idea = BYZ_civic_recovery } }
+			add_ideas = BYZ_civic_recovery
+		}
+	}
+}
+
+BYZ_repudiate_or_default_debt_effect = {
+	set_variable = { BYZ_debt_balance = 0 }
+	set_variable = { BYZ_credit_score = 10 }
+	set_country_flag = BYZ_debt_resolved
+	clr_country_flag = BYZ_debt_payment_in_progress
+	if = {
+		limit = { has_active_mission = BYZ_debt_installment_mission }
+		remove_mission = BYZ_debt_installment_mission
+	}
+	if = {
+		limit = { has_active_mission = BYZ_last_chance_settlement_mission }
+		remove_mission = BYZ_last_chance_settlement_mission
+	}
+	BYZ_update_credit_modifier_effect = yes
+}
+
+BYZ_apply_anatolian_reconciliation_effect = {
+	if = { limit = { has_idea = BYZ_turk_opposition } remove_ideas = BYZ_turk_opposition }
+	if = { limit = { has_idea = BYZ_turk_discontent } remove_ideas = BYZ_turk_discontent }
+	339 = {
+		if = { limit = { has_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm } } remove_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm } }
+		if = { limit = { has_dynamic_modifier = { modifier = BYZ_anatolian_pacified_dm } } remove_dynamic_modifier = { modifier = BYZ_anatolian_pacified_dm } }
+	}
+	340 = {
+		if = { limit = { has_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm } } remove_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm } }
+		if = { limit = { has_dynamic_modifier = { modifier = BYZ_anatolian_pacified_dm } } remove_dynamic_modifier = { modifier = BYZ_anatolian_pacified_dm } }
+	}
+	347 = {
+		if = { limit = { has_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm } } remove_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm } }
+		if = { limit = { has_dynamic_modifier = { modifier = BYZ_anatolian_pacified_dm } } remove_dynamic_modifier = { modifier = BYZ_anatolian_pacified_dm } }
+	}
+}
+
+BYZ_apply_anatolian_pacification_effect = {
+	if = { limit = { has_idea = BYZ_turk_opposition } remove_ideas = BYZ_turk_opposition }
+	if = { limit = { has_idea = BYZ_turk_discontent } remove_ideas = BYZ_turk_discontent }
+	339 = {
+		if = { limit = { has_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm } } remove_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm } }
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = BYZ_anatolian_pacified_dm } } } add_dynamic_modifier = { modifier = BYZ_anatolian_pacified_dm days = 540 } }
+	}
+	340 = {
+		if = { limit = { has_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm } } remove_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm } }
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = BYZ_anatolian_pacified_dm } } } add_dynamic_modifier = { modifier = BYZ_anatolian_pacified_dm days = 540 } }
+	}
+	347 = {
+		if = { limit = { has_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm } } remove_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm } }
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = BYZ_anatolian_pacified_dm } } } add_dynamic_modifier = { modifier = BYZ_anatolian_pacified_dm days = 540 } }
+	}
+}
+
+BYZ_clear_independent_regime_effect = {
+	set_country_flag = BYZ_subordinated_regime
+	clr_country_flag = BYZ_consolidation_active
+	clr_country_flag = BYZ_debt_payment_in_progress
+	set_country_flag = BYZ_debt_category_closed
+	if = { limit = { has_active_mission = BYZ_debt_installment_mission } remove_mission = BYZ_debt_installment_mission }
+	if = { limit = { has_active_mission = BYZ_last_chance_settlement_mission } remove_mission = BYZ_last_chance_settlement_mission }
+	if = { limit = { has_active_mission = BYZ_socialist_consolidation_mission } remove_mission = BYZ_socialist_consolidation_mission }
+	if = { limit = { has_idea = BYZ_george_ii } remove_ideas = BYZ_george_ii }
+	if = { limit = { has_idea = BYZ_roman_renaissance } remove_ideas = BYZ_roman_renaissance }
+	if = { limit = { has_idea = BYZ_red_spread } remove_ideas = BYZ_red_spread }
+	if = { limit = { has_idea = BYZ_civic_recovery } remove_ideas = BYZ_civic_recovery }
+	if = { limit = { has_idea = BYZ_constitutional_crown_idea } remove_ideas = BYZ_constitutional_crown_idea }
+	if = { limit = { has_idea = BYZ_autocratic_crown_idea } remove_ideas = BYZ_autocratic_crown_idea }
+}
+
+BYZ_apply_escalating_imperial_cost_effect = {
+	if = {
+		limit = { has_country_flag = BYZ_route_monarchy }
+		set_temp_variable = { BYZ_surcharge = BYZ_imperial_integrations_count }
+		multiply_temp_variable = { BYZ_surcharge = -25 }
+		add_political_power = BYZ_surcharge
+		add_to_variable = { BYZ_imperial_integrations_count = 1 }
+		if = {
+			limit = { has_country_flag = BYZ_route_const_george }
+			subtract_from_variable = { BYZ_parliament_backing = 10 }
+			clamp_variable = { var = BYZ_parliament_backing min = 0 max = 100 }
+		}
+	}
+}
+
+BYZ_check_consolidation_progress_effect = {
+	if = {
+		limit = {
+			check_variable = { BYZ_soviet_leverage >= 3 }
+			NOT = { has_country_flag = BYZ_soc_crisis_fired }
+			NOT = { has_country_flag = BYZ_consolidation_succeeded }
+		}
+		set_country_flag = BYZ_soc_crisis_fired
+		country_event = { id = byz_reborn.140 days = 1 }
+	}
+	else_if = {
+		limit = {
+			has_country_flag = BYZ_garrisons_secured
+			has_country_flag = BYZ_ports_secured
+			has_country_flag = BYZ_rural_secured
+			check_variable = { BYZ_soviet_leverage < 3 }
+			NOT = { has_country_flag = BYZ_soc_crisis_fired }
+		}
+		set_country_flag = BYZ_consolidation_succeeded
+		clr_country_flag = BYZ_consolidation_active
+		if = {
+			limit = { has_active_mission = BYZ_socialist_consolidation_mission }
+			remove_mission = BYZ_socialist_consolidation_mission
+		}
+	}
+}

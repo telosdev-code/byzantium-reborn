@@ -10,6 +10,16 @@ characters = {
 		}
 	}
 
+	BYZ_king_alexander = {
+		name = BYZ_king_alexander
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_GRE_adolfos_i"
+				small = "GFX_idea_GRE_adolfos_i"
+			}
+		}
+	}
+
 	BYZ_konstantinos_tsaldaris = {
 		name = BYZ_konstantinos_tsaldaris
 		portraits = {

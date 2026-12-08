@@ -802,6 +802,7 @@ country_event = {
 	}
 }
 
+###################################
 country_event = {
 	id = byz_reborn.78
 	title = byz_reborn.78.t
@@ -860,6 +861,7 @@ country_event = {
 	}
 }
 
+###################################
 country_event = {
 	id = byz_reborn.80
 	title = byz_reborn.80.t
@@ -886,5 +888,687 @@ country_event = {
 	option = {
 		name = byz_reborn.77.e
 		country_event = byz_reborn.76
+	}
+}
+
+###################################
+### REWORK POLITICAL & CRISIS   ###
+###################################
+
+# King Alexander I Ceremonial Crown
+country_event = {
+	id = byz_reborn.100
+	title = byz_reborn.100.t
+	desc = byz_reborn.100.d
+	picture = GFX_report_event_generic_parliament
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.100.a
+		add_political_power = 25
+		add_stability = 0.02
+	}
+}
+
+# Cyprus Diplomacy - Initiate Request
+country_event = {
+	id = byz_reborn.101
+	title = byz_reborn.101.t
+	desc = byz_reborn.101.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.101.a
+		ai_chance = { factor = 90 }
+		if = {
+			limit = {
+				183 = { controller = { tag = ENG } }
+				ENG = { exists = yes NOT = { has_war_with = ROOT } }
+			}
+			ENG = { country_event = { id = byz_reborn.102 days = 2 } }
+		}
+		else = {
+			country_event = { id = byz_reborn.104 days = 1 }
+		}
+	}
+
+	option = {
+		name = byz_reborn.101.b
+		ai_chance = { factor = 10 }
+		add_political_power = 25
+	}
+}
+
+# Cyprus Diplomacy - Britain Responds
+country_event = {
+	id = byz_reborn.102
+	title = byz_reborn.102.t
+	desc = byz_reborn.102.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.102.a
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 2
+				FROM = { check_variable = { BYZ_credit_score >= 65 } }
+			}
+			modifier = {
+				factor = 1.5
+				has_opinion = { target = FROM value > 40 }
+			}
+		}
+		FROM = {
+			transfer_state = 183
+			183 = { add_claim_by = FROM }
+			diplomatic_relation = {
+				country = ENG
+				relation = docking_rights
+				active = yes
+			}
+			diplomatic_relation = {
+				country = ENG
+				relation = military_access
+				active = yes
+			}
+			country_event = { id = byz_reborn.103 days = 1 }
+		}
+	}
+
+	option = {
+		name = byz_reborn.102.b
+		ai_chance = { factor = 30 }
+		FROM = { country_event = { id = byz_reborn.104 days = 1 } }
+	}
+}
+
+# Cyprus Ceded
+country_event = {
+	id = byz_reborn.103
+	title = byz_reborn.103.t
+	desc = byz_reborn.103.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.103.a
+		add_stability = 0.03
+		add_political_power = 25
+	}
+}
+
+# Cyprus Unavailable / Refused
+country_event = {
+	id = byz_reborn.104
+	title = byz_reborn.104.t
+	desc = byz_reborn.104.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.104.a
+		add_political_power = 35
+	}
+}
+
+# Authoritarian George II Sovereign Default & Selective Settlement
+country_event = {
+	id = byz_reborn.110
+	title = byz_reborn.110.t
+	desc = byz_reborn.110.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.110.a
+		ai_chance = { factor = 40 }
+		set_country_flag = BYZ_debt_defaulted
+		set_country_flag = BYZ_debt_category_closed
+		BYZ_repudiate_or_default_debt_effect = yes
+		add_ideas = BYZ_sovereign_default_idea
+		every_other_country = {
+			limit = {
+				OR = { tag = ENG tag = FRA tag = ITA tag = GER }
+				exists = yes
+			}
+			add_opinion_modifier = { target = ROOT modifier = BYZ_left_rhetoric_neg }
+		}
+	}
+
+	option = {
+		name = byz_reborn.110.b
+		trigger = { GER = { exists = yes NOT = { has_war_with = ROOT } } }
+		ai_chance = { factor = 30 }
+		set_country_flag = BYZ_debt_defaulted
+		set_country_flag = BYZ_sponsor_GER
+		set_country_flag = BYZ_concession_GER
+		set_variable = { BYZ_debt_balance = 20 }
+		set_variable = { BYZ_credit_score = 25 }
+		BYZ_update_credit_modifier_effect = yes
+		GER = { add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission } }
+		ENG = { add_opinion_modifier = { target = ROOT modifier = BYZ_left_rhetoric_neg } }
+		FRA = { add_opinion_modifier = { target = ROOT modifier = BYZ_left_rhetoric_neg } }
+	}
+
+	option = {
+		name = byz_reborn.110.c
+		trigger = { ITA = { exists = yes NOT = { has_war_with = ROOT } } }
+		ai_chance = { factor = 20 }
+		set_country_flag = BYZ_debt_defaulted
+		set_country_flag = BYZ_sponsor_ITA
+		set_country_flag = BYZ_concession_ITA
+		set_variable = { BYZ_debt_balance = 20 }
+		set_variable = { BYZ_credit_score = 25 }
+		BYZ_update_credit_modifier_effect = yes
+		ITA = { add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission } }
+		ENG = { add_opinion_modifier = { target = ROOT modifier = BYZ_left_rhetoric_neg } }
+		FRA = { add_opinion_modifier = { target = ROOT modifier = BYZ_left_rhetoric_neg } }
+	}
+
+	option = {
+		name = byz_reborn.110.e
+		trigger = { ENG = { exists = yes NOT = { has_war_with = ROOT } } }
+		ai_chance = { factor = 10 }
+		set_country_flag = BYZ_debt_defaulted
+		set_country_flag = BYZ_sponsor_ENG
+		set_country_flag = BYZ_concession_ENG
+		set_variable = { BYZ_debt_balance = 20 }
+		set_variable = { BYZ_credit_score = 25 }
+		BYZ_update_credit_modifier_effect = yes
+		ENG = { add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission } }
+		GER = { add_opinion_modifier = { target = ROOT modifier = BYZ_left_rhetoric_neg } }
+	}
+}
+
+# Crown Anatolian Settlement: Reconciliation vs Force
+country_event = {
+	id = byz_reborn.112
+	title = byz_reborn.112.t
+	desc = byz_reborn.112.d
+	picture = GFX_report_event_tur_turkish_soldiers
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.112.a
+		ai_chance = { factor = 55 }
+		BYZ_apply_anatolian_reconciliation_effect = yes
+		add_ideas = BYZ_imperial_charter
+		add_stability = 0.05
+	}
+
+	option = {
+		name = byz_reborn.112.b
+		ai_chance = { factor = 45 }
+		BYZ_apply_anatolian_pacification_effect = yes
+		add_ideas = BYZ_royal_police
+		add_political_power = 50
+	}
+}
+
+# Democracy Failure Warning: Creditors' Conference
+country_event = {
+	id = byz_reborn.120
+	title = byz_reborn.120.t
+	desc = byz_reborn.120.d
+	picture = GFX_report_event_generic_conference
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.120.a
+		trigger = {
+			has_political_power > 74
+			NOT = { has_country_flag = BYZ_dem_rescue_used }
+		}
+		ai_chance = { factor = 50 }
+		set_country_flag = BYZ_dem_rescue_used
+		add_political_power = -75
+		add_timed_idea = { idea = BYZ_austerity_measures days = 90 }
+		subtract_from_variable = { BYZ_debt_balance = 10 }
+		add_to_variable = { BYZ_credit_score = 12 }
+		set_variable = { BYZ_debt_missed_payments = 0 }
+		clr_country_flag = BYZ_dem_conference_fired
+		BYZ_update_credit_modifier_effect = yes
+		if = {
+			limit = {
+				check_variable = { BYZ_debt_balance > 0 }
+				NOT = { has_active_mission = BYZ_debt_installment_mission }
+			}
+			activate_mission = BYZ_debt_installment_mission
+		}
+	}
+
+	option = {
+		name = byz_reborn.120.b
+		ai_chance = { factor = 35 }
+		custom_effect_tooltip = BYZ_dem_extension_last_chance_tt
+		if = {
+			limit = { has_active_mission = BYZ_debt_installment_mission }
+			remove_mission = BYZ_debt_installment_mission
+		}
+		activate_mission = BYZ_last_chance_settlement_mission
+	}
+
+	option = {
+		name = byz_reborn.120.c
+		ai_chance = { factor = 15 }
+		country_event = { id = byz_reborn.121 days = 1 }
+	}
+}
+
+# Democracy Failure Resolution: Allied Protectorate
+country_event = {
+	id = byz_reborn.121
+	title = byz_reborn.121.t
+	desc = byz_reborn.121.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.121.a
+		BYZ_clear_independent_regime_effect = yes
+		set_variable = { BYZ_debt_balance = 0 }
+		set_country_flag = BYZ_debt_resolved
+		BYZ_update_credit_modifier_effect = yes
+		if = {
+			limit = {
+				ITA = {
+					exists = yes
+					has_capitulated = no
+					is_subject = no
+					NOT = { has_war_with = ROOT }
+					has_government = democratic
+					is_in_faction_with = ENG
+				}
+			}
+			if = {
+				limit = { is_in_faction = yes NOT = { is_in_faction_with = ITA } }
+				leave_faction = yes
+			}
+			ITA = {
+				set_autonomy = {
+					target = ROOT
+					autonomy_state = autonomy_dominion
+				}
+			}
+			set_cosmetic_tag = BYZ_DOMINION
+			add_ideas = BYZ_creditor_protectorate
+		}
+		else_if = {
+			limit = {
+				ENG = {
+					exists = yes
+					has_capitulated = no
+					is_subject = no
+					NOT = { has_war_with = ROOT }
+				}
+			}
+			if = {
+				limit = { is_in_faction = yes NOT = { is_in_faction_with = ENG } }
+				leave_faction = yes
+			}
+			ENG = {
+				set_autonomy = {
+					target = ROOT
+					autonomy_state = autonomy_dominion
+				}
+			}
+			set_cosmetic_tag = BYZ_DOMINION
+			add_ideas = BYZ_creditor_protectorate
+		}
+		else = {
+			add_ideas = BYZ_domestic_receivership
+			add_stability = -0.10
+		}
+	}
+}
+
+# Monarchy Failure Warning: Sovereignty in Peril
+country_event = {
+	id = byz_reborn.130
+	title = byz_reborn.130.t
+	desc = byz_reborn.130.d
+	picture = GFX_report_event_generic_conference
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.130.a
+		trigger = {
+			has_political_power > 99
+			NOT = { has_country_flag = BYZ_mon_last_chance_used }
+		}
+		ai_chance = { factor = 45 }
+		set_country_flag = BYZ_mon_last_chance_used
+		add_political_power = -100
+		add_war_support = -0.05
+		set_variable = { BYZ_parliament_backing = 45 }
+		set_variable = { BYZ_foreign_bailouts = 1 }
+		clr_country_flag = BYZ_mon_crisis_fired
+	}
+
+	option = {
+		name = byz_reborn.130.b
+		trigger = {
+			GER = {
+				exists = yes
+				has_capitulated = no
+				is_subject = no
+				NOT = { has_war_with = ROOT }
+			}
+			OR = {
+				is_in_faction_with = GER
+				has_country_flag = BYZ_sponsor_GER
+				NOT = { is_in_faction_with = ITA }
+			}
+		}
+		ai_chance = { factor = 30 }
+		set_country_flag = BYZ_chosen_sponsor_GER
+		country_event = { id = byz_reborn.131 days = 1 }
+	}
+
+	option = {
+		name = byz_reborn.130.c
+		trigger = {
+			ITA = {
+				exists = yes
+				has_capitulated = no
+				is_subject = no
+				NOT = { has_war_with = ROOT }
+			}
+			OR = {
+				is_in_faction_with = ITA
+				has_country_flag = BYZ_sponsor_ITA
+				NOT = { is_in_faction_with = GER }
+			}
+		}
+		ai_chance = { factor = 25 }
+		set_country_flag = BYZ_chosen_sponsor_ITA
+		country_event = { id = byz_reborn.131 days = 1 }
+	}
+
+	option = {
+		name = byz_reborn.130.e
+		trigger = {
+			NOT = {
+				GER = { exists = yes has_capitulated = no is_subject = no NOT = { has_war_with = ROOT } }
+			}
+			NOT = {
+				ITA = { exists = yes has_capitulated = no is_subject = no NOT = { has_war_with = ROOT } }
+			}
+		}
+		ai_chance = { factor = 100 }
+		country_event = { id = byz_reborn.131 days = 1 }
+	}
+}
+
+# Monarchy Failure Resolution: German RK or Italian Colony
+country_event = {
+	id = byz_reborn.131
+	title = byz_reborn.131.t
+	desc = byz_reborn.131.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.131.a
+		BYZ_clear_independent_regime_effect = yes
+		set_variable = { BYZ_debt_balance = 0 }
+		set_country_flag = BYZ_debt_resolved
+		BYZ_update_credit_modifier_effect = yes
+		if = {
+			limit = {
+				has_country_flag = BYZ_chosen_sponsor_GER
+				GER = { exists = yes has_capitulated = no is_subject = no NOT = { has_war_with = ROOT } }
+			}
+			if = {
+				limit = { is_in_faction = yes NOT = { is_in_faction_with = GER } }
+				leave_faction = yes
+			}
+			if = {
+				limit = {
+					has_dlc = "Death or Dishonor"
+					GER = { has_government = fascism }
+				}
+				set_politics = { ruling_party = fascism elections_allowed = no }
+				GER = { set_autonomy = { target = ROOT autonomy_state = autonomy_reichskommissariat } }
+			}
+			else = {
+				GER = { set_autonomy = { target = ROOT autonomy_state = autonomy_puppet } }
+			}
+			set_cosmetic_tag = BYZ_GER_RK
+			add_ideas = BYZ_german_rk_administration
+		}
+		else_if = {
+			limit = {
+				has_country_flag = BYZ_chosen_sponsor_ITA
+				ITA = { exists = yes has_capitulated = no is_subject = no NOT = { has_war_with = ROOT } }
+			}
+			if = {
+				limit = { is_in_faction = yes NOT = { is_in_faction_with = ITA } }
+				leave_faction = yes
+			}
+			ITA = { set_autonomy = { target = ROOT autonomy_state = autonomy_puppet } }
+			set_cosmetic_tag = BYZ_ITA_COLONY
+			add_ideas = BYZ_italian_colonial_administration
+		}
+		else_if = {
+			limit = {
+				GER = { exists = yes has_capitulated = no is_subject = no NOT = { has_war_with = ROOT } }
+				OR = { is_in_faction_with = GER has_country_flag = BYZ_sponsor_GER }
+			}
+			if = {
+				limit = { is_in_faction = yes NOT = { is_in_faction_with = GER } }
+				leave_faction = yes
+			}
+			if = {
+				limit = {
+					has_dlc = "Death or Dishonor"
+					GER = { has_government = fascism }
+				}
+				set_politics = { ruling_party = fascism elections_allowed = no }
+				GER = { set_autonomy = { target = ROOT autonomy_state = autonomy_reichskommissariat } }
+			}
+			else = {
+				GER = { set_autonomy = { target = ROOT autonomy_state = autonomy_puppet } }
+			}
+			set_cosmetic_tag = BYZ_GER_RK
+			add_ideas = BYZ_german_rk_administration
+		}
+		else_if = {
+			limit = {
+				ITA = { exists = yes has_capitulated = no is_subject = no NOT = { has_war_with = ROOT } }
+			}
+			if = {
+				limit = { is_in_faction = yes NOT = { is_in_faction_with = ITA } }
+				leave_faction = yes
+			}
+			ITA = { set_autonomy = { target = ROOT autonomy_state = autonomy_puppet } }
+			set_cosmetic_tag = BYZ_ITA_COLONY
+			add_ideas = BYZ_italian_colonial_administration
+		}
+		else = {
+			add_ideas = BYZ_domestic_regency_crisis
+			add_stability = -0.10
+		}
+	}
+}
+
+# Socialism Failure Warning: Crisis of the Revolution
+country_event = {
+	id = byz_reborn.140
+	title = byz_reborn.140.t
+	desc = byz_reborn.140.d
+	picture = GFX_report_event_soviet_soldiers
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.140.a
+		trigger = {
+			NOT = { has_country_flag = BYZ_soc_last_chance_used }
+			check_variable = { BYZ_soviet_leverage < 3 }
+			has_active_mission = BYZ_socialist_consolidation_mission
+		}
+		ai_chance = { factor = 35 }
+		set_country_flag = BYZ_soc_last_chance_used
+		add_stability = -0.10
+		add_political_power = -50
+		clr_country_flag = BYZ_soc_crisis_fired
+		add_days_mission_timeout = {
+			mission = BYZ_socialist_consolidation_mission
+			days = 120
+		}
+	}
+
+	option = {
+		name = byz_reborn.140.b
+		ai_chance = { factor = 65 }
+		country_event = { id = byz_reborn.141 days = 1 }
+	}
+}
+
+# Socialism Failure Resolution: Soviet Intervention & Straits Control
+country_event = {
+	id = byz_reborn.141
+	title = byz_reborn.141.t
+	desc = byz_reborn.141.d
+	picture = GFX_report_event_soviet_soldiers
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.141.a
+		if = {
+			limit = {
+				SOV = {
+					exists = yes
+					has_capitulated = no
+					is_subject = no
+					has_government = communism
+					NOT = { has_war_with = ROOT }
+				}
+			}
+			BYZ_clear_independent_regime_effect = yes
+			set_country_flag = BYZ_route_soc_soviet
+			if = {
+				limit = { is_in_faction = yes NOT = { is_in_faction_with = SOV } }
+				leave_faction = yes
+			}
+			promote_character = GRE_nikos_zachariadis
+			SOV = {
+				set_autonomy = {
+					target = ROOT
+					autonomy_state = autonomy_puppet
+				}
+			}
+			set_cosmetic_tag = BYZ_SOV_DEPENDENCY
+			add_ideas = BYZ_soviet_tutelage
+			diplomatic_relation = {
+				country = SOV
+				relation = military_access
+				active = yes
+			}
+			diplomatic_relation = {
+				country = SOV
+				relation = docking_rights
+				active = yes
+			}
+			797 = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = BYZ_soviet_straits_command_dm } } }
+					add_dynamic_modifier = { modifier = BYZ_soviet_straits_command_dm }
+				}
+			}
+			341 = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = BYZ_soviet_straits_command_dm } } }
+					add_dynamic_modifier = { modifier = BYZ_soviet_straits_command_dm }
+				}
+			}
+			unlock_national_focus = BYZ_soviet_intervention_branch
+		}
+		else = {
+			clr_country_flag = BYZ_consolidation_active
+			add_ideas = BYZ_revolutionary_emergency
+			add_stability = -0.10
+		}
+	}
+}
+
+# Autonomous Socialist Federation Invitation
+country_event = {
+	id = byz_reborn.145
+	title = byz_reborn.145.t
+	desc = byz_reborn.145.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.145.a
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2
+				is_subject_of = FROM
+			}
+		}
+		every_owned_state = {
+			limit = { BYZ_is_socialist_claim_state = yes }
+			add_core_of = FROM
+		}
+		FROM = {
+			annex_country = {
+				target = ROOT
+				transfer_troops = yes
+			}
+			country_event = { id = byz_reborn.146 days = 1 }
+		}
+	}
+
+	option = {
+		name = byz_reborn.145.b
+		ai_chance = { factor = 25 }
+		FROM = { country_event = { id = byz_reborn.147 days = 1 } }
+	}
+}
+
+country_event = {
+	id = byz_reborn.146
+	title = byz_reborn.146.t
+	desc = byz_reborn.146.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.146.a
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = byz_reborn.147
+	title = byz_reborn.147.t
+	desc = byz_reborn.147.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.147.a
 	}
 }

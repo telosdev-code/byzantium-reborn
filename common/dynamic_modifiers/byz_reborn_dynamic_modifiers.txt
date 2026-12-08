@@ -58,3 +58,35 @@ BYZ_imperial_economy_dm = {
 	military_industrial_organization_research_bonus = BYZ_econ_mio_research_bonus
 	special_project_speed_factor = BYZ_econ_sp_speed
 }
+
+BYZ_credit_standing_dm = {
+	icon = GFX_idea_generic_foreign_capital
+	enable = { always = yes }
+
+	consumer_goods_factor = BYZ_credit_cg_mod
+	production_speed_buildings_factor = BYZ_credit_build_mod
+	trade_opinion_factor = BYZ_credit_trade_mod
+}
+
+BYZ_anatolian_unrest_dm = {
+	icon = GFX_modifiers_tur_kemalist_unrest
+	enable = { always = yes }
+
+	recruitable_population_factor = -0.20
+}
+
+BYZ_anatolian_pacified_dm = {
+	icon = GFX_modifiers_tur_kemalist_unrest
+	enable = { always = yes }
+
+	recruitable_population_factor = -0.15
+}
+
+BYZ_soviet_straits_command_dm = {
+	icon = GFX_modifiers_SOV_defend_moscow
+	enable = { always = yes }
+
+	local_supplies = 0.15
+	state_production_speed_bunker_factor = 0.15
+	recruitable_population_factor = -0.10
+}

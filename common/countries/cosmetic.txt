@@ -2004,3 +2004,19 @@ BYZ_2D3 = {
 	color = rgb { 147 82 173 }
 	color_ui = rgb { 87 0 127 }
 }
+BYZ_DOMINION = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_ITA_COLONY = {
+	color = rgb { 72 135 72 }
+	color_ui = rgb { 72 135 72 }
+}
+BYZ_GER_RK = {
+	color = rgb { 78 86 92 }
+	color_ui = rgb { 78 86 92 }
+}
+BYZ_SOV_DEPENDENCY = {
+	color = rgb { 155 40 50 }
+	color_ui = rgb { 155 40 50 }
+}

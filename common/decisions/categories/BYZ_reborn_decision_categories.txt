@@ -25,3 +25,48 @@ varangian_category = {
 		has_completed_focus = BYZ_varangian_guard
 	}
 }
+
+BYZ_debt_category = {
+	icon = generic_economy
+	priority = 95
+
+	allowed = {
+		original_tag = GRE
+	}
+
+	visible = {
+		has_country_flag = BYZ_debt_initialized
+		NOT = { has_country_flag = BYZ_debt_category_closed }
+	}
+}
+
+BYZ_consolidation_category = {
+	icon = generic_communism
+	priority = 96
+
+	allowed = {
+		original_tag = GRE
+	}
+
+	visible = {
+		has_country_flag = BYZ_consolidation_active
+	}
+}
+
+BYZ_parliament_category = {
+	icon = generic_monarchism
+	priority = 94
+
+	allowed = {
+		original_tag = GRE
+	}
+
+	visible = {
+		has_country_flag = BYZ_route_monarchy
+		NOT = { has_country_flag = BYZ_subordinated_regime }
+		OR = {
+			has_country_flag = BYZ_route_const_george
+			has_country_flag = BYZ_route_auth_george
+		}
+	}
+}
