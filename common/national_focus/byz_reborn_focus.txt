@@ -169,6 +169,7 @@ focus_tree = {
 				elections_allowed = no
 			}
 			add_ideas = BYZ_autocratic_crown_idea
+			BYZ_sync_officer_corps_effect = yes
 			country_event = byz_reborn.110
 		}
 	}
@@ -568,6 +569,7 @@ focus_tree = {
 			add_stability = -0.05
 			add_political_power = 75
 			add_ideas = BYZ_parliamentary_republic
+			BYZ_sync_officer_corps_effect = yes
 			hidden_effect = {
 				news_event = { id = byznews.27 days = 1 }
 			}

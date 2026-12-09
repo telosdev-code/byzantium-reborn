@@ -245,3 +245,110 @@ BYZ_check_agrarian_crisis_effect = {
 		country_event = { id = byz_reborn.155 days = 1 }
 	}
 }
+
+BYZ_sync_officer_corps_effect = {
+	if = {
+		limit = {
+			has_country_flag = BYZ_subordinated_regime
+			NOT = { has_country_flag = BYZ_occupation_officer_purge_done }
+		}
+		set_country_flag = BYZ_occupation_officer_purge_done
+		if = {
+			limit = { has_country_flag = BYZ_route_soc_soviet }
+			if = { limit = { has_character = GRE_alexandros_papagos GRE_alexandros_papagos = { is_unit_leader = yes } } GRE_alexandros_papagos = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = GRE_charalambos_katsimitros GRE_charalambos_katsimitros = { is_unit_leader = yes } } GRE_charalambos_katsimitros = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = GRE_markos_drakos GRE_markos_drakos = { is_unit_leader = yes } } GRE_markos_drakos = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = GRE_nikolaos_plastiras GRE_nikolaos_plastiras = { is_unit_leader = yes } } GRE_nikolaos_plastiras = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = GRE_stylianos_gonatas GRE_stylianos_gonatas = { is_unit_leader = yes } } GRE_stylianos_gonatas = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = GRE_theodoros_pangalos GRE_theodoros_pangalos = { is_unit_leader = yes } } GRE_theodoros_pangalos = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = GRE_dimitrios_psarros GRE_dimitrios_psarros = { is_unit_leader = yes } } GRE_dimitrios_psarros = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = GRE_napoleon_zervas GRE_napoleon_zervas = { is_unit_leader = yes } } GRE_napoleon_zervas = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = GRE_panagiotis_demestichas GRE_panagiotis_demestichas = { is_unit_leader = yes } } GRE_panagiotis_demestichas = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = GRE_georgios_tsolakoglou GRE_georgios_tsolakoglou = { is_unit_leader = yes } } GRE_georgios_tsolakoglou = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = GRE_markos_vafiadis GRE_markos_vafiadis = { is_unit_leader = yes } } GRE_markos_vafiadis = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = BYZ_ioannis_pitzikas BYZ_ioannis_pitzikas = { is_unit_leader = yes } } BYZ_ioannis_pitzikas = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = BYZ_konstantinos_bakopoulos BYZ_konstantinos_bakopoulos = { is_unit_leader = yes } } BYZ_konstantinos_bakopoulos = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = BYZ_konstantinos_davakis BYZ_konstantinos_davakis = { is_unit_leader = yes } } BYZ_konstantinos_davakis = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = BYZ_georgios_bakos BYZ_georgios_bakos = { is_unit_leader = yes } } BYZ_georgios_bakos = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = GRE_alexandros_sakellariou GRE_alexandros_sakellariou = { is_unit_leader = yes } } GRE_alexandros_sakellariou = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = GRE_dimitrios_oikonomou GRE_dimitrios_oikonomou = { is_unit_leader = yes } } GRE_dimitrios_oikonomou = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = GRE_petros_voulgaris GRE_petros_voulgaris = { is_unit_leader = yes } } GRE_petros_voulgaris = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = BYZ_ioannis_toumbas BYZ_ioannis_toumbas = { is_unit_leader = yes } } BYZ_ioannis_toumbas = { remove_unit_leader_role = yes } }
+		}
+		else = {
+			if = { limit = { has_character = GRE_alexandros_papagos GRE_alexandros_papagos = { is_unit_leader = yes } } GRE_alexandros_papagos = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = GRE_charalambos_katsimitros GRE_charalambos_katsimitros = { is_unit_leader = yes } } GRE_charalambos_katsimitros = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = GRE_markos_drakos GRE_markos_drakos = { is_unit_leader = yes } } GRE_markos_drakos = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = GRE_nikolaos_plastiras GRE_nikolaos_plastiras = { is_unit_leader = yes } } GRE_nikolaos_plastiras = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = GRE_stylianos_gonatas GRE_stylianos_gonatas = { is_unit_leader = yes } } GRE_stylianos_gonatas = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = GRE_theodoros_pangalos GRE_theodoros_pangalos = { is_unit_leader = yes } } GRE_theodoros_pangalos = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = GRE_dimitrios_psarros GRE_dimitrios_psarros = { is_unit_leader = yes } } GRE_dimitrios_psarros = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = GRE_napoleon_zervas GRE_napoleon_zervas = { is_unit_leader = yes } } GRE_napoleon_zervas = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = GRE_aris_velouchiotis GRE_aris_velouchiotis = { is_unit_leader = yes } } GRE_aris_velouchiotis = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = GRE_markos_vafiadis GRE_markos_vafiadis = { is_unit_leader = yes } } GRE_markos_vafiadis = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = GRE_nikos_beloyannis GRE_nikos_beloyannis = { is_unit_leader = yes } } GRE_nikos_beloyannis = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = BYZ_ioannis_pitzikas BYZ_ioannis_pitzikas = { is_unit_leader = yes } } BYZ_ioannis_pitzikas = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = BYZ_stefanos_sarafis BYZ_stefanos_sarafis = { is_unit_leader = yes } } BYZ_stefanos_sarafis = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = BYZ_konstantinos_bakopoulos BYZ_konstantinos_bakopoulos = { is_unit_leader = yes } } BYZ_konstantinos_bakopoulos = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = BYZ_konstantinos_davakis BYZ_konstantinos_davakis = { is_unit_leader = yes } } BYZ_konstantinos_davakis = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = GRE_alexandros_sakellariou GRE_alexandros_sakellariou = { is_unit_leader = yes } } GRE_alexandros_sakellariou = { remove_unit_leader_role = yes } }
+			if = { limit = { has_character = BYZ_ioannis_toumbas BYZ_ioannis_toumbas = { is_unit_leader = yes } } BYZ_ioannis_toumbas = { remove_unit_leader_role = yes } }
+			if = {
+				limit = { NOT = { has_country_flag = BYZ_route_democracy } }
+				if = { limit = { has_character = GRE_petros_voulgaris GRE_petros_voulgaris = { is_unit_leader = yes } } GRE_petros_voulgaris = { remove_unit_leader_role = yes } }
+				if = { limit = { has_character = GRE_epameinondas_kavvadias GRE_epameinondas_kavvadias = { is_unit_leader = yes } } GRE_epameinondas_kavvadias = { remove_unit_leader_role = yes } }
+			}
+		}
+		country_event = { id = byz_reborn.160 days = 1 }
+	}
+	else_if = {
+		limit = {
+			has_government = communism
+			NOT = { has_country_flag = BYZ_socialist_officer_purge_done }
+		}
+		set_country_flag = BYZ_socialist_officer_purge_done
+		if = { limit = { has_character = GRE_alexandros_papagos GRE_alexandros_papagos = { is_unit_leader = yes } } GRE_alexandros_papagos = { remove_unit_leader_role = yes } }
+		if = { limit = { has_character = GRE_charalambos_katsimitros GRE_charalambos_katsimitros = { is_unit_leader = yes } } GRE_charalambos_katsimitros = { remove_unit_leader_role = yes } }
+		if = { limit = { has_character = GRE_nikolaos_plastiras GRE_nikolaos_plastiras = { is_unit_leader = yes } } GRE_nikolaos_plastiras = { remove_unit_leader_role = yes } }
+		if = { limit = { has_character = GRE_stylianos_gonatas GRE_stylianos_gonatas = { is_unit_leader = yes } } GRE_stylianos_gonatas = { remove_unit_leader_role = yes } }
+		if = { limit = { has_character = GRE_theodoros_pangalos GRE_theodoros_pangalos = { is_unit_leader = yes } } GRE_theodoros_pangalos = { remove_unit_leader_role = yes } }
+		if = { limit = { has_character = GRE_dimitrios_psarros GRE_dimitrios_psarros = { is_unit_leader = yes } } GRE_dimitrios_psarros = { remove_unit_leader_role = yes } }
+		if = { limit = { has_character = GRE_napoleon_zervas GRE_napoleon_zervas = { is_unit_leader = yes } } GRE_napoleon_zervas = { remove_unit_leader_role = yes } }
+		if = { limit = { has_character = GRE_panagiotis_demestichas GRE_panagiotis_demestichas = { is_unit_leader = yes } } GRE_panagiotis_demestichas = { remove_unit_leader_role = yes } }
+		if = { limit = { has_character = GRE_georgios_tsolakoglou GRE_georgios_tsolakoglou = { is_unit_leader = yes } } GRE_georgios_tsolakoglou = { remove_unit_leader_role = yes } }
+		if = { limit = { has_character = BYZ_ioannis_pitzikas BYZ_ioannis_pitzikas = { is_unit_leader = yes } } BYZ_ioannis_pitzikas = { remove_unit_leader_role = yes } }
+		if = { limit = { has_character = BYZ_konstantinos_bakopoulos BYZ_konstantinos_bakopoulos = { is_unit_leader = yes } } BYZ_konstantinos_bakopoulos = { remove_unit_leader_role = yes } }
+		if = { limit = { has_character = BYZ_konstantinos_davakis BYZ_konstantinos_davakis = { is_unit_leader = yes } } BYZ_konstantinos_davakis = { remove_unit_leader_role = yes } }
+		if = { limit = { has_character = BYZ_georgios_bakos BYZ_georgios_bakos = { is_unit_leader = yes } } BYZ_georgios_bakos = { remove_unit_leader_role = yes } }
+		if = { limit = { has_character = GRE_alexandros_sakellariou GRE_alexandros_sakellariou = { is_unit_leader = yes } } GRE_alexandros_sakellariou = { remove_unit_leader_role = yes } }
+		if = { limit = { has_character = GRE_dimitrios_oikonomou GRE_dimitrios_oikonomou = { is_unit_leader = yes } } GRE_dimitrios_oikonomou = { remove_unit_leader_role = yes } }
+		if = { limit = { has_character = GRE_petros_voulgaris GRE_petros_voulgaris = { is_unit_leader = yes } } GRE_petros_voulgaris = { remove_unit_leader_role = yes } }
+		if = { limit = { has_character = BYZ_ioannis_toumbas BYZ_ioannis_toumbas = { is_unit_leader = yes } } BYZ_ioannis_toumbas = { remove_unit_leader_role = yes } }
+		country_event = { id = byz_reborn.160 days = 1 }
+	}
+	else_if = {
+		limit = {
+			has_country_flag = BYZ_route_dem_republic
+			NOT = { has_country_flag = BYZ_republic_officer_purge_done }
+		}
+		set_country_flag = BYZ_republic_officer_purge_done
+		if = { limit = { has_character = GRE_alexandros_papagos GRE_alexandros_papagos = { is_unit_leader = yes } } GRE_alexandros_papagos = { remove_unit_leader_role = yes } }
+		if = { limit = { has_character = GRE_charalambos_katsimitros GRE_charalambos_katsimitros = { is_unit_leader = yes } } GRE_charalambos_katsimitros = { remove_unit_leader_role = yes } }
+		if = { limit = { has_character = BYZ_ioannis_pitzikas BYZ_ioannis_pitzikas = { is_unit_leader = yes } } BYZ_ioannis_pitzikas = { remove_unit_leader_role = yes } }
+		if = { limit = { has_character = BYZ_konstantinos_bakopoulos BYZ_konstantinos_bakopoulos = { is_unit_leader = yes } } BYZ_konstantinos_bakopoulos = { remove_unit_leader_role = yes } }
+		if = { limit = { has_character = GRE_dimitrios_oikonomou GRE_dimitrios_oikonomou = { is_unit_leader = yes } } GRE_dimitrios_oikonomou = { remove_unit_leader_role = yes } }
+		if = { limit = { has_character = GRE_panagiotis_demestichas GRE_panagiotis_demestichas = { is_unit_leader = yes } } GRE_panagiotis_demestichas = { remove_unit_leader_role = yes } }
+		if = { limit = { has_character = BYZ_georgios_bakos BYZ_georgios_bakos = { is_unit_leader = yes } } BYZ_georgios_bakos = { remove_unit_leader_role = yes } }
+		country_event = { id = byz_reborn.160 days = 1 }
+	}
+	else_if = {
+		limit = {
+			has_country_flag = BYZ_route_auth_george
+			NOT = { has_country_flag = BYZ_auth_officer_purge_done }
+		}
+		set_country_flag = BYZ_auth_officer_purge_done
+		if = { limit = { has_character = GRE_nikolaos_plastiras GRE_nikolaos_plastiras = { is_unit_leader = yes } } GRE_nikolaos_plastiras = { remove_unit_leader_role = yes } }
+		if = { limit = { has_character = GRE_stylianos_gonatas GRE_stylianos_gonatas = { is_unit_leader = yes } } GRE_stylianos_gonatas = { remove_unit_leader_role = yes } }
+		if = { limit = { has_character = GRE_dimitrios_psarros GRE_dimitrios_psarros = { is_unit_leader = yes } } GRE_dimitrios_psarros = { remove_unit_leader_role = yes } }
+	}
+}

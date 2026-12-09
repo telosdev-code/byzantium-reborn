@@ -275,6 +275,23 @@ recruit_character = BYZ_alexander_papadopoulos
 recruit_character = BYZ_philip_georgiou
 recruit_character = BYZ_anastasios_kriezis
 recruit_character = BYZ_konstantinos_gonatas
+recruit_character = BYZ_konstantinos_karamanlis
+recruit_character = BYZ_ioannis_rallis
+recruit_character = BYZ_alexandros_svolos
+recruit_character = BYZ_petros_kokkalis
+recruit_character = BYZ_chrysostomos_smyrnis
+recruit_character = BYZ_konstantinos_logothetopoulos
+recruit_character = BYZ_ioannis_pitzikas
+recruit_character = BYZ_stefanos_sarafis
+recruit_character = BYZ_konstantinos_bakopoulos
+recruit_character = BYZ_konstantinos_davakis
+recruit_character = BYZ_georgios_bakos
+recruit_character = BYZ_ioannis_toumbas
+recruit_character = BYZ_alexandros_hatzikyriakos
+recruit_character = BYZ_constantine_vlachopoulos
+recruit_character = BYZ_dimitrios_kamberos
+recruit_character = BYZ_ioannis_kelalis
+recruit_character = BYZ_nikolaos_tsipouras
 
 promote_character = {
 	character = BYZ_konstantinos_tsaldaris
@@ -339,6 +356,9 @@ if = {
 	recruit_character = GRE_panagiotis_demestichas
 	recruit_character = GRE_georgios_kosmidis
 	recruit_character = GRE_stylianos_gonatas
+	recruit_character = GRE_aristeidis_moraitinis
+	recruit_character = GRE_evripidis_bakirtris
+	recruit_character = GRE_damaskinos
 	recruit_character = GRE_king_george_ii
 }
 

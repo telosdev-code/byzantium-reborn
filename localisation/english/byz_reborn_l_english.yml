@@ -222,6 +222,23 @@
  BYZ_philip_georgiou:0 "Philip Georgiou"
  BYZ_anastasios_kriezis:0 "Anastasios Kriezis"
  BYZ_konstantinos_gonatas:0 "Konstantinos Gonatas"
+ BYZ_konstantinos_karamanlis:0 "Konstantinos Karamanlis"
+ BYZ_ioannis_rallis:0 "Ioannis Rallis"
+ BYZ_alexandros_svolos:0 "Alexandros Svolos"
+ BYZ_petros_kokkalis:0 "Petros Kokkalis"
+ BYZ_chrysostomos_smyrnis:0 "Bishop Chrysostomos Kalafatis"
+ BYZ_konstantinos_logothetopoulos:0 "Konstantinos Logothetopoulos"
+ BYZ_ioannis_pitzikas:0 "Ioannis Pitzikas"
+ BYZ_stefanos_sarafis:0 "Stefanos Sarafis"
+ BYZ_konstantinos_bakopoulos:0 "Konstantinos Bakopoulos"
+ BYZ_konstantinos_davakis:0 "Konstantinos Davakis"
+ BYZ_georgios_bakos:0 "Georgios Bakos"
+ BYZ_ioannis_toumbas:0 "Ioannis Toumbas"
+ BYZ_alexandros_hatzikyriakos:0 "Alexandros Hatzikyriakos"
+ BYZ_constantine_vlachopoulos:0 "Constantine Vlachopoulos"
+ BYZ_dimitrios_kamberos:0 "Dimitrios Kamberos"
+ BYZ_ioannis_kelalis:0 "Ioannis Kelalis"
+ BYZ_nikolaos_tsipouras:0 "Nikolaos Tsipouras"
 
  ################
  #### TRAITS ####
@@ -1090,3 +1107,7 @@
  byz_reborn.155.t:0 "Agrarian Collapse and Socialist Coup"
  byz_reborn.155.d:0 "Unable to win over the countryside before the crisis boiled over, the government has collapsed amid sweeping rural strikes, garrison mutinies, and peasant councils marching on Constantinople. Socialist revolutionaries have seized the Palace, repudiated all foreign reconstruction debts, and assumed control of the state!"
  byz_reborn.155.a:0 "A Red dawn breaks over Constantinople!"
+
+ byz_reborn.160.t:0 "Resignations in the Officer Corps"
+ byz_reborn.160.d:0 "Following the upheaval in Constantinople, commanders unwilling to serve under the new political settlement have resigned their commissions and withdrawn from active duty, leaving only officers loyal to or willing to accommodate the new regime."
+ byz_reborn.160.a:0 "The loyal remnants take their posts."

@@ -1231,6 +1231,7 @@ country_event = {
 			add_ideas = BYZ_domestic_receivership
 			add_stability = -0.10
 		}
+		BYZ_sync_officer_corps_effect = yes
 	}
 }
 
@@ -1403,6 +1404,7 @@ country_event = {
 			add_ideas = BYZ_domestic_regency_crisis
 			add_stability = -0.10
 		}
+		BYZ_sync_officer_corps_effect = yes
 	}
 }
 
@@ -1505,6 +1507,7 @@ country_event = {
 				}
 			}
 			unlock_national_focus = BYZ_soviet_intervention_branch
+			BYZ_sync_officer_corps_effect = yes
 		}
 		else = {
 			clr_country_flag = BYZ_consolidation_active
@@ -1700,9 +1703,25 @@ country_event = {
 			}
 			mark_focus_tree_layout_dirty = yes
 			unlock_national_focus = BYZ_support_socialism
+			BYZ_sync_officer_corps_effect = yes
 			hidden_effect = {
 				news_event = { id = byznews.47 days = 1 }
 			}
 		}
+	}
+}
+
+# Officer Corps Resignations on Regime Transition
+country_event = {
+	id = byz_reborn.160
+	title = byz_reborn.160.t
+	desc = byz_reborn.160.d
+	picture = GFX_report_event_generic_military_parade
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.160.a
+		add_war_support = -0.02
 	}
 }

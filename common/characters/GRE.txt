@@ -165,11 +165,28 @@ characters={
 					guerilla_warfare_expert 
 				}
 			}
+			corps_commander={
+				traits={ infantry_officer trait_mountaineer }
+				skill=3
+				attack_skill=3
+				defense_skill=2
+				planning_skill=2
+				logistics_skill=3
+				legacy_id=-1
+				visible = {
+					has_government = communism
+					NOT = { has_country_flag = BYZ_route_soc_soviet }
+				}
+			}
 		}
 		instance={
 			allowed={ NOT = { has_dlc = "Battle for the Bosporus" } }
 			name=GRE_markos_vafiadis
 			portraits={
+				army={
+					large=GFX_portrait_GRE_markos_vafiadis
+					small=GFX_portrait_GRE_markos_vafiadis_small
+				}
 				civilian={
 					large=GFX_portrait_GRE_markos_vafiadis
 				}
@@ -178,6 +195,19 @@ characters={
 				ideology=marxism
 				expire="1965.1.1.1"
 				id=-1
+			}
+			corps_commander={
+				traits={ infantry_officer trait_mountaineer }
+				skill=3
+				attack_skill=3
+				defense_skill=2
+				planning_skill=2
+				logistics_skill=3
+				legacy_id=-1
+				visible = {
+					has_government = communism
+					NOT = { has_country_flag = BYZ_route_soc_soviet }
+				}
 			}
 		}
 	}
@@ -255,6 +285,11 @@ characters={
 			planning_skill=2
 			logistics_skill=2
 			legacy_id=304
+			visible = {
+				NOT = { has_government = communism }
+				NOT = { has_country_flag = BYZ_route_dem_republic }
+				NOT = { has_country_flag = BYZ_subordinated_regime }
+			}
 		}
 	}
 
@@ -278,6 +313,9 @@ characters={
 				planning_skill=3
 				logistics_skill=3
 				legacy_id=306
+				visible = {
+					NOT = { has_country_flag = BYZ_subordinated_regime }
+				}
 			}
 		}
 		instance = {
@@ -299,6 +337,9 @@ characters={
 				planning_skill=3
 				logistics_skill=3
 				legacy_id=-1
+				visible = {
+					NOT = { has_country_flag = BYZ_subordinated_regime }
+				}
 			}
 		}
 	}
@@ -310,7 +351,20 @@ characters={
 		portraits={
 			army={
 				large="GFX_portrait_gre_theodoros_pangalos"
-				small=GFX_portrait_GRE_theodoros_pangalos_small #Can become a unit leader later
+				small=GFX_portrait_GRE_theodoros_pangalos_small
+			}
+		}
+		corps_commander={
+			traits={ infantry_officer media_personality }
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=1
+			legacy_id=-1
+			visible = {
+				NOT = { has_government = communism }
+				NOT = { has_country_flag = BYZ_subordinated_regime }
 			}
 		}
 	}
@@ -320,7 +374,21 @@ characters={
 		portraits={
 			army={
 				large="GFX_portrait_gre_dimitrios_psarros"
-				small=GFX_portrait_GRE_dimitrios_psarros_small #Can become a unit leader later
+				small=GFX_portrait_GRE_dimitrios_psarros_small
+			}
+		}
+		corps_commander={
+			traits={ commando hill_fighter }
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=-1
+			visible = {
+				NOT = { has_government = communism }
+				NOT = { has_country_flag = BYZ_route_auth_george }
+				NOT = { has_country_flag = BYZ_subordinated_regime }
 			}
 		}
 	}
@@ -330,7 +398,20 @@ characters={
 		portraits={
 			army={
 				large="GFX_portrait_gre_panagiotis_demestichas"
-				small=GFX_portrait_GRE_panagiotis_demestichas_small #Can become a unit leader later
+				small=GFX_portrait_GRE_panagiotis_demestichas_small
+			}
+		}
+		corps_commander={
+			traits={ old_guard }
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=1
+			logistics_skill=2
+			legacy_id=-1
+			visible = {
+				NOT = { has_government = communism }
+				NOT = { has_government = democratic }
 			}
 		}
 	}
@@ -358,6 +439,8 @@ characters={
 				}
 				available = {
 					NOT = { has_government = fascism }
+					NOT = { has_government = communism }
+					NOT = { has_country_flag = BYZ_subordinated_regime }
 				}
 				traits = {
 					army_chief_maneuver_3
@@ -365,6 +448,20 @@ characters={
 				cost = 200
 				ai_will_do = {
 					factor = 1.000
+				}
+			}
+			field_marshal={
+				traits={ cavalry_officer desert_fox trickster }
+				skill=3
+				attack_skill=3
+				defense_skill=2
+				planning_skill=3
+				logistics_skill=2
+				legacy_id=-1
+				visible = {
+					NOT = { has_government = communism }
+					NOT = { has_country_flag = BYZ_route_auth_george }
+					NOT = { has_country_flag = BYZ_subordinated_regime }
 				}
 			}
 		}
@@ -376,6 +473,7 @@ characters={
 			portraits={
 				army={
 					small="GFX_idea_generic_army_europe_3"
+					large="GFX_Portrait_Europe_Generic_land_3"
 				}
 			}
 			advisor={
@@ -389,8 +487,27 @@ characters={
 						has_dlc = "Battle for the Bosporus"
 					}
 				}
+				available = {
+					NOT = { has_government = fascism }
+					NOT = { has_government = communism }
+					NOT = { has_country_flag = BYZ_subordinated_regime }
+				}
 				traits = {
 					military_theorist
+				}
+			}
+			field_marshal={
+				traits={ cavalry_officer desert_fox trickster }
+				skill=3
+				attack_skill=3
+				defense_skill=2
+				planning_skill=3
+				logistics_skill=2
+				legacy_id=-1
+				visible = {
+					NOT = { has_government = communism }
+					NOT = { has_country_flag = BYZ_route_auth_george }
+					NOT = { has_country_flag = BYZ_subordinated_regime }
 				}
 			}
 		}
@@ -416,6 +533,7 @@ characters={
 			logistics_skill = 2
 			visible = {
 				has_government = democratic
+				NOT = { has_country_flag = BYZ_subordinated_regime }
 			}
 		}
 
@@ -430,6 +548,7 @@ characters={
 			}
 			available = {
 				NOT = { has_government = communism }
+				NOT = { has_country_flag = BYZ_subordinated_regime }
 			}
 			traits = {
 				army_entrenchment_1
@@ -451,7 +570,7 @@ characters={
 			portraits={
 				army={
 					small="GFX_idea_gre_napoleon_zervas"
-					large="GFX_portrait_GRE_napoleon_zervas" #Can become unit leader later
+					large="GFX_portrait_GRE_napoleon_zervas"
 				}
 			}
 			advisor={
@@ -465,6 +584,7 @@ characters={
 				}
 				available = {
 					NOT = { has_government = communism }
+					NOT = { has_country_flag = BYZ_subordinated_regime }
 				}
 				traits = {
 					army_infantry_2
@@ -472,6 +592,19 @@ characters={
 				cost = 100
 				ai_will_do = {
 					factor = 1.000
+				}
+			}
+			corps_commander={
+				traits={ trickster trait_mountaineer }
+				skill=2
+				attack_skill=2
+				defense_skill=2
+				planning_skill=2
+				logistics_skill=2
+				legacy_id=-1
+				visible = {
+					NOT = { has_government = communism }
+					NOT = { has_country_flag = BYZ_subordinated_regime }
 				}
 			}
 		}
@@ -483,6 +616,7 @@ characters={
 			portraits={
 				army={
 					small="GFX_idea_generic_army_europe_2"
+					large="GFX_Portrait_Europe_Generic_land_4"
 				}
 			}
 			advisor={
@@ -495,12 +629,29 @@ characters={
 						has_dlc = "Battle for the Bosporus"
 					}
 				}
+				available = {
+					NOT = { has_government = communism }
+					NOT = { has_country_flag = BYZ_subordinated_regime }
+				}
 				traits = {
 					army_infantry_2
 				}
 				cost = 100
 				ai_will_do = {
 					factor = 1.000
+				}
+			}
+			corps_commander={
+				traits={ trickster trait_mountaineer }
+				skill=2
+				attack_skill=2
+				defense_skill=2
+				planning_skill=2
+				logistics_skill=2
+				legacy_id=-1
+				visible = {
+					NOT = { has_government = communism }
+					NOT = { has_country_flag = BYZ_subordinated_regime }
 				}
 			}
 		}
@@ -544,6 +695,10 @@ characters={
 			maneuvering_skill = 2
 			coordination_skill = 2
 			legacy_id = -1
+			visible = {
+				NOT = { has_government = communism }
+				NOT = { has_country_flag = BYZ_route_dem_republic }
+			}
 		}
 
 	}
@@ -614,6 +769,7 @@ characters={
 			portraits={
 				army={
 					small="GFX_idea_gre_nikos_beloyannis"
+					large="GFX_Portrait_Europe_Generic_land_2"
 				}
 			}
 			advisor={
@@ -636,6 +792,18 @@ characters={
 					factor = 1.000
 				}
 			}
+			corps_commander={
+				traits={ organizer }
+				skill=2
+				attack_skill=2
+				defense_skill=2
+				planning_skill=2
+				logistics_skill=2
+				legacy_id=-1
+				visible = {
+					has_government = communism
+				}
+			}
 		}
 		instance = {
 			allowed = {
@@ -645,6 +813,7 @@ characters={
 			portraits={
 				army={
 					small="GFX_idea_generic_air_europe_2"
+					large="GFX_Portrait_Europe_Generic_land_2"
 				}
 			}
 			advisor={
@@ -663,6 +832,18 @@ characters={
 				cost = 100
 				ai_will_do = {
 					factor = 1.000
+				}
+			}
+			corps_commander={
+				traits={ organizer }
+				skill=2
+				attack_skill=2
+				defense_skill=2
+				planning_skill=2
+				logistics_skill=2
+				legacy_id=-1
+				visible = {
+					has_government = communism
 				}
 			}
 		}
@@ -690,6 +871,7 @@ characters={
 				}
 				available = {
 					NOT = { has_government = communism }
+					NOT = { has_country_flag = BYZ_subordinated_regime }
 				}
 				traits = {
 					navy_chief_decisive_battle_2
@@ -708,6 +890,10 @@ characters={
 				maneuvering_skill=3
 				coordination_skill=2
 				legacy_id=-1
+				visible = {
+					NOT = { has_government = communism }
+					NOT = { has_country_flag = BYZ_subordinated_regime }
+				}
 			}
 		}
 		instance = {
@@ -718,6 +904,7 @@ characters={
 			portraits={
 				army={
 					small="GFX_idea_generic_navy_europe_1"
+					large="GFX_Portrait_Europe_Generic_navy_1"
 				}
 			}
 			advisor={
@@ -729,12 +916,29 @@ characters={
 						has_dlc = "Battle for the Bosporus"
 					}
 				}
+				available = {
+					NOT = { has_government = communism }
+					NOT = { has_country_flag = BYZ_subordinated_regime }
+				}
 				traits = {
 					navy_chief_commerce_raiding_2
 				}
 				cost = 100
 				ai_will_do = {
 					factor = 1.000
+				}
+			}
+			navy_leader={
+				traits={ bold fleet_protector }
+				skill=3
+				attack_skill=3
+				defense_skill=2
+				maneuvering_skill=3
+				coordination_skill=2
+				legacy_id=-1
+				visible = {
+					NOT = { has_government = communism }
+					NOT = { has_country_flag = BYZ_subordinated_regime }
 				}
 			}
 		}
@@ -875,6 +1079,11 @@ characters={
 			planning_skill=3
 			logistics_skill=2
 			legacy_id=300
+			visible = {
+				NOT = { has_government = communism }
+				NOT = { has_country_flag = BYZ_route_dem_republic }
+				NOT = { has_country_flag = BYZ_subordinated_regime }
+			}
 		}
 	}
 
@@ -887,6 +1096,7 @@ characters={
 			portraits={
 				army={
 					small="GFX_idea_gre_petros_voulgaris"
+					large="GFX_Portrait_Europe_Generic_navy_2"
 				}
 			}
 			advisor={
@@ -897,12 +1107,35 @@ characters={
 					original_tag = GRE
 					has_dlc = "Battle for the Bosporus"
 				}
+				available = {
+					NOT = { has_government = communism }
+					OR = {
+						NOT = { has_country_flag = BYZ_subordinated_regime }
+						has_country_flag = BYZ_route_democracy
+					}
+				}
 				traits = {
 					navy_chief_maneuver_2
 				}
 				cost = 100
 				ai_will_do = {
 					factor = 1.000
+				}
+			}
+			navy_leader={
+				traits={ superior_tactician }
+				skill=2
+				attack_skill=2
+				defense_skill=2
+				maneuvering_skill=2
+				coordination_skill=2
+				legacy_id=-1
+				visible = {
+					NOT = { has_government = communism }
+					OR = {
+						NOT = { has_country_flag = BYZ_subordinated_regime }
+						has_country_flag = BYZ_route_democracy
+					}
 				}
 			}
 		}
@@ -914,6 +1147,7 @@ characters={
 			portraits={
 				army={
 					small="GFX_idea_generic_navy_europe_1"
+					large="GFX_Portrait_Europe_Generic_navy_2"
 				}
 			}
 			advisor={
@@ -925,12 +1159,35 @@ characters={
 						has_dlc = "Battle for the Bosporus"
 					}
 				}
+				available = {
+					NOT = { has_government = communism }
+					OR = {
+						NOT = { has_country_flag = BYZ_subordinated_regime }
+						has_country_flag = BYZ_route_democracy
+					}
+				}
 				traits = {
 					navy_chief_maneuver_2
 				}
 				cost = 100
 				ai_will_do = {
 					factor = 1.000
+				}
+			}
+			navy_leader={
+				traits={ superior_tactician }
+				skill=2
+				attack_skill=2
+				defense_skill=2
+				maneuvering_skill=2
+				coordination_skill=2
+				legacy_id=-1
+				visible = {
+					NOT = { has_government = communism }
+					OR = {
+						NOT = { has_country_flag = BYZ_subordinated_regime }
+						has_country_flag = BYZ_route_democracy
+					}
 				}
 			}
 		}
@@ -975,6 +1232,7 @@ characters={
 		portraits={
 			army={
 				small="GFX_idea_gre_georgios_tsolakoglou"
+				large="GFX_Portrait_Europe_Generic_land_1"
 			}
 		}
 		advisor={
@@ -985,14 +1243,37 @@ characters={
 				has_dlc = "Battle for the Bosporus"
 			}
 			available = {
-				has_government = fascism
+				OR = {
+					has_government = fascism
+					has_country_flag = BYZ_subordinated_regime
+				}
+				NOT = { has_country_flag = BYZ_route_soc_soviet }
 			}
 			traits = {
 				army_chief_offensive_1
 			}
-				cost =  50
+			cost = 50
 			ai_will_do = {
 				factor = 1.000
+			}
+		}
+		corps_commander={
+			traits={ trait_cautious }
+			skill=2
+			attack_skill=1
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=-1
+			visible = {
+				OR = {
+					has_country_flag = BYZ_route_auth_george
+					has_government = fascism
+					AND = {
+						has_country_flag = BYZ_subordinated_regime
+						NOT = { has_country_flag = BYZ_route_soc_soviet }
+					}
+				}
 			}
 		}
 	}
@@ -1071,12 +1352,19 @@ characters={
 			maneuvering_skill = 2
 			coordination_skill = 2
 			legacy_id = -1
+			visible = {
+				OR = {
+					NOT = { has_country_flag = BYZ_subordinated_regime }
+					has_country_flag = BYZ_route_democracy
+					has_country_flag = BYZ_route_soc_soviet
+				}
+			}
 		}
 
 		advisor={
 			slot = high_command
 			idea_token = GRE_epameinondas_kavvadias
-			ledger = air
+			ledger = navy
 			allowed = {
 				original_tag = GRE
 				has_dlc = "Battle for the Bosporus"
@@ -1123,10 +1411,14 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token = GRE_georgios_kosmas
-			ledger = navy
+			ledger = army
 			allowed = {
 				original_tag = GRE
 				has_dlc = "Battle for the Bosporus"
+			}
+			available = {
+				NOT = { has_government = communism }
+				NOT = { has_country_flag = BYZ_subordinated_regime }
 			}
 			traits = {
 				army_artillery_2
@@ -1151,14 +1443,11 @@ characters={
 			ledger = air
 			allowed = {
 				original_tag = GRE
-				NOT = {
-					has_dlc = "Battle for the Bosporus"
-				}
 			}
 			traits = {
 				air_bomber_interception_2
 			}
-				cost = 100
+			cost = 100
 			ai_will_do = {
 				factor = 1.000
 			}
@@ -1174,7 +1463,7 @@ characters={
 			portraits={
 				army={
 					small="GFX_idea_gre_aris_velouchiotis"
-					large = "GFX_portrait_gre_aris_velouchiotis" #Can become unit leader later
+					large = "GFX_portrait_gre_aris_velouchiotis"
 				}
 			}
 			advisor={
@@ -1195,7 +1484,19 @@ characters={
 				ai_will_do = {
 					factor = 1.000
 				}
-			}		
+			}
+			corps_commander={
+				traits={ commando trickster hill_fighter }
+				skill=3
+				attack_skill=3
+				defense_skill=2
+				planning_skill=2
+				logistics_skill=3
+				legacy_id=-1
+				visible = {
+					has_government = communism
+				}
+			}
 		}
 		instance = {
 			allowed = {
@@ -1205,6 +1506,7 @@ characters={
 			portraits={
 				army={
 					small="GFX_idea_generic_army_europe_1"
+					large="GFX_Portrait_Europe_Generic_land_5"
 				}
 			}
 			advisor={
@@ -1217,6 +1519,9 @@ characters={
 						has_dlc = "Battle for the Bosporus"
 					}
 				}
+				available = {
+					has_government = communism
+				}
 				traits = {
 					army_artillery_2
 				}
@@ -1224,7 +1529,19 @@ characters={
 				ai_will_do = {
 					factor = 1.000
 				}
-			}			
+			}
+			corps_commander={
+				traits={ commando trickster hill_fighter }
+				skill=3
+				attack_skill=3
+				defense_skill=2
+				planning_skill=2
+				logistics_skill=3
+				legacy_id=-1
+				visible = {
+					has_government = communism
+				}
+			}
 		}
 	}
 
@@ -1427,9 +1744,6 @@ characters={
 			idea_token = GRE_evripidis_bakirtris
 			allowed = {
 				original_tag = GRE
-				NOT = {
-					has_dlc = "Battle for the Bosporus"
-				}
 			}
 			traits = {
 				war_industrialist 
@@ -1546,9 +1860,9 @@ characters={
 			idea_token = GRE_damaskinos
 			allowed = {
 				original_tag = GRE
-				NOT = {
-					has_dlc = "Battle for the Bosporus"
-				}
+			}
+			available = {
+				NOT = { has_government = communism }
 			}
 			traits = {
 				compassionate_gentleman 

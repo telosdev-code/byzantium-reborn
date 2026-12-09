@@ -158,4 +158,447 @@ characters = {
 			cost = 150
 		}
 	}
+
+	### EXPANDED POLITICAL ADVISORS ###
+
+	BYZ_konstantinos_karamanlis = {
+		name = BYZ_konstantinos_karamanlis
+		portraits = {
+			civilian = {
+				small = "GFX_idea_generic_political_advisor_europe_1"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = BYZ_konstantinos_karamanlis
+			allowed = { original_tag = GRE }
+			available = {
+				OR = {
+					has_government = democratic
+					has_government = neutrality
+				}
+				NOT = { has_country_flag = BYZ_subordinated_regime }
+			}
+			traits = { captain_of_industry }
+			cost = 150
+			ai_will_do = { factor = 8 }
+		}
+	}
+
+	BYZ_ioannis_rallis = {
+		name = BYZ_ioannis_rallis
+		portraits = {
+			civilian = {
+				small = "GFX_idea_generic_political_advisor_europe_4"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = BYZ_ioannis_rallis
+			allowed = { original_tag = GRE }
+			available = {
+				NOT = { has_government = communism }
+			}
+			traits = { silent_workhorse }
+			cost = 150
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	BYZ_alexandros_svolos = {
+		name = BYZ_alexandros_svolos
+		portraits = {
+			civilian = {
+				small = "GFX_idea_generic_political_advisor_europe_2"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = BYZ_alexandros_svolos
+			allowed = { original_tag = GRE }
+			available = {
+				OR = {
+					has_government = democratic
+					has_government = communism
+				}
+			}
+			traits = { economist }
+			cost = 150
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	BYZ_petros_kokkalis = {
+		name = BYZ_petros_kokkalis
+		portraits = {
+			civilian = {
+				small = "GFX_idea_generic_political_advisor_europe_6"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = BYZ_petros_kokkalis
+			allowed = { original_tag = GRE }
+			available = {
+				has_government = communism
+			}
+			traits = { war_industrialist }
+			cost = 150
+			ai_will_do = { factor = 8 }
+		}
+	}
+
+	BYZ_chrysostomos_smyrnis = {
+		name = BYZ_chrysostomos_smyrnis
+		portraits = {
+			civilian = {
+				small = "GFX_idea_generic_political_advisor_europe_5"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = BYZ_chrysostomos_smyrnis
+			allowed = { original_tag = GRE }
+			available = {
+				OR = {
+					has_government = neutrality
+					has_government = democratic
+				}
+				NOT = { has_idea = BYZ_church_oppose }
+			}
+			traits = { popular_figurehead }
+			cost = 150
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	BYZ_konstantinos_logothetopoulos = {
+		name = BYZ_konstantinos_logothetopoulos
+		portraits = {
+			civilian = {
+				small = "GFX_idea_generic_political_advisor_europe_3"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = BYZ_konstantinos_logothetopoulos
+			allowed = { original_tag = GRE }
+			available = {
+				OR = {
+					has_government = fascism
+					has_country_flag = BYZ_subordinated_regime
+				}
+			}
+			traits = { financial_expert }
+			cost = 150
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	### EXPANDED MILITARY CHIEFS, HIGH COMMAND, THEORISTS & COMMANDERS ###
+
+	BYZ_ioannis_pitzikas = {
+		name = BYZ_ioannis_pitzikas
+		portraits = {
+			army = {
+				large = "GFX_Portrait_Europe_Generic_land_1"
+				small = "GFX_idea_generic_army_europe_4"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = BYZ_ioannis_pitzikas
+			allowed = { original_tag = GRE }
+			available = {
+				has_government = neutrality
+				NOT = { has_country_flag = BYZ_subordinated_regime }
+			}
+			traits = { army_chief_offensive_2 }
+			cost = 100
+			ai_will_do = { factor = 6 }
+		}
+		field_marshal = {
+			traits = { offensive_doctrine trait_GRE_stauch_monarchist }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+			visible = {
+				has_government = neutrality
+				NOT = { has_country_flag = BYZ_subordinated_regime }
+			}
+		}
+	}
+
+	BYZ_stefanos_sarafis = {
+		name = BYZ_stefanos_sarafis
+		portraits = {
+			army = {
+				large = "GFX_Portrait_Europe_Generic_land_2"
+				small = "GFX_idea_generic_army_europe_5"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = BYZ_stefanos_sarafis
+			allowed = { original_tag = GRE }
+			available = {
+				OR = {
+					has_government = communism
+					has_government = democratic
+				}
+			}
+			traits = { army_chief_organizational_2 }
+			cost = 100
+			ai_will_do = { factor = 8 }
+		}
+		field_marshal = {
+			traits = { organizer hill_fighter }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+			visible = {
+				has_government = communism
+			}
+		}
+	}
+
+	BYZ_konstantinos_bakopoulos = {
+		name = BYZ_konstantinos_bakopoulos
+		portraits = {
+			army = {
+				large = "GFX_Portrait_Europe_Generic_land_3"
+				small = "GFX_idea_generic_army_europe_6"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = BYZ_konstantinos_bakopoulos
+			ledger = army
+			allowed = { original_tag = GRE }
+			available = {
+				NOT = { has_government = communism }
+				NOT = { has_country_flag = BYZ_route_dem_republic }
+				NOT = { has_country_flag = BYZ_subordinated_regime }
+			}
+			traits = { army_entrenchment_2 }
+			cost = 100
+			ai_will_do = { factor = 6 }
+		}
+		corps_commander = {
+			traits = { trait_engineer fortress_buster }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+			visible = {
+				NOT = { has_government = communism }
+				NOT = { has_country_flag = BYZ_route_dem_republic }
+				NOT = { has_country_flag = BYZ_subordinated_regime }
+			}
+		}
+	}
+
+	BYZ_konstantinos_davakis = {
+		name = BYZ_konstantinos_davakis
+		portraits = {
+			army = {
+				large = "GFX_Portrait_Europe_Generic_land_4"
+				small = "GFX_idea_generic_army_europe_3"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = BYZ_konstantinos_davakis
+			ledger = army
+			allowed = { original_tag = GRE }
+			available = {
+				NOT = { has_government = communism }
+				NOT = { has_country_flag = BYZ_subordinated_regime }
+			}
+			traits = { army_commando_2 }
+			cost = 100
+			ai_will_do = { factor = 6 }
+		}
+		corps_commander = {
+			traits = { trait_mountaineer commando }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+			visible = {
+				NOT = { has_government = communism }
+				NOT = { has_country_flag = BYZ_subordinated_regime }
+			}
+		}
+	}
+
+	BYZ_georgios_bakos = {
+		name = BYZ_georgios_bakos
+		portraits = {
+			army = {
+				large = "GFX_Portrait_Europe_Generic_land_5"
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = BYZ_georgios_bakos
+			ledger = army
+			allowed = { original_tag = GRE }
+			available = {
+				NOT = { has_government = communism }
+				NOT = { has_government = democratic }
+			}
+			traits = { army_logistics_2 }
+			cost = 100
+			ai_will_do = { factor = 4 }
+		}
+		corps_commander = {
+			traits = { old_guard }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = -1
+			visible = {
+				NOT = { has_government = communism }
+				NOT = { has_government = democratic }
+			}
+		}
+	}
+
+	BYZ_ioannis_toumbas = {
+		name = BYZ_ioannis_toumbas
+		portraits = {
+			navy = {
+				large = "GFX_Portrait_Europe_Generic_navy_1"
+				small = "GFX_idea_generic_navy_europe_2"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = BYZ_ioannis_toumbas
+			allowed = { original_tag = GRE }
+			available = {
+				NOT = { has_government = communism }
+				NOT = { has_country_flag = BYZ_subordinated_regime }
+			}
+			traits = { navy_chief_commerce_raiding_2 }
+			cost = 100
+			ai_will_do = { factor = 6 }
+		}
+		navy_leader = {
+			traits = { bold seawolf }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			maneuvering_skill = 3
+			coordination_skill = 2
+			legacy_id = -1
+			visible = {
+				NOT = { has_government = communism }
+				NOT = { has_country_flag = BYZ_subordinated_regime }
+			}
+		}
+	}
+
+	BYZ_alexandros_hatzikyriakos = {
+		name = BYZ_alexandros_hatzikyriakos
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_3"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = BYZ_alexandros_hatzikyriakos
+			allowed = { original_tag = GRE }
+			available = {
+				NOT = { has_country_flag = BYZ_subordinated_regime }
+			}
+			traits = { navy_chief_reform_2 }
+			cost = 100
+			ai_will_do = { factor = 5 }
+		}
+	}
+
+	BYZ_constantine_vlachopoulos = {
+		name = BYZ_constantine_vlachopoulos
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = BYZ_constantine_vlachopoulos
+			allowed = { original_tag = GRE }
+			traits = { air_chief_ground_support_2 }
+			cost = 100
+			ai_will_do = { factor = 5 }
+		}
+	}
+
+	BYZ_dimitrios_kamberos = {
+		name = BYZ_dimitrios_kamberos
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_3"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = BYZ_dimitrios_kamberos
+			allowed = { original_tag = GRE }
+			traits = { air_chief_all_weather_2 }
+			cost = 100
+			ai_will_do = { factor = 5 }
+		}
+	}
+
+	BYZ_ioannis_kelalis = {
+		name = BYZ_ioannis_kelalis
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_2"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = BYZ_ioannis_kelalis
+			ledger = air
+			allowed = { original_tag = GRE }
+			traits = { air_close_air_support_2 }
+			cost = 100
+			ai_will_do = { factor = 5 }
+		}
+	}
+
+	BYZ_nikolaos_tsipouras = {
+		name = BYZ_nikolaos_tsipouras
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_4"
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = BYZ_nikolaos_tsipouras
+			ledger = army
+			allowed = { original_tag = GRE }
+			traits = { mass_assault_expert }
+			cost = 150
+		}
+	}
 }

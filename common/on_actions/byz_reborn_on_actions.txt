@@ -85,6 +85,10 @@ on_actions = {
 					set_cosmetic_tag = BYZ_REBORN
 				}
 			}
+			if = {
+				limit = { original_tag = GRE }
+				BYZ_sync_officer_corps_effect = yes
+			}
 		}
 	}
 
