@@ -47,19 +47,19 @@ BYZ_update_credit_modifier_effect = {
 	clamp_variable = { var = BYZ_credit_score min = 0 max = 100 }
 	clamp_variable = { var = BYZ_debt_balance min = 0 max = 200 }
 	if = {
-		limit = { check_variable = { BYZ_credit_score >= 75 } }
+		limit = { check_variable = { var = BYZ_credit_score value = 75 compare = greater_than_or_equals } }
 		set_variable = { BYZ_credit_cg_mod = -0.05 }
 		set_variable = { BYZ_credit_build_mod = 0.08 }
 		set_variable = { BYZ_credit_trade_mod = 0.25 }
 	}
 	else_if = {
-		limit = { check_variable = { BYZ_credit_score >= 50 } }
+		limit = { check_variable = { var = BYZ_credit_score value = 50 compare = greater_than_or_equals } }
 		set_variable = { BYZ_credit_cg_mod = -0.02 }
 		set_variable = { BYZ_credit_build_mod = 0.04 }
 		set_variable = { BYZ_credit_trade_mod = 0.10 }
 	}
 	else_if = {
-		limit = { check_variable = { BYZ_credit_score >= 20 } }
+		limit = { check_variable = { var = BYZ_credit_score value = 20 compare = greater_than_or_equals } }
 		set_variable = { BYZ_credit_cg_mod = 0.04 }
 		set_variable = { BYZ_credit_build_mod = -0.04 }
 		set_variable = { BYZ_credit_trade_mod = -0.10 }
@@ -72,7 +72,7 @@ BYZ_update_credit_modifier_effect = {
 
 	if = {
 		limit = {
-			check_variable = { BYZ_debt_balance <= 0 }
+			check_variable = { var = BYZ_debt_balance value = 0 compare = less_than_or_equals }
 			NOT = { has_country_flag = BYZ_debt_resolved }
 			NOT = { has_country_flag = BYZ_debt_repudiated }
 			NOT = { has_country_flag = BYZ_debt_defaulted }
@@ -119,35 +119,11 @@ BYZ_repudiate_or_default_debt_effect = {
 BYZ_apply_anatolian_reconciliation_effect = {
 	if = { limit = { has_idea = BYZ_turk_opposition } remove_ideas = BYZ_turk_opposition }
 	if = { limit = { has_idea = BYZ_turk_discontent } remove_ideas = BYZ_turk_discontent }
-	339 = {
-		if = { limit = { has_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm } } remove_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm } }
-		if = { limit = { has_dynamic_modifier = { modifier = BYZ_anatolian_pacified_dm } } remove_dynamic_modifier = { modifier = BYZ_anatolian_pacified_dm } }
-	}
-	340 = {
-		if = { limit = { has_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm } } remove_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm } }
-		if = { limit = { has_dynamic_modifier = { modifier = BYZ_anatolian_pacified_dm } } remove_dynamic_modifier = { modifier = BYZ_anatolian_pacified_dm } }
-	}
-	347 = {
-		if = { limit = { has_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm } } remove_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm } }
-		if = { limit = { has_dynamic_modifier = { modifier = BYZ_anatolian_pacified_dm } } remove_dynamic_modifier = { modifier = BYZ_anatolian_pacified_dm } }
-	}
 }
 
 BYZ_apply_anatolian_pacification_effect = {
 	if = { limit = { has_idea = BYZ_turk_opposition } remove_ideas = BYZ_turk_opposition }
 	if = { limit = { has_idea = BYZ_turk_discontent } remove_ideas = BYZ_turk_discontent }
-	339 = {
-		if = { limit = { has_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm } } remove_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm } }
-		if = { limit = { NOT = { has_dynamic_modifier = { modifier = BYZ_anatolian_pacified_dm } } } add_dynamic_modifier = { modifier = BYZ_anatolian_pacified_dm days = 540 } }
-	}
-	340 = {
-		if = { limit = { has_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm } } remove_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm } }
-		if = { limit = { NOT = { has_dynamic_modifier = { modifier = BYZ_anatolian_pacified_dm } } } add_dynamic_modifier = { modifier = BYZ_anatolian_pacified_dm days = 540 } }
-	}
-	347 = {
-		if = { limit = { has_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm } } remove_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm } }
-		if = { limit = { NOT = { has_dynamic_modifier = { modifier = BYZ_anatolian_pacified_dm } } } add_dynamic_modifier = { modifier = BYZ_anatolian_pacified_dm days = 540 } }
-	}
 }
 
 BYZ_clear_independent_regime_effect = {
@@ -155,9 +131,12 @@ BYZ_clear_independent_regime_effect = {
 	clr_country_flag = BYZ_consolidation_active
 	clr_country_flag = BYZ_debt_payment_in_progress
 	set_country_flag = BYZ_debt_category_closed
+	clr_country_flag = BYZ_agrarian_crisis_active
+	set_country_flag = BYZ_agrarian_crisis_resolved
 	if = { limit = { has_active_mission = BYZ_debt_installment_mission } remove_mission = BYZ_debt_installment_mission }
 	if = { limit = { has_active_mission = BYZ_last_chance_settlement_mission } remove_mission = BYZ_last_chance_settlement_mission }
 	if = { limit = { has_active_mission = BYZ_socialist_consolidation_mission } remove_mission = BYZ_socialist_consolidation_mission }
+	if = { limit = { has_active_mission = BYZ_agrarian_unrest_mission } remove_mission = BYZ_agrarian_unrest_mission }
 	if = { limit = { has_idea = BYZ_george_ii } remove_ideas = BYZ_george_ii }
 	if = { limit = { has_idea = BYZ_roman_renaissance } remove_ideas = BYZ_roman_renaissance }
 	if = { limit = { has_idea = BYZ_red_spread } remove_ideas = BYZ_red_spread }
@@ -184,7 +163,7 @@ BYZ_apply_escalating_imperial_cost_effect = {
 BYZ_check_consolidation_progress_effect = {
 	if = {
 		limit = {
-			check_variable = { BYZ_soviet_leverage >= 3 }
+			check_variable = { var = BYZ_soviet_leverage value = 3 compare = greater_than_or_equals }
 			NOT = { has_country_flag = BYZ_soc_crisis_fired }
 			NOT = { has_country_flag = BYZ_consolidation_succeeded }
 		}
@@ -205,5 +184,64 @@ BYZ_check_consolidation_progress_effect = {
 			limit = { has_active_mission = BYZ_socialist_consolidation_mission }
 			remove_mission = BYZ_socialist_consolidation_mission
 		}
+	}
+}
+
+BYZ_init_agrarian_crisis_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = BYZ_agrarian_crisis_active }
+			NOT = { has_country_flag = BYZ_agrarian_crisis_resolved }
+			NOT = { has_country_flag = BYZ_branch_socialist }
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+		}
+		set_country_flag = BYZ_agrarian_crisis_active
+		set_variable = { BYZ_agrarian_support = 40 }
+		if = {
+			limit = { NOT = { has_active_mission = BYZ_agrarian_unrest_mission } }
+			activate_mission = BYZ_agrarian_unrest_mission
+		}
+	}
+}
+
+BYZ_resolve_agrarian_crisis_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = BYZ_agrarian_crisis_resolved } }
+		set_country_flag = BYZ_agrarian_crisis_resolved
+		clr_country_flag = BYZ_agrarian_crisis_active
+		if = {
+			limit = { has_active_mission = BYZ_agrarian_unrest_mission }
+			remove_mission = BYZ_agrarian_unrest_mission
+		}
+		add_stability = 0.05
+		add_political_power = 25
+	}
+}
+
+BYZ_check_agrarian_crisis_effect = {
+	clamp_variable = { var = BYZ_agrarian_support min = 0 max = 100 }
+	if = {
+		limit = {
+			check_variable = { var = BYZ_agrarian_support value = 75 compare = greater_than_or_equals }
+			has_country_flag = BYZ_agrarian_crisis_active
+			NOT = { has_country_flag = BYZ_agrarian_crisis_resolved }
+		}
+		BYZ_resolve_agrarian_crisis_effect = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = { var = BYZ_agrarian_support value = 0 compare = less_than_or_equals }
+			has_country_flag = BYZ_agrarian_crisis_active
+			NOT = { has_country_flag = BYZ_agrarian_crisis_resolved }
+			NOT = { has_country_flag = BYZ_branch_socialist }
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+		}
+		set_country_flag = BYZ_agrarian_crisis_resolved
+		clr_country_flag = BYZ_agrarian_crisis_active
+		if = {
+			limit = { has_active_mission = BYZ_agrarian_unrest_mission }
+			remove_mission = BYZ_agrarian_unrest_mission
+		}
+		country_event = { id = byz_reborn.155 days = 1 }
 	}
 }

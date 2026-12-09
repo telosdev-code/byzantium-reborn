@@ -32,8 +32,8 @@ BYZ_debt_category = {
 					limit = {
 						has_country_flag = BYZ_route_democracy
 						OR = {
-							check_variable = { BYZ_debt_missed_payments >= 2 }
-							check_variable = { BYZ_credit_score <= 15 }
+							check_variable = { var = BYZ_debt_missed_payments value = 2 compare = greater_than_or_equals }
+							check_variable = { var = BYZ_credit_score value = 15 compare = less_than_or_equals }
 						}
 						NOT = { has_country_flag = BYZ_dem_conference_fired }
 					}
@@ -46,7 +46,7 @@ BYZ_debt_category = {
 					clamp_variable = { var = BYZ_parliament_backing min = 0 max = 100 }
 					if = {
 						limit = {
-							check_variable = { BYZ_parliament_backing <= 15 }
+							check_variable = { var = BYZ_parliament_backing value = 15 compare = less_than_or_equals }
 							NOT = { has_country_flag = BYZ_mon_crisis_fired }
 						}
 						set_country_flag = BYZ_mon_crisis_fired
@@ -156,7 +156,7 @@ BYZ_debt_category = {
 		allowed = { original_tag = GRE }
 		visible = {
 			has_country_flag = BYZ_debt_initialized
-			check_variable = { BYZ_debt_balance >= 20 }
+			check_variable = { var = BYZ_debt_balance value = 20 compare = greater_than_or_equals }
 			NOT = { has_country_flag = BYZ_debt_resolved }
 		}
 		available = {
@@ -278,7 +278,7 @@ BYZ_debt_category = {
 			NOT = { has_country_flag = BYZ_debt_resolved }
 			OR = {
 				has_country_flag = BYZ_route_auth_george
-				check_variable = { BYZ_debt_missed_payments >= 1 }
+				check_variable = { var = BYZ_debt_missed_payments value = 1 compare = greater_than_or_equals }
 			}
 		}
 		available = {
@@ -305,7 +305,7 @@ BYZ_debt_category = {
 			NOT = { has_country_flag = BYZ_debt_resolved }
 			OR = {
 				has_country_flag = BYZ_route_auth_george
-				check_variable = { BYZ_debt_missed_payments >= 1 }
+				check_variable = { var = BYZ_debt_missed_payments value = 1 compare = greater_than_or_equals }
 			}
 		}
 		available = {
@@ -332,7 +332,7 @@ BYZ_debt_category = {
 			NOT = { has_country_flag = BYZ_debt_resolved }
 			OR = {
 				has_country_flag = BYZ_route_auth_george
-				check_variable = { BYZ_debt_missed_payments >= 1 }
+				check_variable = { var = BYZ_debt_missed_payments value = 1 compare = greater_than_or_equals }
 			}
 		}
 		available = {
@@ -352,7 +352,7 @@ BYZ_debt_category = {
 				add_to_variable = { BYZ_foreign_bailouts = 1 }
 				if = {
 					limit = {
-						check_variable = { BYZ_foreign_bailouts >= 3 }
+						check_variable = { var = BYZ_foreign_bailouts value = 3 compare = greater_than_or_equals }
 						NOT = { has_country_flag = BYZ_mon_crisis_fired }
 					}
 					set_country_flag = BYZ_mon_crisis_fired
@@ -372,7 +372,7 @@ BYZ_debt_category = {
 			NOT = { has_country_flag = BYZ_debt_resolved }
 			OR = {
 				has_country_flag = BYZ_route_auth_george
-				check_variable = { BYZ_debt_missed_payments >= 1 }
+				check_variable = { var = BYZ_debt_missed_payments value = 1 compare = greater_than_or_equals }
 			}
 		}
 		available = {
@@ -392,7 +392,7 @@ BYZ_debt_category = {
 				add_to_variable = { BYZ_foreign_bailouts = 1 }
 				if = {
 					limit = {
-						check_variable = { BYZ_foreign_bailouts >= 3 }
+						check_variable = { var = BYZ_foreign_bailouts value = 3 compare = greater_than_or_equals }
 						NOT = { has_country_flag = BYZ_mon_crisis_fired }
 					}
 					set_country_flag = BYZ_mon_crisis_fired
@@ -659,7 +659,7 @@ BYZ_parliament_category = {
 			}
 			if = {
 				limit = {
-					check_variable = { BYZ_foreign_bailouts >= 3 }
+					check_variable = { var = BYZ_foreign_bailouts value = 3 compare = greater_than_or_equals }
 					NOT = { has_country_flag = BYZ_mon_crisis_fired }
 				}
 				set_country_flag = BYZ_mon_crisis_fired
@@ -668,6 +668,200 @@ BYZ_parliament_category = {
 		}
 		ai_will_do = {
 			factor = 5
+		}
+	}
+}
+
+###################################
+#### AGRARIAN SUPPORT CLOCK #######
+###################################
+
+BYZ_agrarian_category = {
+
+	BYZ_agrarian_unrest_mission = {
+		icon = generic_crisis
+		allowed = { original_tag = GRE }
+		activation = { always = no }
+		available = { always = no }
+		visible = { has_country_flag = BYZ_agrarian_crisis_active }
+		cancel_trigger = {
+			OR = {
+				has_country_flag = BYZ_agrarian_crisis_resolved
+				has_country_flag = BYZ_branch_socialist
+				has_country_flag = BYZ_subordinated_regime
+			}
+		}
+		is_good = no
+		days_mission_timeout = 240
+
+		timeout_effect = {
+			if = {
+				limit = {
+					NOT = { has_country_flag = BYZ_agrarian_crisis_resolved }
+					NOT = { has_country_flag = BYZ_branch_socialist }
+					NOT = { has_country_flag = BYZ_subordinated_regime }
+				}
+				if = {
+					limit = { check_variable = { var = BYZ_agrarian_support value = 70 compare = greater_than_or_equals } }
+					BYZ_resolve_agrarian_crisis_effect = yes
+				}
+				else = {
+					set_country_flag = BYZ_agrarian_crisis_resolved
+					clr_country_flag = BYZ_agrarian_crisis_active
+					country_event = { id = byz_reborn.155 days = 1 }
+				}
+			}
+		}
+	}
+
+	BYZ_agrarian_credit_relief = {
+		icon = generic_economy
+		allowed = { original_tag = GRE }
+		visible = {
+			has_country_flag = BYZ_agrarian_crisis_active
+			NOT = { has_country_flag = BYZ_agrarian_crisis_resolved }
+		}
+		cost = 30
+		days_remove = 45
+		days_re_enable = 60
+		modifier = {
+			civilian_factory_use = 1
+		}
+		remove_effect = {
+			add_to_variable = { BYZ_agrarian_support = 15 }
+			if = {
+				limit = { has_active_mission = BYZ_agrarian_unrest_mission }
+				add_days_mission_timeout = {
+					mission = BYZ_agrarian_unrest_mission
+					days = 45
+				}
+			}
+			BYZ_check_agrarian_crisis_effect = yes
+		}
+		ai_will_do = {
+			factor = 40
+			modifier = {
+				factor = 0
+				check_variable = { var = BYZ_agrarian_support value = 75 compare = greater_than_or_equals }
+			}
+		}
+	}
+
+	BYZ_agrarian_land_grants = {
+		icon = generic_political_discourse
+		allowed = { original_tag = GRE }
+		visible = {
+			has_country_flag = BYZ_agrarian_crisis_active
+			NOT = { has_country_flag = BYZ_agrarian_crisis_resolved }
+		}
+		cost = 40
+		days_re_enable = 90
+		complete_effect = {
+			add_stability = -0.03
+			add_to_variable = { BYZ_agrarian_support = 20 }
+			if = {
+				limit = { has_active_mission = BYZ_agrarian_unrest_mission }
+				add_days_mission_timeout = {
+					mission = BYZ_agrarian_unrest_mission
+					days = 30
+				}
+			}
+			BYZ_check_agrarian_crisis_effect = yes
+		}
+		ai_will_do = {
+			factor = 30
+			modifier = {
+				factor = 0
+				check_variable = { var = BYZ_agrarian_support value = 75 compare = greater_than_or_equals }
+			}
+		}
+	}
+
+	BYZ_agrarian_grain_price_floor = {
+		icon = generic_industry
+		allowed = { original_tag = GRE }
+		visible = {
+			has_country_flag = BYZ_agrarian_crisis_active
+			NOT = { has_country_flag = BYZ_agrarian_crisis_resolved }
+		}
+		cost = 25
+		days_remove = 60
+		days_re_enable = 90
+		modifier = {
+			consumer_goods_factor = 0.05
+		}
+		remove_effect = {
+			add_to_variable = { BYZ_agrarian_support = 15 }
+			if = {
+				limit = { has_active_mission = BYZ_agrarian_unrest_mission }
+				add_days_mission_timeout = {
+					mission = BYZ_agrarian_unrest_mission
+					days = 45
+				}
+			}
+			BYZ_check_agrarian_crisis_effect = yes
+		}
+		ai_will_do = {
+			factor = 35
+			modifier = {
+				factor = 0
+				check_variable = { var = BYZ_agrarian_support value = 75 compare = greater_than_or_equals }
+			}
+		}
+	}
+
+	BYZ_agrarian_crackdown = {
+		icon = generic_operation
+		allowed = { original_tag = GRE }
+		visible = {
+			has_country_flag = BYZ_agrarian_crisis_active
+			NOT = { has_country_flag = BYZ_agrarian_crisis_resolved }
+		}
+		cost = 15
+		days_re_enable = 45
+		complete_effect = {
+			add_war_support = 0.03
+			if = {
+				limit = { check_variable = { BYZ_debt_balance > 0 } }
+				subtract_from_variable = { BYZ_debt_balance = 5 }
+				BYZ_update_credit_modifier_effect = yes
+			}
+			subtract_from_variable = { BYZ_agrarian_support = 20 }
+			if = {
+				limit = { has_active_mission = BYZ_agrarian_unrest_mission }
+				add_days_mission_timeout = {
+					mission = BYZ_agrarian_unrest_mission
+					days = -45
+				}
+			}
+			BYZ_check_agrarian_crisis_effect = yes
+		}
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+	}
+
+	BYZ_agrarian_stabilize_settlement = {
+		icon = generic_political_discourse
+		allowed = { original_tag = GRE }
+		visible = {
+			has_country_flag = BYZ_agrarian_crisis_active
+			NOT = { has_country_flag = BYZ_agrarian_crisis_resolved }
+		}
+		available = {
+			check_variable = { var = BYZ_agrarian_support value = 70 compare = greater_than_or_equals }
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			BYZ_resolve_agrarian_crisis_effect = yes
+		}
+		ai_will_do = {
+			factor = 100
 		}
 	}
 }

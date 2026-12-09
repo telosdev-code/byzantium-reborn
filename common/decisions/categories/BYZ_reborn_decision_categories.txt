@@ -70,3 +70,18 @@ BYZ_parliament_category = {
 		}
 	}
 }
+
+BYZ_agrarian_category = {
+	icon = generic_political_actions
+	priority = 97
+
+	allowed = {
+		original_tag = GRE
+	}
+
+	visible = {
+		has_country_flag = BYZ_agrarian_crisis_active
+		NOT = { has_country_flag = BYZ_agrarian_crisis_resolved }
+		NOT = { has_country_flag = BYZ_branch_socialist }
+	}
+}

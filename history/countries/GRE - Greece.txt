@@ -119,6 +119,7 @@ set_convoys = 80
 	add_command_power = 100
 
 	complete_national_focus = BYZ_political_effort
+	complete_national_focus = BYZ_royal_debt_commission
 	complete_national_focus = BYZ_support_monarchism
 	complete_national_focus = BYZ_constitutional_george
 	complete_national_focus = BYZ_crown_anatolia_settlement
@@ -139,6 +140,9 @@ set_convoys = 80
 	complete_national_focus = BYZ_steel_effort
 
 	set_country_flag = BYZ_debt_initialized
+	set_country_flag = BYZ_monarchy_question_answered
+	set_country_flag = BYZ_branch_monarchy
+	set_country_flag = BYZ_agrarian_crisis_resolved
 	set_country_flag = BYZ_route_monarchy
 	set_country_flag = BYZ_route_const_george
 	set_variable = { BYZ_debt_balance = 30 }

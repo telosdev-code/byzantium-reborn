@@ -17,10 +17,16 @@ focus_tree = {
 	############ POLITIK ############
 	#################################
 
+	### DYNAMIC POLITICAL BRANCH 1: MONARCHY & UNIFIED DEBT (DEFAULT START) ###
+
 	focus = {
 		id = BYZ_political_effort
 		icon = GFX_goal_generic_propaganda
-		x = 8
+		allow_branch = {
+			NOT = { has_country_flag = BYZ_branch_democratic }
+			NOT = { has_country_flag = BYZ_branch_socialist }
+		}
+		x = 7
 		y = 0
 		cost = 5
 		ai_will_do = { factor = 35 }
@@ -29,45 +35,47 @@ focus_tree = {
 
 		completion_reward = {
 			add_political_power = 75
-			set_rule = { can_send_volunteers = yes }
-			add_ideas = BYZ_xeni_legeona
 			hidden_effect = {
 				news_event = { id = byznews.52 days = 1 }
 			}
 		}
 	}
 
-	### 3-WAY CONSTITUTIONAL OPENING ###
-
 	focus = {
-		id = BYZ_support_liberalism
-		icon = GFX_goal_support_democracy
+		id = BYZ_royal_debt_commission
+		icon = GFX_focus_generic_industry_2
 		prerequisite = { focus = BYZ_political_effort }
-		mutually_exclusive = { focus = BYZ_support_monarchism focus = BYZ_support_socialism }
-		x = 2
+		x = 7
 		y = 1
-		cost = 8
-		ai_will_do = { factor = 12 }
+		cost = 5
+		ai_will_do = { factor = 30 }
 		available_if_capitulated = yes
-		search_filters = { FOCUS_FILTER_POLITICAL }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
-			add_ideas = BYZ_progressive
-			add_popularity = {
-				ideology = democratic
-				popularity = 0.15
+			custom_effect_tooltip = BYZ_debt_focus_relief_tt
+			if = {
+				limit = { check_variable = { BYZ_debt_balance > 0 } }
+				subtract_from_variable = { BYZ_debt_balance = 10 }
 			}
-			add_political_power = 50
+			add_to_variable = { BYZ_credit_score = 6 }
+			BYZ_update_credit_modifier_effect = yes
+			if = {
+				limit = { has_active_mission = BYZ_debt_installment_mission }
+				add_days_mission_timeout = {
+					mission = BYZ_debt_installment_mission
+					days = 60
+				}
+			}
 		}
 	}
 
 	focus = {
 		id = BYZ_support_monarchism
 		icon = GFX_goal_support_monarchism
-		prerequisite = { focus = BYZ_political_effort }
-		mutually_exclusive = { focus = BYZ_support_liberalism focus = BYZ_support_socialism }
-		x = 8
-		y = 1
+		prerequisite = { focus = BYZ_royal_debt_commission }
+		x = 7
+		y = 2
 		cost = 8
 		ai_will_do = { factor = 22 }
 		available_if_capitulated = yes
@@ -107,71 +115,393 @@ focus_tree = {
 		}
 	}
 
+	### B. THE CROWN -> CONSTITUTIONAL OR AUTHORITARIAN GEORGE II ###
+
 	focus = {
-		id = BYZ_support_socialism
-		icon = GFX_goal_support_communism
-		prerequisite = { focus = BYZ_political_effort }
-		mutually_exclusive = { focus = BYZ_support_liberalism focus = BYZ_support_monarchism }
-		x = 15
-		y = 1
+		id = BYZ_constitutional_george
+		icon = GFX_focus_generic_court
+		prerequisite = { focus = BYZ_support_monarchism }
+		mutually_exclusive = { focus = BYZ_authoritarian_george }
+		x = 5
+		y = 3
 		cost = 8
-		ai_will_do = {
-			factor = 8
-			modifier = {
-				factor = 0.25
-				is_historical_focus_on = yes
-			}
+		available = {
+			NOT = { has_country_flag = BYZ_subordinated_regime }
 		}
-		available_if_capitulated = yes
-		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 16 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
-			set_politics = {
-				ruling_party = communism
-				elections_allowed = no
-			}
-			add_popularity = {
-				ideology = communism
-				popularity = 0.25
-			}
+			set_country_flag = BYZ_route_const_george
+			set_variable = { BYZ_parliament_backing = 75 }
+			add_ideas = BYZ_constitutional_crown_idea
+			add_stability = 0.05
+			add_to_variable = { BYZ_credit_score = 8 }
+			BYZ_update_credit_modifier_effect = yes
 			if = {
-				limit = { has_idea = BYZ_george_ii }
-				remove_ideas = BYZ_george_ii
-			}
-			add_ideas = BYZ_church_oppose
-			BYZ_repudiate_or_default_debt_effect = yes
-			set_country_flag = BYZ_debt_repudiated
-			set_country_flag = BYZ_debt_category_closed
-			set_country_flag = BYZ_consolidation_active
-			if = {
-				limit = { NOT = { has_active_mission = BYZ_socialist_consolidation_mission } }
-				activate_mission = BYZ_socialist_consolidation_mission
-			}
-			if = {
-				limit = { SOV = { exists = yes NOT = { has_war_with = ROOT } } }
-				SOV = { add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission } }
-			}
-			every_other_country = {
-				limit = {
-					OR = { tag = ENG tag = FRA tag = ITA tag = GER }
-					exists = yes
+				limit = { has_active_mission = BYZ_debt_installment_mission }
+				add_days_mission_timeout = {
+					mission = BYZ_debt_installment_mission
+					days = 60
 				}
-				add_opinion_modifier = { target = ROOT modifier = BYZ_left_rhetoric_neg }
-			}
-			hidden_effect = {
-				news_event = { id = byznews.47 days = 1 }
 			}
 		}
 	}
 
-	### A. PARLIAMENTARY DEMOCRACY -> ALLIES ###
+	focus = {
+		id = BYZ_authoritarian_george
+		icon = GFX_focus_rom_royal_dictatorship
+		prerequisite = { focus = BYZ_support_monarchism }
+		mutually_exclusive = { focus = BYZ_constitutional_george }
+		x = 9
+		y = 3
+		cost = 8
+		available = {
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+		}
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			set_country_flag = BYZ_route_auth_george
+			set_politics = {
+				ruling_party = neutrality
+				elections_allowed = no
+			}
+			add_ideas = BYZ_autocratic_crown_idea
+			country_event = byz_reborn.110
+		}
+	}
+
+	focus = {
+		id = BYZ_crown_parliamentary_industry
+		icon = GFX_focus_generic_industry_3
+		prerequisite = { focus = BYZ_constitutional_george }
+		x = 4
+		y = 4
+		cost = 8
+		available = {
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+		}
+		ai_will_do = { factor = 16 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_ideas = BYZ_royal_industrial_charter
+			if = {
+				limit = { check_variable = { BYZ_debt_balance > 0 } }
+				subtract_from_variable = { BYZ_debt_balance = 10 }
+				BYZ_update_credit_modifier_effect = yes
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = industrial_complex size > 1 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			subtract_from_variable = { BYZ_parliament_backing = 10 }
+			clamp_variable = { var = BYZ_parliament_backing min = 0 max = 100 }
+		}
+	}
+
+	focus = {
+		id = BYZ_crown_anatolia_settlement
+		icon = GFX_goal_support_patriarch
+		prerequisite = { focus = BYZ_constitutional_george focus = BYZ_authoritarian_george }
+		x = 7
+		y = 4
+		cost = 8
+		ai_will_do = { factor = 22 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			country_event = byz_reborn.112
+		}
+	}
+
+	focus = {
+		id = BYZ_crown_state_investment
+		icon = GFX_focus_generic_military_industry
+		prerequisite = { focus = BYZ_authoritarian_george }
+		x = 10
+		y = 4
+		cost = 8
+		available = {
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+		}
+		ai_will_do = { factor = 16 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_ideas = BYZ_state_directed_boom
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = arms_factory size > 1 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_theos_walls
+		icon = GFX_goal_generic_fortify_city
+		prerequisite = { focus = BYZ_crown_anatolia_settlement }
+		x = 7
+		y = 5
+		cost = 8
+		available = {
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+		}
+		ai_will_do = { factor = 14 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			if = {
+				limit = { controls_state = 797 }
+				797 = {
+					add_building_construction = {
+						type = bunker
+						level = 4
+						instant_build = yes
+						province = 9833
+					}
+					add_building_construction = {
+						type = coastal_bunker
+						level = 3
+						instant_build = yes
+						province = 9833
+					}
+				}
+			}
+			add_ideas = BYZ_themata_res
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = BYZ_stand_byzantium
+		icon = GFX_focus_generic_home_defense
+		prerequisite = { focus = BYZ_theos_walls }
+		mutually_exclusive = { focus = BYZ_berlin_mission }
+		x = 5
+		y = 6
+		cost = 8
+		available = {
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+		}
+		ai_will_do = { factor = 16 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_ideas = BYZ_roman_renaissance
+			add_mastery_bonus = {
+				name = BYZ_stand_byzantium
+				bonus = 0.15
+				days = 365
+				track = infantry
+			}
+			hidden_effect = {
+				news_event = { id = byznews.49 days = 1 }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_berlin_mission
+		icon = GFX_focus_generic_diplomatic_treaty
+		prerequisite = { focus = BYZ_theos_walls }
+		mutually_exclusive = { focus = BYZ_stand_byzantium }
+		x = 9
+		y = 6
+		cost = 8
+		available = {
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+			GER = { exists = yes NOT = { has_war_with = ROOT } }
+		}
+		ai_will_do = { factor = 8 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_mastery_bonus = {
+				name = BYZ_berlin_mission
+				bonus = 0.15
+				days = 365
+				track = armor
+			}
+			GER = { add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission } }
+			if = {
+				limit = { has_dlc = "Arms Against Tyranny" }
+				mio:GRE_biamax_organization = { add_mio_funds = 500 }
+			}
+			hidden_effect = {
+				news_event = { id = byznews.50 days = 1 }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_create_faction
+		icon = GFX_goal_byz_faction
+		prerequisite = { focus = BYZ_stand_byzantium }
+		x = 5
+		y = 7
+		cost = 8
+		available = {
+			is_subject = no
+			is_in_faction = no
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+		}
+		ai_will_do = { factor = 15 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			set_rule = { can_create_factions = yes }
+			if = {
+				limit = { has_dlc = "No Compromise, No Surrender" }
+				create_faction_from_template = {
+					template = faction_template_european_dominance_monarchist
+					name = BYZ_imperial_faction_name
+				}
+			}
+			else = {
+				create_faction = BYZ_imperial_faction_name
+			}
+			hidden_effect = { news_event = { id = byznews.7 days = 1 } }
+		}
+	}
+
+	focus = {
+		id = BYZ_join_axis
+		icon = GFX_goal_join_axis
+		prerequisite = { focus = BYZ_berlin_mission }
+		x = 9
+		y = 7
+		cost = 8
+		available = {
+			is_subject = no
+			is_in_faction = no
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+			GER = {
+				exists = yes
+				is_faction_leader = yes
+				NOT = { has_war_with = ROOT }
+			}
+		}
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			GER = { add_to_faction = ROOT }
+		}
+	}
+
+	### DYNAMIC POLITICAL BRANCH 2: PARLIAMENTARY DEMOCRACY (OPPOSE THE MONARCHY) ###
+
+	focus = {
+		id = BYZ_support_liberalism
+		icon = GFX_goal_support_democracy
+		allow_branch = {
+			has_country_flag = BYZ_branch_democratic
+		}
+		x = 7
+		y = 0
+		cost = 5
+		ai_will_do = { factor = 30 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_ideas = BYZ_progressive
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.15
+			}
+			add_political_power = 50
+			add_to_variable = { BYZ_credit_score = 5 }
+			BYZ_update_credit_modifier_effect = yes
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_emergency_budget
+		icon = GFX_focus_generic_treaty
+		prerequisite = { focus = BYZ_support_liberalism }
+		x = 5
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 25 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_debt_focus_relief_tt
+			if = {
+				limit = { check_variable = { BYZ_debt_balance > 0 } }
+				subtract_from_variable = { BYZ_debt_balance = 10 }
+			}
+			add_to_variable = { BYZ_credit_score = 8 }
+			BYZ_update_credit_modifier_effect = yes
+			add_stability = 0.03
+			if = {
+				limit = { has_active_mission = BYZ_debt_installment_mission }
+				add_days_mission_timeout = {
+					mission = BYZ_debt_installment_mission
+					days = 90
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_creditor_accord
+		icon = GFX_goal_generic_positive_trade_relations
+		prerequisite = { focus = BYZ_support_liberalism }
+		x = 9
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 25 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_debt_focus_relief_tt
+			if = {
+				limit = { check_variable = { BYZ_debt_balance > 0 } }
+				subtract_from_variable = { BYZ_debt_balance = 10 }
+			}
+			add_to_variable = { BYZ_credit_score = 10 }
+			BYZ_update_credit_modifier_effect = yes
+			if = {
+				limit = { ENG = { exists = yes NOT = { has_war_with = ROOT } } }
+				ENG = { add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission } }
+			}
+			if = {
+				limit = { FRA = { exists = yes NOT = { has_war_with = ROOT } } }
+				FRA = { add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission } }
+			}
+		}
+	}
 
 	focus = {
 		id = BYZ_crown_alexander
 		icon = GFX_focus_generic_monarchy_1
-		prerequisite = { focus = BYZ_support_liberalism }
+		prerequisite = { focus = BYZ_dem_emergency_budget }
+		prerequisite = { focus = BYZ_dem_creditor_accord }
 		mutually_exclusive = { focus = BYZ_proclaim_republic }
-		x = 1
+		x = 5
 		y = 2
 		cost = 8
 		available = {
@@ -210,9 +540,10 @@ focus_tree = {
 	focus = {
 		id = BYZ_proclaim_republic
 		icon = GFX_focus_generic_treaty
-		prerequisite = { focus = BYZ_support_liberalism }
+		prerequisite = { focus = BYZ_dem_emergency_budget }
+		prerequisite = { focus = BYZ_dem_creditor_accord }
 		mutually_exclusive = { focus = BYZ_crown_alexander }
-		x = 3
+		x = 9
 		y = 2
 		cost = 8
 		available = {
@@ -247,7 +578,7 @@ focus_tree = {
 		id = BYZ_dem_reconciliation
 		icon = GFX_focus_generic_concessions
 		prerequisite = { focus = BYZ_crown_alexander focus = BYZ_proclaim_republic }
-		x = 1
+		x = 5
 		y = 3
 		cost = 8
 		ai_will_do = { factor = 22 }
@@ -264,7 +595,7 @@ focus_tree = {
 		id = BYZ_dem_fiscal_reform
 		icon = GFX_focus_generic_industry_2
 		prerequisite = { focus = BYZ_crown_alexander focus = BYZ_proclaim_republic }
-		x = 3
+		x = 9
 		y = 3
 		cost = 8
 		ai_will_do = { factor = 18 }
@@ -289,7 +620,7 @@ focus_tree = {
 		id = BYZ_womens_suffrage
 		icon = GFX_focus_generic_manpower
 		prerequisite = { focus = BYZ_dem_reconciliation }
-		x = 0
+		x = 3
 		y = 4
 		cost = 8
 		ai_will_do = { factor = 12 }
@@ -313,12 +644,12 @@ focus_tree = {
 		icon = GFX_goal_generic_positive_trade_relations
 		prerequisite = { focus = BYZ_dem_reconciliation }
 		prerequisite = { focus = BYZ_dem_fiscal_reform }
-		x = 2
+		x = 7
 		y = 4
 		cost = 8
 		available = {
 			NOT = { has_country_flag = BYZ_subordinated_regime }
-			check_variable = { BYZ_credit_score >= 50 }
+			check_variable = { var = BYZ_credit_score value = 50 compare = greater_than_or_equals }
 		}
 		ai_will_do = { factor = 18 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
@@ -355,12 +686,12 @@ focus_tree = {
 		id = BYZ_cyprus_diplomacy
 		icon = GFX_focus_generic_diplomatic_treaty
 		prerequisite = { focus = BYZ_dem_fiscal_reform }
-		x = 4
+		x = 11
 		y = 4
 		cost = 8
 		available = {
 			NOT = { has_country_flag = BYZ_subordinated_regime }
-			check_variable = { BYZ_credit_score >= 55 }
+			check_variable = { var = BYZ_credit_score value = 55 compare = greater_than_or_equals }
 			183 = { NOT = { is_owned_by = ROOT } }
 		}
 		ai_will_do = { factor = 15 }
@@ -375,14 +706,14 @@ focus_tree = {
 		id = BYZ_join_allies
 		icon = GFX_goal_join_allies
 		prerequisite = { focus = BYZ_anglo_french_guarantees }
-		x = 2
+		x = 7
 		y = 5
 		cost = 8
 		available = {
 			is_subject = no
 			is_in_faction = no
 			NOT = { has_country_flag = BYZ_subordinated_regime }
-			check_variable = { BYZ_credit_score >= 50 }
+			check_variable = { var = BYZ_credit_score value = 50 compare = greater_than_or_equals }
 		}
 		ai_will_do = {
 			factor = 14
@@ -422,294 +753,43 @@ focus_tree = {
 		}
 	}
 
-	### B. THE CROWN -> CONSTITUTIONAL OR AUTHORITARIAN GEORGE II ###
+	### DYNAMIC POLITICAL BRANCH 3: SOCIALIST REVOLUTION (AGRARIAN COUP) ###
 
 	focus = {
-		id = BYZ_constitutional_george
-		icon = GFX_focus_generic_court
-		prerequisite = { focus = BYZ_support_monarchism }
-		mutually_exclusive = { focus = BYZ_authoritarian_george }
+		id = BYZ_support_socialism
+		icon = GFX_goal_support_communism
+		allow_branch = {
+			has_country_flag = BYZ_branch_socialist
+		}
 		x = 7
-		y = 2
-		cost = 8
+		y = 0
+		cost = 5
 		available = {
-			NOT = { has_country_flag = BYZ_subordinated_regime }
+			has_country_flag = BYZ_branch_socialist
 		}
-		ai_will_do = { factor = 16 }
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
-
-		completion_reward = {
-			set_country_flag = BYZ_route_const_george
-			set_variable = { BYZ_parliament_backing = 75 }
-			add_ideas = BYZ_constitutional_crown_idea
-			add_stability = 0.05
-		}
-	}
-
-	focus = {
-		id = BYZ_authoritarian_george
-		icon = GFX_focus_rom_royal_dictatorship
-		prerequisite = { focus = BYZ_support_monarchism }
-		mutually_exclusive = { focus = BYZ_constitutional_george }
-		x = 10
-		y = 2
-		cost = 8
-		available = {
-			NOT = { has_country_flag = BYZ_subordinated_regime }
-		}
-		ai_will_do = { factor = 12 }
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
-
-		completion_reward = {
-			set_country_flag = BYZ_route_auth_george
-			set_politics = {
-				ruling_party = neutrality
-				elections_allowed = no
-			}
-			add_ideas = BYZ_autocratic_crown_idea
-			country_event = byz_reborn.110
-		}
-	}
-
-	focus = {
-		id = BYZ_crown_parliamentary_industry
-		icon = GFX_focus_generic_industry_3
-		prerequisite = { focus = BYZ_constitutional_george }
-		x = 6
-		y = 3
-		cost = 8
-		available = {
-			NOT = { has_country_flag = BYZ_subordinated_regime }
-		}
-		ai_will_do = { factor = 16 }
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-
-		completion_reward = {
-			add_ideas = BYZ_royal_industrial_charter
-			random_owned_controlled_state = {
-				limit = {
-					is_core_of = ROOT
-					free_building_slots = { building = industrial_complex size > 1 include_locked = yes }
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-			}
-			subtract_from_variable = { BYZ_parliament_backing = 10 }
-			clamp_variable = { var = BYZ_parliament_backing min = 0 max = 100 }
-		}
-	}
-
-	focus = {
-		id = BYZ_crown_anatolia_settlement
-		icon = GFX_goal_support_patriarch
-		prerequisite = { focus = BYZ_constitutional_george focus = BYZ_authoritarian_george }
-		x = 8
-		y = 3
-		cost = 8
-		ai_will_do = { factor = 22 }
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
-
-		completion_reward = {
-			country_event = byz_reborn.112
-		}
-	}
-
-	focus = {
-		id = BYZ_crown_state_investment
-		icon = GFX_focus_generic_military_industry
-		prerequisite = { focus = BYZ_authoritarian_george }
-		x = 10
-		y = 3
-		cost = 8
-		available = {
-			NOT = { has_country_flag = BYZ_subordinated_regime }
-		}
-		ai_will_do = { factor = 16 }
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-
-		completion_reward = {
-			add_ideas = BYZ_state_directed_boom
-			random_owned_controlled_state = {
-				limit = {
-					is_core_of = ROOT
-					free_building_slots = { building = arms_factory size > 1 include_locked = yes }
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-			}
-			random_owned_controlled_state = {
-				limit = {
-					is_core_of = ROOT
-					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
-				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-			}
-		}
-	}
-
-	focus = {
-		id = BYZ_theos_walls
-		icon = GFX_goal_generic_fortify_city
-		prerequisite = { focus = BYZ_crown_anatolia_settlement }
-		x = 8
-		y = 4
-		cost = 8
-		available = {
-			NOT = { has_country_flag = BYZ_subordinated_regime }
-		}
-		ai_will_do = { factor = 14 }
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
-
-		completion_reward = {
-			if = {
-				limit = { controls_state = 797 }
-				797 = {
-					add_building_construction = {
-						type = bunker
-						level = 4
-						instant_build = yes
-						province = 9833
-					}
-					add_building_construction = {
-						type = coastal_bunker
-						level = 3
-						instant_build = yes
-						province = 9833
-					}
-				}
-			}
-			add_ideas = BYZ_themata_res
-			add_war_support = 0.05
-		}
-	}
-
-	focus = {
-		id = BYZ_stand_byzantium
-		icon = GFX_focus_generic_home_defense
-		prerequisite = { focus = BYZ_theos_walls }
-		mutually_exclusive = { focus = BYZ_berlin_mission }
-		x = 7
-		y = 5
-		cost = 8
-		available = {
-			NOT = { has_country_flag = BYZ_subordinated_regime }
-		}
-		ai_will_do = { factor = 16 }
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
-
-		completion_reward = {
-			add_ideas = BYZ_roman_renaissance
-			add_mastery_bonus = {
-				name = BYZ_stand_byzantium
-				bonus = 0.15
-				days = 365
-				track = infantry
-			}
-			hidden_effect = {
-				news_event = { id = byznews.49 days = 1 }
-			}
-		}
-	}
-
-	focus = {
-		id = BYZ_berlin_mission
-		icon = GFX_focus_generic_diplomatic_treaty
-		prerequisite = { focus = BYZ_theos_walls }
-		mutually_exclusive = { focus = BYZ_stand_byzantium }
-		x = 10
-		y = 5
-		cost = 8
-		available = {
-			NOT = { has_country_flag = BYZ_subordinated_regime }
-			GER = { exists = yes NOT = { has_war_with = ROOT } }
-		}
-		ai_will_do = { factor = 8 }
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
-
-		completion_reward = {
-			add_mastery_bonus = {
-				name = BYZ_berlin_mission
-				bonus = 0.15
-				days = 365
-				track = armor
-			}
-			GER = { add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission } }
-			if = {
-				limit = { has_dlc = "Arms Against Tyranny" }
-				mio:GRE_biamax_organization = { add_mio_funds = 500 }
-			}
-			hidden_effect = {
-				news_event = { id = byznews.50 days = 1 }
-			}
-		}
-	}
-
-	focus = {
-		id = BYZ_create_faction
-		icon = GFX_goal_byz_faction
-		prerequisite = { focus = BYZ_stand_byzantium }
-		x = 7
-		y = 6
-		cost = 8
-		available = {
-			is_subject = no
-			is_in_faction = no
-			NOT = { has_country_flag = BYZ_subordinated_regime }
-		}
-		ai_will_do = { factor = 15 }
+		ai_will_do = { factor = 25 }
+		available_if_capitulated = yes
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-			set_rule = { can_create_factions = yes }
-			if = {
-				limit = { has_dlc = "No Compromise, No Surrender" }
-				create_faction_from_template = {
-					template = faction_template_european_dominance_monarchist
-					name = BYZ_imperial_faction_name
+			effect_tooltip = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
 				}
+				add_ideas = BYZ_church_oppose
+				BYZ_repudiate_or_default_debt_effect = yes
 			}
-			else = {
-				create_faction = BYZ_imperial_faction_name
-			}
-			hidden_effect = { news_event = { id = byznews.7 days = 1 } }
 		}
 	}
-
-	focus = {
-		id = BYZ_join_axis
-		icon = GFX_goal_join_axis
-		prerequisite = { focus = BYZ_berlin_mission }
-		x = 10
-		y = 6
-		cost = 8
-		available = {
-			is_subject = no
-			is_in_faction = no
-			NOT = { has_country_flag = BYZ_subordinated_regime }
-			GER = {
-				exists = yes
-				is_faction_leader = yes
-				NOT = { has_war_with = ROOT }
-			}
-		}
-		ai_will_do = { factor = 10 }
-		search_filters = { FOCUS_FILTER_POLITICAL }
-
-		completion_reward = {
-			GER = { add_to_faction = ROOT }
-		}
-	}
-
-	### C. SOCIALIST REVOLUTION -> AUTONOMOUS SOCIALISM OR SOVIET INTERVENTION ###
 
 	focus = {
 		id = BYZ_autonomous_socialism
 		icon = GFX_focus_generic_self_management
 		prerequisite = { focus = BYZ_support_socialism }
 		mutually_exclusive = { focus = BYZ_soviet_intervention_branch }
-		x = 14
-		y = 2
+		x = 5
+		y = 1
 		cost = 8
 		available = {
 			has_country_flag = BYZ_consolidation_succeeded
@@ -739,8 +819,8 @@ focus_tree = {
 		icon = GFX_focus_generic_soviet_politics
 		prerequisite = { focus = BYZ_support_socialism }
 		mutually_exclusive = { focus = BYZ_autonomous_socialism }
-		x = 17
-		y = 2
+		x = 10
+		y = 1
 		cost = 8
 		available = {
 			always = no
@@ -763,8 +843,8 @@ focus_tree = {
 		id = BYZ_agrarian_reform
 		icon = GFX_focus_generic_land_reclamation
 		prerequisite = { focus = BYZ_autonomous_socialism }
-		x = 13
-		y = 3
+		x = 3
+		y = 2
 		cost = 8
 		ai_will_do = { factor = 15 }
 		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_INDUSTRY }
@@ -782,8 +862,8 @@ focus_tree = {
 		id = BYZ_rural_health_housing
 		icon = GFX_focus_generic_workers
 		prerequisite = { focus = BYZ_autonomous_socialism }
-		x = 15
-		y = 3
+		x = 7
+		y = 2
 		cost = 8
 		ai_will_do = { factor = 18 }
 		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_STABILITY }
@@ -806,8 +886,8 @@ focus_tree = {
 		icon = GFX_goal_byz_faction
 		prerequisite = { focus = BYZ_agrarian_reform }
 		prerequisite = { focus = BYZ_rural_health_housing }
-		x = 14
-		y = 4
+		x = 5
+		y = 3
 		cost = 8
 		available = {
 			is_subject = no
@@ -844,8 +924,8 @@ focus_tree = {
 		id = BYZ_soviet_military_investment
 		icon = GFX_goal_generic_soviet_construction
 		prerequisite = { focus = BYZ_soviet_intervention_branch }
-		x = 17
-		y = 3
+		x = 10
+		y = 2
 		cost = 8
 		available = {
 			has_country_flag = BYZ_route_soc_soviet
@@ -876,8 +956,8 @@ focus_tree = {
 		id = BYZ_nkvd_suppression
 		icon = GFX_goal_labor_camp
 		prerequisite = { focus = BYZ_soviet_military_investment }
-		x = 17
-		y = 4
+		x = 10
+		y = 3
 		cost = 8
 		available = {
 			has_country_flag = BYZ_route_soc_soviet
@@ -895,8 +975,8 @@ focus_tree = {
 		id = BYZ_soviet_regional_claims
 		icon = GFX_goal_russian_mission
 		prerequisite = { focus = BYZ_nkvd_suppression }
-		x = 17
-		y = 5
+		x = 10
+		y = 4
 		cost = 8
 		available = {
 			has_country_flag = BYZ_route_soc_soviet
@@ -1909,6 +1989,23 @@ focus_tree = {
 				BYZ_army_sf_cap = 0.05
 				tooltip = BYZ_army_sf_cap_tt
 			}
+		}
+	}
+
+	focus = {
+		id = BYZ_xeni_legeona_focus
+		icon = GFX_focus_generic_manpower
+		prerequisite = { focus = BYZ_varangian_guard }
+		x = 32
+		y = 5
+		cost = 8
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			set_rule = { can_send_volunteers = yes }
+			add_ideas = BYZ_xeni_legeona
+			army_experience = 15
 		}
 	}
 

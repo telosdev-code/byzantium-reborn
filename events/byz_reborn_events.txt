@@ -957,7 +957,7 @@ country_event = {
 			factor = 60
 			modifier = {
 				factor = 2
-				FROM = { check_variable = { BYZ_credit_score >= 65 } }
+				FROM = { check_variable = { var = BYZ_credit_score value = 65 compare = greater_than_or_equals } }
 			}
 			modifier = {
 				factor = 1.5
@@ -1467,7 +1467,13 @@ country_event = {
 				limit = { is_in_faction = yes NOT = { is_in_faction_with = SOV } }
 				leave_faction = yes
 			}
-			promote_character = GRE_nikos_zachariadis
+			if = {
+				limit = { has_dlc = "Battle for the Bosporus" }
+				promote_character = GRE_nikos_zachariadis
+			}
+			else = {
+				promote_character = GRE_markos_vafiadis
+			}
 			SOV = {
 				set_autonomy = {
 					target = ROOT
@@ -1570,5 +1576,133 @@ country_event = {
 
 	option = {
 		name = byz_reborn.147.a
+	}
+}
+
+# The Question of the Crown (Early Startup Popup)
+country_event = {
+	id = byz_reborn.150
+	title = byz_reborn.150.t
+	desc = byz_reborn.150.d
+	picture = GFX_report_event_generic_parliament
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.150.a
+		ai_chance = { factor = 65 }
+		set_country_flag = BYZ_monarchy_question_answered
+		set_country_flag = BYZ_branch_monarchy
+		add_political_power = 25
+		BYZ_init_agrarian_crisis_effect = yes
+	}
+
+	option = {
+		name = byz_reborn.150.b
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 0.25
+				is_historical_focus_on = yes
+			}
+		}
+		set_country_flag = BYZ_monarchy_question_answered
+		set_country_flag = BYZ_branch_democratic
+		add_popularity = {
+			ideology = democratic
+			popularity = 0.10
+		}
+		add_stability = -0.03
+		BYZ_init_agrarian_crisis_effect = yes
+		mark_focus_tree_layout_dirty = yes
+		custom_effect_tooltip = BYZ_switch_to_democratic_tree_tt
+	}
+}
+
+# Agrarian Collapse & Automatic Socialist Coup
+country_event = {
+	id = byz_reborn.155
+	title = byz_reborn.155.t
+	desc = byz_reborn.155.d
+	picture = GFX_report_event_worker_protests
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.155.a
+		if = {
+			limit = {
+				NOT = { has_country_flag = BYZ_branch_socialist }
+				NOT = { has_country_flag = BYZ_subordinated_regime }
+			}
+			set_country_flag = BYZ_agrarian_crisis_resolved
+			clr_country_flag = BYZ_agrarian_crisis_active
+			if = {
+				limit = { has_active_mission = BYZ_agrarian_unrest_mission }
+				remove_mission = BYZ_agrarian_unrest_mission
+			}
+			clr_country_flag = BYZ_branch_monarchy
+			clr_country_flag = BYZ_branch_democratic
+			clr_country_flag = BYZ_route_monarchy
+			clr_country_flag = BYZ_route_const_george
+			clr_country_flag = BYZ_route_auth_george
+			clr_country_flag = BYZ_route_democracy
+			clr_country_flag = BYZ_route_dem_alexander
+			clr_country_flag = BYZ_route_dem_republic
+			clr_country_flag = BYZ_dem_conference_fired
+			clr_country_flag = BYZ_mon_crisis_fired
+			if = { limit = { has_idea = BYZ_george_ii } remove_ideas = BYZ_george_ii }
+			if = { limit = { has_idea = BYZ_progressive } remove_ideas = BYZ_progressive }
+			if = { limit = { has_idea = BYZ_church_support } remove_ideas = BYZ_church_support }
+			if = { limit = { has_idea = BYZ_constitutional_crown_idea } remove_ideas = BYZ_constitutional_crown_idea }
+			if = { limit = { has_idea = BYZ_autocratic_crown_idea } remove_ideas = BYZ_autocratic_crown_idea }
+			if = { limit = { has_idea = BYZ_royal_industrial_charter } remove_ideas = BYZ_royal_industrial_charter }
+			if = { limit = { has_idea = BYZ_state_directed_boom } remove_ideas = BYZ_state_directed_boom }
+			if = { limit = { has_idea = BYZ_alexander_ceremonial_crown } remove_ideas = BYZ_alexander_ceremonial_crown }
+			if = { limit = { has_idea = BYZ_parliamentary_republic } remove_ideas = BYZ_parliamentary_republic }
+			if = { limit = { has_idea = BYZ_civic_recovery } remove_ideas = BYZ_civic_recovery }
+			if = { limit = { has_idea = BYZ_sovereign_default_idea } remove_ideas = BYZ_sovereign_default_idea }
+			set_country_flag = BYZ_branch_socialist
+			set_politics = {
+				ruling_party = communism
+				elections_allowed = no
+			}
+			add_popularity = {
+				ideology = communism
+				popularity = 0.30
+			}
+			if = {
+				limit = { has_dlc = "Battle for the Bosporus" }
+				promote_character = GRE_nikos_zachariadis
+			}
+			else = {
+				promote_character = GRE_markos_vafiadis
+			}
+			add_ideas = BYZ_church_oppose
+			BYZ_repudiate_or_default_debt_effect = yes
+			set_country_flag = BYZ_debt_repudiated
+			set_country_flag = BYZ_debt_category_closed
+			set_country_flag = BYZ_consolidation_active
+			if = {
+				limit = { NOT = { has_active_mission = BYZ_socialist_consolidation_mission } }
+				activate_mission = BYZ_socialist_consolidation_mission
+			}
+			if = {
+				limit = { SOV = { exists = yes NOT = { has_war_with = ROOT } } }
+				SOV = { add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission } }
+			}
+			every_other_country = {
+				limit = {
+					OR = { tag = ENG tag = FRA tag = ITA tag = GER }
+					exists = yes
+				}
+				add_opinion_modifier = { target = ROOT modifier = BYZ_left_rhetoric_neg }
+			}
+			mark_focus_tree_layout_dirty = yes
+			unlock_national_focus = BYZ_support_socialism
+			hidden_effect = {
+				news_event = { id = byznews.47 days = 1 }
+			}
+		}
 	}
 }
