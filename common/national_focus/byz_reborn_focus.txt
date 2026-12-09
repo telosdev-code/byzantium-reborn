@@ -692,6 +692,7 @@ focus_tree = {
 		y = 4
 		cost = 8
 		available = {
+			NOT = { has_idea = BYZ_debt_crisis }
 			NOT = { has_country_flag = BYZ_subordinated_regime }
 			check_variable = { var = BYZ_credit_score value = 55 compare = greater_than_or_equals }
 			183 = { NOT = { is_owned_by = ROOT } }
@@ -700,6 +701,10 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
+			if = {
+				limit = { 183 = { NOT = { is_core_of = ROOT } } }
+				183 = { add_core_of = ROOT }
+			}
 			country_event = byz_reborn.101
 		}
 	}
@@ -892,6 +897,7 @@ focus_tree = {
 		y = 3
 		cost = 8
 		available = {
+			NOT = { has_idea = BYZ_debt_crisis }
 			is_subject = no
 			NOT = { has_country_flag = BYZ_subordinated_regime }
 		}
@@ -918,6 +924,7 @@ focus_tree = {
 				limit = { BYZ_is_socialist_claim_state = yes NOT = { is_core_of = ROOT is_claimed_by = ROOT } }
 				add_claim_by = ROOT
 			}
+			custom_effect_tooltip = BYZ_unlocks_demand_claims_tt
 			hidden_effect = { news_event = { id = byznews.7 days = 1 } }
 		}
 	}
@@ -981,6 +988,7 @@ focus_tree = {
 		y = 4
 		cost = 8
 		available = {
+			NOT = { has_idea = BYZ_debt_crisis }
 			has_country_flag = BYZ_route_soc_soviet
 		}
 		ai_will_do = { factor = 16 }
@@ -992,6 +1000,7 @@ focus_tree = {
 				limit = { BYZ_is_socialist_claim_state = yes NOT = { is_core_of = ROOT is_claimed_by = ROOT } }
 				add_claim_by = ROOT
 			}
+			custom_effect_tooltip = BYZ_unlocks_demand_claims_tt
 		}
 	}
 
@@ -1005,30 +1014,15 @@ focus_tree = {
 		x = 25
 		y = 0
 		cost = 8
+		available = {
+			NOT = { has_idea = BYZ_debt_crisis }
+		}
 		ai_will_do = { factor = 25 }
 		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
 			custom_effect_tooltip = megali_focus_tooltip
 			add_war_support = 0.10
-			# Core non-starting Megali territories (claims only; coring strictly governed by route rules)
-			44 = { add_claim_by = GRE }
-			48 = { add_claim_by = GRE }
-			77 = { add_claim_by = GRE }
-			105 = { add_claim_by = GRE }
-			106 = { add_claim_by = GRE }
-			108 = { add_claim_by = GRE }
-			164 = { add_claim_by = GRE }
-			183 = { add_claim_by = GRE }
-			211 = { add_claim_by = GRE }
-			212 = { add_claim_by = GRE }
-			342 = { add_claim_by = GRE }
-			801 = { add_claim_by = GRE }
-			802 = { add_claim_by = GRE }
-			803 = { add_claim_by = GRE }
-			805 = { add_claim_by = GRE }
-			934 = { add_claim_by = GRE }
-			971 = { add_claim_by = GRE }
 			hidden_effect = {
 				news_event = { id = byznews.46 days = 1 }
 			}
@@ -1049,19 +1043,28 @@ focus_tree = {
 			modifier = { factor = 0 has_government = democratic }
 		}
 		bypass = {
-			48 = { controller = { OR = { tag = GRE is_in_faction_with = GRE is_subject_of = GRE } } }
-			211 = { controller = { OR = { tag = GRE is_in_faction_with = GRE is_subject_of = GRE } } }
-			212 = { controller = { OR = { tag = GRE is_in_faction_with = GRE is_subject_of = GRE } } }
-			801 = { controller = { OR = { tag = GRE is_in_faction_with = GRE is_subject_of = GRE } } }
+			48 = { OR = { is_claimed_by = ROOT is_core_of = ROOT } controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
+			211 = { OR = { is_claimed_by = ROOT is_core_of = ROOT } controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
+			212 = { OR = { is_claimed_by = ROOT is_core_of = ROOT } controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
+			801 = { OR = { is_claimed_by = ROOT is_core_of = ROOT } controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
 		}
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		completion_reward = {
-			48 = { add_claim_by = GRE }
-			211 = { add_claim_by = GRE }
-			212 = { add_claim_by = GRE }
-			801 = { add_claim_by = GRE }
-			country_event = byz_reborn.1
+			48 = { add_claim_by = ROOT }
+			211 = { add_claim_by = ROOT }
+			212 = { add_claim_by = ROOT }
+			801 = { add_claim_by = ROOT }
+			custom_effect_tooltip = BYZ_unlocks_demand_claims_tt
+			if = {
+				limit = {
+					any_other_country = {
+						OR = { owns_state = 48 owns_state = 211 owns_state = 212 owns_state = 801 }
+						NOT = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT }
+					}
+				}
+				country_event = byz_reborn.1
+			}
 		}
 	}
 
@@ -1079,20 +1082,32 @@ focus_tree = {
 			modifier = { factor = 0 has_government = democratic }
 		}
 		bypass = {
-			105 = { controller = { OR = { tag = GRE is_in_faction_with = GRE is_subject_of = GRE } } }
-			106 = { controller = { OR = { tag = GRE is_in_faction_with = GRE is_subject_of = GRE } } }
-			108 = { controller = { OR = { tag = GRE is_in_faction_with = GRE is_subject_of = GRE } } }
+			105 = { OR = { is_claimed_by = ROOT is_core_of = ROOT } controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
+			106 = { OR = { is_claimed_by = ROOT is_core_of = ROOT } controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
+			108 = { OR = { is_claimed_by = ROOT is_core_of = ROOT } controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
+			802 = { OR = { is_claimed_by = ROOT is_core_of = ROOT } controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
+			803 = { OR = { is_claimed_by = ROOT is_core_of = ROOT } controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
+			970 = { OR = { is_claimed_by = ROOT is_core_of = ROOT } controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
 		}
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		completion_reward = {
-			105 = { add_claim_by = GRE }
-			106 = { add_claim_by = GRE }
-			108 = { add_claim_by = GRE }
-			802 = { add_claim_by = GRE }
-			803 = { add_claim_by = GRE }
-			970 = { add_claim_by = GRE }
-			country_event = byz_reborn.4
+			105 = { add_claim_by = ROOT }
+			106 = { add_claim_by = ROOT }
+			108 = { add_claim_by = ROOT }
+			802 = { add_claim_by = ROOT }
+			803 = { add_claim_by = ROOT }
+			970 = { add_claim_by = ROOT }
+			custom_effect_tooltip = BYZ_unlocks_demand_claims_tt
+			if = {
+				limit = {
+					any_other_country = {
+						OR = { owns_state = 105 owns_state = 106 owns_state = 108 owns_state = 802 owns_state = 803 owns_state = 970 }
+						NOT = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT }
+					}
+				}
+				country_event = byz_reborn.4
+			}
 		}
 	}
 
@@ -1110,32 +1125,57 @@ focus_tree = {
 			modifier = { factor = 0 has_government = democratic }
 		}
 		bypass = {
-			49 = { controller = { OR = { tag = GRE is_in_faction_with = GRE is_subject_of = GRE } } }
-			342 = { controller = { OR = { tag = GRE is_in_faction_with = GRE is_subject_of = GRE } } }
-			345 = { controller = { OR = { tag = GRE is_in_faction_with = GRE is_subject_of = GRE } } }
-			354 = { controller = { OR = { tag = GRE is_in_faction_with = GRE is_subject_of = GRE } } }
-			355 = { controller = { OR = { tag = GRE is_in_faction_with = GRE is_subject_of = GRE } } }
-			356 = { controller = { OR = { tag = GRE is_in_faction_with = GRE is_subject_of = GRE } } }
+			49 = { OR = { is_claimed_by = ROOT is_core_of = ROOT } controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
+			342 = { OR = { is_claimed_by = ROOT is_core_of = ROOT } controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
+			343 = { OR = { is_claimed_by = ROOT is_core_of = ROOT } controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
+			344 = { OR = { is_claimed_by = ROOT is_core_of = ROOT } controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
+			345 = { OR = { is_claimed_by = ROOT is_core_of = ROOT } controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
+			346 = { OR = { is_claimed_by = ROOT is_core_of = ROOT } controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
+			348 = { OR = { is_claimed_by = ROOT is_core_of = ROOT } controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
+			349 = { OR = { is_claimed_by = ROOT is_core_of = ROOT } controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
+			350 = { OR = { is_claimed_by = ROOT is_core_of = ROOT } controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
+			352 = { OR = { is_claimed_by = ROOT is_core_of = ROOT } controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
+			353 = { OR = { is_claimed_by = ROOT is_core_of = ROOT } controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
+			354 = { OR = { is_claimed_by = ROOT is_core_of = ROOT } controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
+			355 = { OR = { is_claimed_by = ROOT is_core_of = ROOT } controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
+			356 = { OR = { is_claimed_by = ROOT is_core_of = ROOT } controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
+			798 = { OR = { is_claimed_by = ROOT is_core_of = ROOT } controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
+			800 = { OR = { is_claimed_by = ROOT is_core_of = ROOT } controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
 		}
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		completion_reward = {
-			49 = { add_claim_by = GRE }
-			343 = { add_claim_by = GRE }
-			344 = { add_claim_by = GRE }
-			345 = { add_claim_by = GRE }
-			346 = { add_claim_by = GRE }
-			348 = { add_claim_by = GRE }
-			349 = { add_claim_by = GRE }
-			350 = { add_claim_by = GRE }
-			352 = { add_claim_by = GRE }
-			353 = { add_claim_by = GRE }
-			354 = { add_claim_by = GRE }
-			355 = { add_claim_by = GRE }
-			356 = { add_claim_by = GRE }
-			798 = { add_claim_by = GRE }
-			800 = { add_claim_by = GRE }
-			country_event = byz_reborn.13
+			49 = { add_claim_by = ROOT }
+			342 = { add_claim_by = ROOT }
+			343 = { add_claim_by = ROOT }
+			344 = { add_claim_by = ROOT }
+			345 = { add_claim_by = ROOT }
+			346 = { add_claim_by = ROOT }
+			348 = { add_claim_by = ROOT }
+			349 = { add_claim_by = ROOT }
+			350 = { add_claim_by = ROOT }
+			352 = { add_claim_by = ROOT }
+			353 = { add_claim_by = ROOT }
+			354 = { add_claim_by = ROOT }
+			355 = { add_claim_by = ROOT }
+			356 = { add_claim_by = ROOT }
+			798 = { add_claim_by = ROOT }
+			800 = { add_claim_by = ROOT }
+			custom_effect_tooltip = BYZ_unlocks_demand_claims_tt
+			if = {
+				limit = {
+					any_other_country = {
+						OR = {
+							owns_state = 49 owns_state = 342 owns_state = 343 owns_state = 344
+							owns_state = 345 owns_state = 346 owns_state = 348 owns_state = 349
+							owns_state = 350 owns_state = 352 owns_state = 353 owns_state = 354
+							owns_state = 355 owns_state = 356 owns_state = 798 owns_state = 800
+						}
+						NOT = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT }
+					}
+				}
+				country_event = byz_reborn.13
+			}
 		}
 	}
 
@@ -1153,15 +1193,29 @@ focus_tree = {
 			modifier = { factor = 0 has_government = democratic }
 		}
 		bypass = {
-			44 = { controller = { OR = { tag = GRE is_in_faction_with = GRE is_subject_of = GRE } } }
+			44 = { OR = { is_claimed_by = ROOT is_core_of = ROOT } controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
+			805 = { is_core_of = ROOT controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
+			934 = { OR = { is_claimed_by = ROOT is_core_of = ROOT } controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
 		}
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		completion_reward = {
-			44 = { add_claim_by = GRE }
-			805 = { add_claim_by = GRE }
-			934 = { add_claim_by = GRE }
-			country_event = byz_reborn.10
+			44 = { add_claim_by = ROOT }
+			934 = { add_claim_by = ROOT }
+			if = {
+				limit = { 805 = { NOT = { is_core_of = ROOT } } }
+				805 = { add_core_of = ROOT }
+			}
+			custom_effect_tooltip = BYZ_unlocks_demand_claims_tt
+			if = {
+				limit = {
+					any_other_country = {
+						OR = { owns_state = 44 owns_state = 805 owns_state = 934 }
+						NOT = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT }
+					}
+				}
+				country_event = byz_reborn.10
+			}
 		}
 	}
 
@@ -1179,15 +1233,24 @@ focus_tree = {
 			modifier = { factor = 0 has_government = democratic }
 		}
 		bypass = {
-			77 = { controller = { OR = { tag = GRE is_in_faction_with = GRE is_subject_of = GRE } } }
-			971 = { controller = { OR = { tag = GRE is_in_faction_with = GRE is_subject_of = GRE } } }
+			77 = { OR = { is_claimed_by = ROOT is_core_of = ROOT } controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
+			971 = { OR = { is_claimed_by = ROOT is_core_of = ROOT } controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
 		}
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		completion_reward = {
-			77 = { add_claim_by = GRE }
-			971 = { add_claim_by = GRE }
-			country_event = byz_reborn.7
+			77 = { add_claim_by = ROOT }
+			971 = { add_claim_by = ROOT }
+			custom_effect_tooltip = BYZ_unlocks_demand_claims_tt
+			if = {
+				limit = {
+					any_other_country = {
+						OR = { owns_state = 77 owns_state = 971 }
+						NOT = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT }
+					}
+				}
+				country_event = byz_reborn.7
+			}
 		}
 	}
 
@@ -1205,13 +1268,25 @@ focus_tree = {
 			modifier = { factor = 0 has_government = democratic }
 		}
 		bypass = {
-			164 = { controller = { OR = { tag = GRE is_in_faction_with = GRE is_subject_of = GRE } } }
+			164 = { is_core_of = ROOT controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
 		}
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		completion_reward = {
-			164 = { add_claim_by = GRE }
-			country_event = byz_reborn.16
+			if = {
+				limit = { 164 = { NOT = { is_core_of = ROOT } } }
+				164 = { add_core_of = ROOT }
+			}
+			custom_effect_tooltip = BYZ_unlocks_demand_claims_tt
+			if = {
+				limit = {
+					any_other_country = {
+						owns_state = 164
+						NOT = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT }
+					}
+				}
+				country_event = byz_reborn.16
+			}
 		}
 	}
 
@@ -1229,13 +1304,25 @@ focus_tree = {
 			modifier = { factor = 0 has_government = democratic }
 		}
 		bypass = {
-			183 = { controller = { OR = { tag = GRE is_in_faction_with = GRE is_subject_of = GRE } } }
+			183 = { is_core_of = ROOT controller = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT } } }
 		}
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		completion_reward = {
-			183 = { add_claim_by = GRE }
-			country_event = byz_reborn.19
+			if = {
+				limit = { 183 = { NOT = { is_core_of = ROOT } } }
+				183 = { add_core_of = ROOT }
+			}
+			custom_effect_tooltip = BYZ_unlocks_demand_claims_tt
+			if = {
+				limit = {
+					any_other_country = {
+						owns_state = 183
+						NOT = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT }
+					}
+				}
+				country_event = byz_reborn.19
+			}
 		}
 	}
 
@@ -1250,6 +1337,7 @@ focus_tree = {
 		y = 3
 		cost = 8
 		available = {
+			NOT = { has_idea = BYZ_debt_crisis }
 			has_country_flag = BYZ_route_monarchy
 			NOT = { has_country_flag = BYZ_subordinated_regime }
 		}
@@ -1276,20 +1364,17 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		completion_reward = {
-			45 = { add_claim_by = GRE }
-			102 = { add_claim_by = GRE }
-			103 = { add_claim_by = GRE }
-			104 = { add_claim_by = GRE }
-			107 = { add_claim_by = GRE }
-			109 = { add_claim_by = GRE }
-			163 = { add_claim_by = GRE }
-			764 = { add_claim_by = GRE }
-			804 = { add_claim_by = GRE }
-			853 = { add_claim_by = GRE }
-			if = {
-				limit = { YUG = { exists = yes NOT = { is_in_faction_with = ROOT is_subject_of = ROOT } } }
-				create_wargoal = { type = take_claimed_state target = YUG }
-			}
+			45 = { add_claim_by = ROOT }
+			102 = { add_claim_by = ROOT }
+			103 = { add_claim_by = ROOT }
+			104 = { add_claim_by = ROOT }
+			107 = { add_claim_by = ROOT }
+			109 = { add_claim_by = ROOT }
+			163 = { add_claim_by = ROOT }
+			764 = { add_claim_by = ROOT }
+			804 = { add_claim_by = ROOT }
+			853 = { add_claim_by = ROOT }
+			custom_effect_tooltip = BYZ_unlocks_demand_claims_tt
 		}
 	}
 
@@ -1304,21 +1389,15 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		completion_reward = {
-			453 = { add_claim_by = GRE }
-			454 = { add_claim_by = GRE }
-			455 = { add_claim_by = GRE }
-			553 = { add_claim_by = GRE }
-			554 = { add_claim_by = GRE }
-			677 = { add_claim_by = GRE }
-			680 = { add_claim_by = GRE }
-			799 = { add_claim_by = GRE }
-			every_other_country = {
-				limit = {
-					OR = { owns_state = 454 owns_state = 554 }
-					NOT = { is_in_faction_with = ROOT is_subject_of = ROOT }
-				}
-				ROOT = { create_wargoal = { type = take_claimed_state target = PREV } }
-			}
+			453 = { add_claim_by = ROOT }
+			454 = { add_claim_by = ROOT }
+			455 = { add_claim_by = ROOT }
+			553 = { add_claim_by = ROOT }
+			554 = { add_claim_by = ROOT }
+			677 = { add_claim_by = ROOT }
+			680 = { add_claim_by = ROOT }
+			799 = { add_claim_by = ROOT }
+			custom_effect_tooltip = BYZ_unlocks_demand_claims_tt
 		}
 	}
 
@@ -1333,22 +1412,19 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		completion_reward = {
-			2 = { add_claim_by = GRE }
-			39 = { add_claim_by = GRE }
-			157 = { add_claim_by = GRE }
-			158 = { add_claim_by = GRE }
-			159 = { add_claim_by = GRE }
-			160 = { add_claim_by = GRE }
-			161 = { add_claim_by = GRE }
-			162 = { add_claim_by = GRE }
-			736 = { add_claim_by = GRE }
-			849 = { add_claim_by = GRE }
-			850 = { add_claim_by = GRE }
-			852 = { add_claim_by = GRE }
-			if = {
-				limit = { ITA = { exists = yes NOT = { is_in_faction_with = ROOT is_subject_of = ROOT } } }
-				create_wargoal = { type = take_claimed_state target = ITA }
-			}
+			2 = { add_claim_by = ROOT }
+			39 = { add_claim_by = ROOT }
+			157 = { add_claim_by = ROOT }
+			158 = { add_claim_by = ROOT }
+			159 = { add_claim_by = ROOT }
+			160 = { add_claim_by = ROOT }
+			161 = { add_claim_by = ROOT }
+			162 = { add_claim_by = ROOT }
+			736 = { add_claim_by = ROOT }
+			849 = { add_claim_by = ROOT }
+			850 = { add_claim_by = ROOT }
+			852 = { add_claim_by = ROOT }
+			custom_effect_tooltip = BYZ_unlocks_demand_claims_tt
 		}
 	}
 
@@ -1363,18 +1439,12 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		completion_reward = {
-			114 = { add_claim_by = GRE }
-			115 = { add_claim_by = GRE }
-			116 = { add_claim_by = GRE }
-			117 = { add_claim_by = GRE }
-			156 = { add_claim_by = GRE }
-			every_other_country = {
-				limit = {
-					OR = { owns_state = 117 owns_state = 116 }
-					NOT = { is_in_faction_with = ROOT is_subject_of = ROOT }
-				}
-				ROOT = { create_wargoal = { type = take_claimed_state target = PREV } }
-			}
+			114 = { add_claim_by = ROOT }
+			115 = { add_claim_by = ROOT }
+			116 = { add_claim_by = ROOT }
+			117 = { add_claim_by = ROOT }
+			156 = { add_claim_by = ROOT }
+			custom_effect_tooltip = BYZ_unlocks_demand_claims_tt
 		}
 	}
 
@@ -1389,21 +1459,15 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		completion_reward = {
-			446 = { add_claim_by = GRE }
-			447 = { add_claim_by = GRE }
-			452 = { add_claim_by = GRE }
-			456 = { add_claim_by = GRE }
-			457 = { add_claim_by = GRE }
-			551 = { add_claim_by = GRE }
-			552 = { add_claim_by = GRE }
-			907 = { add_claim_by = GRE }
-			every_other_country = {
-				limit = {
-					owns_state = 446
-					NOT = { is_in_faction_with = ROOT is_subject_of = ROOT }
-				}
-				ROOT = { create_wargoal = { type = take_claimed_state target = PREV } }
-			}
+			446 = { add_claim_by = ROOT }
+			447 = { add_claim_by = ROOT }
+			452 = { add_claim_by = ROOT }
+			456 = { add_claim_by = ROOT }
+			457 = { add_claim_by = ROOT }
+			551 = { add_claim_by = ROOT }
+			552 = { add_claim_by = ROOT }
+			907 = { add_claim_by = ROOT }
+			custom_effect_tooltip = BYZ_unlocks_demand_claims_tt
 		}
 	}
 
@@ -1418,17 +1482,18 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		completion_reward = {
-			1 = { add_claim_by = GRE }
-			19 = { add_claim_by = GRE }
-			20 = { add_claim_by = GRE }
-			21 = { add_claim_by = GRE }
-			22 = { add_claim_by = GRE }
-			25 = { add_claim_by = GRE }
-			26 = { add_claim_by = GRE }
-			31 = { add_claim_by = GRE }
-			32 = { add_claim_by = GRE }
-			735 = { add_claim_by = GRE }
-			851 = { add_claim_by = GRE }
+			1 = { add_claim_by = ROOT }
+			19 = { add_claim_by = ROOT }
+			20 = { add_claim_by = ROOT }
+			21 = { add_claim_by = ROOT }
+			22 = { add_claim_by = ROOT }
+			25 = { add_claim_by = ROOT }
+			26 = { add_claim_by = ROOT }
+			31 = { add_claim_by = ROOT }
+			32 = { add_claim_by = ROOT }
+			735 = { add_claim_by = ROOT }
+			851 = { add_claim_by = ROOT }
+			custom_effect_tooltip = BYZ_unlocks_demand_claims_tt
 		}
 	}
 
@@ -1443,16 +1508,17 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		completion_reward = {
-			273 = { add_claim_by = GRE }
-			448 = { add_claim_by = GRE }
-			449 = { add_claim_by = GRE }
-			450 = { add_claim_by = GRE }
-			451 = { add_claim_by = GRE }
-			458 = { add_claim_by = GRE }
-			661 = { add_claim_by = GRE }
-			662 = { add_claim_by = GRE }
-			663 = { add_claim_by = GRE }
-			665 = { add_claim_by = GRE }
+			273 = { add_claim_by = ROOT }
+			448 = { add_claim_by = ROOT }
+			449 = { add_claim_by = ROOT }
+			450 = { add_claim_by = ROOT }
+			451 = { add_claim_by = ROOT }
+			458 = { add_claim_by = ROOT }
+			661 = { add_claim_by = ROOT }
+			662 = { add_claim_by = ROOT }
+			663 = { add_claim_by = ROOT }
+			665 = { add_claim_by = ROOT }
+			custom_effect_tooltip = BYZ_unlocks_demand_claims_tt
 		}
 	}
 
@@ -1467,18 +1533,19 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		completion_reward = {
-			14 = { add_claim_by = GRE }
-			15 = { add_claim_by = GRE }
-			16 = { add_claim_by = GRE }
-			17 = { add_claim_by = GRE }
-			18 = { add_claim_by = GRE }
-			23 = { add_claim_by = GRE }
-			24 = { add_claim_by = GRE }
-			27 = { add_claim_by = GRE }
-			28 = { add_claim_by = GRE }
-			29 = { add_claim_by = GRE }
-			30 = { add_claim_by = GRE }
-			33 = { add_claim_by = GRE }
+			14 = { add_claim_by = ROOT }
+			15 = { add_claim_by = ROOT }
+			16 = { add_claim_by = ROOT }
+			17 = { add_claim_by = ROOT }
+			18 = { add_claim_by = ROOT }
+			23 = { add_claim_by = ROOT }
+			24 = { add_claim_by = ROOT }
+			27 = { add_claim_by = ROOT }
+			28 = { add_claim_by = ROOT }
+			29 = { add_claim_by = ROOT }
+			30 = { add_claim_by = ROOT }
+			33 = { add_claim_by = ROOT }
+			custom_effect_tooltip = BYZ_unlocks_demand_claims_tt
 		}
 	}
 
@@ -1493,15 +1560,16 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		completion_reward = {
-			178 = { add_claim_by = GRE }
-			290 = { add_claim_by = GRE }
-			459 = { add_claim_by = GRE }
-			460 = { add_claim_by = GRE }
-			461 = { add_claim_by = GRE }
-			462 = { add_claim_by = GRE }
-			513 = { add_claim_by = GRE }
-			514 = { add_claim_by = GRE }
-			697 = { add_claim_by = GRE }
+			178 = { add_claim_by = ROOT }
+			290 = { add_claim_by = ROOT }
+			459 = { add_claim_by = ROOT }
+			460 = { add_claim_by = ROOT }
+			461 = { add_claim_by = ROOT }
+			462 = { add_claim_by = ROOT }
+			513 = { add_claim_by = ROOT }
+			514 = { add_claim_by = ROOT }
+			697 = { add_claim_by = ROOT }
+			custom_effect_tooltip = BYZ_unlocks_demand_claims_tt
 		}
 	}
 
@@ -1516,12 +1584,13 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		completion_reward = {
-			6 = { add_claim_by = GRE }
-			7 = { add_claim_by = GRE }
-			8 = { add_claim_by = GRE }
-			34 = { add_claim_by = GRE }
-			35 = { add_claim_by = GRE }
-			36 = { add_claim_by = GRE }
+			6 = { add_claim_by = ROOT }
+			7 = { add_claim_by = ROOT }
+			8 = { add_claim_by = ROOT }
+			34 = { add_claim_by = ROOT }
+			35 = { add_claim_by = ROOT }
+			36 = { add_claim_by = ROOT }
+			custom_effect_tooltip = BYZ_unlocks_demand_claims_tt
 		}
 	}
 
@@ -1536,17 +1605,18 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		completion_reward = {
-			122 = { add_claim_by = GRE }
-			123 = { add_claim_by = GRE }
-			125 = { add_claim_by = GRE }
-			126 = { add_claim_by = GRE }
-			127 = { add_claim_by = GRE }
-			128 = { add_claim_by = GRE }
-			129 = { add_claim_by = GRE }
-			130 = { add_claim_by = GRE }
-			131 = { add_claim_by = GRE }
-			132 = { add_claim_by = GRE }
-			338 = { add_claim_by = GRE }
+			122 = { add_claim_by = ROOT }
+			123 = { add_claim_by = ROOT }
+			125 = { add_claim_by = ROOT }
+			126 = { add_claim_by = ROOT }
+			127 = { add_claim_by = ROOT }
+			128 = { add_claim_by = ROOT }
+			129 = { add_claim_by = ROOT }
+			130 = { add_claim_by = ROOT }
+			131 = { add_claim_by = ROOT }
+			132 = { add_claim_by = ROOT }
+			338 = { add_claim_by = ROOT }
+			custom_effect_tooltip = BYZ_unlocks_demand_claims_tt
 		}
 	}
 
@@ -1562,34 +1632,35 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		completion_reward = {
-			41 = { add_claim_by = GRE }
-			112 = { add_claim_by = GRE }
-			118 = { add_claim_by = GRE }
-			165 = { add_claim_by = GRE }
-			166 = { add_claim_by = GRE }
-			167 = { add_claim_by = GRE }
-			168 = { add_claim_by = GRE }
-			169 = { add_claim_by = GRE }
-			170 = { add_claim_by = GRE }
-			171 = { add_claim_by = GRE }
-			172 = { add_claim_by = GRE }
-			173 = { add_claim_by = GRE }
-			174 = { add_claim_by = GRE }
-			175 = { add_claim_by = GRE }
-			176 = { add_claim_by = GRE }
-			177 = { add_claim_by = GRE }
-			179 = { add_claim_by = GRE }
-			180 = { add_claim_by = GRE }
-			181 = { add_claim_by = GRE }
-			698 = { add_claim_by = GRE }
-			788 = { add_claim_by = GRE }
-			789 = { add_claim_by = GRE }
-			790 = { add_claim_by = GRE }
-			791 = { add_claim_by = GRE }
-			792 = { add_claim_by = GRE }
-			793 = { add_claim_by = GRE }
-			794 = { add_claim_by = GRE }
-			795 = { add_claim_by = GRE }
+			41 = { add_claim_by = ROOT }
+			112 = { add_claim_by = ROOT }
+			118 = { add_claim_by = ROOT }
+			165 = { add_claim_by = ROOT }
+			166 = { add_claim_by = ROOT }
+			167 = { add_claim_by = ROOT }
+			168 = { add_claim_by = ROOT }
+			169 = { add_claim_by = ROOT }
+			170 = { add_claim_by = ROOT }
+			171 = { add_claim_by = ROOT }
+			172 = { add_claim_by = ROOT }
+			173 = { add_claim_by = ROOT }
+			174 = { add_claim_by = ROOT }
+			175 = { add_claim_by = ROOT }
+			176 = { add_claim_by = ROOT }
+			177 = { add_claim_by = ROOT }
+			179 = { add_claim_by = ROOT }
+			180 = { add_claim_by = ROOT }
+			181 = { add_claim_by = ROOT }
+			698 = { add_claim_by = ROOT }
+			788 = { add_claim_by = ROOT }
+			789 = { add_claim_by = ROOT }
+			790 = { add_claim_by = ROOT }
+			791 = { add_claim_by = ROOT }
+			792 = { add_claim_by = ROOT }
+			793 = { add_claim_by = ROOT }
+			794 = { add_claim_by = ROOT }
+			795 = { add_claim_by = ROOT }
+			custom_effect_tooltip = BYZ_unlocks_demand_claims_tt
 		}
 	}
 

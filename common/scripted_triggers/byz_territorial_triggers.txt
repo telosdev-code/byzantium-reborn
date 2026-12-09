@@ -101,3 +101,30 @@ BYZ_state_eligible_for_core = {
 		always = no
 	}
 }
+
+# Controls which states can be demanded via BYZ_demand_claimed_territory (prevents demanding starting 164 core / 805 claim early)
+BYZ_state_can_be_demanded = {
+	OR = {
+		AND = {
+			state = 164
+			is_core_of = ROOT
+			ROOT = { has_completed_focus = BYZ_rhodos }
+		}
+		AND = {
+			state = 805
+			OR = {
+				is_core_of = ROOT
+				is_claimed_by = ROOT
+			}
+			ROOT = { has_completed_focus = BYZ_illyria }
+		}
+		AND = {
+			NOT = { state = 164 }
+			NOT = { state = 805 }
+			OR = {
+				is_claimed_by = ROOT
+				is_core_of = ROOT
+			}
+		}
+	}
+}

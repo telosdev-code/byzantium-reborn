@@ -88,6 +88,7 @@ if = {
 		BYZ_george_ii
 		BYZ_polemiko_aeto
 		BYZ_turk_opposition
+		BYZ_debt_crisis
 	}
 
 	if = {
@@ -140,13 +141,15 @@ set_convoys = 80
 	complete_national_focus = BYZ_steel_effort
 
 	set_country_flag = BYZ_debt_initialized
+	set_country_flag = BYZ_debt_resolved
+	set_country_flag = BYZ_debt_category_closed
 	set_country_flag = BYZ_monarchy_question_answered
 	set_country_flag = BYZ_branch_monarchy
 	set_country_flag = BYZ_agrarian_crisis_resolved
 	set_country_flag = BYZ_route_monarchy
 	set_country_flag = BYZ_route_const_george
-	set_variable = { BYZ_debt_balance = 30 }
-	set_variable = { BYZ_credit_score = 60 }
+	set_variable = { BYZ_debt_balance = 0 }
+	set_variable = { BYZ_credit_score = 75 }
 	set_variable = { BYZ_debt_missed_payments = 0 }
 	set_variable = { BYZ_debt_extensions_used = 0 }
 	set_variable = { BYZ_imperial_integrations_count = 0 }
@@ -156,11 +159,11 @@ set_convoys = 80
 	set_variable = { BYZ_consolidation_done = 0 }
 	add_dynamic_modifier = { modifier = BYZ_credit_standing_dm }
 	BYZ_update_credit_modifier_effect = yes
-	activate_mission = BYZ_debt_installment_mission
 
 	remove_ideas = {
 		BYZ_george_ii
 		BYZ_turk_opposition
+		BYZ_debt_crisis
 	}
 
 	add_ideas = {

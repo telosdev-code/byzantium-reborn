@@ -17,6 +17,13 @@ BYZ_init_debt_system_effect = {
 			limit = { NOT = { has_dynamic_modifier = { modifier = BYZ_credit_standing_dm } } }
 			add_dynamic_modifier = { modifier = BYZ_credit_standing_dm }
 		}
+		if = {
+			limit = {
+				NOT = { has_idea = BYZ_debt_crisis }
+				NOT = { has_country_flag = BYZ_debt_resolved }
+			}
+			add_ideas = BYZ_debt_crisis
+		}
 		BYZ_update_credit_modifier_effect = yes
 		if = {
 			limit = { NOT = { has_active_mission = BYZ_debt_installment_mission } }
@@ -74,11 +81,13 @@ BYZ_update_credit_modifier_effect = {
 		limit = {
 			check_variable = { var = BYZ_debt_balance value = 0 compare = less_than_or_equals }
 			NOT = { has_country_flag = BYZ_debt_resolved }
-			NOT = { has_country_flag = BYZ_debt_repudiated }
-			NOT = { has_country_flag = BYZ_debt_defaulted }
 		}
 		set_country_flag = BYZ_debt_resolved
 		clr_country_flag = BYZ_debt_payment_in_progress
+		if = {
+			limit = { has_idea = BYZ_debt_crisis }
+			remove_ideas = BYZ_debt_crisis
+		}
 		if = {
 			limit = { has_active_mission = BYZ_debt_installment_mission }
 			remove_mission = BYZ_debt_installment_mission
@@ -87,15 +96,21 @@ BYZ_update_credit_modifier_effect = {
 			limit = { has_active_mission = BYZ_last_chance_settlement_mission }
 			remove_mission = BYZ_last_chance_settlement_mission
 		}
-		add_to_variable = { BYZ_credit_score = 10 }
-		clamp_variable = { var = BYZ_credit_score min = 0 max = 100 }
-		set_variable = { BYZ_credit_cg_mod = -0.05 }
-		set_variable = { BYZ_credit_build_mod = 0.08 }
-		set_variable = { BYZ_credit_trade_mod = 0.25 }
-		add_stability = 0.05
 		if = {
-			limit = { has_country_flag = BYZ_route_democracy NOT = { has_idea = BYZ_civic_recovery } }
-			add_ideas = BYZ_civic_recovery
+			limit = {
+				NOT = { has_country_flag = BYZ_debt_repudiated }
+				NOT = { has_country_flag = BYZ_debt_defaulted }
+			}
+			add_to_variable = { BYZ_credit_score = 10 }
+			clamp_variable = { var = BYZ_credit_score min = 0 max = 100 }
+			set_variable = { BYZ_credit_cg_mod = -0.05 }
+			set_variable = { BYZ_credit_build_mod = 0.08 }
+			set_variable = { BYZ_credit_trade_mod = 0.25 }
+			add_stability = 0.05
+			if = {
+				limit = { has_country_flag = BYZ_route_democracy NOT = { has_idea = BYZ_civic_recovery } }
+				add_ideas = BYZ_civic_recovery
+			}
 		}
 	}
 }
@@ -105,6 +120,10 @@ BYZ_repudiate_or_default_debt_effect = {
 	set_variable = { BYZ_credit_score = 10 }
 	set_country_flag = BYZ_debt_resolved
 	clr_country_flag = BYZ_debt_payment_in_progress
+	if = {
+		limit = { has_idea = BYZ_debt_crisis }
+		remove_ideas = BYZ_debt_crisis
+	}
 	if = {
 		limit = { has_active_mission = BYZ_debt_installment_mission }
 		remove_mission = BYZ_debt_installment_mission
@@ -138,25 +157,19 @@ BYZ_clear_independent_regime_effect = {
 	if = { limit = { has_active_mission = BYZ_socialist_consolidation_mission } remove_mission = BYZ_socialist_consolidation_mission }
 	if = { limit = { has_active_mission = BYZ_agrarian_unrest_mission } remove_mission = BYZ_agrarian_unrest_mission }
 	if = { limit = { has_idea = BYZ_george_ii } remove_ideas = BYZ_george_ii }
+	if = { limit = { has_idea = BYZ_debt_crisis } remove_ideas = BYZ_debt_crisis }
 	if = { limit = { has_idea = BYZ_roman_renaissance } remove_ideas = BYZ_roman_renaissance }
 	if = { limit = { has_idea = BYZ_red_spread } remove_ideas = BYZ_red_spread }
 	if = { limit = { has_idea = BYZ_civic_recovery } remove_ideas = BYZ_civic_recovery }
 	if = { limit = { has_idea = BYZ_constitutional_crown_idea } remove_ideas = BYZ_constitutional_crown_idea }
 	if = { limit = { has_idea = BYZ_autocratic_crown_idea } remove_ideas = BYZ_autocratic_crown_idea }
+	BYZ_update_ethnic_tension_effect = yes
 }
 
 BYZ_apply_escalating_imperial_cost_effect = {
 	if = {
 		limit = { has_country_flag = BYZ_route_monarchy }
-		set_temp_variable = { BYZ_surcharge = BYZ_imperial_integrations_count }
-		multiply_temp_variable = { BYZ_surcharge = -25 }
-		add_political_power = BYZ_surcharge
 		add_to_variable = { BYZ_imperial_integrations_count = 1 }
-		if = {
-			limit = { has_country_flag = BYZ_route_const_george }
-			subtract_from_variable = { BYZ_parliament_backing = 10 }
-			clamp_variable = { var = BYZ_parliament_backing min = 0 max = 100 }
-		}
 	}
 }
 
@@ -350,5 +363,67 @@ BYZ_sync_officer_corps_effect = {
 		if = { limit = { has_character = GRE_nikolaos_plastiras GRE_nikolaos_plastiras = { is_unit_leader = yes } } GRE_nikolaos_plastiras = { remove_unit_leader_role = yes } }
 		if = { limit = { has_character = GRE_stylianos_gonatas GRE_stylianos_gonatas = { is_unit_leader = yes } } GRE_stylianos_gonatas = { remove_unit_leader_role = yes } }
 		if = { limit = { has_character = GRE_dimitrios_psarros GRE_dimitrios_psarros = { is_unit_leader = yes } } GRE_dimitrios_psarros = { remove_unit_leader_role = yes } }
+	}
+}
+
+BYZ_update_ethnic_tension_effect = {
+	set_variable = { BYZ_ethnic_tension_states = 0 }
+	every_controlled_state = {
+		limit = { NOT = { is_core_of = PREV } }
+		PREV = { add_to_variable = { BYZ_ethnic_tension_states = 1 } }
+	}
+	if = {
+		limit = { check_variable = { var = BYZ_ethnic_tension_states value = 0 compare = less_than_or_equals } }
+		set_variable = { BYZ_ethnic_tension_score = 0 }
+		set_variable = { BYZ_ethnic_resistance_target = 0 }
+		set_variable = { BYZ_ethnic_garrison_damage = 0 }
+		set_variable = { BYZ_ethnic_required_garrison = 0 }
+		set_variable = { BYZ_ethnic_stability = 0 }
+		if = {
+			limit = { has_dynamic_modifier = { modifier = BYZ_ethnic_tension_dm } }
+			remove_dynamic_modifier = { modifier = BYZ_ethnic_tension_dm }
+		}
+	}
+	else = {
+		set_variable = { BYZ_ethnic_tension_score = BYZ_ethnic_tension_states }
+		if = {
+			limit = {
+				NOT = {
+					AND = {
+						has_country_flag = BYZ_route_monarchy
+						NOT = { has_country_flag = BYZ_subordinated_regime }
+					}
+				}
+				NOT = { has_country_flag = BYZ_route_soc_autonomous }
+			}
+			multiply_variable = { BYZ_ethnic_tension_score = 1.5 }
+		}
+		set_variable = { BYZ_ethnic_resistance_target = BYZ_ethnic_tension_score }
+		multiply_variable = { BYZ_ethnic_resistance_target = 0.025 }
+		clamp_variable = { var = BYZ_ethnic_resistance_target min = 0 max = 0.75 }
+
+		set_variable = { BYZ_ethnic_garrison_damage = BYZ_ethnic_tension_score }
+		multiply_variable = { BYZ_ethnic_garrison_damage = 0.04 }
+		clamp_variable = { var = BYZ_ethnic_garrison_damage min = 0 max = 1.0 }
+
+		set_variable = { BYZ_ethnic_required_garrison = BYZ_ethnic_tension_score }
+		multiply_variable = { BYZ_ethnic_required_garrison = 0.04 }
+		clamp_variable = { var = BYZ_ethnic_required_garrison min = 0 max = 1.0 }
+
+		if = {
+			limit = { check_variable = { var = BYZ_ethnic_tension_score value = 4 compare = less_than_or_equals } }
+			set_variable = { BYZ_ethnic_stability = 0 }
+		}
+		else = {
+			set_variable = { BYZ_ethnic_stability = BYZ_ethnic_tension_score }
+			subtract_from_variable = { BYZ_ethnic_stability = 4 }
+			multiply_variable = { BYZ_ethnic_stability = -0.025 }
+			clamp_variable = { var = BYZ_ethnic_stability min = -0.50 max = 0 }
+		}
+
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = BYZ_ethnic_tension_dm } } }
+			add_dynamic_modifier = { modifier = BYZ_ethnic_tension_dm }
+		}
 	}
 }

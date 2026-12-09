@@ -90,3 +90,13 @@ BYZ_soviet_straits_command_dm = {
 	state_production_speed_bunker_factor = 0.15
 	recruitable_population_factor = -0.10
 }
+
+BYZ_ethnic_tension_dm = {
+	icon = GFX_idea_generic_oppression
+	enable = { always = yes }
+
+	resistance_target = BYZ_ethnic_resistance_target
+	resistance_damage_to_garrison = BYZ_ethnic_garrison_damage
+	required_garrison_factor = BYZ_ethnic_required_garrison
+	stability_factor = BYZ_ethnic_stability
+}
