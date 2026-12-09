@@ -2020,3 +2020,15 @@ BYZ_SOV_DEPENDENCY = {
 	color = rgb { 155 40 50 }
 	color_ui = rgb { 155 40 50 }
 }
+TUR_REVANCHIST = {
+	color = rgb { 145 38 42 }
+	color_ui = rgb { 145 38 42 }
+}
+TUR_ISLAMIST_STATE = {
+	color = rgb { 34 108 58 }
+	color_ui = rgb { 34 108 58 }
+}
+KUR_TUR_INSPECTORATE = {
+	color = rgb { 128 112 72 }
+	color_ui = rgb { 128 112 72 }
+}

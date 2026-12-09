@@ -85,3 +85,19 @@ BYZ_agrarian_category = {
 		NOT = { has_country_flag = BYZ_branch_socialist }
 	}
 }
+
+BYZ_turkish_threat_category = {
+	icon = generic_crisis
+	priority = 99
+
+	allowed = {
+		original_tag = GRE
+	}
+
+	visible = {
+		OR = {
+			has_active_mission = BYZ_turkish_war_warning_mission
+			has_active_mission = BYZ_hold_anatolia_mission
+		}
+	}
+}

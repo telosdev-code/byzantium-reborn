@@ -865,3 +865,63 @@ BYZ_agrarian_category = {
 		}
 	}
 }
+
+###################################
+#### TURKISH WAR WARNING & HOLD ###
+###################################
+
+BYZ_turkish_threat_category = {
+
+	BYZ_turkish_war_warning_mission = {
+		icon = generic_crisis
+		allowed = { original_tag = GRE }
+		activation = { always = no }
+		available = { always = no }
+		visible = {
+			has_active_mission = BYZ_turkish_war_warning_mission
+		}
+		cancel_trigger = {
+			OR = {
+				has_war_with = TUR
+				TUR = { NOT = { has_country_flag = TUR_preparing_byzantine_war } }
+				TUR = { NOT = { has_government = fascism } }
+				TUR = { exists = no }
+			}
+		}
+		is_good = no
+		days_mission_timeout = 70
+	}
+
+	BYZ_hold_anatolia_mission = {
+		icon = generic_operation
+		allowed = { original_tag = GRE }
+		activation = { always = no }
+		available = { always = no }
+		visible = {
+			has_active_mission = BYZ_hold_anatolia_mission
+		}
+		cancel_trigger = {
+			OR = {
+				NOT = { has_war_with = TUR }
+				TUR = { has_country_flag = TUR_islamist_collapse }
+				TUR = { has_country_flag = TUR_anatolian_offensive_succeeded }
+			}
+		}
+		is_good = yes
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			if = {
+				limit = {
+					TUR = {
+						exists = yes
+						has_government = fascism
+						NOT = { has_country_flag = TUR_anatolian_offensive_succeeded }
+						NOT = { has_country_flag = TUR_islamist_collapse }
+					}
+				}
+				TUR = { country_event = { id = byz_tur.15 days = 1 } }
+			}
+		}
+	}
+}

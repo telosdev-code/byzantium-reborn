@@ -1,0 +1,139 @@
+﻿l_english:
+
+ #######################
+ #### COSMETIC TAGS ####
+ #######################
+ TUR_REVANCHIST_fascism:0 "Turkish National Directorate"
+ TUR_REVANCHIST_fascism_DEF:0 "The Turkish National Directorate"
+ TUR_REVANCHIST_fascism_ADJ:0 "Turkish"
+ TUR_REVANCHIST_neutrality:0 "Turkish Republic"
+ TUR_REVANCHIST_neutrality_DEF:0 "The Turkish Republic"
+ TUR_REVANCHIST_neutrality_ADJ:0 "Turkish"
+ TUR_ISLAMIST_STATE_neutrality:0 "Caliphate Regency of Anatolia"
+ TUR_ISLAMIST_STATE_neutrality_DEF:0 "The Caliphate Regency of Anatolia"
+ TUR_ISLAMIST_STATE_neutrality_ADJ:0 "Anatolian"
+ TUR_ISLAMIST_STATE_democratic:0 "Anatolian Republic"
+ TUR_ISLAMIST_STATE_democratic_DEF:0 "The Anatolian Republic"
+ TUR_ISLAMIST_STATE_democratic_ADJ:0 "Anatolian"
+ KUR_TUR_INSPECTORATE_neutrality:0 "Eastern Inspectorate"
+ KUR_TUR_INSPECTORATE_neutrality_DEF:0 "The Eastern Inspectorate"
+ KUR_TUR_INSPECTORATE_neutrality_ADJ:0 "Inspectorate"
+ KUR_TUR_INSPECTORATE_fascism:0 "Eastern Inspectorate"
+ KUR_TUR_INSPECTORATE_fascism_DEF:0 "The Eastern Inspectorate"
+ KUR_TUR_INSPECTORATE_fascism_ADJ:0 "Inspectorate"
+
+ ###############
+ #### IDEAS ####
+ ###############
+ TUR_discredited_kemalism:0 "Discredited Kemalism"
+ TUR_discredited_kemalism_desc:0 "After the catastrophic 1923 defeat and loss of Constantinople and Ionia, Kemalist secularism stands shattered in public esteem, leaving Ankara chronically unstable."
+ TUR_revanchist_fervor:0 "Revanchist Obsession"
+ TUR_revanchist_fervor_desc:0 "The Nationalist Directorate rallies the country around a single obsession: avenging Lausanne and tearing western Anatolia back from Byzantium."
+ TUR_fragile_fascist_coalition:0 "Fragile Directorate"
+ TUR_fragile_fascist_coalition_desc:0 "Held together only by promises of swift conquest against Constantinople, the Directorate will splinter overnight if its Anatolian offensive stalls."
+ TUR_grey_wolf_volunteers:0 "Grey Wolf Assault Legions"
+ TUR_grey_wolf_volunteers_desc:0 "Fanatical nationalist militias mobilized for a rapid war of reconquest across the Aegean border."
+ TUR_islamist_regency_idea:0 "Traditionalist Islamist Regency"
+ TUR_islamist_regency_idea_desc:0 "With the discredited fascist Directorate swept aside, conservative ulema and the Caliphate Regency prioritize domestic survival and religious legitimacy over foreign adventures."
+ TUR_shattered_army_morale:0 "Shattered Directorate Morale"
+ TUR_shattered_army_morale_desc:0 "The collapse of Ankara's war gamble has left frontline units demoralized and disoriented while rebellion erupts in the east."
+ KUR_turkish_military_governorate:0 "Ankara's Eastern Inspectorate"
+ KUR_turkish_military_governorate_desc:0 "Turkish martial commissioners strip local resources and conscripts to feed Ankara's war machine while keeping Kurdish notables under iron surveillance."
+ KUR_kurdish_uprising_spirit:0 "Kurdish Liberation Uprising"
+ KUR_kurdish_uprising_spirit_desc:0 "With Ankara's Directorate crumbling in the west, Kurdish fighters rise across Diyarbakır, Hakkari, and Van to win full independence."
+ BYZ_turkish_war_reparations:0 "Turkish Armistice Indemnities"
+ BYZ_turkish_war_reparations_desc:0 "Emergency reparations extracted from Ankara's collapsing regime help fund Byzantine reconstruction."
+
+ ########################
+ #### NATIONAL FOCUS ####
+ ########################
+ byz_turkey_focus:0 "Turkish National Focus"
+
+ BYZ_TUR_bury_kemalism:0 "Bury the Kemalist Legend"
+ BYZ_TUR_bury_kemalism_desc:0 "Blame the shattered Kemalist establishment for the humiliation of 1923 and consolidate emergency authority behind the Nationalist Directorate."
+ BYZ_TUR_anatolian_war_economy:0 "Central Anatolian War Economy"
+ BYZ_TUR_anatolian_war_economy_desc:0 "Redirect Ankara and Konya's workshops toward rifles, shells, and war production."
+ BYZ_TUR_tighten_eastern_inspectorate:0 "Squeeze the Eastern Inspectorate"
+ BYZ_TUR_tighten_eastern_inspectorate_desc:0 "Tighten military requisitions over our Kurdish puppet in Diyarbakır, Hakkari, and Van to arm the western front."
+ BYZ_TUR_revanchist_officers:0 "Revanchist Officer Corps"
+ BYZ_TUR_revanchist_officers_desc:0 "Promote young revanchist commanders committed to a decisive offensive into Smyrna and Bithynia."
+ BYZ_TUR_killigil_arsenals:0 "Expand the Killigil Arsenals"
+ BYZ_TUR_killigil_arsenals_desc:0 "Commission Nuri Killigil's munitions plants across Sivas and Afyon to supply the upcoming campaign."
+ BYZ_TUR_anatolian_rail_logistics:0 "Western Approach Logistics"
+ BYZ_TUR_anatolian_rail_logistics_desc:0 "Upgrade rail lines, airfields, and supply depots across Afyon, Konya, and Antalya ahead of our assault."
+ BYZ_TUR_pan_turkist_legions:0 "Raise Pan-Turkist Assault Legions"
+ BYZ_TUR_pan_turkist_legions_desc:0 "Mobilize nationalist shock battalions in Ankara for the breakthrough west."
+ BYZ_TUR_mobilize_the_border:0 "General Border Mobilization"
+ BYZ_TUR_mobilize_the_border_desc:0 "Place the entire country on a war footing and reassert formal claims over Smyrna, Bursa, Izmit, Eastern Thrace, and Constantinople."
+ BYZ_TUR_reclaim_anatolia:0 "Strike Byzantium!"
+ BYZ_TUR_reclaim_anatolia_desc:0 "Launch the decisive campaign to reclaim Western Anatolia before 1939. We must seize Smyrna, Bursa, and Izmit within 120 days—or the Directorate will collapse into Kurdish revolt and Islamist restoration!"
+ BYZ_TUR_triumph_of_the_directorate:0 "Triumph of the Directorate"
+ BYZ_TUR_triumph_of_the_directorate_desc:0 "With Western Anatolia firmly back in Turkish hands within 120 days, the Nationalist Directorate silences all domestic opposition."
+ BYZ_TUR_german_military_advisors:0 "German Staff Consultations"
+ BYZ_TUR_german_military_advisors_desc:0 "Dispatch staff officers to study German breakthrough tactics."
+ BYZ_TUR_mountain_assault_corps:0 "Taurus Mountain Assault Corps"
+ BYZ_TUR_mountain_assault_corps_desc:0 "Train specialized mountaineer formations for fighting across rugged Anatolian ridges."
+ BYZ_TUR_anatolian_air_corps:0 "Anatolian Tactical Air Corps"
+ BYZ_TUR_anatolian_air_corps_desc:0 "Expand domestic close air support squadrons to back up ground offensives."
+
+ BYZ_TUR_caliphate_regency:0 "Proclaim the Caliphate Regency"
+ BYZ_TUR_caliphate_regency_desc:0 "With the fascist warlords overthrown, Abdülmecid II and conservative scholars restore traditional Islamic legitimacy in Ankara."
+ BYZ_TUR_crush_kurdish_revolt:0 "Contain the Eastern Rebellion"
+ BYZ_TUR_crush_kurdish_revolt_desc:0 "Reorganize our demoralized army units to confront the Kurdish uprising in the east."
+ BYZ_TUR_restore_ulema_courts:0 "Restore the Ulema & Civic Order"
+ BYZ_TUR_restore_ulema_courts_desc:0 "Replace Directorate emergency decrees with religious courts and civic reconciliation in Anatolia."
+ BYZ_TUR_islamic_solidarity:0 "Neighborhood Islamic Diplomacy"
+ BYZ_TUR_islamic_solidarity_desc:0 "Seek recognition and quiet security assurances from Tehran, Baghdad, and Kabul."
+
+ ###################
+ #### DECISIONS ####
+ ###################
+ TUR_anatolian_crusade_category:0 "The Western Reconquest"
+ TUR_anatolian_crusade_category_desc:0 "Recep Peker's Directorate lives and dies by the reconquest of Western Anatolia. Once war begins, we have §R120 days§! to capture §YSmyrna (339)§!, §YBursa (340)§!, and §YIzmit (347)§!—or the Eastern Inspectorate will rebel and the regime will collapse into an Islamist Regency."
+ TUR_seize_western_anatolia_mission:0 "Seize Western Anatolia"
+ TUR_seize_western_anatolia_mission_desc:0 "Occupy Smyrna, Bursa, and Izmit (or force Byzantine capitulation) before the 120-day deadline expires, or the Directorate will collapse and Kurdistan will rise in revolt."
+ TUR_requisition_anatolian_transport:0 "Requisition Anatolian Trucks"
+ TUR_requisition_anatolian_transport_desc:0 "Commandeer civilian motor transport across central Anatolia for military supply columns."
+ TUR_emergency_conscription_drive:0 "Directorate Call-Up"
+ TUR_emergency_conscription_drive_desc:0 "Order an emergency conscription wave at the expense of domestic stability."
+ TUR_squeeze_eastern_inspectorate:0 "Exact Arms Tribute from Kurdistan"
+ TUR_squeeze_eastern_inspectorate_desc:0 "Draw additional rifles and stockpiles from the Eastern Inspectorate puppet."
+
+ TUR_islamist_restoration_category:0 "Consolidating the Regency"
+ TUR_islamist_restoration_category_desc:0 "With the Directorate fallen, Caliph Abdülmecid II and Said Nursi must restore internal calm and deal with the eastern crisis."
+ TUR_rally_religious_brotherhoods:0 "Rally Anatolian Brotherhoods"
+ TUR_rally_religious_brotherhoods_desc:0 "Call upon traditional Anatolian orders to stabilize the provinces and reinforce army reserves."
+ TUR_offer_kurdish_autonomy_truce:0 "Negotiate Peace with Kurdistan"
+ TUR_offer_kurdish_autonomy_truce_desc:0 "End the costly eastern war by recognizing Kurdish self-rule."
+
+ BYZ_turkish_threat_category:0 "Turkish Border Crisis"
+ BYZ_turkish_threat_category_desc:0 "Intelligence reports massed Directorate forces and imminent offensive preparations across the Anatolian border."
+ BYZ_turkish_war_warning_mission:0 "Imminent Turkish Invasion"
+ BYZ_turkish_war_warning_mission_desc:0 "Ankara has begun final preparations to declare war on Byzantium! Rush divisions to Smyrna, Bursa, and Izmit before their focus completes."
+ BYZ_hold_anatolia_mission:0 "Hold Western Anatolia (120 Days)"
+ BYZ_hold_anatolia_mission_desc:0 "Keep Turkey from occupying all three of Smyrna (339), Bursa (340), and Izmit (347) for §G120 days§! If their Directorate fails to take them in time, their regime will collapse and Kurdistan will revolt!"
+
+ ################
+ #### EVENTS ####
+ ################
+ byz_tur.10.t:0 "Turkish Mobilization on the Anatolian Frontier!"
+ byz_tur.10.d:0 "Military intelligence confirms that Recep Peker's fascist government in Ankara has entered the final focus to launch an invasion of Western Anatolia. Reconnaissance estimates roughly 70 days before Turkish armies cross the frontier!"
+ byz_tur.10.a:0 "Man the Anatolian fortifications at once!"
+
+ byz_tur.12.t:0 "Western Anatolia Overrun!"
+ byz_tur.12.d:0 "Within 120 days of opening the offensive, Turkish forces have broken Byzantine defenses across Smyrna, Bursa, and Izmit, silencing doubts at home and cementing the Nationalist Directorate."
+ byz_tur.12.a:0 "The shame of Lausanne is avenged!"
+
+ byz_tur.15.t:0 "Collapse of the Ankara Directorate!"
+ byz_tur.15.d:0 "Having failed to capture Western Anatolia within 120 days, Recep Peker's fractured regime has imploded! Conservative clerics and generals rally behind Caliph Abdülmecid II and Said Nursi in Ankara—while across the east, Kurdish fighters rise in open rebellion against Turkish rule."
+ byz_tur.15.a:0 "The Directorate is finished!"
+
+ byz_tur.20.t:0 "Ankara in Chaos: Regency Sues for Armistice"
+ byz_tur.20.d:0 "With their 120-day Anatolian offensive broken and Kurdistan in open revolt behind them, the newly installed Traditionalist Islamist Regency in Ankara is offering an immediate ceasefire and war indemnities on pre-war borders. Shall we accept peace, or press our advantage against a collapsing Turkey?"
+ byz_tur.20.a:0 "Accept the Anatolian Armistice and collect indemnities."
+ byz_tur.20.b:0 "No truce—press the offensive across Anatolia!"
+
+ byz_tur.25.t:0 "Turkish Directorate Collapses Amid Kurdish Revolt"
+ byz_tur.25.d:0 "Following the failure of Ankara's high-stakes 120-day offensive against Byzantium, Turkey's fascist Nationalist Directorate has been swept from power by a Traditionalist Islamist Regency under Caliph Abdülmecid II, even as the Eastern Inspectorate breaks away in a full Kurdish uprising."
+ byz_tur.25.a:0 "Constantinople endures!"
+ byz_tur.25.b:0 "Ankara's gamble ends in chaos."

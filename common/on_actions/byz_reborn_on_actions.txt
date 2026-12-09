@@ -124,4 +124,30 @@ on_actions = {
 			}
 		}
 	}
+
+	on_war_relation_added = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						AND = {
+							original_tag = TUR
+							FROM = { original_tag = GRE }
+						}
+						AND = {
+							original_tag = GRE
+							FROM = { original_tag = TUR }
+						}
+					}
+					TUR = {
+						has_offensive_war_with = GRE
+						has_government = fascism
+						NOT = { has_country_flag = TUR_byzantine_war_started }
+						NOT = { has_country_flag = TUR_islamist_collapse }
+					}
+				}
+				TUR = { BYZ_TUR_start_anatolian_clock_effect = yes }
+			}
+		}
+	}
 }

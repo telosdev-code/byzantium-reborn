@@ -1,0 +1,99 @@
+capital = 800
+
+set_oob = "KUR_1936"
+
+set_research_slots = 2
+
+set_cosmetic_tag = KUR_TUR_INSPECTORATE
+
+add_ideas = {
+	limited_conscription
+	export_focus
+	civilian_economy
+	KUR_turkish_military_governorate
+}
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_mountaineers = 1
+	tech_trucks = 1
+	gw_artillery = 1
+	interwar_antiair = 1
+}
+if = {
+	limit = { NOT = { has_dlc = "By Blood Alone" } }
+	set_technology = {
+		early_fighter = 1
+		CAS1 = 1
+	}
+}
+if = {
+	limit = { not = { has_dlc = "Man the Guns" } }
+	set_technology = {
+		early_submarine = 1
+		early_destroyer = 1
+		early_light_cruiser = 1
+		early_battleship = 1
+		early_battlecruiser = 1
+		transport = 1
+	}
+}
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	set_technology = {
+		basic_naval_mines = 1
+		submarine_mine_laying = 1
+		early_ship_hull_light = 1
+		basic_ship_hull_light = 1
+		early_ship_hull_submarine = 1
+		basic_ship_hull_submarine = 1
+		early_ship_hull_cruiser = 1
+		early_ship_hull_heavy = 1
+		basic_battery = 1
+		basic_torpedo = 1
+		coastal_defense_ships = 1
+		mtg_transport = 1
+	}
+}
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1935.2.8"
+	election_frequency = 48
+	elections_allowed = no
+}
+
+set_popularities = {
+	neutrality = 50
+	democratic = 35
+	fascism = 10
+	communism = 5
+}
+
+set_stability = 0.35
+set_war_support = 0.30
+
+recruit_character = KUR_qazi_muhamad
+recruit_character = KUR_mahmud_barzanji
+recruit_character = KUR_ishan_nuri
+recruit_character = KUR_seyid_riza
+recruit_character = KUR_ferzende_bege_haseni
+recruit_character = KUR_haji_baba
+recruit_character = KUR_ahmed_barzani
+recruit_character = KUR_ar
+recruit_character = KUR_nccr
+recruit_character = KUR_mt
+recruit_character = KUR_ai2
+recruit_character = KUR_ncs
+recruit_character = KUR_nuri_dersimi
+recruit_character = KUR_ihsan_nuri
+recruit_character = KUR_acr
+recruit_character = KUR_aa2
+recruit_character = KUR_acgs
+recruit_character = KUR_ncm
+recruit_character = KUR_nt
+recruit_character = KUR_acas
+recruit_character = KUR_awt
+recruit_character = KUR_kamuran_ali_bedirxan
+recruit_character = KUR_aco2

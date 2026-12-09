@@ -1,0 +1,100 @@
+add_namespace = byz_tur
+
+# Byzantium Alert: Turkey Starts the War Focus
+country_event = {
+	id = byz_tur.10
+	title = byz_tur.10.t
+	desc = byz_tur.10.d
+	picture = GFX_report_event_tur_turkish_soldiers
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_tur.10.a
+		add_war_support = 0.05
+		add_command_power = 15
+	}
+}
+
+# Turkey Victory: Western Anatolia Seized Within 120 Days
+country_event = {
+	id = byz_tur.12
+	title = byz_tur.12.t
+	desc = byz_tur.12.d
+	picture = GFX_report_event_tur_turkish_soldiers
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_tur.12.a
+		add_political_power = 50
+	}
+}
+
+# Turkey Collapse: Failed 120-Day Anatolian Offensive
+country_event = {
+	id = byz_tur.15
+	title = byz_tur.15.t
+	desc = byz_tur.15.d
+	picture = GFX_report_event_worker_protests
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_tur.15.a
+		BYZ_TUR_trigger_collapse_and_kurdish_revolt_effect = yes
+	}
+}
+
+# Byzantium Choice: Islamist Regency Offers Armistice
+country_event = {
+	id = byz_tur.20
+	title = byz_tur.20.t
+	desc = byz_tur.20.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_tur.20.a
+		ai_chance = { factor = 65 }
+		if = {
+			limit = { has_war_with = TUR }
+			white_peace = TUR
+		}
+		add_stability = 0.05
+		add_political_power = 100
+		add_timed_idea = {
+			idea = BYZ_turkish_war_reparations
+			days = 180
+		}
+	}
+
+	option = {
+		name = byz_tur.20.b
+		ai_chance = { factor = 35 }
+		add_war_support = 0.05
+		add_political_power = 50
+	}
+}
+
+# News Event: Turkey Collapses Into Islamist Regency & Kurdish Revolt
+news_event = {
+	id = byz_tur.25
+	title = byz_tur.25.t
+	desc = byz_tur.25.d
+	picture = GFX_news_event_generic_rally
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = byz_tur.25.a
+		trigger = { original_tag = GRE }
+	}
+
+	option = {
+		name = byz_tur.25.b
+		trigger = { NOT = { original_tag = GRE } }
+	}
+}

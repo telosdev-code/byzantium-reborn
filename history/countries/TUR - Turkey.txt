@@ -1,0 +1,261 @@
+capital = 49
+
+if = {
+	limit = {
+		NOT = { has_dlc = "No Step Back" }
+	}
+	set_oob = "TUR_1936"
+}
+if = {
+	limit = {
+		has_dlc = "No Step Back"
+	}
+	set_oob = "TUR_1936_nsb"
+}
+if = {
+	limit = { has_dlc = "Man the Guns" }
+		set_naval_oob = "TUR_1936_naval_mtg"
+	else = {
+		set_naval_oob = "TUR_1936_naval_legacy"
+	}
+}
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+		set_air_oob = "TUR_1936_air_bba"
+		set_technology = {
+			bba_early_transport_plane = 1
+		}
+	else = {
+		set_air_oob = "TUR_1936_air_legacy"
+		set_technology = {
+			early_fighter = 1
+			early_bomber = 1
+			CAS1 = 1
+			early_transport_plane = 1
+		}
+	}
+}
+
+set_cosmetic_tag = TUR_REVANCHIST
+
+set_research_slots = 3
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_mountaineers = 1
+	tech_recon = 1
+	tech_support = 1
+	tech_trucks = 1
+	gw_artillery = 1
+	interwar_antiair = 1
+	basic_train = 1
+}
+
+if = {
+	limit = { NOT = { has_dlc = "No Step Back" } }
+	set_technology = {
+		gwtank = 1
+		basic_light_tank = 1
+	}
+}
+if = {
+	limit = { has_dlc = "No Step Back" }
+	set_technology = {
+		gwtank_chassis = 1
+		basic_light_tank_chassis = 1
+	}
+}
+if = {
+	limit = { not = { has_dlc = "Man the Guns" } }
+	set_technology = {
+		early_submarine = 1
+		early_destroyer = 1
+		early_light_cruiser = 1
+		early_battleship = 1
+		early_battlecruiser = 1
+		transport = 1
+	}
+}
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	set_technology = {
+		basic_naval_mines = 1
+		submarine_mine_laying = 1
+		early_ship_hull_light = 1
+		basic_ship_hull_light = 1
+		early_ship_hull_submarine = 1
+		basic_ship_hull_submarine = 1
+		early_ship_hull_cruiser = 1
+		early_ship_hull_heavy = 1
+		basic_battery = 1
+		basic_torpedo = 1
+		coastal_defense_ships = 1
+		mtg_transport = 1
+	}
+}
+
+1936.1.1 = {
+	add_ideas = {
+		limited_conscription
+		export_focus
+		early_mobilization
+		TUR_discredited_kemalism
+		TUR_revanchist_fervor
+		TUR_fragile_fascist_coalition
+	}
+
+	add_opinion_modifier = {
+		target = GRE
+		modifier = BYZ_roman_rivalry
+	}
+
+	if = {
+		limit = { has_dlc = "Together for Victory" }
+		set_autonomy = {
+			target = KUR
+			autonomous_state = autonomy_integrated_puppet
+			freedom_level = 0.05
+		}
+	}
+	else = {
+		puppet = KUR
+	}
+}
+
+1939.1.1 = {
+	add_political_power = 400
+	add_command_power = 60
+
+	complete_national_focus = BYZ_TUR_bury_kemalism
+	complete_national_focus = BYZ_TUR_anatolian_war_economy
+	complete_national_focus = BYZ_TUR_tighten_eastern_inspectorate
+	complete_national_focus = BYZ_TUR_revanchist_officers
+	complete_national_focus = BYZ_TUR_killigil_arsenals
+	complete_national_focus = BYZ_TUR_anatolian_rail_logistics
+	complete_national_focus = BYZ_TUR_pan_turkist_legions
+	complete_national_focus = BYZ_TUR_mobilize_the_border
+
+	set_politics = {
+		ruling_party = fascism
+		last_election = "1938.1.1"
+		election_frequency = 48
+		elections_allowed = no
+	}
+
+	remove_ideas = {
+		early_mobilization
+	}
+
+	add_ideas = {
+		war_economy
+		extensive_conscription
+		export_focus
+		TUR_discredited_kemalism
+		TUR_revanchist_fervor
+		TUR_fragile_fascist_coalition
+		TUR_grey_wolf_volunteers
+	}
+
+	oob = "TUR_1939"
+	if = {
+		limit = { has_dlc = "Man the Guns" }
+		set_naval_oob = "TUR_1939_naval_mtg"
+	}
+	else = {
+		set_naval_oob = "TUR_1939_naval_legacy"
+	}
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		set_air_oob = "TUR_1939_air_bba"
+	}
+	else = {
+		set_air_oob = "TUR_1939_air_legacy"
+		set_technology = {
+			fighter1 = 1
+			early_bomber = 1
+			tactical_bomber1 = 1
+		}
+	}
+
+	set_technology = {
+		interwar_artillery = 1
+		infantry_weapons2 = 1
+		support_weapons = 1
+		electronic_mechanical_engineering = 1
+		radio = 1
+		mechanical_computing = 1
+		computing_machine = 1
+		basic_machine_tools = 1
+		improved_machine_tools = 1
+		synth_oil_experiments = 1
+		fuel_silos = 1
+		oil_processing = 1
+		construction1 = 1
+		construction2 = 1
+		dispersed_industry = 1
+		dispersed_industry2 = 1
+	}
+
+	set_grand_doctrine = mass_assault
+	set_grand_doctrine = new_fleet_in_being
+	set_grand_doctrine = new_strategic_destruction
+
+	complete_special_project = {
+		project = sp:sp_air_radar
+	}
+	if = {
+		limit = { not = { has_dlc = "Man the Guns" } }
+		set_technology = {
+			basic_submarine = 1
+		}
+	}
+}
+
+set_politics = {
+	ruling_party = fascism
+	last_election = "1934.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	fascism = 56
+	neutrality = 32
+	democratic = 8
+	communism = 4
+}
+
+set_convoys = 20
+set_stability = 0.42
+set_war_support = 0.68
+
+recruit_character = TUR_mehmet_recep_peker
+recruit_character = TUR_abdulmejid_ii
+recruit_character = TUR_celal_bayar
+recruit_character = TUR_sefik_husnu
+recruit_character = TUR_nihal_atsiz
+recruit_character = TUR_riza_nur
+recruit_character = TUR_nejdet_sancar
+recruit_character = TUR_zeki_velidi_togan
+recruit_character = TUR_nuri_killigil
+recruit_character = TUR_said_i_nursi
+recruit_character = TUR_nuri_demirag
+recruit_character = TUR_adnan_menderes
+recruit_character = TUR_fevzi_cakmak
+recruit_character = TUR_fakhri_pasha
+recruit_character = TUR_fahrettin_altay
+recruit_character = TUR_cemil_cahit_toydemir
+recruit_character = TUR_kazim_karabekir
+recruit_character = TUR_kazim_orbay
+recruit_character = TUR_mustafa_muglali
+recruit_character = TUR_mehmet_salih_omurtak
+recruit_character = TUR_halil_kut
+recruit_character = TUR_ali_ihsan_sabis
+recruit_character = TUR_zeki_dogan
+recruit_character = TUR_vecihi_hurkus
+recruit_character = TUR_rauf_orbay
+recruit_character = TUR_mehmet_ali_ulgen
+recruit_character = TUR_sukru_okan
+recruit_character = TUR_sadik_altincan
+
+promote_character = TUR_mehmet_recep_peker

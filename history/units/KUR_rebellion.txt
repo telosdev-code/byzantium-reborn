@@ -1,0 +1,50 @@
+division_template = {
+	name = "Peshmerga Rebels"
+
+	regiments = {
+		mountaineers = { x = 0 y = 0 }
+		mountaineers = { x = 0 y = 1 }
+		mountaineers = { x = 0 y = 2 }
+		mountaineers = { x = 1 y = 0 }
+		mountaineers = { x = 1 y = 1 }
+		mountaineers = { x = 1 y = 2 }
+	}
+}
+
+units = {
+	division = {
+		name = "1st Van Peshmerga Brigade"
+		location = 6935
+		division_template = "Peshmerga Rebels"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.85
+	}
+	division = {
+		name = "2nd Diyarbakir Peshmerga Brigade"
+		location = 4512
+		division_template = "Peshmerga Rebels"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.85
+	}
+	division = {
+		name = "3rd Hakkari Peshmerga Brigade"
+		location = 12476
+		division_template = "Peshmerga Rebels"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.85
+	}
+	division = {
+		name = "4th Tigris Peshmerga Brigade"
+		location = 9823
+		division_template = "Peshmerga Rebels"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "5th Ararat Peshmerga Brigade"
+		location = 12376
+		division_template = "Peshmerga Rebels"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.8
+	}
+}

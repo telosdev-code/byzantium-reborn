@@ -1,0 +1,29 @@
+############################
+#### ALT-HISTORY TURKEY ####
+############################
+
+TUR_anatolian_crusade_category = {
+	priority = 95
+	icon = generic_crisis
+
+	allowed = {
+		original_tag = TUR
+	}
+
+	visible = {
+		NOT = { has_country_flag = TUR_islamist_collapse }
+	}
+}
+
+TUR_islamist_restoration_category = {
+	priority = 90
+	icon = generic_political_actions
+
+	allowed = {
+		original_tag = TUR
+	}
+
+	visible = {
+		has_country_flag = TUR_islamist_collapse
+	}
+}

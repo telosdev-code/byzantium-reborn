@@ -1,0 +1,134 @@
+# Scripted effects for Alt-History Fascist Turkey, the 120-day Anatolian Offensive clock,
+# and Islamist Collapse + Kurdish Rebellion.
+
+BYZ_TUR_start_anatolian_clock_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = TUR_byzantine_war_started }
+			NOT = { has_country_flag = TUR_islamist_collapse }
+			NOT = { has_country_flag = TUR_anatolian_offensive_succeeded }
+		}
+		set_country_flag = TUR_byzantine_war_started
+		clr_country_flag = TUR_preparing_byzantine_war
+		if = {
+			limit = { NOT = { has_active_mission = TUR_seize_western_anatolia_mission } }
+			activate_mission = TUR_seize_western_anatolia_mission
+		}
+		GRE = {
+			if = {
+				limit = { has_active_mission = BYZ_turkish_war_warning_mission }
+				remove_mission = BYZ_turkish_war_warning_mission
+			}
+			if = {
+				limit = { NOT = { has_active_mission = BYZ_hold_anatolia_mission } }
+				activate_mission = BYZ_hold_anatolia_mission
+			}
+		}
+	}
+}
+
+BYZ_TUR_trigger_collapse_and_kurdish_revolt_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = TUR_islamist_collapse }
+			NOT = { has_country_flag = TUR_anatolian_offensive_succeeded }
+		}
+		set_country_flag = TUR_islamist_collapse
+		clr_country_flag = TUR_preparing_byzantine_war
+
+		if = {
+			limit = { has_active_mission = TUR_seize_western_anatolia_mission }
+			remove_mission = TUR_seize_western_anatolia_mission
+		}
+		if = {
+			limit = { has_idea = TUR_revanchist_fervor }
+			remove_ideas = TUR_revanchist_fervor
+		}
+		if = {
+			limit = { has_idea = TUR_fragile_fascist_coalition }
+			remove_ideas = TUR_fragile_fascist_coalition
+		}
+		if = {
+			limit = { has_idea = TUR_grey_wolf_volunteers }
+			remove_ideas = TUR_grey_wolf_volunteers
+		}
+
+		set_cosmetic_tag = TUR_ISLAMIST_STATE
+		promote_character = TUR_abdulmejid_ii
+		set_politics = {
+			ruling_party = neutrality
+			elections_allowed = no
+		}
+		add_popularity = {
+			ideology = neutrality
+			popularity = 0.45
+		}
+		add_ideas = TUR_islamist_regency_idea
+		add_timed_idea = {
+			idea = TUR_shattered_army_morale
+			days = 180
+		}
+		add_stability = -0.15
+		add_war_support = -0.25
+		mark_focus_tree_layout_dirty = yes
+
+		# Kurdish Rebellion
+		if = {
+			limit = { NOT = { country_exists = KUR } }
+			release = KUR
+		}
+		if = {
+			limit = { KUR = { is_subject_of = TUR } }
+			end_puppet = KUR
+		}
+		KUR = {
+			if = {
+				limit = { is_in_faction_with = TUR }
+				leave_faction = yes
+			}
+			if = {
+				limit = { has_war_with = GRE }
+				white_peace = GRE
+			}
+			if = {
+				limit = { has_idea = KUR_turkish_military_governorate }
+				remove_ideas = KUR_turkish_military_governorate
+			}
+			drop_cosmetic_tag = yes
+			promote_character = KUR_seyid_riza
+			set_politics = {
+				ruling_party = democratic
+				elections_allowed = yes
+			}
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.45
+			}
+			add_ideas = KUR_kurdish_uprising_spirit
+			load_oob = "KUR_rebellion"
+			declare_war_on = {
+				target = TUR
+				type = independence_wargoal
+			}
+		}
+
+		GRE = {
+			if = {
+				limit = { has_active_mission = BYZ_turkish_war_warning_mission }
+				remove_mission = BYZ_turkish_war_warning_mission
+			}
+			if = {
+				limit = { has_active_mission = BYZ_hold_anatolia_mission }
+				remove_mission = BYZ_hold_anatolia_mission
+			}
+			if = {
+				limit = { has_war_with = TUR }
+				country_event = { id = byz_tur.20 days = 1 }
+			}
+		}
+
+		hidden_effect = {
+			news_event = { id = byz_tur.25 days = 1 }
+		}
+	}
+}

@@ -1,0 +1,679 @@
+characters = {
+
+	### POLITICAL LEADERS ###
+
+	TUR_mehmet_recep_peker = {
+		name = TUR_mehmet_recep_peker
+		portraits = {
+			army = {
+				small = GFX_portrait_TUR_mehmet_recep_peker_small
+			}
+			civilian = {
+				large = "GFX_portrait_tur_recep_peker"
+			}
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			traits = { the_statist }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	TUR_abdulmejid_ii = {
+		name = TUR_abdulmejid_ii
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_tur_abdulmejid_ii"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { caliph }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	TUR_celal_bayar = {
+		name = TUR_celal_bayar
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_tur_celal_bayar"
+				small = "GFX_idea_tur_celal_bayar"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	TUR_sefik_husnu = {
+		name = TUR_sefik_husnu
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_TUR_sefik_husnu"
+				small = "GFX_idea_tur_sefik_husnu"
+			}
+		}
+		country_leader = {
+			ideology = marxism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	### POLITICAL ADVISORS (GATED BY ALIGNMENT ONLY) ###
+
+	TUR_nihal_atsiz = {
+		name = TUR_nihal_atsiz
+		portraits = {
+			army = {
+				small = "GFX_idea_tur_nihal_atsiz"
+			}
+			civilian = {
+				large = "GFX_portrait_tur_nihal_atsiz"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TUR_nihal_atsiz
+			allowed = {
+				original_tag = TUR
+			}
+			available = {
+				has_government = fascism
+			}
+			traits = {
+				prime_minister_atsiz
+			}
+			ai_will_do = { factor = 8 }
+		}
+	}
+
+	TUR_riza_nur = {
+		name = TUR_riza_nur
+		portraits = {
+			army = {
+				small = "GFX_idea_tur_riza_nur"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TUR_riza_nur
+			allowed = {
+				original_tag = TUR
+			}
+			available = {
+				has_government = fascism
+			}
+			traits = {
+				silent_workhorse
+			}
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	TUR_nejdet_sancar = {
+		name = TUR_nejdet_sancar
+		portraits = {
+			army = {
+				small = "GFX_idea_tur_nejdet_sancar"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TUR_nejdet_sancar
+			allowed = {
+				original_tag = TUR
+			}
+			available = {
+				has_government = fascism
+			}
+			traits = {
+				avid_turanist
+			}
+			ai_will_do = { factor = 5 }
+		}
+	}
+
+	TUR_zeki_velidi_togan = {
+		name = TUR_zeki_velidi_togan
+		portraits = {
+			army = {
+				small = "GFX_idea_tur_zeki_velidi_togan"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TUR_zeki_velidi_togan
+			allowed = {
+				original_tag = TUR
+			}
+			available = {
+				has_government = fascism
+			}
+			traits = {
+				pan_turkic_doyen
+			}
+			ai_will_do = { factor = 5 }
+		}
+	}
+
+	TUR_nuri_killigil = {
+		name = TUR_nuri_killigil
+		portraits = {
+			army = {
+				small = "GFX_idea_tur_nuri_killigil"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TUR_nuri_killigil
+			allowed = {
+				original_tag = TUR
+			}
+			available = {
+				OR = {
+					has_government = fascism
+					has_government = neutrality
+				}
+			}
+			traits = {
+				war_industrialist
+			}
+			ai_will_do = { factor = 10 }
+		}
+	}
+
+	TUR_said_i_nursi = {
+		name = TUR_said_i_nursi
+		portraits = {
+			army = {
+				small = "GFX_idea_tur_said_i_nursi"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TUR_said_i_nursi
+			allowed = {
+				original_tag = TUR
+			}
+			available = {
+				has_government = neutrality
+			}
+			visible = {
+				has_government = neutrality
+			}
+			traits = {
+				grand_vizier_nursi
+			}
+			ai_will_do = { factor = 12 }
+		}
+	}
+
+	TUR_nuri_demirag = {
+		name = TUR_nuri_demirag
+		portraits = {
+			army = {
+				small = "GFX_idea_tur_nuri_demirag"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TUR_nuri_demirag
+			allowed = {
+				original_tag = TUR
+			}
+			traits = {
+				captain_of_industry
+			}
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	TUR_adnan_menderes = {
+		name = TUR_adnan_menderes
+		portraits = {
+			army = {
+				small = "GFX_idea_tur_adnan_menderes"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TUR_adnan_menderes
+			allowed = {
+				original_tag = TUR
+			}
+			available = {
+				OR = {
+					has_government = democratic
+					has_government = neutrality
+				}
+			}
+			traits = {
+				smooth_talking_charmer
+			}
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	### COMMANDERS & MILITARY ADVISORS ###
+
+	TUR_fevzi_cakmak = {
+		name = TUR_fevzi_cakmak
+		portraits = {
+			army = {
+				small = "GFX_idea_tur_fevzi_cakmak"
+				large = "GFX_portrait_tur_fevzi_cakmak"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = TUR_fevzi_cakmak_command
+			allowed = {
+				original_tag = TUR
+			}
+			traits = {
+				army_chief_defensive_2
+			}
+			cost = 100
+			ai_will_do = { factor = 2 }
+		}
+		field_marshal = {
+			traits = { old_guard war_hero desert_fox logistics_wizard defensive_doctrine }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = 901
+		}
+	}
+
+	TUR_fakhri_pasha = {
+		name = TUR_fakhri_pasha
+		portraits = {
+			army = {
+				small = GFX_portrait_TUR_fakhri_pasha_small
+				large = GFX_portrait_TUR_fakhri_pasha
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = TUR_fakhri_pasha
+			allowed = {
+				original_tag = TUR
+			}
+			traits = {
+				army_chief_offensive_2
+			}
+			cost = 100
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	TUR_fahrettin_altay = {
+		name = TUR_fahrettin_altay
+		portraits = {
+			army = {
+				small = "GFX_idea_tur_fahrettin_altay"
+				large = "GFX_portrait_tur_fahrettin_altay"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = TUR_fahrettin_altay
+			allowed = {
+				original_tag = TUR
+			}
+			traits = {
+				army_chief_maneuver_2
+			}
+			cost = 100
+			ai_will_do = { factor = 4 }
+		}
+		corps_commander = {
+			traits = { cavalry_officer desert_fox }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+
+	TUR_cemil_cahit_toydemir = {
+		name = TUR_cemil_cahit_toydemir
+		portraits = {
+			army = {
+				small = "GFX_idea_tur_cemil_cahit_toydemir"
+				large = "GFX_portrait_tur_cemil_cahit_toydemir"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = TUR_cemil_cahit_toydemir
+			allowed = {
+				original_tag = TUR
+			}
+			traits = {
+				army_chief_morale_2
+			}
+			cost = 100
+			ai_will_do = { factor = 3 }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+
+	TUR_kazim_karabekir = {
+		name = TUR_kazim_karabekir
+		portraits = {
+			army = {
+				large = "GFX_portrait_tur_kazim_karabekir"
+				small = "GFX_idea_tur_kazim_karabekir"
+			}
+		}
+		advisor = {
+			cost = 150
+			slot = theorist
+			idea_token = TUR_kazim_karabekir
+			ledger = army
+			allowed = {
+				original_tag = TUR
+			}
+			traits = {
+				grand_battle_plan_expert
+			}
+		}
+		corps_commander = {
+			traits = { trait_cautious politically_connected desert_fox }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+
+	TUR_kazim_orbay = {
+		name = TUR_kazim_orbay
+		portraits = {
+			army = {
+				large = "GFX_portrait_TUR_kazim_orbay"
+				small = GFX_portrait_TUR_kazim_orbay_small
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = TUR_kazim_orbay
+			ledger = army
+			allowed = {
+				original_tag = TUR
+			}
+			traits = {
+				army_logistics_2
+			}
+			cost = 100
+			ai_will_do = { factor = 3 }
+		}
+		corps_commander = {
+			traits = { organizer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+
+	TUR_mustafa_muglali = {
+		name = TUR_mustafa_muglali
+		portraits = {
+			army = {
+				large = "GFX_portrait_tur_mustafa_mugali"
+				small = GFX_portrait_TUR_mustafa_muglali_small
+			}
+		}
+		corps_commander = {
+			traits = { inflexible_strategist }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+
+	TUR_mehmet_salih_omurtak = {
+		name = TUR_mehmet_salih_omurtak
+		portraits = {
+			army = {
+				large = "GFX_portrait_tur_salih_omurtak"
+				small = "GFX_idea_tur_salih_omurtak"
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer hill_fighter }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+
+	TUR_halil_kut = {
+		name = TUR_halil_kut
+		portraits = {
+			army = {
+				small = "GFX_idea_tur_halil_kut"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = TUR_halil_kut
+			ledger = army
+			allowed = {
+				original_tag = TUR
+			}
+			traits = {
+				army_infantry_2
+			}
+			cost = 100
+			ai_will_do = { factor = 5 }
+		}
+	}
+
+	TUR_ali_ihsan_sabis = {
+		name = TUR_ali_ihsan_sabis
+		portraits = {
+			army = {
+				small = "GFX_idea_tur_ali_ihsan_sabis"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = TUR_ali_ihsan_sabis
+			ledger = army
+			allowed = {
+				original_tag = TUR
+			}
+			traits = {
+				army_artillery_2
+			}
+			cost = 100
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	TUR_zeki_dogan = {
+		name = TUR_zeki_dogan
+		portraits = {
+			army = {
+				small = "GFX_idea_tur_zeki_dogan"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = TUR_zeki_dogan
+			allowed = {
+				original_tag = TUR
+			}
+			traits = {
+				air_chief_ground_support_2
+			}
+			cost = 100
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	TUR_vecihi_hurkus = {
+		name = TUR_vecihi_hurkus
+		portraits = {
+			army = {
+				large = "GFX_portrait_TUR_vecihi_hurkus"
+				small = "GFX_idea_tur_vecihi_hurkus"
+			}
+		}
+		advisor = {
+			cost = 100
+			slot = theorist
+			idea_token = TUR_vecihi_hurkus
+			ledger = air
+			allowed = {
+				original_tag = TUR
+			}
+			traits = {
+				air_warfare_theorist
+			}
+		}
+	}
+
+	TUR_rauf_orbay = {
+		name = TUR_rauf_orbay
+		portraits = {
+			navy = {
+				small = "GFX_idea_tur_rauf_orbay"
+			}
+		}
+		advisor = {
+			cost = 100
+			slot = theorist
+			idea_token = TUR_rauf_orbay
+			ledger = navy
+			allowed = {
+				original_tag = TUR
+			}
+			traits = {
+				naval_theorist
+			}
+		}
+	}
+
+	TUR_mehmet_ali_ulgen = {
+		name = TUR_mehmet_ali_ulgen
+		portraits = {
+			navy = {
+				large = "GFX_portrait_tur_mehmet_ali_ulgen"
+				small = "GFX_idea_tur_mehmet_ali_ulgen"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = TUR_mehmet_ali_ulgen
+			allowed = {
+				original_tag = TUR
+			}
+			traits = {
+				navy_chief_decisive_battle_2
+			}
+			cost = 100
+		}
+		navy_leader = {
+			traits = { superior_tactician }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			maneuvering_skill = 2
+			coordination_skill = 1
+			legacy_id = -1
+		}
+	}
+
+	TUR_sukru_okan = {
+		name = TUR_sukru_okan
+		portraits = {
+			navy = {
+				large = "GFX_portrait_tur_sukru_okan"
+				small = "GFX_idea_tur_sukru_okan"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = TUR_sukru_okan
+			allowed = {
+				original_tag = TUR
+			}
+			traits = {
+				navy_chief_commerce_raiding_2
+			}
+			cost = 100
+		}
+		navy_leader = {
+			traits = { seawolf }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 1
+			maneuvering_skill = 2
+			coordination_skill = 2
+			legacy_id = -1
+		}
+	}
+
+	TUR_sadik_altincan = {
+		name = TUR_sadik_altincan
+		portraits = {
+			navy = {
+				large = "GFX_portrait_tur_sadik_altincan"
+				small = "GFX_idea_tur_sadik_altincan"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = TUR_sadik_altincan
+			ledger = navy
+			allowed = {
+				original_tag = TUR
+			}
+			traits = {
+				navy_screen_2
+			}
+			cost = 100
+		}
+		navy_leader = {
+			traits = { spotter }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			maneuvering_skill = 2
+			coordination_skill = 1
+			legacy_id = -1
+		}
+	}
+}
