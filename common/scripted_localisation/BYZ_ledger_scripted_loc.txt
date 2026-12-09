@@ -1,0 +1,102 @@
+defined_text = {
+	name = BYZ_GetCreditTier
+	text = {
+		trigger = { check_variable = { var = BYZ_credit_score value = 75 compare = greater_than_or_equals } }
+		localization_key = BYZ_CREDIT_TIER_PRIME
+	}
+	text = {
+		trigger = { check_variable = { var = BYZ_credit_score value = 50 compare = greater_than_or_equals } }
+		localization_key = BYZ_CREDIT_TIER_STABLE
+	}
+	text = {
+		trigger = { check_variable = { var = BYZ_credit_score value = 20 compare = greater_than_or_equals } }
+		localization_key = BYZ_CREDIT_TIER_STRAINED
+	}
+	text = {
+		localization_key = BYZ_CREDIT_TIER_DEFAULT
+	}
+}
+
+defined_text = {
+	name = BYZ_GetDebtStatus
+	text = {
+		trigger = { has_country_flag = BYZ_debt_resolved }
+		localization_key = BYZ_DEBT_STATUS_RESOLVED
+	}
+	text = {
+		trigger = { has_country_flag = BYZ_debt_repudiated }
+		localization_key = BYZ_DEBT_STATUS_REPUDIATED
+	}
+	text = {
+		localization_key = BYZ_DEBT_STATUS_ACTIVE
+	}
+}
+
+defined_text = {
+	name = BYZ_GetRegionalOrderName
+	text = {
+		trigger = { has_country_flag = BYZ_emto_established }
+		localization_key = BYZ_REGIONAL_ORDER_EMTO
+	}
+	text = {
+		trigger = { has_country_flag = BYZ_iedc_established }
+		localization_key = BYZ_REGIONAL_ORDER_IEDC
+	}
+	text = {
+		trigger = { has_country_flag = BYZ_socialist_commonwealth_established }
+		localization_key = BYZ_REGIONAL_ORDER_COMMONWEALTH
+	}
+	text = {
+		localization_key = BYZ_REGIONAL_ORDER_NONE
+	}
+}
+
+defined_text = {
+	name = BYZ_GetRegionalOrderMembers
+	text = {
+		trigger = { has_country_flag = BYZ_emto_established }
+		localization_key = BYZ_REGIONAL_MEMBERS_EMTO
+	}
+	text = {
+		trigger = { has_country_flag = BYZ_iedc_established }
+		localization_key = BYZ_REGIONAL_MEMBERS_IEDC
+	}
+	text = {
+		trigger = { has_country_flag = BYZ_socialist_commonwealth_established }
+		localization_key = BYZ_REGIONAL_MEMBERS_COMMONWEALTH
+	}
+	text = {
+		localization_key = BYZ_REGIONAL_MEMBERS_ZERO
+	}
+}
+
+defined_text = {
+	name = TUR_GetRegimeLabel
+	text = {
+		trigger = { has_country_flag = TUR_path_kemalist }
+		localization_key = TUR_REGIME_LABEL_KEMALIST
+	}
+	text = {
+		localization_key = TUR_REGIME_LABEL_DIRECTORATE
+	}
+}
+
+defined_text = {
+	name = TUR_GetCollapseRisk
+	text = {
+		trigger = {
+			OR = {
+				has_country_flag = TUR_anatolian_offensive_succeeded
+				NOT = { has_idea = TUR_fragile_fascist_coalition }
+			}
+		}
+		localization_key = TUR_COLLAPSE_RISK_CLEARED
+	}
+	text = {
+		trigger = { has_active_mission = TUR_seize_western_anatolia_mission }
+		localization_key = TUR_COLLAPSE_RISK_CRITICAL
+	}
+	text = {
+		localization_key = TUR_COLLAPSE_RISK_ELEVATED
+	}
+}

@@ -879,4 +879,12 @@ spriteTypes = {
 		}
 		legacy_lazy_load = no
 	}
+	SpriteType = {
+		name = "GFX_BYZ_bar_red"
+		texturefile = "gfx/interface/modifiers/MODIFIER_progress_w72_h18_red.dds"
+	}
+	SpriteType = {
+		name = "GFX_BYZ_bar_green"
+		texturefile = "gfx/interface/modifiers/MODIFIER_progress_w72_h18_green.dds"
+	}
 }

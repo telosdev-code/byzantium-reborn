@@ -943,5 +943,99 @@ ideas = {
 				resistance_damage_to_garrison = -0.10
 			}
 		}
+
+		BYZ_metaxas_state_idea = {
+			picture = generic_fascism_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				political_power_factor = 0.10
+				communism_drift = -0.05
+			}
+		}
+
+		BYZ_eon_youth_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription = 0.015
+				war_support_factor = 0.05
+				training_time_factor = -0.10
+			}
+		}
+
+		BYZ_social_labour_code_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { has_government = democratic }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				production_factory_efficiency_gain_factor = 0.08
+				consumer_goods_factor = -0.02
+			}
+		}
+
+		BYZ_agrarian_coop_idea = {
+			picture = generic_agrarian_society
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 0.20
+				global_building_slots_factor = 0.10
+				stability_factor = 0.05
+			}
+		}
+
+		BYZ_republican_guard_idea = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.05
+				war_support_factor = 0.10
+				mobilization_speed = 0.10
+			}
+		}
+
+		BYZ_venizelist_junta_idea = {
+			picture = generic_neutrality_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.10
+				army_attack_factor = 0.05
+				neutrality_drift = 0.05
+			}
+		}
+
+		BYZ_deliberate_revolution_idea = {
+			picture = generic_communist_army
+			allowed = { always = no }
+			allowed_civil_war = { has_government = communism }
+			removal_cost = -1
+			modifier = {
+				war_support_factor = 0.05
+				political_power_factor = 0.10
+			}
+		}
+
+		BYZ_agrarian_collapse_regime_idea = {
+			picture = generic_goods_red_bonus
+			allowed = { always = no }
+			allowed_civil_war = { has_government = communism }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.10
+				industrial_capacity_factory = -0.10
+			}
+		}
 	}
 }

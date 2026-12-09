@@ -158,3 +158,38 @@ BYZ_democratic_diplomacy_category = {
 		BYZ_is_fail_state = no
 	}
 }
+
+BYZ_athens_crisis_category = {
+	icon = generic_political_actions
+	priority = 98
+
+	allowed = {
+		original_tag = GRE
+	}
+
+	visible = {
+		has_country_flag = BYZ_factions_initialized
+		is_subject = no
+		OR = {
+			NOT = { has_country_flag = BYZ_1936_crisis_resolved }
+			has_country_flag = BYZ_route_metaxas
+		}
+	}
+}
+
+BYZ_civil_war_crisis_category = {
+	icon = generic_crisis
+	priority = 100
+
+	allowed = {
+		original_tag = GRE
+	}
+
+	visible = {
+		OR = {
+			has_active_mission = BYZ_cw_metaxas_warning_mission
+			has_active_mission = BYZ_cw_royalist_warning_mission
+			has_active_mission = BYZ_cw_anatolian_warning_mission
+		}
+	}
+}

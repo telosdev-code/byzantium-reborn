@@ -127,13 +127,17 @@ if = {
 	add_political_power = 400
 	add_command_power = 60
 
+	set_country_flag = TUR_path_directorate
+	complete_national_focus = BYZ_TUR_state_of_the_republic
 	complete_national_focus = BYZ_TUR_bury_kemalism
 	complete_national_focus = BYZ_TUR_anatolian_war_economy
 	complete_national_focus = BYZ_TUR_tighten_eastern_inspectorate
 	complete_national_focus = BYZ_TUR_revanchist_officers
+	complete_national_focus = BYZ_TUR_turanist_vanguard
 	complete_national_focus = BYZ_TUR_killigil_arsenals
 	complete_national_focus = BYZ_TUR_anatolian_rail_logistics
 	complete_national_focus = BYZ_TUR_pan_turkist_legions
+	complete_national_focus = BYZ_TUR_iron_grip_on_kurdistan
 	complete_national_focus = BYZ_TUR_mobilize_the_border
 
 	set_politics = {
@@ -231,6 +235,7 @@ set_war_support = 0.68
 
 recruit_character = TUR_mehmet_recep_peker
 recruit_character = TUR_abdulmejid_ii
+recruit_character = TUR_ismet_inonu
 recruit_character = TUR_celal_bayar
 recruit_character = TUR_sefik_husnu
 recruit_character = TUR_nihal_atsiz

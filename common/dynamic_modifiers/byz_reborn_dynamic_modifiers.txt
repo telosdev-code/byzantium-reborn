@@ -12,6 +12,14 @@ BYZ_imperial_army_dm = {
 	supply_consumption_factor = BYZ_army_supply_consumption
 	military_industrial_organization_funds_gain = BYZ_army_mio_funds_gain
 	special_project_speed_factor = BYZ_army_sp_speed
+	conscription = BYZ_army_conscription
+	dig_in_speed_factor = BYZ_army_dig_in_speed
+	max_dig_in_factor = BYZ_army_max_dig_in
+	training_time_factor = BYZ_army_training_time
+	army_core_defence_factor = BYZ_army_core_defence
+	army_core_attack_factor = BYZ_army_core_attack
+	recon_factor = BYZ_army_recon
+	command_power_gain_mult = BYZ_army_command_power
 }
 
 BYZ_imperial_air_force_dm = {
@@ -25,6 +33,11 @@ BYZ_imperial_air_force_dm = {
 	medium_aircraft_track_mastery_gain_factor = BYZ_air_medium_mastery_gain
 	air_mission_efficiency = BYZ_air_mission_efficiency
 	air_ace_generation_chance_factor = BYZ_air_ace_chance
+	air_superiority_efficiency = BYZ_air_superiority
+	air_cas_present_factor = BYZ_air_cas
+	air_defence_factor = BYZ_air_defence
+	air_range_factor = BYZ_air_range
+	naval_strike_attack_factor = BYZ_air_naval_strike
 }
 
 BYZ_imperial_navy_dm = {
@@ -39,6 +52,12 @@ BYZ_imperial_navy_dm = {
 	navy_capital_ship_attack_factor = BYZ_navy_capital_attack
 	navy_submarine_attack_factor = BYZ_navy_sub_attack
 	positioning = BYZ_navy_positioning
+	convoy_escort_efficiency = BYZ_navy_convoy_escort
+	naval_torpedo_hit_chance_factor = BYZ_navy_torpedo
+	naval_defense_factor = BYZ_navy_defense
+	screening_efficiency = BYZ_navy_screening
+	navy_carrier_air_attack_factor = BYZ_navy_carrier_air
+	naval_mines_damage_factor = BYZ_navy_mines
 }
 
 BYZ_imperial_economy_dm = {

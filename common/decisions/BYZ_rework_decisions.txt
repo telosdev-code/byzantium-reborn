@@ -124,6 +124,12 @@ BYZ_debt_category = {
 			clr_country_flag = BYZ_debt_payment_in_progress
 			subtract_from_variable = { BYZ_debt_balance = 10 }
 			add_to_variable = { BYZ_credit_score = 8 }
+			set_temp_variable = { BYZ_fac_delta = 4 }
+			BYZ_fac_shift_royalists_effect = yes
+			set_temp_variable = { BYZ_fac_delta = 4 }
+			BYZ_fac_shift_liberals_effect = yes
+			set_temp_variable = { BYZ_fac_delta = -4 }
+			BYZ_fac_shift_agrarians_effect = yes
 			BYZ_update_credit_modifier_effect = yes
 			if = {
 				limit = {
@@ -189,6 +195,12 @@ BYZ_debt_category = {
 			clr_country_flag = BYZ_debt_payment_in_progress
 			subtract_from_variable = { BYZ_debt_balance = 15 }
 			add_to_variable = { BYZ_credit_score = 12 }
+			set_temp_variable = { BYZ_fac_delta = 6 }
+			BYZ_fac_shift_royalists_effect = yes
+			set_temp_variable = { BYZ_fac_delta = 6 }
+			BYZ_fac_shift_liberals_effect = yes
+			set_temp_variable = { BYZ_fac_delta = -6 }
+			BYZ_fac_shift_agrarians_effect = yes
 			BYZ_update_credit_modifier_effect = yes
 			if = {
 				limit = {
@@ -231,6 +243,12 @@ BYZ_debt_category = {
 				days = 90
 			}
 			add_to_variable = { BYZ_credit_score = 4 }
+			set_temp_variable = { BYZ_fac_delta = 6 }
+			BYZ_fac_shift_officers_effect = yes
+			set_temp_variable = { BYZ_fac_delta = 5 }
+			BYZ_fac_shift_communists_effect = yes
+			set_temp_variable = { BYZ_fac_delta = 3 }
+			BYZ_fac_shift_agrarians_effect = yes
 			BYZ_update_credit_modifier_effect = yes
 			if = {
 				limit = { has_active_mission = BYZ_debt_installment_mission }
@@ -617,8 +635,10 @@ BYZ_parliament_category = {
 		cost = 35
 		days_re_enable = 120
 		complete_effect = {
-			add_to_variable = { BYZ_parliament_backing = 20 }
-			clamp_variable = { var = BYZ_parliament_backing min = 0 max = 100 }
+			set_temp_variable = { BYZ_fac_delta = 12 }
+			BYZ_fac_shift_royalists_effect = yes
+			set_temp_variable = { BYZ_fac_delta = 8 }
+			BYZ_fac_shift_liberals_effect = yes
 			add_timed_idea = { idea = BYZ_austerity_measures days = 45 }
 		}
 		ai_will_do = {
@@ -682,22 +702,34 @@ BYZ_agrarian_category = {
 		icon = generic_crisis
 		allowed = { original_tag = GRE }
 		activation = { always = no }
-		available = { always = no }
+		available = {
+			OR = {
+				has_country_flag = BYZ_agrarian_crisis_succeeded
+				has_country_flag = BYZ_agrarian_crisis_resolved
+				check_variable = { var = BYZ_agrarian_support value = 75 compare = greater_than_or_equals }
+			}
+		}
 		visible = { has_country_flag = BYZ_agrarian_crisis_active }
 		cancel_trigger = {
 			OR = {
 				has_country_flag = BYZ_agrarian_crisis_resolved
+				has_country_flag = BYZ_agrarian_crisis_succeeded
 				has_country_flag = BYZ_branch_socialist
 				has_country_flag = BYZ_subordinated_regime
 			}
 		}
 		is_good = no
-		days_mission_timeout = 240
+		days_mission_timeout = 300
+
+		complete_effect = {
+			BYZ_resolve_agrarian_crisis_effect = yes
+		}
 
 		timeout_effect = {
 			if = {
 				limit = {
 					NOT = { has_country_flag = BYZ_agrarian_crisis_resolved }
+					NOT = { has_country_flag = BYZ_agrarian_crisis_succeeded }
 					NOT = { has_country_flag = BYZ_branch_socialist }
 					NOT = { has_country_flag = BYZ_subordinated_regime }
 				}
@@ -729,6 +761,12 @@ BYZ_agrarian_category = {
 		}
 		remove_effect = {
 			add_to_variable = { BYZ_agrarian_support = 15 }
+			set_temp_variable = { BYZ_fac_delta = 4 }
+			BYZ_fac_shift_agrarians_effect = yes
+			set_temp_variable = { BYZ_fac_delta = -2 }
+			BYZ_fac_shift_communists_effect = yes
+			set_temp_variable = { BYZ_fac_delta = -2 }
+			BYZ_fac_shift_royalists_effect = yes
 			if = {
 				limit = { has_active_mission = BYZ_agrarian_unrest_mission }
 				add_days_mission_timeout = {
@@ -759,6 +797,12 @@ BYZ_agrarian_category = {
 		complete_effect = {
 			add_stability = -0.03
 			add_to_variable = { BYZ_agrarian_support = 20 }
+			set_temp_variable = { BYZ_fac_delta = 4 }
+			BYZ_fac_shift_agrarians_effect = yes
+			set_temp_variable = { BYZ_fac_delta = -2 }
+			BYZ_fac_shift_communists_effect = yes
+			set_temp_variable = { BYZ_fac_delta = -2 }
+			BYZ_fac_shift_royalists_effect = yes
 			if = {
 				limit = { has_active_mission = BYZ_agrarian_unrest_mission }
 				add_days_mission_timeout = {
@@ -792,6 +836,12 @@ BYZ_agrarian_category = {
 		}
 		remove_effect = {
 			add_to_variable = { BYZ_agrarian_support = 15 }
+			set_temp_variable = { BYZ_fac_delta = 4 }
+			BYZ_fac_shift_agrarians_effect = yes
+			set_temp_variable = { BYZ_fac_delta = -2 }
+			BYZ_fac_shift_communists_effect = yes
+			set_temp_variable = { BYZ_fac_delta = -2 }
+			BYZ_fac_shift_royalists_effect = yes
 			if = {
 				limit = { has_active_mission = BYZ_agrarian_unrest_mission }
 				add_days_mission_timeout = {
@@ -827,6 +877,12 @@ BYZ_agrarian_category = {
 				BYZ_update_credit_modifier_effect = yes
 			}
 			subtract_from_variable = { BYZ_agrarian_support = 20 }
+			set_temp_variable = { BYZ_fac_delta = 8 }
+			BYZ_fac_shift_officers_effect = yes
+			set_temp_variable = { BYZ_fac_delta = 6 }
+			BYZ_fac_shift_communists_effect = yes
+			set_temp_variable = { BYZ_fac_delta = 5 }
+			BYZ_fac_shift_agrarians_effect = yes
 			if = {
 				limit = { has_active_mission = BYZ_agrarian_unrest_mission }
 				add_days_mission_timeout = {

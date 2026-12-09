@@ -209,6 +209,7 @@ characters = {
 		name = BYZ_alexandros_svolos
 		portraits = {
 			civilian = {
+				large = "GFX_Portrait_Europe_Generic_2"
 				small = "GFX_idea_generic_political_advisor_europe_2"
 			}
 		}
@@ -225,6 +226,12 @@ characters = {
 			traits = { economist }
 			cost = 150
 			ai_will_do = { factor = 6 }
+		}
+		country_leader = {
+			ideology = socialism
+			traits = { economist }
+			expire = "1965.1.1.1"
+			id = -1
 		}
 	}
 
@@ -599,6 +606,96 @@ characters = {
 			allowed = { original_tag = GRE }
 			traits = { mass_assault_expert }
 			cost = 150
+		}
+	}
+
+	BYZ_konstantinos_kotzias = {
+		name = BYZ_konstantinos_kotzias
+		portraits = {
+			civilian = {
+				small = "GFX_idea_generic_political_advisor_europe_1"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = BYZ_konstantinos_kotzias
+			allowed = { original_tag = GRE }
+			available = {
+				OR = {
+					has_government = neutrality
+					has_government = fascism
+				}
+				NOT = { has_country_flag = BYZ_subordinated_regime }
+			}
+			traits = { silent_workhorse }
+			cost = 150
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	BYZ_theologos_nikoloudis = {
+		name = BYZ_theologos_nikoloudis
+		portraits = {
+			civilian = {
+				small = "GFX_idea_generic_political_advisor_europe_3"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = BYZ_theologos_nikoloudis
+			allowed = { original_tag = GRE }
+			available = {
+				OR = {
+					has_government = neutrality
+					has_government = fascism
+				}
+				NOT = { has_country_flag = BYZ_subordinated_regime }
+			}
+			traits = { propaganda_expert }
+			cost = 150
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	BYZ_ioannis_sofianopoulos = {
+		name = BYZ_ioannis_sofianopoulos
+		portraits = {
+			civilian = {
+				small = "GFX_idea_generic_political_advisor_europe_2"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = BYZ_ioannis_sofianopoulos
+			allowed = { original_tag = GRE }
+			available = {
+				has_government = democratic
+				NOT = { has_country_flag = BYZ_subordinated_regime }
+			}
+			traits = { smooth_talking_charmer }
+			cost = 150
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	BYZ_elias_tsirimokos = {
+		name = BYZ_elias_tsirimokos
+		portraits = {
+			civilian = {
+				small = "GFX_idea_generic_political_advisor_europe_5"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = BYZ_elias_tsirimokos
+			allowed = { original_tag = GRE }
+			available = {
+				has_government = democratic
+				NOT = { has_country_flag = BYZ_subordinated_regime }
+			}
+			traits = { compassionate_gentleman }
+			cost = 150
+			ai_will_do = { factor = 6 }
 		}
 	}
 }

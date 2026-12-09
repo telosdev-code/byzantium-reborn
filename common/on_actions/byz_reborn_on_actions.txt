@@ -36,7 +36,37 @@ on_actions = {
 				if = {
 					limit = { has_start_date < 1939.1.1 }
 					BYZ_init_debt_system_effect = yes
-					country_event = { id = byz_reborn.150 days = 4 }
+					BYZ_init_factions_effect = yes
+					BYZ_init_agrarian_crisis_effect = yes
+					if = {
+						limit = { has_game_rule = { rule = BYZ_ai_political_path option = RANDOM } }
+						random_list = {
+							10 = { set_country_flag = BYZ_ai_random_crown_const }
+							10 = { set_country_flag = BYZ_ai_random_crown_auth }
+							12 = { set_country_flag = BYZ_ai_random_dem_alexander }
+							10 = { set_country_flag = BYZ_ai_random_dem_republic }
+							12 = { set_country_flag = BYZ_ai_random_socdem }
+							12 = { set_country_flag = BYZ_ai_random_metaxas_neutral }
+							8 = { set_country_flag = BYZ_ai_random_metaxas_fascist }
+							8 = { set_country_flag = BYZ_ai_random_milrep_civ }
+							8 = { set_country_flag = BYZ_ai_random_milrep_junta }
+							6 = { set_country_flag = BYZ_ai_random_soc_autonomous }
+							4 = { set_country_flag = BYZ_ai_random_soc_soviet }
+						}
+					}
+					country_event = { id = byz_reborn.200 days = 95 }
+					country_event = { id = byz_reborn.208 days = 335 }
+				}
+				TUR = {
+					set_variable = { TUR_anatolian_days_remaining = 0 }
+					set_variable = { TUR_anatolia_states_held = 0 }
+					if = {
+						limit = { has_game_rule = { rule = BYZ_TUR_ai_behavior option = RANDOM } }
+						random_list = {
+							65 = { set_country_flag = TUR_ai_random_path_directorate }
+							35 = { set_country_flag = TUR_ai_random_path_kemalist }
+						}
+					}
 				}
 				if = {
 					limit = { is_ai = no }
@@ -194,6 +224,267 @@ on_actions = {
 			BYZ_auto_core_compliant_states_effect = yes
 			BYZ_update_ethnic_tension_effect = yes
 			BYZ_sync_regional_order_effect = yes
+			if = {
+				limit = { has_country_flag = BYZ_factions_initialized }
+				set_temp_variable = { BYZ_fac_check_sum = BYZ_fac_royalists }
+				add_to_temp_variable = { BYZ_fac_check_sum = BYZ_fac_liberals }
+				add_to_temp_variable = { BYZ_fac_check_sum = BYZ_fac_officers }
+				add_to_temp_variable = { BYZ_fac_check_sum = BYZ_fac_communists }
+				add_to_temp_variable = { BYZ_fac_check_sum = BYZ_fac_agrarians }
+				add_to_temp_variable = { BYZ_fac_check_sum = BYZ_fac_socdems }
+				if = {
+					limit = { NOT = { check_variable = { BYZ_fac_check_sum = 100 } } }
+					set_temp_variable = { BYZ_fac_keep = 0 }
+					BYZ_normalize_factions_effect = yes
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = BYZ_agrarian_crisis_active
+					NOT = { has_country_flag = BYZ_agrarian_crisis_resolved }
+					NOT = { has_country_flag = BYZ_agrarian_crisis_succeeded }
+					NOT = { has_country_flag = BYZ_1936_crisis_resolved }
+					check_variable = { BYZ_agrarian_support < 65 }
+				}
+				set_temp_variable = { BYZ_fac_delta = 1 }
+				BYZ_fac_shift_communists_effect = yes
+			}
+			if = {
+				limit = {
+					check_variable = { var = BYZ_ethnic_tension_score value = 4 compare = greater_than_or_equals }
+					check_variable = { BYZ_fac_officers < 50 }
+				}
+				set_temp_variable = { BYZ_fac_delta = 1 }
+				BYZ_fac_shift_officers_effect = yes
+			}
+			if = {
+				limit = {
+					has_government = communism
+					check_variable = { var = BYZ_fac_royalists value = 25 compare = greater_than_or_equals }
+					NOT = { has_country_flag = BYZ_cw_royalist_triggered }
+					NOT = { has_country_flag = BYZ_subordinated_regime }
+					NOT = { any_other_country = { original_tag = GRE has_war_with = ROOT } }
+				}
+				set_country_flag = BYZ_cw_royalist_triggered
+				set_country_flag = BYZ_cw_royalist_active
+				activate_mission = BYZ_cw_royalist_warning_mission
+				country_event = { id = byz_reborn.212 days = 1 }
+			}
+			if = {
+				limit = {
+					OR = {
+						check_variable = { var = BYZ_ethnic_tension_score value = 6 compare = greater_than_or_equals }
+						339 = { has_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm } }
+					}
+					has_stability < 0.35
+					controls_state = 339
+					NOT = { has_country_flag = BYZ_cw_anatolian_triggered }
+					NOT = { has_country_flag = BYZ_subordinated_regime }
+					NOT = { any_other_country = { original_tag = GRE has_war_with = ROOT } }
+				}
+				set_country_flag = BYZ_cw_anatolian_triggered
+				set_country_flag = BYZ_cw_anatolian_active
+				activate_mission = BYZ_cw_anatolian_warning_mission
+				country_event = { id = byz_reborn.214 days = 1 }
+			}
+			if = {
+				limit = {
+					has_country_flag = BYZ_route_metaxas
+					check_variable = { var = BYZ_fac_royalists value = 38 compare = greater_than_or_equals }
+					NOT = { has_country_flag = BYZ_metaxas_crisis_fired }
+					NOT = { has_country_flag = BYZ_subordinated_regime }
+				}
+				set_country_flag = BYZ_metaxas_crisis_fired
+				country_event = { id = byz_reborn.236 days = 1 }
+			}
+			# Neighbour Reaction Dispatch (fires once per neighbour after settlement)
+			if = {
+				limit = { BYZ_has_settled_politics = yes }
+				if = {
+					limit = {
+						BUL = { exists = yes NOT = { has_war_with = ROOT } NOT = { has_country_flag = BUL_byz_reaction_fired } }
+					}
+					BUL = {
+						set_country_flag = BUL_byz_reaction_fired
+						country_event = { id = byz_nbr.1 days = 5 }
+					}
+				}
+				if = {
+					limit = {
+						BUL = { exists = yes NOT = { has_country_flag = BUL_macedonia_alarm_fired } }
+						OR = {
+							106 = { is_claimed_by = ROOT }
+							970 = { is_claimed_by = ROOT }
+							211 = { is_claimed_by = ROOT }
+							212 = { is_claimed_by = ROOT }
+						}
+					}
+					BUL = {
+						set_country_flag = BUL_macedonia_alarm_fired
+						country_event = { id = byz_nbr.3 days = 2 }
+					}
+				}
+				if = {
+					limit = {
+						YUG = { exists = yes NOT = { has_war_with = ROOT } NOT = { has_country_flag = YUG_byz_reaction_fired } }
+					}
+					YUG = {
+						set_country_flag = YUG_byz_reaction_fired
+						country_event = { id = byz_nbr.10 days = 7 }
+					}
+				}
+				if = {
+					limit = {
+						ALB = { exists = yes NOT = { has_war_with = ROOT } NOT = { has_country_flag = ALB_byz_reaction_fired } }
+						805 = { is_claimed_by = ROOT }
+					}
+					ALB = {
+						set_country_flag = ALB_byz_reaction_fired
+						country_event = { id = byz_nbr.12 days = 3 }
+					}
+				}
+				if = {
+					limit = {
+						ITA = { exists = yes NOT = { has_war_with = ROOT } NOT = { has_country_flag = ITA_byz_reaction_fired } }
+					}
+					ITA = {
+						set_country_flag = ITA_byz_reaction_fired
+						country_event = { id = byz_nbr.20 days = 9 }
+					}
+				}
+				if = {
+					limit = {
+						ENG = { exists = yes NOT = { has_war_with = ROOT } NOT = { has_country_flag = ENG_byz_reaction_fired } }
+					}
+					ENG = {
+						set_country_flag = ENG_byz_reaction_fired
+						country_event = { id = byz_nbr.30 days = 10 }
+					}
+				}
+				if = {
+					limit = {
+						FRA = { exists = yes NOT = { has_war_with = ROOT } NOT = { has_country_flag = FRA_byz_reaction_fired } }
+					}
+					FRA = {
+						set_country_flag = FRA_byz_reaction_fired
+						country_event = { id = byz_nbr.32 days = 12 }
+					}
+				}
+				if = {
+					limit = {
+						SOV = { exists = yes NOT = { has_war_with = ROOT } NOT = { has_country_flag = SOV_byz_reaction_fired } }
+					}
+					SOV = {
+						set_country_flag = SOV_byz_reaction_fired
+						country_event = { id = byz_nbr.34 days = 14 }
+					}
+				}
+			}
+		}
+	}
+
+	on_daily_TUR = {
+		effect = {
+			if = {
+				limit = { has_active_mission = TUR_seize_western_anatolia_mission }
+				if = {
+					limit = { check_variable = { TUR_anatolian_days_remaining > 0 } }
+					subtract_from_variable = { TUR_anatolian_days_remaining = 1 }
+				}
+				set_variable = { TUR_anatolia_states_held = 0 }
+				if = {
+					limit = { 339 = { controller = { OR = { tag = TUR is_in_faction_with = TUR is_subject_of = TUR } } } }
+					add_to_variable = { TUR_anatolia_states_held = 1 }
+				}
+				if = {
+					limit = { 340 = { controller = { OR = { tag = TUR is_in_faction_with = TUR is_subject_of = TUR } } } }
+					add_to_variable = { TUR_anatolia_states_held = 1 }
+				}
+				if = {
+					limit = { 347 = { controller = { OR = { tag = TUR is_in_faction_with = TUR is_subject_of = TUR } } } }
+					add_to_variable = { TUR_anatolia_states_held = 1 }
+				}
+			}
+		}
+	}
+
+	on_civil_war_end = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = GRE
+					FROM = { original_tag = GRE }
+				}
+				if = {
+					limit = { has_focus_tree = generic_focus }
+					load_focus_tree = {
+						tree = byzantium_reborn_focus
+						keep_completed = yes
+					}
+				}
+				if = {
+					limit = { has_country_flag = BYZ_cw_anatolian_active }
+					every_owned_state = {
+						limit = { BYZ_is_anatolian_breakaway_state = yes NOT = { is_core_of = ROOT } }
+						add_core_of = ROOT
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							has_country_flag = BYZ_cw_metaxas_active
+							has_country_flag = BYZ_cw_royalist_active
+						}
+					}
+					BYZ_clear_branch_flags_effect = yes
+					if = {
+						limit = { has_government = communism }
+						set_country_flag = BYZ_branch_socialist
+						set_country_flag = BYZ_route_soc_autonomous
+						set_temp_variable = { BYZ_fac_delta = -100 }
+						BYZ_fac_shift_royalists_effect = yes
+					}
+					else_if = {
+						limit = { has_government = democratic }
+						if = {
+							limit = { has_country_flag = BYZ_route_socdem }
+							set_country_flag = BYZ_branch_socdem
+						}
+						else = {
+							set_country_flag = BYZ_branch_democratic
+						}
+					}
+					else_if = {
+						limit = { has_government = fascism }
+						set_country_flag = BYZ_branch_metaxas
+						set_country_flag = BYZ_route_metaxas
+					}
+					else_if = {
+						limit = {
+							OR = {
+								has_country_flag = BYZ_cw_metaxas_side
+								has_country_flag = BYZ_route_metaxas
+							}
+						}
+						set_country_flag = BYZ_branch_metaxas
+						set_country_flag = BYZ_route_metaxas
+					}
+					else_if = {
+						limit = { has_country_flag = BYZ_route_military_republic }
+						set_country_flag = BYZ_branch_military_republic
+					}
+					else = {
+						set_country_flag = BYZ_branch_monarchy
+						set_country_flag = BYZ_route_monarchy
+					}
+				}
+				set_country_flag = BYZ_1936_crisis_resolved
+				BYZ_cleanup_civil_war_missions_effect = yes
+				mark_focus_tree_layout_dirty = yes
+				BYZ_sync_officer_corps_effect = yes
+				BYZ_sync_economy_dm_effect = yes
+				BYZ_update_ethnic_tension_effect = yes
+			}
 		}
 	}
 }

@@ -1,0 +1,103 @@
+scripted_gui = {
+
+	BYZ_ledger_politics_toggle = {
+		context_type = player_context
+		parent_window_token = politics_tab
+		window_name = "BYZ_ledger_politics_btn_window"
+		ai_enabled = { always = no }
+
+		visible = {
+			original_tag = GRE
+			is_ai = no
+		}
+
+		effects = {
+			BYZ_ledger_pol_toggle_btn_click = {
+				if = {
+					limit = { has_country_flag = BYZ_ledger_window_open }
+					clr_country_flag = BYZ_ledger_window_open
+				}
+				else = {
+					set_country_flag = BYZ_ledger_window_open
+				}
+			}
+		}
+	}
+
+	BYZ_ledger_decision_toggle = {
+		context_type = player_context
+		parent_window_token = decision_tab
+		window_name = "BYZ_ledger_decision_btn_window"
+		ai_enabled = { always = no }
+
+		visible = {
+			original_tag = GRE
+			is_ai = no
+		}
+
+		effects = {
+			BYZ_ledger_dec_toggle_btn_click = {
+				if = {
+					limit = { has_country_flag = BYZ_ledger_window_open }
+					clr_country_flag = BYZ_ledger_window_open
+				}
+				else = {
+					set_country_flag = BYZ_ledger_window_open
+				}
+			}
+		}
+	}
+
+	BYZ_imperial_ledger_main = {
+		context_type = player_context
+		window_name = "BYZ_imperial_ledger_window"
+		ai_enabled = { always = no }
+
+		visible = {
+			original_tag = GRE
+			is_ai = no
+			has_country_flag = BYZ_ledger_window_open
+		}
+
+		effects = {
+			BYZ_ledger_close_btn_click = {
+				clr_country_flag = BYZ_ledger_window_open
+			}
+		}
+
+		triggers = {
+			BYZ_debt_seg_1_visible = { check_variable = { BYZ_debt_balance > 0 } }
+			BYZ_debt_seg_2_visible = { check_variable = { var = BYZ_debt_balance value = 20 compare = greater_than_or_equals } }
+			BYZ_debt_seg_3_visible = { check_variable = { var = BYZ_debt_balance value = 40 compare = greater_than_or_equals } }
+			BYZ_debt_seg_4_visible = { check_variable = { var = BYZ_debt_balance value = 60 compare = greater_than_or_equals } }
+			BYZ_debt_seg_5_visible = { check_variable = { var = BYZ_debt_balance value = 80 compare = greater_than_or_equals } }
+			BYZ_debt_seg_cleared_visible = { check_variable = { var = BYZ_debt_balance value = 0 compare = less_than_or_equals } }
+
+			BYZ_row_factions_text_visible = {
+				OR = {
+					NOT = { has_country_flag = BYZ_1936_crisis_resolved }
+					has_country_flag = BYZ_route_metaxas
+				}
+			}
+			BYZ_row_parliament_text_visible = {
+				has_country_flag = BYZ_1936_crisis_resolved
+				has_country_flag = BYZ_route_monarchy
+				NOT = { has_country_flag = BYZ_route_metaxas }
+			}
+			BYZ_row_agrarian_text_visible = {
+				has_country_flag = BYZ_agrarian_crisis_active
+				NOT = { has_country_flag = BYZ_agrarian_crisis_resolved }
+			}
+			BYZ_row_soviet_text_visible = {
+				has_country_flag = BYZ_branch_socialist
+			}
+			BYZ_row_regional_text_visible = {
+				OR = {
+					has_country_flag = BYZ_emto_established
+					has_country_flag = BYZ_iedc_established
+					has_country_flag = BYZ_socialist_commonwealth_established
+				}
+			}
+		}
+	}
+}

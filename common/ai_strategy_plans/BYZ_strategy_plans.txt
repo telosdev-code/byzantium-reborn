@@ -1,0 +1,83 @@
+BYZ_historical_metaxas_plan = {
+	name = "Byzantium Historical 4th of August Plan"
+	desc = "Steers AI Byzantium down the 4th of August regime and border defense"
+	allowed = { original_tag = GRE }
+	enable = { BYZ_ai_wants_metaxas_neutral = yes }
+	abort = { NOT = { BYZ_ai_wants_metaxas_neutral = yes } }
+
+	ai_national_focuses = {
+		BYZ_met_fourth_of_august
+		BYZ_met_suspend_constitution
+		BYZ_met_maniadakis_security
+		BYZ_met_palace_compact
+		BYZ_met_eon_youth
+		BYZ_met_corporatist_labour
+		BYZ_met_anatolian_gendarmerie
+		BYZ_met_metaxas_line
+		BYZ_met_third_hellenic_civ
+		BYZ_met_balkan_entente
+		BYZ_met_british_understanding
+		BYZ_met_paternal_solvency
+		BYZ_army_effort
+		BYZ_doctrine_effort
+		BYZ_met_mil_border_fortresses
+		BYZ_met_mil_mountain_corps
+	}
+
+	weight = { factor = 2.0 }
+}
+
+BYZ_TUR_directorate_plan = {
+	name = "Turkey Revanchist Directorate Plan"
+	desc = "Builds up Turkey for the 1937-1938 Western Anatolian offensive"
+	allowed = { original_tag = TUR }
+	enable = {
+		NOT = { has_country_flag = TUR_path_kemalist }
+		NOT = { has_game_rule = { rule = BYZ_TUR_ai_behavior option = KEMALIST_RESTORATION } }
+	}
+	abort = { has_country_flag = TUR_path_kemalist }
+
+	ai_national_focuses = {
+		BYZ_TUR_state_of_the_republic
+		BYZ_TUR_bury_kemalism
+		BYZ_TUR_anatolian_war_economy
+		BYZ_TUR_tighten_eastern_inspectorate
+		BYZ_TUR_revanchist_officers
+		BYZ_TUR_turanist_vanguard
+		BYZ_TUR_killigil_arsenals
+		BYZ_TUR_anatolian_rail_logistics
+		BYZ_TUR_pan_turkist_legions
+		BYZ_TUR_iron_grip_on_kurdistan
+		BYZ_TUR_mobilize_the_border
+		BYZ_TUR_reclaim_anatolia
+	}
+
+	weight = { factor = 2.0 }
+}
+
+BYZ_TUR_kemalist_plan = {
+	name = "Turkey Kemalist Restoration Plan"
+	desc = "Restores Kemalist secularism and pursues Anatolian settlement"
+	allowed = { original_tag = TUR }
+	enable = {
+		OR = {
+			has_country_flag = TUR_path_kemalist
+			has_game_rule = { rule = BYZ_TUR_ai_behavior option = KEMALIST_RESTORATION }
+		}
+	}
+	abort = { has_country_flag = TUR_path_directorate }
+
+	ai_national_focuses = {
+		BYZ_TUR_state_of_the_republic
+		BYZ_TUR_kemalist_restoration
+		BYZ_TUR_dissolve_directorate
+		BYZ_TUR_etatism_five_year_plan
+		BYZ_TUR_reform_eastern_inspectorate
+		BYZ_TUR_revive_six_arrows
+		BYZ_TUR_anatolian_electrification
+		BYZ_TUR_balkan_pact_overtures
+		BYZ_TUR_anatolian_settlement_proposal
+	}
+
+	weight = { factor = 2.0 }
+}

@@ -35,6 +35,36 @@ characters = {
 		}
 	}
 
+	TUR_ismet_inonu = {
+		name = TUR_ismet_inonu
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_TUR_ismet_inonu"
+				small = "GFX_idea_tur_ismet_inonu"
+			}
+		}
+		country_leader = {
+			ideology = centrism
+			traits = { staunch_constitutionalist }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TUR_ismet_inonu
+			allowed = { original_tag = TUR }
+			available = {
+				OR = {
+					has_government = neutrality
+					has_government = democratic
+				}
+				has_country_flag = TUR_path_kemalist
+			}
+			traits = { silent_workhorse }
+			ai_will_do = { factor = 8 }
+		}
+	}
+
 	TUR_celal_bayar = {
 		name = TUR_celal_bayar
 		portraits = {

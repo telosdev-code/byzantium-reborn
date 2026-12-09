@@ -1,0 +1,240 @@
+####################################################
+#### BYZANTIUM, TURKEY, KURDISTAN & BULGARIA AI ####
+####################################################
+
+# 1. GRE vs TUR 120-Day War Front Readiness
+BYZ_defend_anatolia_vs_turkey = {
+	allowed = { original_tag = GRE }
+	enable = {
+		OR = {
+			BYZ_turkey_is_hostile = yes
+			has_war_with = TUR
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = prepare_for_war
+		id = TUR
+		value = 150
+	}
+	ai_strategy = {
+		type = front_unit_request
+		tag = TUR
+		value = 120
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			OR = {
+				state = 339
+				state = 340
+				state = 347
+			}
+		}
+		value = 100
+	}
+	ai_strategy = {
+		type = area_priority
+		id = middle_east
+		value = 100
+	}
+}
+
+# 2. GRE Diplomatic & Alliance Preferences by Path
+BYZ_democracy_allied_orientation = {
+	allowed = { original_tag = GRE }
+	enable = {
+		OR = {
+			has_country_flag = BYZ_route_democracy
+			has_country_flag = BYZ_branch_socdem
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = befriend id = ENG value = 100 }
+	ai_strategy = { type = alliance id = ENG value = 100 }
+	ai_strategy = { type = befriend id = FRA value = 80 }
+	ai_strategy = { type = befriend id = YUG value = 60 }
+}
+
+BYZ_metaxas_fascist_axis_orientation = {
+	allowed = { original_tag = GRE }
+	enable = {
+		OR = {
+			has_country_flag = BYZ_metaxas_axis
+			has_country_flag = BYZ_route_auth_george
+		}
+		NOT = { has_war_with = GER }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = befriend id = GER value = 80 }
+	ai_strategy = { type = befriend id = ITA value = 50 }
+}
+
+BYZ_socialist_comintern_orientation = {
+	allowed = { original_tag = GRE }
+	enable = {
+		has_government = communism
+		NOT = { has_war_with = SOV }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = befriend id = SOV value = 100 }
+	ai_strategy = { type = alliance id = SOV value = 75 }
+}
+
+# 3. GRE Production & Unit Ratios Matched to Military Family
+BYZ_army_prod_crown = {
+	allowed = { original_tag = GRE }
+	enable = { BYZ_mil_fam_crown = yes }
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = role_ratio id = infantry value = 60 }
+	ai_strategy = { type = role_ratio id = mountaineers value = 20 }
+	ai_strategy = { type = role_ratio id = armor value = 10 }
+}
+
+BYZ_army_prod_democracy = {
+	allowed = { original_tag = GRE }
+	enable = { BYZ_mil_fam_democracy = yes }
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = role_ratio id = infantry value = 55 }
+	ai_strategy = { type = role_ratio id = motorized value = 15 }
+	ai_strategy = { type = unit_ratio id = fighter value = 45 }
+	ai_strategy = { type = unit_ratio id = screen_ship value = 50 }
+}
+
+BYZ_army_prod_socialist = {
+	allowed = { original_tag = GRE }
+	enable = { BYZ_mil_fam_socialist = yes }
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = role_ratio id = infantry value = 75 }
+	ai_strategy = { type = unit_ratio id = cas value = 40 }
+	ai_strategy = { type = unit_ratio id = submarine value = 45 }
+}
+
+BYZ_army_prod_metaxas = {
+	allowed = { original_tag = GRE }
+	enable = { BYZ_mil_fam_metaxas = yes }
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = role_ratio id = infantry value = 50 }
+	ai_strategy = { type = role_ratio id = mountaineers value = 35 }
+	ai_strategy = { type = unit_ratio id = fighter value = 40 }
+}
+
+BYZ_army_prod_milrep = {
+	allowed = { original_tag = GRE }
+	enable = { BYZ_mil_fam_milrep = yes }
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = role_ratio id = infantry value = 55 }
+	ai_strategy = { type = role_ratio id = motorized value = 25 }
+	ai_strategy = { type = unit_ratio id = fighter value = 50 }
+	ai_strategy = { type = unit_ratio id = cas value = 30 }
+}
+
+# 4. GRE Antagonize / Claim Targets for Expansionist Routes
+BYZ_expansion_hostility_strategy = {
+	allowed = { original_tag = GRE }
+	enable = {
+		OR = {
+			has_country_flag = BYZ_route_monarchy
+			has_country_flag = BYZ_route_military_republic
+			has_country_flag = BYZ_route_soc_autonomous
+		}
+		NOT = { BYZ_ai_expansion_conservative = yes }
+		has_completed_focus = BYZ_megali_idea
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = antagonize id = BUL value = 60 }
+	ai_strategy = { type = antagonize id = TUR value = 80 }
+}
+
+# 5. TUR AI Front Strategies (Directorate vs Kemalist vs Kurdish Revolt)
+TUR_directorate_anatolian_offensive = {
+	allowed = { original_tag = TUR }
+	enable = {
+		has_government = fascism
+		NOT = { has_country_flag = TUR_islamist_collapse }
+		GRE = { exists = yes NOT = { is_in_faction_with = TUR } }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = prepare_for_war id = GRE value = 180 }
+	ai_strategy = { type = front_unit_request tag = GRE value = 150 }
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			OR = {
+				state = 339
+				state = 340
+				state = 347
+			}
+		}
+		value = 100
+	}
+	ai_strategy = { type = antagonize id = GRE value = 120 }
+}
+
+TUR_kemalist_detente_strategy = {
+	allowed = { original_tag = TUR }
+	enable = {
+		has_country_flag = TUR_path_kemalist
+		NOT = { has_war_with = GRE }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = befriend id = GRE value = 75 }
+	ai_strategy = { type = befriend id = YUG value = 60 }
+	ai_strategy = { type = befriend id = ROM value = 60 }
+}
+
+TUR_crush_kurdish_uprising = {
+	allowed = { original_tag = TUR }
+	enable = {
+		has_war_with = KUR
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = front_unit_request tag = KUR value = 160 }
+}
+
+# 6. KUR AI Defense Strategy
+KUR_defend_homeland = {
+	allowed = { original_tag = KUR }
+	enable = { is_subject = no }
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = role_ratio id = mountaineers value = 60 }
+	ai_strategy = { type = role_ratio id = infantry value = 40 }
+	ai_strategy = { type = befriend id = GRE value = 80 }
+	ai_strategy = { type = front_unit_request tag = TUR value = 150 }
+}
+
+# 7. BUL Neighbour Reaction Strategy
+BUL_watch_byzantine_frontier = {
+	allowed = { original_tag = BUL }
+	enable = { has_country_flag = BUL_alarmed_by_byzantium }
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = prepare_for_war id = GRE value = 90 }
+	ai_strategy = { type = front_unit_request tag = GRE value = 100 }
+	ai_strategy = { type = befriend id = GER value = 75 }
+}
+
+BUL_detente_with_byzantium = {
+	allowed = { original_tag = BUL }
+	enable = {
+		has_country_flag = BUL_byzantine_detente
+		NOT = { has_country_flag = BUL_alarmed_by_byzantium }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = befriend id = GRE value = 60 }
+}

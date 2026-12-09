@@ -1,0 +1,129 @@
+# Centralized AI rule evaluation triggers reading common/game_rules/byz_reborn_game_rules.txt
+
+BYZ_ai_wants_crown_const = {
+	OR = {
+		has_game_rule = { rule = BYZ_ai_political_path option = CROWN_CONSTITUTIONAL }
+		has_country_flag = BYZ_ai_random_crown_const
+	}
+}
+
+BYZ_ai_wants_crown_auth = {
+	OR = {
+		has_game_rule = { rule = BYZ_ai_political_path option = CROWN_AUTHORITARIAN }
+		has_country_flag = BYZ_ai_random_crown_auth
+	}
+}
+
+BYZ_ai_wants_crown = {
+	OR = {
+		BYZ_ai_wants_crown_const = yes
+		BYZ_ai_wants_crown_auth = yes
+	}
+}
+
+BYZ_ai_wants_dem_alexander = {
+	OR = {
+		has_game_rule = { rule = BYZ_ai_political_path option = DEMOCRATIC_MONARCHY }
+		has_country_flag = BYZ_ai_random_dem_alexander
+	}
+}
+
+BYZ_ai_wants_dem_republic = {
+	OR = {
+		has_game_rule = { rule = BYZ_ai_political_path option = DEMOCRATIC_REPUBLIC }
+		has_country_flag = BYZ_ai_random_dem_republic
+	}
+}
+
+BYZ_ai_wants_democracy = {
+	OR = {
+		BYZ_ai_wants_dem_alexander = yes
+		BYZ_ai_wants_dem_republic = yes
+	}
+}
+
+BYZ_ai_wants_socdem = {
+	OR = {
+		has_game_rule = { rule = BYZ_ai_political_path option = SOCDEM_AGRARIAN }
+		has_country_flag = BYZ_ai_random_socdem
+	}
+}
+
+BYZ_ai_wants_metaxas_neutral = {
+	OR = {
+		has_game_rule = { rule = BYZ_ai_political_path option = METAXAS_NEUTRAL }
+		has_country_flag = BYZ_ai_random_metaxas_neutral
+		AND = {
+			has_game_rule = { rule = BYZ_ai_political_path option = HISTORICAL }
+			is_historical_focus_on = yes
+		}
+	}
+}
+
+BYZ_ai_wants_metaxas_fascist = {
+	OR = {
+		has_game_rule = { rule = BYZ_ai_political_path option = METAXAS_FASCIST }
+		has_country_flag = BYZ_ai_random_metaxas_fascist
+	}
+}
+
+BYZ_ai_wants_metaxas = {
+	OR = {
+		BYZ_ai_wants_metaxas_neutral = yes
+		BYZ_ai_wants_metaxas_fascist = yes
+	}
+}
+
+BYZ_ai_wants_milrep_civ = {
+	OR = {
+		has_game_rule = { rule = BYZ_ai_political_path option = MILITARY_REPUBLIC_CIV }
+		has_country_flag = BYZ_ai_random_milrep_civ
+	}
+}
+
+BYZ_ai_wants_milrep_junta = {
+	OR = {
+		has_game_rule = { rule = BYZ_ai_political_path option = MILITARY_REPUBLIC_JUNTA }
+		has_country_flag = BYZ_ai_random_milrep_junta
+	}
+}
+
+BYZ_ai_wants_milrep = {
+	OR = {
+		BYZ_ai_wants_milrep_civ = yes
+		BYZ_ai_wants_milrep_junta = yes
+	}
+}
+
+BYZ_ai_wants_soc_autonomous = {
+	OR = {
+		has_game_rule = { rule = BYZ_ai_political_path option = SOCIALIST_AUTONOMOUS }
+		has_country_flag = BYZ_ai_random_soc_autonomous
+	}
+}
+
+BYZ_ai_wants_soc_soviet = {
+	OR = {
+		has_game_rule = { rule = BYZ_ai_political_path option = SOCIALIST_SOVIET }
+		has_country_flag = BYZ_ai_random_soc_soviet
+	}
+}
+
+BYZ_ai_wants_socialism = {
+	OR = {
+		BYZ_ai_wants_soc_autonomous = yes
+		BYZ_ai_wants_soc_soviet = yes
+	}
+}
+
+BYZ_kurdish_revolt_enabled = {
+	has_game_rule = { rule = BYZ_kurdish_revolt_rule option = ENABLED }
+}
+
+BYZ_ai_expansion_aggressive = {
+	has_game_rule = { rule = BYZ_ai_expansion_behavior option = AGGRESSIVE }
+}
+
+BYZ_ai_expansion_conservative = {
+	has_game_rule = { rule = BYZ_ai_expansion_behavior option = CONSERVATIVE }
+}

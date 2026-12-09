@@ -1,0 +1,141 @@
+BYZ_ai_political_path = {
+	name = "BYZ_AI_POLITICAL_PATH"
+	group = "BYZ_RULE_GROUP_BYZANTIUM"
+	icon = "GFX_goal_byz_faction"
+
+	default = {
+		name = HISTORICAL
+		text = "BYZ_RULE_OPTION_HISTORICAL"
+		desc = "BYZ_RULE_OPTION_BYZ_HISTORICAL_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = RANDOM
+		text = "RULE_OPTION_RANDOM"
+		desc = "BYZ_RULE_OPTION_BYZ_RANDOM_DESC"
+	}
+	option = {
+		name = CROWN_CONSTITUTIONAL
+		text = "BYZ_RULE_OPTION_CROWN_CONST"
+		desc = "BYZ_RULE_OPTION_CROWN_CONST_DESC"
+	}
+	option = {
+		name = CROWN_AUTHORITARIAN
+		text = "BYZ_RULE_OPTION_CROWN_AUTH"
+		desc = "BYZ_RULE_OPTION_CROWN_AUTH_DESC"
+	}
+	option = {
+		name = DEMOCRATIC_MONARCHY
+		text = "BYZ_RULE_OPTION_DEM_MONARCHY"
+		desc = "BYZ_RULE_OPTION_DEM_MONARCHY_DESC"
+	}
+	option = {
+		name = DEMOCRATIC_REPUBLIC
+		text = "BYZ_RULE_OPTION_DEM_REPUBLIC"
+		desc = "BYZ_RULE_OPTION_DEM_REPUBLIC_DESC"
+	}
+	option = {
+		name = SOCDEM_AGRARIAN
+		text = "BYZ_RULE_OPTION_SOCDEM"
+		desc = "BYZ_RULE_OPTION_SOCDEM_DESC"
+	}
+	option = {
+		name = METAXAS_NEUTRAL
+		text = "BYZ_RULE_OPTION_METAXAS_NEUTRAL"
+		desc = "BYZ_RULE_OPTION_METAXAS_NEUTRAL_DESC"
+	}
+	option = {
+		name = METAXAS_FASCIST
+		text = "BYZ_RULE_OPTION_METAXAS_FASCIST"
+		desc = "BYZ_RULE_OPTION_METAXAS_FASCIST_DESC"
+	}
+	option = {
+		name = MILITARY_REPUBLIC_CIV
+		text = "BYZ_RULE_OPTION_MILREP_CIV"
+		desc = "BYZ_RULE_OPTION_MILREP_CIV_DESC"
+	}
+	option = {
+		name = MILITARY_REPUBLIC_JUNTA
+		text = "BYZ_RULE_OPTION_MILREP_JUNTA"
+		desc = "BYZ_RULE_OPTION_MILREP_JUNTA_DESC"
+	}
+	option = {
+		name = SOCIALIST_AUTONOMOUS
+		text = "BYZ_RULE_OPTION_SOC_AUTONOMOUS"
+		desc = "BYZ_RULE_OPTION_SOC_AUTONOMOUS_DESC"
+	}
+	option = {
+		name = SOCIALIST_SOVIET
+		text = "BYZ_RULE_OPTION_SOC_SOVIET"
+		desc = "BYZ_RULE_OPTION_SOC_SOVIET_DESC"
+	}
+}
+
+BYZ_TUR_ai_behavior = {
+	name = "BYZ_TUR_AI_BEHAVIOR"
+	group = "BYZ_RULE_GROUP_BYZANTIUM"
+	icon = "GFX_goal_generic_major_war"
+
+	default = {
+		name = HISTORICAL
+		text = "BYZ_RULE_OPTION_HISTORICAL"
+		desc = "BYZ_RULE_OPTION_TUR_HISTORICAL_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = RANDOM
+		text = "RULE_OPTION_RANDOM"
+		desc = "BYZ_RULE_OPTION_TUR_RANDOM_DESC"
+	}
+	option = {
+		name = KEMALIST_RESTORATION
+		text = "BYZ_RULE_OPTION_TUR_KEMALIST"
+		desc = "BYZ_RULE_OPTION_TUR_KEMALIST_DESC"
+	}
+	option = {
+		name = NEVER_ATTACKS
+		text = "BYZ_RULE_OPTION_TUR_NEVER_ATTACKS"
+		desc = "BYZ_RULE_OPTION_TUR_NEVER_ATTACKS_DESC"
+	}
+}
+
+BYZ_kurdish_revolt_rule = {
+	name = "BYZ_KURDISH_REVOLT_RULE"
+	group = "BYZ_RULE_GROUP_BYZANTIUM"
+	icon = "GFX_goal_generic_territory_or_war"
+
+	default = {
+		name = ENABLED
+		text = "BYZ_RULE_OPTION_ENABLED"
+		desc = "BYZ_RULE_OPTION_KUR_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = DISABLED
+		text = "BYZ_RULE_OPTION_DISABLED"
+		desc = "BYZ_RULE_OPTION_KUR_DISABLED_DESC"
+	}
+}
+
+BYZ_ai_expansion_behavior = {
+	name = "BYZ_AI_EXPANSION_BEHAVIOR"
+	group = "BYZ_RULE_GROUP_BYZANTIUM"
+	icon = "GFX_goal_megali_idea"
+
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "BYZ_RULE_OPTION_EXP_DEFAULT_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = CONSERVATIVE
+		text = "BYZ_RULE_OPTION_EXP_CONSERVATIVE"
+		desc = "BYZ_RULE_OPTION_EXP_CONSERVATIVE_DESC"
+	}
+	option = {
+		name = AGGRESSIVE
+		text = "BYZ_RULE_OPTION_EXP_AGGRESSIVE"
+		desc = "BYZ_RULE_OPTION_EXP_AGGRESSIVE_DESC"
+	}
+}

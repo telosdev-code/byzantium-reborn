@@ -464,6 +464,12 @@ characters={
 					NOT = { has_country_flag = BYZ_subordinated_regime }
 				}
 			}
+			country_leader = {
+				ideology = centrism
+				traits = { anti_communist }
+				expire = "1965.1.1.1"
+				id = -1
+			}
 		}
 		instance = {
 			allowed = {
@@ -509,6 +515,12 @@ characters={
 					NOT = { has_country_flag = BYZ_route_auth_george }
 					NOT = { has_country_flag = BYZ_subordinated_regime }
 				}
+			}
+			country_leader = {
+				ideology = centrism
+				traits = { anti_communist }
+				expire = "1965.1.1.1"
+				id = -1
 			}
 		}
 	}
@@ -1604,6 +1616,9 @@ characters={
 				army={
 					small="GFX_idea_gre_george_papandreou"
 				}
+				civilian={
+					large="GFX_Portrait_Europe_Generic_2"
+				}
 			}
 			advisor={
 				slot = political_advisor
@@ -1620,6 +1635,12 @@ characters={
 					resolute_social_democrat 
 				}
 			}
+			country_leader = {
+				ideology = socialism
+				traits = { resolute_social_democrat }
+				expire = "1965.1.1.1"
+				id = -1
+			}
 		}
 		instance = {
 			allowed = {
@@ -1629,6 +1650,9 @@ characters={
 			portraits={
 				army={
 					small="GFX_idea_generic_political_advisor_europe_2"
+				}
+				civilian={
+					large="GFX_Portrait_Europe_Generic_2"
 				}
 			}
 			advisor={
@@ -1643,6 +1667,12 @@ characters={
 				traits = {
 					silent_workhorse 
 				}
+			}
+			country_leader = {
+				ideology = socialism
+				traits = { resolute_social_democrat }
+				expire = "1965.1.1.1"
+				id = -1
 			}
 		}
 	}
@@ -1876,6 +1906,9 @@ characters={
 			army={
 				small="GFX_idea_generic_political_advisor_south_america_3"
 			}
+			civilian={
+				large="GFX_Portrait_Europe_Generic_land_3"
+			}
 		}
 		advisor={
 			slot = political_advisor
@@ -1893,6 +1926,12 @@ characters={
 			traits = {
 				prince_of_terror 
 			}
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			traits = { prince_of_terror }
+			expire = "1965.1.1.1"
+			id = -1
 		}
 	}
 }

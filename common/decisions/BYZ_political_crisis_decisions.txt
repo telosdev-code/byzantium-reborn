@@ -1,0 +1,464 @@
+#########################################
+#### ATHENS IN CRISIS: FACTION STRUGGLE #
+#########################################
+
+BYZ_athens_crisis_category = {
+
+	BYZ_crisis_court_royalists = {
+		icon = generic_monarchism
+		allowed = { original_tag = GRE }
+		visible = {
+			has_country_flag = BYZ_factions_initialized
+			NOT = { has_country_flag = BYZ_1936_crisis_resolved }
+		}
+		cost = 35
+		days_re_enable = 60
+		complete_effect = {
+			set_temp_variable = { BYZ_fac_delta = 10 }
+			BYZ_fac_shift_royalists_effect = yes
+			set_temp_variable = { BYZ_fac_delta = -4 }
+			BYZ_fac_shift_liberals_effect = yes
+		}
+		ai_will_do = {
+			factor = 8
+			modifier = { factor = 10 BYZ_ai_wants_crown = yes }
+			modifier = { factor = 0.2 BYZ_ai_wants_metaxas = yes }
+		}
+	}
+
+	BYZ_crisis_court_liberals = {
+		icon = generic_political_discourse
+		allowed = { original_tag = GRE }
+		visible = {
+			has_country_flag = BYZ_factions_initialized
+			NOT = { has_country_flag = BYZ_1936_crisis_resolved }
+		}
+		cost = 35
+		days_re_enable = 60
+		complete_effect = {
+			set_temp_variable = { BYZ_fac_delta = 10 }
+			BYZ_fac_shift_liberals_effect = yes
+			set_temp_variable = { BYZ_fac_delta = -4 }
+			BYZ_fac_shift_royalists_effect = yes
+		}
+		ai_will_do = {
+			factor = 8
+			modifier = { factor = 10 OR = { BYZ_ai_wants_democracy = yes BYZ_ai_wants_milrep = yes } }
+			modifier = { factor = 0.2 BYZ_ai_wants_metaxas = yes }
+		}
+	}
+
+	BYZ_crisis_empower_officers = {
+		icon = generic_army_support
+		allowed = { original_tag = GRE }
+		visible = {
+			has_country_flag = BYZ_factions_initialized
+			NOT = { has_country_flag = BYZ_1936_crisis_resolved }
+		}
+		cost = 35
+		days_re_enable = 60
+		complete_effect = {
+			set_temp_variable = { BYZ_fac_delta = 10 }
+			BYZ_fac_shift_officers_effect = yes
+			set_temp_variable = { BYZ_fac_delta = -5 }
+			BYZ_fac_shift_communists_effect = yes
+			set_temp_variable = { BYZ_fac_delta = -3 }
+			BYZ_fac_shift_liberals_effect = yes
+		}
+		ai_will_do = {
+			factor = 10
+			modifier = { factor = 10 OR = { BYZ_ai_wants_metaxas = yes BYZ_ai_wants_milrep = yes } }
+		}
+	}
+
+	BYZ_crisis_court_socdems = {
+		icon = generic_democracy
+		allowed = { original_tag = GRE }
+		visible = {
+			has_country_flag = BYZ_factions_initialized
+			NOT = { has_country_flag = BYZ_1936_crisis_resolved }
+		}
+		cost = 35
+		days_re_enable = 60
+		complete_effect = {
+			set_temp_variable = { BYZ_fac_delta = 10 }
+			BYZ_fac_shift_socdems_effect = yes
+			set_temp_variable = { BYZ_fac_delta = 4 }
+			BYZ_fac_shift_agrarians_effect = yes
+			set_temp_variable = { BYZ_fac_delta = -4 }
+			BYZ_fac_shift_royalists_effect = yes
+		}
+		ai_will_do = {
+			factor = 6
+			modifier = { factor = 10 BYZ_ai_wants_socdem = yes }
+			modifier = { factor = 0.2 BYZ_ai_wants_metaxas = yes }
+		}
+	}
+
+	BYZ_crisis_empower_agrarians = {
+		icon = generic_industry
+		allowed = { original_tag = GRE }
+		visible = {
+			has_country_flag = BYZ_factions_initialized
+			NOT = { has_country_flag = BYZ_1936_crisis_resolved }
+		}
+		cost = 35
+		days_re_enable = 60
+		complete_effect = {
+			set_temp_variable = { BYZ_fac_delta = 10 }
+			BYZ_fac_shift_agrarians_effect = yes
+			set_temp_variable = { BYZ_fac_delta = 4 }
+			BYZ_fac_shift_socdems_effect = yes
+			set_temp_variable = { BYZ_fac_delta = -5 }
+			BYZ_fac_shift_royalists_effect = yes
+		}
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 0.2
+				is_historical_focus_on = yes
+			}
+		}
+	}
+
+	BYZ_crisis_legalize_kke_unions = {
+		icon = generic_communism
+		allowed = { original_tag = GRE }
+		visible = {
+			has_country_flag = BYZ_factions_initialized
+			NOT = { has_country_flag = BYZ_1936_crisis_resolved }
+		}
+		cost = 40
+		days_re_enable = 75
+		complete_effect = {
+			set_temp_variable = { BYZ_fac_delta = 10 }
+			BYZ_fac_shift_communists_effect = yes
+			set_temp_variable = { BYZ_fac_delta = 5 }
+			BYZ_fac_shift_agrarians_effect = yes
+			set_temp_variable = { BYZ_fac_delta = -6 }
+			BYZ_fac_shift_officers_effect = yes
+		}
+		ai_will_do = {
+			factor = 4
+			modifier = { factor = 15 BYZ_ai_wants_socialism = yes }
+			modifier = { factor = 0 BYZ_ai_wants_metaxas = yes }
+		}
+	}
+
+	BYZ_crisis_ban_extremist_press = {
+		icon = generic_operation
+		allowed = { original_tag = GRE }
+		visible = {
+			has_country_flag = BYZ_factions_initialized
+			NOT = { has_country_flag = BYZ_1936_crisis_resolved }
+		}
+		cost = 35
+		days_re_enable = 60
+		complete_effect = {
+			add_stability = -0.02
+			set_temp_variable = { BYZ_fac_delta = -10 }
+			BYZ_fac_shift_communists_effect = yes
+			set_temp_variable = { BYZ_fac_delta = 6 }
+			BYZ_fac_shift_officers_effect = yes
+		}
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 3
+				is_historical_focus_on = yes
+			}
+		}
+	}
+
+	BYZ_crisis_purge_political_officers = {
+		icon = generic_political_discourse
+		allowed = { original_tag = GRE }
+		visible = {
+			has_country_flag = BYZ_factions_initialized
+			NOT = { has_country_flag = BYZ_1936_crisis_resolved }
+		}
+		cost = 40
+		days_re_enable = 75
+		complete_effect = {
+			add_war_support = -0.03
+			set_temp_variable = { BYZ_fac_delta = -10 }
+			BYZ_fac_shift_officers_effect = yes
+			set_temp_variable = { BYZ_fac_delta = 5 }
+			BYZ_fac_shift_liberals_effect = yes
+			set_temp_variable = { BYZ_fac_delta = 3 }
+			BYZ_fac_shift_socdems_effect = yes
+		}
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+	}
+
+	BYZ_met_suppress_kke_cells = {
+		icon = generic_operation
+		allowed = { original_tag = GRE }
+		visible = {
+			has_country_flag = BYZ_route_metaxas
+			has_completed_focus = BYZ_met_maniadakis_security
+			BYZ_is_fail_state = no
+		}
+		available = {
+			check_variable = { BYZ_fac_communists > 0 }
+		}
+		cost = 35
+		days_re_enable = 90
+		complete_effect = {
+			set_temp_variable = { BYZ_fac_delta = -12 }
+			BYZ_fac_shift_communists_effect = yes
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	BYZ_met_reassure_palace = {
+		icon = generic_monarchism
+		allowed = { original_tag = GRE }
+		visible = {
+			has_country_flag = BYZ_route_metaxas
+			BYZ_is_fail_state = no
+		}
+		cost = 35
+		days_re_enable = 90
+		complete_effect = {
+			set_temp_variable = { BYZ_fac_delta = -8 }
+			BYZ_fac_shift_royalists_effect = yes
+			set_temp_variable = { BYZ_fac_delta = 5 }
+			BYZ_fac_shift_officers_effect = yes
+		}
+		ai_will_do = {
+			factor = 20
+			modifier = {
+				factor = 5
+				check_variable = { var = BYZ_fac_royalists value = 30 compare = greater_than_or_equals }
+			}
+		}
+	}
+}
+
+#########################################
+#### CIVIL WAR WARNINGS & DEFUSAL #######
+#########################################
+
+BYZ_civil_war_crisis_category = {
+
+	BYZ_cw_metaxas_warning_mission = {
+		icon = generic_crisis
+		allowed = { original_tag = GRE }
+		activation = { always = no }
+		available = {
+			OR = {
+				NOT = { has_country_flag = BYZ_cw_metaxas_active }
+				check_variable = { BYZ_fac_officers < 24 }
+			}
+		}
+		visible = {
+			has_country_flag = BYZ_cw_metaxas_active
+		}
+		is_good = no
+		days_mission_timeout = 45
+
+		complete_effect = {
+			clr_country_flag = BYZ_cw_metaxas_active
+			add_stability = 0.03
+		}
+
+		timeout_effect = {
+			if = {
+				limit = {
+					has_country_flag = BYZ_cw_metaxas_active
+					NOT = { any_other_country = { original_tag = GRE has_war_with = ROOT } }
+				}
+				country_event = { id = byz_reborn.211 days = 1 }
+			}
+		}
+	}
+
+	BYZ_cw_defuse_metaxas_purge = {
+		icon = generic_operation
+		allowed = { original_tag = GRE }
+		visible = {
+			has_active_mission = BYZ_cw_metaxas_warning_mission
+			has_country_flag = BYZ_cw_metaxas_active
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_temp_variable = { BYZ_fac_delta = -15 }
+			BYZ_fac_shift_officers_effect = yes
+			add_war_support = -0.05
+			clr_country_flag = BYZ_cw_metaxas_active
+			remove_mission = BYZ_cw_metaxas_warning_mission
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	BYZ_cw_defuse_metaxas_concessions = {
+		icon = generic_political_discourse
+		allowed = { original_tag = GRE }
+		visible = {
+			has_active_mission = BYZ_cw_metaxas_warning_mission
+			has_country_flag = BYZ_cw_metaxas_active
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			add_stability = -0.05
+			clr_country_flag = BYZ_cw_metaxas_active
+			remove_mission = BYZ_cw_metaxas_warning_mission
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	BYZ_cw_royalist_warning_mission = {
+		icon = generic_crisis
+		allowed = { original_tag = GRE }
+		activation = { always = no }
+		available = {
+			OR = {
+				NOT = { has_government = communism }
+				check_variable = { BYZ_fac_royalists < 18 }
+			}
+		}
+		visible = {
+			has_country_flag = BYZ_cw_royalist_active
+		}
+		is_good = no
+		days_mission_timeout = 45
+
+		complete_effect = {
+			clr_country_flag = BYZ_cw_royalist_active
+			add_stability = 0.03
+		}
+
+		timeout_effect = {
+			if = {
+				limit = {
+					has_country_flag = BYZ_cw_royalist_active
+					has_government = communism
+					NOT = { any_other_country = { original_tag = GRE has_war_with = ROOT } }
+				}
+				country_event = { id = byz_reborn.213 days = 1 }
+			}
+		}
+	}
+
+	BYZ_cw_defuse_royalists_arrest = {
+		icon = generic_operation
+		allowed = { original_tag = GRE }
+		visible = {
+			has_active_mission = BYZ_cw_royalist_warning_mission
+			has_country_flag = BYZ_cw_royalist_active
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			set_temp_variable = { BYZ_fac_delta = -15 }
+			BYZ_fac_shift_royalists_effect = yes
+			clr_country_flag = BYZ_cw_royalist_active
+			remove_mission = BYZ_cw_royalist_warning_mission
+		}
+		ai_will_do = { factor = 30 }
+	}
+
+	BYZ_cw_defuse_royalists_garrison = {
+		icon = generic_army_support
+		allowed = { original_tag = GRE }
+		visible = {
+			has_active_mission = BYZ_cw_royalist_warning_mission
+			has_country_flag = BYZ_cw_royalist_active
+		}
+		available = {
+			command_power > 24
+		}
+		cost = 15
+		fire_only_once = yes
+		complete_effect = {
+			add_command_power = -25
+			set_temp_variable = { BYZ_fac_delta = -12 }
+			BYZ_fac_shift_royalists_effect = yes
+			clr_country_flag = BYZ_cw_royalist_active
+			remove_mission = BYZ_cw_royalist_warning_mission
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	BYZ_cw_anatolian_warning_mission = {
+		icon = generic_crisis
+		allowed = { original_tag = GRE }
+		activation = { always = no }
+		available = {
+			OR = {
+				has_stability > 0.35
+				NOT = { controls_state = 339 }
+			}
+		}
+		visible = {
+			has_country_flag = BYZ_cw_anatolian_active
+		}
+		is_good = no
+		days_mission_timeout = 60
+
+		complete_effect = {
+			clr_country_flag = BYZ_cw_anatolian_active
+		}
+
+		timeout_effect = {
+			if = {
+				limit = {
+					has_country_flag = BYZ_cw_anatolian_active
+					controls_state = 339
+					has_stability < 0.35
+					NOT = { any_other_country = { original_tag = GRE has_war_with = ROOT } }
+				}
+				country_event = { id = byz_reborn.215 days = 1 }
+			}
+		}
+	}
+
+	BYZ_cw_defuse_anatolia_charter = {
+		icon = generic_political_discourse
+		allowed = { original_tag = GRE }
+		visible = {
+			has_active_mission = BYZ_cw_anatolian_warning_mission
+			has_country_flag = BYZ_cw_anatolian_active
+		}
+		cost = 60
+		fire_only_once = yes
+		complete_effect = {
+			add_stability = 0.06
+			clr_country_flag = BYZ_cw_anatolian_active
+			remove_mission = BYZ_cw_anatolian_warning_mission
+		}
+		ai_will_do = { factor = 30 }
+	}
+
+	BYZ_cw_defuse_anatolia_garrisons = {
+		icon = generic_operation
+		allowed = { original_tag = GRE }
+		visible = {
+			has_active_mission = BYZ_cw_anatolian_warning_mission
+			has_country_flag = BYZ_cw_anatolian_active
+		}
+		available = {
+			command_power > 29
+		}
+		cost = 15
+		fire_only_once = yes
+		complete_effect = {
+			add_command_power = -30
+			add_war_support = -0.10
+			add_stability = 0.04
+			clr_country_flag = BYZ_cw_anatolian_active
+			remove_mission = BYZ_cw_anatolian_warning_mission
+		}
+		ai_will_do = { factor = 25 }
+	}
+}

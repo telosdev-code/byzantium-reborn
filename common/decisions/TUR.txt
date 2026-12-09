@@ -6,12 +6,40 @@ TUR_anatolian_crusade_category = {
 		activation = { always = no }
 		available = {
 			OR = {
-				GRE = { has_capitulated = yes }
-				GRE = { exists = no }
+				NOT = {
+					any_country = {
+						original_tag = GRE
+						has_capitulated = no
+					}
+				}
 				AND = {
-					controls_state = 339
-					controls_state = 340
-					controls_state = 347
+					339 = {
+						controller = {
+							OR = {
+								tag = TUR
+								is_in_faction_with = TUR
+								is_subject_of = TUR
+							}
+						}
+					}
+					340 = {
+						controller = {
+							OR = {
+								tag = TUR
+								is_in_faction_with = TUR
+								is_subject_of = TUR
+							}
+						}
+					}
+					347 = {
+						controller = {
+							OR = {
+								tag = TUR
+								is_in_faction_with = TUR
+								is_subject_of = TUR
+							}
+						}
+					}
 				}
 			}
 		}
@@ -23,7 +51,7 @@ TUR_anatolian_crusade_category = {
 		cancel_trigger = {
 			OR = {
 				has_country_flag = TUR_islamist_collapse
-				NOT = { has_war_with = GRE }
+				NOT = { any_enemy_country = { original_tag = GRE } }
 			}
 		}
 		is_good = no
@@ -35,7 +63,8 @@ TUR_anatolian_crusade_category = {
 			add_stability = 0.10
 			add_war_support = 0.10
 			add_political_power = 75
-			GRE = {
+			every_country = {
+				limit = { original_tag = GRE }
 				if = {
 					limit = { has_active_mission = BYZ_hold_anatolia_mission }
 					remove_mission = BYZ_hold_anatolia_mission

@@ -98,3 +98,331 @@ news_event = {
 		trigger = { NOT = { original_tag = GRE } }
 	}
 }
+
+# 1936 Ankara Power Struggle: Directorate vs. Kemalist Restoration
+country_event = {
+	id = byz_tur.1
+	title = byz_tur.1.t
+	desc = byz_tur.1.d
+	picture = GFX_report_event_generic_parliament
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_tur.1.a
+		ai_chance = {
+			base = 75
+			modifier = {
+				factor = 0
+				OR = {
+					has_country_flag = TUR_ai_random_path_kemalist
+					has_game_rule = { rule = BYZ_TUR_ai_behavior option = KEMALIST_RESTORATION }
+				}
+			}
+		}
+		set_country_flag = TUR_path_directorate
+		set_country_flag = TUR_struggle_resolved
+		add_war_support = 0.05
+	}
+
+	option = {
+		name = byz_tur.1.b
+		ai_chance = {
+			base = 25
+			modifier = {
+				factor = 0
+				OR = {
+					has_game_rule = { rule = BYZ_TUR_ai_behavior option = HISTORICAL }
+					has_country_flag = TUR_ai_random_path_directorate
+				}
+			}
+			modifier = {
+				factor = 10
+				OR = {
+					has_country_flag = TUR_ai_random_path_kemalist
+					has_game_rule = { rule = BYZ_TUR_ai_behavior option = KEMALIST_RESTORATION }
+				}
+			}
+		}
+		set_country_flag = TUR_path_kemalist
+		set_country_flag = TUR_struggle_resolved
+		country_event = { id = byz_tur.2 days = 5 }
+	}
+}
+
+# Kemalist Cadres Rally Behind Ismet Inonu
+country_event = {
+	id = byz_tur.2
+	title = byz_tur.2.t
+	desc = byz_tur.2.d
+	picture = GFX_report_event_generic_rally
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_tur.2.a
+		add_stability = 0.05
+		add_popularity = { ideology = neutrality popularity = 0.15 }
+	}
+}
+
+# Bilateral Anatolian Settlement Chain (Kemalist TUR -> GRE)
+country_event = {
+	id = byz_tur.30
+	title = byz_tur.30.t
+	desc = byz_tur.30.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_tur.30.a
+		ai_chance = {
+			base = 55
+			modifier = {
+				factor = 3
+				has_government = democratic
+			}
+			modifier = {
+				factor = 0.3
+				has_country_flag = BYZ_route_auth_george
+			}
+		}
+		add_stability = 0.05
+		TUR = { country_event = { id = byz_tur.31 days = 1 } }
+	}
+
+	option = {
+		name = byz_tur.30.b
+		ai_chance = { base = 25 }
+		add_political_power = -25
+		TUR = { country_event = { id = byz_tur.32 days = 1 } }
+	}
+
+	option = {
+		name = byz_tur.30.c
+		ai_chance = {
+			base = 20
+			modifier = {
+				factor = 3
+				OR = { has_government = fascism has_country_flag = BYZ_route_auth_george }
+			}
+		}
+		add_war_support = 0.05
+		TUR = { country_event = { id = byz_tur.33 days = 1 } }
+	}
+}
+
+country_event = {
+	id = byz_tur.31
+	title = byz_tur.31.t
+	desc = byz_tur.31.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_tur.31.a
+		set_country_flag = TUR_anatolian_settlement_signed
+		339 = { remove_claim_by = TUR }
+		340 = { remove_claim_by = TUR }
+		347 = { remove_claim_by = TUR }
+		797 = { remove_claim_by = TUR }
+		341 = { remove_claim_by = TUR }
+		diplomatic_relation = { country = GRE relation = non_aggression_pact active = yes }
+		add_stability = 0.08
+	}
+}
+
+country_event = {
+	id = byz_tur.32
+	title = byz_tur.32.t
+	desc = byz_tur.32.d
+	picture = GFX_report_event_generic_sign_treaty2
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_tur.32.a
+		ai_chance = { base = 70 }
+		set_country_flag = TUR_anatolian_settlement_signed
+		339 = { remove_claim_by = TUR }
+		340 = { remove_claim_by = TUR }
+		347 = { remove_claim_by = TUR }
+		diplomatic_relation = { country = GRE relation = non_aggression_pact active = yes }
+		add_political_power = 50
+		GRE = { add_stability = 0.03 }
+	}
+
+	option = {
+		name = byz_tur.32.b
+		ai_chance = { base = 30 }
+		set_country_flag = TUR_settlement_refused
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = byz_tur.33
+	title = byz_tur.33.t
+	desc = byz_tur.33.d
+	picture = GFX_report_event_tur_turkish_soldiers
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_tur.33.a
+		set_country_flag = TUR_settlement_refused
+		add_war_support = 0.08
+		add_stability = -0.03
+	}
+}
+
+# Kemalist Eastern Inspectorate Reform
+country_event = {
+	id = byz_tur.36
+	title = byz_tur.36.t
+	desc = byz_tur.36.d
+	picture = GFX_report_event_generic_parliament
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_tur.36.a
+		ai_chance = { base = 60 }
+		if = {
+			limit = { KUR = { is_subject_of = TUR } }
+			KUR = {
+				if = { limit = { has_idea = KUR_turkish_military_governorate } remove_ideas = KUR_turkish_military_governorate }
+				add_stability = 0.15
+			}
+		}
+		add_stability = 0.05
+	}
+
+	option = {
+		name = byz_tur.36.b
+		ai_chance = { base = 40 }
+		add_political_power = 50
+		add_stability = -0.03
+	}
+}
+
+# Caliphate Regency: Kurdish Autonomy Accord
+country_event = {
+	id = byz_tur.37
+	title = byz_tur.37.t
+	desc = byz_tur.37.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_tur.37.a
+		ai_chance = { base = 55 }
+		if = { limit = { has_war_with = TUR } white_peace = TUR }
+		TUR = {
+			puppet = KUR
+			country_event = { id = byz_tur.38 days = 1 }
+		}
+	}
+
+	option = {
+		name = byz_tur.37.b
+		ai_chance = { base = 45 }
+		TUR = { country_event = { id = byz_tur.39 days = 1 } }
+	}
+}
+
+country_event = {
+	id = byz_tur.38
+	title = byz_tur.38.t
+	desc = byz_tur.38.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = { name = byz_tur.38.a add_stability = 0.08 }
+}
+
+country_event = {
+	id = byz_tur.39
+	title = byz_tur.39.t
+	desc = byz_tur.39.d
+	picture = GFX_report_event_tur_turkish_soldiers
+	is_triggered_only = yes
+	option = { name = byz_tur.39.a add_war_support = 0.05 }
+}
+
+# Kurdistan Diplomatic Overtures
+country_event = {
+	id = byz_tur.40
+	title = byz_tur.40.t
+	desc = byz_tur.40.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = byz_tur.40.a
+		ai_chance = { base = 75 }
+		give_guarantee = KUR
+		diplomatic_relation = { country = KUR relation = non_aggression_pact active = yes }
+		KUR = { country_event = { id = byz_tur.41 days = 1 } }
+	}
+
+	option = {
+		name = byz_tur.40.b
+		ai_chance = { base = 25 }
+		add_political_power = 15
+	}
+}
+
+country_event = {
+	id = byz_tur.41
+	title = byz_tur.41.t
+	desc = byz_tur.41.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = { name = byz_tur.41.a add_political_power = 50 }
+}
+
+country_event = {
+	id = byz_tur.42
+	title = byz_tur.42.t
+	desc = byz_tur.42.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = byz_tur.42.a
+		ai_chance = { base = 60 }
+		give_guarantee = KUR
+		KUR = { country_event = { id = byz_tur.41 days = 1 } }
+	}
+
+	option = {
+		name = byz_tur.42.b
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = byz_tur.43
+	title = byz_tur.43.t
+	desc = byz_tur.43.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = byz_tur.43.a
+		ai_chance = { base = 65 }
+		give_guarantee = KUR
+		KUR = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = SOV }
+			country_event = { id = byz_tur.41 days = 1 }
+		}
+	}
+
+	option = {
+		name = byz_tur.43.b
+		ai_chance = { base = 35 }
+	}
+}

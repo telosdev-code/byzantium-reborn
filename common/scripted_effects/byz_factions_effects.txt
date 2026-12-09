@@ -1,0 +1,343 @@
+# Centralized political faction variables, shifts, parliamentary mapping, and civil war cleanup
+# NEVER edit BYZ_fac_* directly outside this file! Always pass temp variable BYZ_fac_delta to the shift effects.
+
+BYZ_init_factions_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = BYZ_factions_initialized } }
+		set_country_flag = BYZ_factions_initialized
+		set_variable = { BYZ_fac_royalists = 25 }
+		set_variable = { BYZ_fac_liberals = 24 }
+		set_variable = { BYZ_fac_officers = 14 }
+		set_variable = { BYZ_fac_communists = 11 }
+		set_variable = { BYZ_fac_agrarians = 16 }
+		set_variable = { BYZ_fac_socdems = 10 }
+		BYZ_sync_parliament_from_factions_effect = yes
+	}
+}
+
+BYZ_sync_parliament_from_factions_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = BYZ_1936_crisis_resolved } }
+		set_variable = { BYZ_parliament_backing = BYZ_fac_royalists }
+		add_to_variable = { BYZ_parliament_backing = BYZ_fac_liberals }
+		clamp_variable = { var = BYZ_parliament_backing min = 0 max = 100 }
+	}
+}
+
+BYZ_recalc_fac_rem_effect = {
+	set_temp_variable = { BYZ_fac_rem = 100 }
+	subtract_from_temp_variable = { BYZ_fac_rem = BYZ_fac_royalists }
+	subtract_from_temp_variable = { BYZ_fac_rem = BYZ_fac_liberals }
+	subtract_from_temp_variable = { BYZ_fac_rem = BYZ_fac_officers }
+	subtract_from_temp_variable = { BYZ_fac_rem = BYZ_fac_communists }
+	subtract_from_temp_variable = { BYZ_fac_rem = BYZ_fac_agrarians }
+	subtract_from_temp_variable = { BYZ_fac_rem = BYZ_fac_socdems }
+}
+
+# Expects temp variable BYZ_fac_keep: 1=royalists, 2=liberals, 3=officers, 4=communists, 5=agrarians, 6=socdems, 0=rescale all 6
+BYZ_normalize_factions_effect = {
+	clamp_variable = { var = BYZ_fac_royalists min = 0 max = 100 }
+	clamp_variable = { var = BYZ_fac_liberals min = 0 max = 100 }
+	clamp_variable = { var = BYZ_fac_officers min = 0 max = 100 }
+	clamp_variable = { var = BYZ_fac_communists min = 0 max = 100 }
+	clamp_variable = { var = BYZ_fac_agrarians min = 0 max = 100 }
+	clamp_variable = { var = BYZ_fac_socdems min = 0 max = 100 }
+
+	set_temp_variable = { BYZ_fac_kept_val = 0 }
+	if = {
+		limit = { check_variable = { BYZ_fac_keep = 1 } }
+		round_variable = BYZ_fac_royalists
+		clamp_variable = { var = BYZ_fac_royalists min = 0 max = 100 }
+		set_temp_variable = { BYZ_fac_kept_val = BYZ_fac_royalists }
+	}
+	else_if = {
+		limit = { check_variable = { BYZ_fac_keep = 2 } }
+		round_variable = BYZ_fac_liberals
+		clamp_variable = { var = BYZ_fac_liberals min = 0 max = 100 }
+		set_temp_variable = { BYZ_fac_kept_val = BYZ_fac_liberals }
+	}
+	else_if = {
+		limit = { check_variable = { BYZ_fac_keep = 3 } }
+		round_variable = BYZ_fac_officers
+		clamp_variable = { var = BYZ_fac_officers min = 0 max = 100 }
+		set_temp_variable = { BYZ_fac_kept_val = BYZ_fac_officers }
+	}
+	else_if = {
+		limit = { check_variable = { BYZ_fac_keep = 4 } }
+		round_variable = BYZ_fac_communists
+		clamp_variable = { var = BYZ_fac_communists min = 0 max = 100 }
+		set_temp_variable = { BYZ_fac_kept_val = BYZ_fac_communists }
+	}
+	else_if = {
+		limit = { check_variable = { BYZ_fac_keep = 5 } }
+		round_variable = BYZ_fac_agrarians
+		clamp_variable = { var = BYZ_fac_agrarians min = 0 max = 100 }
+		set_temp_variable = { BYZ_fac_kept_val = BYZ_fac_agrarians }
+	}
+	else_if = {
+		limit = { check_variable = { BYZ_fac_keep = 6 } }
+		round_variable = BYZ_fac_socdems
+		clamp_variable = { var = BYZ_fac_socdems min = 0 max = 100 }
+		set_temp_variable = { BYZ_fac_kept_val = BYZ_fac_socdems }
+	}
+
+	set_temp_variable = { BYZ_fac_total = BYZ_fac_royalists }
+	add_to_temp_variable = { BYZ_fac_total = BYZ_fac_liberals }
+	add_to_temp_variable = { BYZ_fac_total = BYZ_fac_officers }
+	add_to_temp_variable = { BYZ_fac_total = BYZ_fac_communists }
+	add_to_temp_variable = { BYZ_fac_total = BYZ_fac_agrarians }
+	add_to_temp_variable = { BYZ_fac_total = BYZ_fac_socdems }
+
+	if = {
+		limit = { check_variable = { BYZ_fac_keep > 0 } }
+		set_temp_variable = { BYZ_fac_other_sum = BYZ_fac_total }
+		subtract_from_temp_variable = { BYZ_fac_other_sum = BYZ_fac_kept_val }
+		set_temp_variable = { BYZ_fac_other_target = 100 }
+		subtract_from_temp_variable = { BYZ_fac_other_target = BYZ_fac_kept_val }
+
+		if = {
+			limit = { check_variable = { BYZ_fac_other_sum > 0 } }
+			set_temp_variable = { BYZ_fac_scale = BYZ_fac_other_target }
+			divide_temp_variable = { BYZ_fac_scale = BYZ_fac_other_sum }
+			if = { limit = { NOT = { check_variable = { BYZ_fac_keep = 1 } } } multiply_variable = { BYZ_fac_royalists = BYZ_fac_scale } }
+			if = { limit = { NOT = { check_variable = { BYZ_fac_keep = 2 } } } multiply_variable = { BYZ_fac_liberals = BYZ_fac_scale } }
+			if = { limit = { NOT = { check_variable = { BYZ_fac_keep = 3 } } } multiply_variable = { BYZ_fac_officers = BYZ_fac_scale } }
+			if = { limit = { NOT = { check_variable = { BYZ_fac_keep = 4 } } } multiply_variable = { BYZ_fac_communists = BYZ_fac_scale } }
+			if = { limit = { NOT = { check_variable = { BYZ_fac_keep = 5 } } } multiply_variable = { BYZ_fac_agrarians = BYZ_fac_scale } }
+			if = { limit = { NOT = { check_variable = { BYZ_fac_keep = 6 } } } multiply_variable = { BYZ_fac_socdems = BYZ_fac_scale } }
+		}
+		else_if = {
+			limit = { check_variable = { BYZ_fac_other_target > 0 } }
+			set_temp_variable = { BYZ_fac_even = BYZ_fac_other_target }
+			divide_temp_variable = { BYZ_fac_even = 5 }
+			if = { limit = { NOT = { check_variable = { BYZ_fac_keep = 1 } } } set_variable = { BYZ_fac_royalists = BYZ_fac_even } }
+			if = { limit = { NOT = { check_variable = { BYZ_fac_keep = 2 } } } set_variable = { BYZ_fac_liberals = BYZ_fac_even } }
+			if = { limit = { NOT = { check_variable = { BYZ_fac_keep = 3 } } } set_variable = { BYZ_fac_officers = BYZ_fac_even } }
+			if = { limit = { NOT = { check_variable = { BYZ_fac_keep = 4 } } } set_variable = { BYZ_fac_communists = BYZ_fac_even } }
+			if = { limit = { NOT = { check_variable = { BYZ_fac_keep = 5 } } } set_variable = { BYZ_fac_agrarians = BYZ_fac_even } }
+			if = { limit = { NOT = { check_variable = { BYZ_fac_keep = 6 } } } set_variable = { BYZ_fac_socdems = BYZ_fac_even } }
+		}
+	}
+	else = {
+		if = {
+			limit = { check_variable = { BYZ_fac_total > 0 } }
+			set_temp_variable = { BYZ_fac_scale = 100 }
+			divide_temp_variable = { BYZ_fac_scale = BYZ_fac_total }
+			multiply_variable = { BYZ_fac_royalists = BYZ_fac_scale }
+			multiply_variable = { BYZ_fac_liberals = BYZ_fac_scale }
+			multiply_variable = { BYZ_fac_officers = BYZ_fac_scale }
+			multiply_variable = { BYZ_fac_communists = BYZ_fac_scale }
+			multiply_variable = { BYZ_fac_agrarians = BYZ_fac_scale }
+			multiply_variable = { BYZ_fac_socdems = BYZ_fac_scale }
+		}
+		else = {
+			set_variable = { BYZ_fac_royalists = 25 }
+			set_variable = { BYZ_fac_liberals = 24 }
+			set_variable = { BYZ_fac_officers = 14 }
+			set_variable = { BYZ_fac_communists = 11 }
+			set_variable = { BYZ_fac_agrarians = 16 }
+			set_variable = { BYZ_fac_socdems = 10 }
+		}
+	}
+
+	round_variable = BYZ_fac_royalists
+	round_variable = BYZ_fac_liberals
+	round_variable = BYZ_fac_officers
+	round_variable = BYZ_fac_communists
+	round_variable = BYZ_fac_agrarians
+	round_variable = BYZ_fac_socdems
+	clamp_variable = { var = BYZ_fac_royalists min = 0 max = 100 }
+	clamp_variable = { var = BYZ_fac_liberals min = 0 max = 100 }
+	clamp_variable = { var = BYZ_fac_officers min = 0 max = 100 }
+	clamp_variable = { var = BYZ_fac_communists min = 0 max = 100 }
+	clamp_variable = { var = BYZ_fac_agrarians min = 0 max = 100 }
+	clamp_variable = { var = BYZ_fac_socdems min = 0 max = 100 }
+
+	BYZ_recalc_fac_rem_effect = yes
+
+	# Absorb integer rounding residual into the largest non-kept bloc
+	if = {
+		limit = { NOT = { check_variable = { BYZ_fac_rem = 0 } } }
+		if = {
+			limit = {
+				NOT = { check_variable = { BYZ_fac_keep = 1 } }
+				OR = { check_variable = { BYZ_fac_keep = 2 } check_variable = { var = BYZ_fac_royalists value = BYZ_fac_liberals compare = greater_than_or_equals } }
+				OR = { check_variable = { BYZ_fac_keep = 3 } check_variable = { var = BYZ_fac_royalists value = BYZ_fac_officers compare = greater_than_or_equals } }
+				OR = { check_variable = { BYZ_fac_keep = 4 } check_variable = { var = BYZ_fac_royalists value = BYZ_fac_communists compare = greater_than_or_equals } }
+				OR = { check_variable = { BYZ_fac_keep = 5 } check_variable = { var = BYZ_fac_royalists value = BYZ_fac_agrarians compare = greater_than_or_equals } }
+				OR = { check_variable = { BYZ_fac_keep = 6 } check_variable = { var = BYZ_fac_royalists value = BYZ_fac_socdems compare = greater_than_or_equals } }
+			}
+			add_to_variable = { BYZ_fac_royalists = BYZ_fac_rem }
+			clamp_variable = { var = BYZ_fac_royalists min = 0 max = 100 }
+		}
+		else_if = {
+			limit = {
+				NOT = { check_variable = { BYZ_fac_keep = 2 } }
+				OR = { check_variable = { BYZ_fac_keep = 1 } check_variable = { var = BYZ_fac_liberals value = BYZ_fac_royalists compare = greater_than_or_equals } }
+				OR = { check_variable = { BYZ_fac_keep = 3 } check_variable = { var = BYZ_fac_liberals value = BYZ_fac_officers compare = greater_than_or_equals } }
+				OR = { check_variable = { BYZ_fac_keep = 4 } check_variable = { var = BYZ_fac_liberals value = BYZ_fac_communists compare = greater_than_or_equals } }
+				OR = { check_variable = { BYZ_fac_keep = 5 } check_variable = { var = BYZ_fac_liberals value = BYZ_fac_agrarians compare = greater_than_or_equals } }
+				OR = { check_variable = { BYZ_fac_keep = 6 } check_variable = { var = BYZ_fac_liberals value = BYZ_fac_socdems compare = greater_than_or_equals } }
+			}
+			add_to_variable = { BYZ_fac_liberals = BYZ_fac_rem }
+			clamp_variable = { var = BYZ_fac_liberals min = 0 max = 100 }
+		}
+		else_if = {
+			limit = {
+				NOT = { check_variable = { BYZ_fac_keep = 3 } }
+				OR = { check_variable = { BYZ_fac_keep = 1 } check_variable = { var = BYZ_fac_officers value = BYZ_fac_royalists compare = greater_than_or_equals } }
+				OR = { check_variable = { BYZ_fac_keep = 2 } check_variable = { var = BYZ_fac_officers value = BYZ_fac_liberals compare = greater_than_or_equals } }
+				OR = { check_variable = { BYZ_fac_keep = 4 } check_variable = { var = BYZ_fac_officers value = BYZ_fac_communists compare = greater_than_or_equals } }
+				OR = { check_variable = { BYZ_fac_keep = 5 } check_variable = { var = BYZ_fac_officers value = BYZ_fac_agrarians compare = greater_than_or_equals } }
+				OR = { check_variable = { BYZ_fac_keep = 6 } check_variable = { var = BYZ_fac_officers value = BYZ_fac_socdems compare = greater_than_or_equals } }
+			}
+			add_to_variable = { BYZ_fac_officers = BYZ_fac_rem }
+			clamp_variable = { var = BYZ_fac_officers min = 0 max = 100 }
+		}
+		else_if = {
+			limit = {
+				NOT = { check_variable = { BYZ_fac_keep = 4 } }
+				OR = { check_variable = { BYZ_fac_keep = 1 } check_variable = { var = BYZ_fac_communists value = BYZ_fac_royalists compare = greater_than_or_equals } }
+				OR = { check_variable = { BYZ_fac_keep = 2 } check_variable = { var = BYZ_fac_communists value = BYZ_fac_liberals compare = greater_than_or_equals } }
+				OR = { check_variable = { BYZ_fac_keep = 3 } check_variable = { var = BYZ_fac_communists value = BYZ_fac_officers compare = greater_than_or_equals } }
+				OR = { check_variable = { BYZ_fac_keep = 5 } check_variable = { var = BYZ_fac_communists value = BYZ_fac_agrarians compare = greater_than_or_equals } }
+				OR = { check_variable = { BYZ_fac_keep = 6 } check_variable = { var = BYZ_fac_communists value = BYZ_fac_socdems compare = greater_than_or_equals } }
+			}
+			add_to_variable = { BYZ_fac_communists = BYZ_fac_rem }
+			clamp_variable = { var = BYZ_fac_communists min = 0 max = 100 }
+		}
+		else_if = {
+			limit = {
+				NOT = { check_variable = { BYZ_fac_keep = 5 } }
+				OR = { check_variable = { BYZ_fac_keep = 1 } check_variable = { var = BYZ_fac_agrarians value = BYZ_fac_royalists compare = greater_than_or_equals } }
+				OR = { check_variable = { BYZ_fac_keep = 2 } check_variable = { var = BYZ_fac_agrarians value = BYZ_fac_liberals compare = greater_than_or_equals } }
+				OR = { check_variable = { BYZ_fac_keep = 3 } check_variable = { var = BYZ_fac_agrarians value = BYZ_fac_officers compare = greater_than_or_equals } }
+				OR = { check_variable = { BYZ_fac_keep = 4 } check_variable = { var = BYZ_fac_agrarians value = BYZ_fac_communists compare = greater_than_or_equals } }
+				OR = { check_variable = { BYZ_fac_keep = 6 } check_variable = { var = BYZ_fac_agrarians value = BYZ_fac_socdems compare = greater_than_or_equals } }
+			}
+			add_to_variable = { BYZ_fac_agrarians = BYZ_fac_rem }
+			clamp_variable = { var = BYZ_fac_agrarians min = 0 max = 100 }
+		}
+		else_if = {
+			limit = { NOT = { check_variable = { BYZ_fac_keep = 6 } } }
+			add_to_variable = { BYZ_fac_socdems = BYZ_fac_rem }
+			clamp_variable = { var = BYZ_fac_socdems min = 0 max = 100 }
+		}
+
+		# Fallback 1-step spread across non-kept blocs if clamping left residual != 0 (e.g. kept >= 97)
+		BYZ_recalc_fac_rem_effect = yes
+		if = {
+			limit = { check_variable = { BYZ_fac_rem < 0 } }
+			if = { limit = { check_variable = { BYZ_fac_rem < 0 } NOT = { check_variable = { BYZ_fac_keep = 1 } } check_variable = { BYZ_fac_royalists > 0 } } subtract_from_variable = { BYZ_fac_royalists = 1 } add_to_temp_variable = { BYZ_fac_rem = 1 } }
+			if = { limit = { check_variable = { BYZ_fac_rem < 0 } NOT = { check_variable = { BYZ_fac_keep = 2 } } check_variable = { BYZ_fac_liberals > 0 } } subtract_from_variable = { BYZ_fac_liberals = 1 } add_to_temp_variable = { BYZ_fac_rem = 1 } }
+			if = { limit = { check_variable = { BYZ_fac_rem < 0 } NOT = { check_variable = { BYZ_fac_keep = 3 } } check_variable = { BYZ_fac_officers > 0 } } subtract_from_variable = { BYZ_fac_officers = 1 } add_to_temp_variable = { BYZ_fac_rem = 1 } }
+			if = { limit = { check_variable = { BYZ_fac_rem < 0 } NOT = { check_variable = { BYZ_fac_keep = 4 } } check_variable = { BYZ_fac_communists > 0 } } subtract_from_variable = { BYZ_fac_communists = 1 } add_to_temp_variable = { BYZ_fac_rem = 1 } }
+			if = { limit = { check_variable = { BYZ_fac_rem < 0 } NOT = { check_variable = { BYZ_fac_keep = 5 } } check_variable = { BYZ_fac_agrarians > 0 } } subtract_from_variable = { BYZ_fac_agrarians = 1 } add_to_temp_variable = { BYZ_fac_rem = 1 } }
+			if = { limit = { check_variable = { BYZ_fac_rem < 0 } NOT = { check_variable = { BYZ_fac_keep = 6 } } check_variable = { BYZ_fac_socdems > 0 } } subtract_from_variable = { BYZ_fac_socdems = 1 } add_to_temp_variable = { BYZ_fac_rem = 1 } }
+		}
+		else_if = {
+			limit = { check_variable = { BYZ_fac_rem > 0 } }
+			if = { limit = { check_variable = { BYZ_fac_rem > 0 } NOT = { check_variable = { BYZ_fac_keep = 1 } } check_variable = { BYZ_fac_royalists < 100 } } add_to_variable = { BYZ_fac_royalists = 1 } subtract_from_temp_variable = { BYZ_fac_rem = 1 } }
+			if = { limit = { check_variable = { BYZ_fac_rem > 0 } NOT = { check_variable = { BYZ_fac_keep = 2 } } check_variable = { BYZ_fac_liberals < 100 } } add_to_variable = { BYZ_fac_liberals = 1 } subtract_from_temp_variable = { BYZ_fac_rem = 1 } }
+			if = { limit = { check_variable = { BYZ_fac_rem > 0 } NOT = { check_variable = { BYZ_fac_keep = 3 } } check_variable = { BYZ_fac_officers < 100 } } add_to_variable = { BYZ_fac_officers = 1 } subtract_from_temp_variable = { BYZ_fac_rem = 1 } }
+			if = { limit = { check_variable = { BYZ_fac_rem > 0 } NOT = { check_variable = { BYZ_fac_keep = 4 } } check_variable = { BYZ_fac_communists < 100 } } add_to_variable = { BYZ_fac_communists = 1 } subtract_from_temp_variable = { BYZ_fac_rem = 1 } }
+			if = { limit = { check_variable = { BYZ_fac_rem > 0 } NOT = { check_variable = { BYZ_fac_keep = 5 } } check_variable = { BYZ_fac_agrarians < 100 } } add_to_variable = { BYZ_fac_agrarians = 1 } subtract_from_temp_variable = { BYZ_fac_rem = 1 } }
+			if = { limit = { check_variable = { BYZ_fac_rem > 0 } NOT = { check_variable = { BYZ_fac_keep = 6 } } check_variable = { BYZ_fac_socdems < 100 } } add_to_variable = { BYZ_fac_socdems = 1 } subtract_from_temp_variable = { BYZ_fac_rem = 1 } }
+		}
+	}
+
+	BYZ_sync_parliament_from_factions_effect = yes
+}
+
+BYZ_fac_shift_royalists_effect = {
+	add_to_variable = { BYZ_fac_royalists = BYZ_fac_delta }
+	clamp_variable = { var = BYZ_fac_royalists min = 0 max = 100 }
+	round_variable = BYZ_fac_royalists
+	set_temp_variable = { BYZ_fac_keep = 1 }
+	BYZ_normalize_factions_effect = yes
+}
+
+BYZ_fac_shift_liberals_effect = {
+	add_to_variable = { BYZ_fac_liberals = BYZ_fac_delta }
+	clamp_variable = { var = BYZ_fac_liberals min = 0 max = 100 }
+	round_variable = BYZ_fac_liberals
+	set_temp_variable = { BYZ_fac_keep = 2 }
+	BYZ_normalize_factions_effect = yes
+}
+
+BYZ_fac_shift_officers_effect = {
+	add_to_variable = { BYZ_fac_officers = BYZ_fac_delta }
+	clamp_variable = { var = BYZ_fac_officers min = 0 max = 100 }
+	round_variable = BYZ_fac_officers
+	set_temp_variable = { BYZ_fac_keep = 3 }
+	BYZ_normalize_factions_effect = yes
+}
+
+BYZ_fac_shift_communists_effect = {
+	add_to_variable = { BYZ_fac_communists = BYZ_fac_delta }
+	clamp_variable = { var = BYZ_fac_communists min = 0 max = 100 }
+	round_variable = BYZ_fac_communists
+	set_temp_variable = { BYZ_fac_keep = 4 }
+	BYZ_normalize_factions_effect = yes
+}
+
+BYZ_fac_shift_agrarians_effect = {
+	add_to_variable = { BYZ_fac_agrarians = BYZ_fac_delta }
+	clamp_variable = { var = BYZ_fac_agrarians min = 0 max = 100 }
+	round_variable = BYZ_fac_agrarians
+	set_temp_variable = { BYZ_fac_keep = 5 }
+	BYZ_normalize_factions_effect = yes
+}
+
+BYZ_fac_shift_socdems_effect = {
+	add_to_variable = { BYZ_fac_socdems = BYZ_fac_delta }
+	clamp_variable = { var = BYZ_fac_socdems min = 0 max = 100 }
+	round_variable = BYZ_fac_socdems
+	set_temp_variable = { BYZ_fac_keep = 6 }
+	BYZ_normalize_factions_effect = yes
+}
+
+BYZ_clear_branch_flags_effect = {
+	clr_country_flag = BYZ_branch_monarchy
+	clr_country_flag = BYZ_branch_democratic
+	clr_country_flag = BYZ_branch_socialist
+	clr_country_flag = BYZ_branch_metaxas
+	clr_country_flag = BYZ_branch_socdem
+	clr_country_flag = BYZ_branch_military_republic
+}
+
+BYZ_cleanup_civil_war_missions_effect = {
+	clr_country_flag = BYZ_loyalist_cw_anchor
+	clr_country_flag = BYZ_cw_metaxas_active
+	clr_country_flag = BYZ_cw_royalist_active
+	clr_country_flag = BYZ_cw_anatolian_active
+	if = { limit = { has_active_mission = BYZ_cw_metaxas_warning_mission } remove_mission = BYZ_cw_metaxas_warning_mission }
+	if = { limit = { has_active_mission = BYZ_cw_royalist_warning_mission } remove_mission = BYZ_cw_royalist_warning_mission }
+	if = { limit = { has_active_mission = BYZ_cw_anatolian_warning_mission } remove_mission = BYZ_cw_anatolian_warning_mission }
+	if = {
+		limit = { NOT = { has_government = communism } }
+		clr_country_flag = BYZ_consolidation_active
+		if = { limit = { has_active_mission = BYZ_socialist_consolidation_mission } remove_mission = BYZ_socialist_consolidation_mission }
+	}
+	if = {
+		limit = {
+			OR = {
+				has_country_flag = BYZ_debt_resolved
+				has_country_flag = BYZ_debt_stabilization_required
+			}
+		}
+		if = { limit = { has_active_mission = BYZ_debt_installment_mission } remove_mission = BYZ_debt_installment_mission }
+		if = { limit = { has_active_mission = BYZ_last_chance_settlement_mission } remove_mission = BYZ_last_chance_settlement_mission }
+	}
+	if = {
+		limit = {
+			OR = {
+				has_government = communism
+				has_country_flag = BYZ_agrarian_crisis_resolved
+			}
+		}
+		clr_country_flag = BYZ_agrarian_crisis_active
+		set_country_flag = BYZ_agrarian_crisis_resolved
+		if = { limit = { has_active_mission = BYZ_agrarian_unrest_mission } remove_mission = BYZ_agrarian_unrest_mission }
+	}
+}

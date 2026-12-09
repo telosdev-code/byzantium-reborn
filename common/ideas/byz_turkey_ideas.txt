@@ -102,5 +102,94 @@ ideas = {
 				production_speed_buildings_factor = 0.10
 			}
 		}
+
+		TUR_kemalist_renewal_idea = {
+			picture = generic_pp_unity_bonus
+			allowed = { original_tag = TUR }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.10
+				political_power_factor = 0.10
+				research_speed_factor = 0.05
+				production_speed_buildings_factor = 0.08
+			}
+		}
+
+		TUR_turanist_zeal_idea = {
+			picture = generic_fascism_drift_bonus
+			allowed = { original_tag = TUR }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.08
+				mobilization_speed = 0.15
+				fascism_drift = 0.05
+			}
+		}
+
+		TUR_general_staff_discipline_idea = {
+			picture = generic_infantry_bonus
+			allowed = { original_tag = TUR }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.08
+				max_planning = 0.12
+				supply_consumption_factor = -0.08
+			}
+		}
+
+		TUR_aegean_trade_accord_idea = {
+			picture = generic_foreign_capital
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.03
+				trade_opinion_factor = 0.25
+				production_speed_industrial_complex_factor = 0.08
+			}
+		}
+
+		TUR_reformist_regency_idea = {
+			picture = generic_democratic_drift_bonus
+			allowed = { original_tag = TUR }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.08
+				consumer_goods_factor = -0.04
+				industrial_capacity_factory = 0.08
+			}
+		}
+
+		TUR_ulema_supremacy_idea = {
+			picture = generic_morale_bonus
+			allowed = { original_tag = TUR }
+			removal_cost = -1
+			modifier = {
+				conscription = 0.02
+				war_support_factor = 0.10
+				army_core_defence_factor = 0.10
+			}
+		}
+
+		KUR_united_tribes_idea = {
+			picture = generic_manpower_bonus
+			allowed = { original_tag = KUR }
+			removal_cost = -1
+			modifier = {
+				conscription = 0.02
+				stability_factor = 0.08
+				army_org_factor = 0.05
+			}
+		}
+
+		KUR_sovereign_republic_idea = {
+			picture = generic_morale_bonus
+			allowed = { original_tag = KUR }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.15
+				political_power_factor = 0.10
+				production_speed_buildings_factor = 0.10
+			}
+		}
 	}
 }

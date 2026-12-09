@@ -130,6 +130,8 @@ BYZ_repudiate_or_default_debt_effect = {
 		limit = { has_active_mission = BYZ_last_chance_settlement_mission }
 		remove_mission = BYZ_last_chance_settlement_mission
 	}
+	set_temp_variable = { BYZ_fac_delta = -25 }
+	BYZ_fac_shift_royalists_effect = yes
 	BYZ_update_credit_modifier_effect = yes
 }
 
@@ -194,6 +196,14 @@ BYZ_clear_independent_regime_effect = {
 	if = { limit = { has_idea = BYZ_autocratic_crown_idea } remove_ideas = BYZ_autocratic_crown_idea }
 	if = { limit = { has_idea = BYZ_imperial_pacification_idea } remove_ideas = BYZ_imperial_pacification_idea }
 	if = { limit = { has_idea = BYZ_imperial_pacification_idea_2 } remove_ideas = BYZ_imperial_pacification_idea_2 }
+	if = { limit = { has_idea = BYZ_metaxas_state_idea } remove_ideas = BYZ_metaxas_state_idea }
+	if = { limit = { has_idea = BYZ_eon_youth_idea } remove_ideas = BYZ_eon_youth_idea }
+	if = { limit = { has_idea = BYZ_social_labour_code_idea } remove_ideas = BYZ_social_labour_code_idea }
+	if = { limit = { has_idea = BYZ_agrarian_coop_idea } remove_ideas = BYZ_agrarian_coop_idea }
+	if = { limit = { has_idea = BYZ_republican_guard_idea } remove_ideas = BYZ_republican_guard_idea }
+	if = { limit = { has_idea = BYZ_venizelist_junta_idea } remove_ideas = BYZ_venizelist_junta_idea }
+	if = { limit = { has_idea = BYZ_deliberate_revolution_idea } remove_ideas = BYZ_deliberate_revolution_idea }
+	if = { limit = { has_idea = BYZ_agrarian_collapse_regime_idea } remove_ideas = BYZ_agrarian_collapse_regime_idea }
 	BYZ_update_ethnic_tension_effect = yes
 	BYZ_sync_regional_order_effect = yes
 }
@@ -652,11 +662,14 @@ BYZ_resolve_agrarian_crisis_effect = {
 	if = {
 		limit = { NOT = { has_country_flag = BYZ_agrarian_crisis_resolved } }
 		set_country_flag = BYZ_agrarian_crisis_resolved
+		set_country_flag = BYZ_agrarian_crisis_succeeded
 		clr_country_flag = BYZ_agrarian_crisis_active
 		if = {
 			limit = { has_active_mission = BYZ_agrarian_unrest_mission }
 			remove_mission = BYZ_agrarian_unrest_mission
 		}
+		set_temp_variable = { BYZ_fac_delta = -6 }
+		BYZ_fac_shift_communists_effect = yes
 		add_stability = 0.05
 		add_political_power = 25
 	}
@@ -677,6 +690,7 @@ BYZ_check_agrarian_crisis_effect = {
 			check_variable = { var = BYZ_agrarian_support value = 0 compare = less_than_or_equals }
 			has_country_flag = BYZ_agrarian_crisis_active
 			NOT = { has_country_flag = BYZ_agrarian_crisis_resolved }
+			NOT = { has_country_flag = BYZ_agrarian_crisis_succeeded }
 			NOT = { has_country_flag = BYZ_branch_socialist }
 			NOT = { has_country_flag = BYZ_subordinated_regime }
 		}

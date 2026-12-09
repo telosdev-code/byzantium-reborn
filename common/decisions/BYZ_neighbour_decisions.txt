@@ -1,0 +1,141 @@
+#######################################
+#### NEIGHBOUR REACTION DECISIONS #####
+#######################################
+
+foreign_politics = {
+
+	BUL_fortify_thracian_frontier = {
+		icon = generic_construction
+		allowed = { original_tag = BUL }
+		visible = {
+			has_country_flag = BUL_alarmed_by_byzantium
+			GRE = { exists = yes NOT = { is_in_faction_with = ROOT } }
+		}
+		cost = 35
+		fire_only_once = yes
+		complete_effect = {
+			every_owned_state = {
+				limit = { is_controlled_by = ROOT OR = { state = 211 state = 212 state = 48 } }
+				add_building_construction = { type = bunker level = 1 instant_build = yes }
+			}
+			country_event = { id = byz_nbr.6 days = 1 }
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	BUL_petition_axis_against_byzantium = {
+		icon = generic_fascism
+		allowed = { original_tag = BUL }
+		visible = {
+			has_country_flag = BUL_alarmed_by_byzantium
+			GER = { exists = yes NOT = { has_war_with = ROOT } }
+			NOT = { is_in_faction_with = GRE }
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = byz_nbr.5 days = 1 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	YUG_reaffirm_balkan_pact = {
+		icon = generic_democracy
+		allowed = { original_tag = YUG }
+		visible = {
+			has_country_flag = YUG_balkan_pact_active
+			GRE = { exists = yes NOT = { has_war_with = ROOT } }
+		}
+		cost = 35
+		fire_only_once = yes
+		complete_effect = {
+			give_guarantee = GRE
+			diplomatic_relation = { country = GRE relation = non_aggression_pact active = yes }
+			add_stability = 0.03
+		}
+		ai_will_do = { factor = 30 }
+	}
+
+	ALB_seek_italian_guarantees = {
+		icon = generic_political_discourse
+		allowed = { original_tag = ALB }
+		visible = {
+			has_country_flag = ALB_seeks_rome_protection
+			ITA = { exists = yes NOT = { has_war_with = ROOT } }
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			ITA = { give_guarantee = ALB }
+		}
+		ai_will_do = { factor = 40 }
+	}
+
+	ITA_fortify_dodecanese = {
+		icon = generic_construction
+		allowed = { original_tag = ITA }
+		visible = {
+			has_country_flag = ITA_fortifies_rhodes
+			controls_state = 164
+		}
+		cost = 35
+		fire_only_once = yes
+		complete_effect = {
+			164 = {
+				add_building_construction = { type = coastal_bunker level = 2 instant_build = yes }
+				add_building_construction = { type = naval_base level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	ITA_mediterranean_bargain_byzantium = {
+		icon = generic_political_discourse
+		allowed = { original_tag = ITA }
+		visible = {
+			has_country_flag = ITA_considers_aegean_bargain
+			owns_state = 164
+			GRE = { exists = yes NOT = { has_war_with = ROOT } }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			GRE = { country_event = { id = byz_nbr.21 days = 1 } }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	ENG_endorse_emto_charter = {
+		icon = generic_democracy
+		allowed = { original_tag = ENG }
+		visible = {
+			has_country_flag = ENG_backs_byzantine_democracy
+			GRE = { has_country_flag = BYZ_emto_established NOT = { has_war_with = ROOT } }
+		}
+		cost = 35
+		fire_only_once = yes
+		complete_effect = {
+			GRE = {
+				add_political_power = 50
+				add_to_variable = { BYZ_credit_score = 5 }
+				BYZ_update_credit_modifier_effect = yes
+			}
+		}
+		ai_will_do = { factor = 30 }
+	}
+
+	SOV_fund_byzantine_syndicates = {
+		icon = generic_communism
+		allowed = { original_tag = SOV }
+		visible = {
+			has_country_flag = SOV_monitors_byzantium
+			GRE = { has_government = communism NOT = { has_war_with = ROOT } }
+		}
+		cost = 35
+		fire_only_once = yes
+		complete_effect = {
+			GRE = { country_event = { id = byz_nbr.35 days = 1 } }
+		}
+		ai_will_do = { factor = 30 }
+	}
+}

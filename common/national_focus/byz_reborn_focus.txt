@@ -25,6 +25,9 @@ focus_tree = {
 		allow_branch = {
 			NOT = { has_country_flag = BYZ_branch_democratic }
 			NOT = { has_country_flag = BYZ_branch_socialist }
+			NOT = { has_country_flag = BYZ_branch_metaxas }
+			NOT = { has_country_flag = BYZ_branch_socdem }
+			NOT = { has_country_flag = BYZ_branch_military_republic }
 		}
 		x = 7
 		y = 0
@@ -126,6 +129,9 @@ focus_tree = {
 		x = 7
 		y = 3
 		cost = 5
+		available = {
+			has_country_flag = BYZ_1936_crisis_resolved
+		}
 		ai_will_do = { factor = 22 }
 		available_if_capitulated = yes
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -177,7 +183,11 @@ focus_tree = {
 		available = {
 			NOT = { has_country_flag = BYZ_subordinated_regime }
 		}
-		ai_will_do = { factor = 16 }
+		ai_will_do = {
+			factor = 16
+			modifier = { factor = 10 BYZ_ai_wants_crown_const = yes }
+			modifier = { factor = 0 BYZ_ai_wants_crown_auth = yes }
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
@@ -208,7 +218,11 @@ focus_tree = {
 		available = {
 			NOT = { has_country_flag = BYZ_subordinated_regime }
 		}
-		ai_will_do = { factor = 12 }
+		ai_will_do = {
+			factor = 12
+			modifier = { factor = 10 BYZ_ai_wants_crown_auth = yes }
+			modifier = { factor = 0 BYZ_ai_wants_crown_const = yes }
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
@@ -824,7 +838,11 @@ focus_tree = {
 		available = {
 			NOT = { has_country_flag = BYZ_subordinated_regime }
 		}
-		ai_will_do = { factor = 12 }
+		ai_will_do = {
+			factor = 12
+			modifier = { factor = 10 BYZ_ai_wants_dem_alexander = yes }
+			modifier = { factor = 0 BYZ_ai_wants_dem_republic = yes }
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
 		completion_reward = {
@@ -865,7 +883,11 @@ focus_tree = {
 		available = {
 			NOT = { has_country_flag = BYZ_subordinated_regime }
 		}
-		ai_will_do = { factor = 10 }
+		ai_will_do = {
+			factor = 10
+			modifier = { factor = 10 BYZ_ai_wants_dem_republic = yes }
+			modifier = { factor = 0 BYZ_ai_wants_dem_alexander = yes }
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
@@ -1202,7 +1224,11 @@ focus_tree = {
 			has_country_flag = BYZ_consolidation_succeeded
 			NOT = { has_country_flag = BYZ_subordinated_regime }
 		}
-		ai_will_do = { factor = 25 }
+		ai_will_do = {
+			factor = 25
+			modifier = { factor = 10 BYZ_ai_wants_soc_autonomous = yes }
+			modifier = { factor = 0 BYZ_ai_wants_soc_soviet = yes }
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
 		completion_reward = {
@@ -1563,6 +1589,1221 @@ focus_tree = {
 		}
 	}
 
+	### DYNAMIC POLITICAL BRANCH 4: 4TH OF AUGUST REGIME (METAXAS) ###
+
+	focus = {
+		id = BYZ_met_fourth_of_august
+		icon = GFX_focus_generic_strike_at_democracy1
+		allow_branch = {
+			has_country_flag = BYZ_branch_metaxas
+		}
+		x = 7
+		y = 0
+		cost = 3
+		available = {
+			has_country_flag = BYZ_branch_metaxas
+		}
+		ai_will_do = { factor = 35 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			set_country_flag = BYZ_route_metaxas
+			add_political_power = 50
+			set_temp_variable = { BYZ_fac_delta = 10 }
+			BYZ_fac_shift_officers_effect = yes
+			promote_character = {
+				character = GRE_ioannis_metaxas
+				ideology = despotism
+			}
+			set_politics = {
+				ruling_party = neutrality
+				elections_allowed = no
+			}
+			add_popularity = { ideology = neutrality popularity = 0.15 }
+			BYZ_sync_officer_corps_effect = yes
+		}
+	}
+
+	focus = {
+		id = BYZ_met_suspend_constitution
+		icon = GFX_focus_generic_treaty
+		prerequisite = { focus = BYZ_met_fourth_of_august }
+		x = 4
+		y = 1
+		cost = 4
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_debt_focus_relief_5_tt
+			if = {
+				limit = { check_variable = { BYZ_debt_balance > 0 } }
+				subtract_from_variable = { BYZ_debt_balance = 5 }
+			}
+			add_to_variable = { BYZ_credit_score = 4 }
+			BYZ_update_credit_modifier_effect = yes
+			add_ideas = BYZ_metaxas_state_idea
+			if = {
+				limit = { has_active_mission = BYZ_debt_installment_mission }
+				add_days_mission_timeout = { mission = BYZ_debt_installment_mission days = 60 }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_met_maniadakis_security
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = BYZ_met_fourth_of_august }
+		x = 7
+		y = 1
+		cost = 4
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			set_temp_variable = { BYZ_fac_delta = -15 }
+			BYZ_fac_shift_communists_effect = yes
+			add_stability = 0.04
+			if = {
+				limit = { has_dlc = "La Resistance" }
+				add_ideas = GER_abwehr_contacts_idea
+			}
+			add_political_power = 40
+		}
+	}
+
+	focus = {
+		id = BYZ_met_palace_compact
+		icon = GFX_focus_generic_court
+		prerequisite = { focus = BYZ_met_fourth_of_august }
+		x = 10
+		y = 1
+		cost = 3
+		ai_will_do = { factor = 20 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_stability = 0.05
+			set_temp_variable = { BYZ_fac_delta = 6 }
+			BYZ_fac_shift_royalists_effect = yes
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = BYZ_met_eon_youth
+		icon = GFX_focus_generic_manpower
+		prerequisite = { focus = BYZ_met_suspend_constitution }
+		prerequisite = { focus = BYZ_met_maniadakis_security }
+		x = 5
+		y = 2
+		cost = 4
+		ai_will_do = { factor = 22 }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_ideas = BYZ_eon_youth_idea
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = BYZ_met_corporatist_labour
+		icon = GFX_focus_generic_industry_2
+		prerequisite = { focus = BYZ_met_suspend_constitution }
+		prerequisite = { focus = BYZ_met_palace_compact }
+		x = 9
+		y = 2
+		cost = 4
+		ai_will_do = { factor = 22 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_debt_focus_relief_5_tt
+			if = {
+				limit = { check_variable = { BYZ_debt_balance > 0 } }
+				subtract_from_variable = { BYZ_debt_balance = 5 }
+				BYZ_update_credit_modifier_effect = yes
+			}
+			set_temp_variable = { BYZ_fac_delta = -5 }
+			BYZ_fac_shift_agrarians_effect = yes
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_met_anatolian_gendarmerie
+		icon = GFX_goal_support_patriarch
+		prerequisite = { focus = BYZ_met_eon_youth }
+		prerequisite = { focus = BYZ_met_corporatist_labour }
+		x = 7
+		y = 3
+		cost = 4
+		ai_will_do = { factor = 22 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			BYZ_apply_anatolian_pacification_effect = yes
+			add_ideas = BYZ_royal_police
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = BYZ_met_metaxas_line
+		icon = GFX_goal_generic_fortify_city
+		prerequisite = { focus = BYZ_met_anatolian_gendarmerie }
+		x = 7
+		y = 4
+		cost = 5
+		ai_will_do = { factor = 20 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_ideas = BYZ_themata_res
+			if = {
+				limit = { controls_state = 797 }
+				797 = { add_building_construction = { type = bunker level = 3 instant_build = yes province = 9833 } }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_met_third_hellenic_civ
+		icon = GFX_focus_generic_home_defense
+		prerequisite = { focus = BYZ_met_metaxas_line }
+		mutually_exclusive = { focus = BYZ_met_national_radicalisation }
+		x = 4
+		y = 5
+		cost = 5
+		available = { BYZ_is_fail_state = no }
+		ai_will_do = {
+			factor = 20
+			modifier = { factor = 8 BYZ_ai_wants_metaxas_neutral = yes }
+			modifier = { factor = 0 BYZ_ai_wants_metaxas_fascist = yes }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_debt_focus_relief_5_tt
+			if = {
+				limit = { check_variable = { BYZ_debt_balance > 0 } }
+				subtract_from_variable = { BYZ_debt_balance = 5 }
+			}
+			add_to_variable = { BYZ_credit_score = 8 }
+			BYZ_update_credit_modifier_effect = yes
+			add_ideas = BYZ_roman_renaissance
+		}
+	}
+
+	focus = {
+		id = BYZ_met_balkan_entente
+		icon = GFX_focus_generic_little_entente
+		prerequisite = { focus = BYZ_met_third_hellenic_civ }
+		x = 4
+		y = 6
+		cost = 4
+		ai_will_do = { factor = 18 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			army_experience = 20
+			if = {
+				limit = { ROM = { exists = yes NOT = { has_war_with = ROOT } } }
+				ROM = { add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission } }
+			}
+			if = {
+				limit = { YUG = { exists = yes NOT = { has_war_with = ROOT } } }
+				YUG = { add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission } }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_met_british_understanding
+		icon = GFX_focus_eng_the_sun_never_sets
+		prerequisite = { focus = BYZ_met_balkan_entente }
+		x = 4
+		y = 7
+		cost = 5
+		available = { ENG = { exists = yes NOT = { has_war_with = ROOT } } }
+		ai_will_do = { factor = 20 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_to_variable = { BYZ_credit_score = 10 }
+			BYZ_update_credit_modifier_effect = yes
+			add_offsite_building = { type = industrial_complex level = 1 }
+			ENG = {
+				add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission }
+				give_guarantee = ROOT
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_met_paternal_solvency
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = BYZ_met_british_understanding }
+		x = 4
+		y = 8
+		cost = 5
+		available = {
+			BYZ_is_fail_state = no
+			check_variable = { var = BYZ_debt_balance value = 10 compare = less_than_or_equals }
+		}
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_resolve_debt_tt
+			BYZ_resolve_debt_crisis_effect = yes
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = BYZ_met_national_radicalisation
+		icon = GFX_goal_support_fascism
+		prerequisite = { focus = BYZ_met_metaxas_line }
+		mutually_exclusive = { focus = BYZ_met_third_hellenic_civ }
+		x = 10
+		y = 5
+		cost = 5
+		available = { BYZ_is_fail_state = no }
+		ai_will_do = {
+			factor = 10
+			modifier = { factor = 10 BYZ_ai_wants_metaxas_fascist = yes }
+			modifier = { factor = 0 BYZ_ai_wants_metaxas_neutral = yes }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			promote_character = {
+				character = GRE_ioannis_metaxas
+				ideology = fascism_ideology
+			}
+			set_politics = {
+				ruling_party = fascism
+				elections_allowed = no
+			}
+			add_popularity = { ideology = fascism popularity = 0.25 }
+			BYZ_repudiate_or_default_debt_effect = yes
+			custom_effect_tooltip = BYZ_debt_stabilization_tt
+			country_event = { id = byz_reborn.235 days = 720 }
+		}
+	}
+
+	focus = {
+		id = BYZ_met_eee_paramilitaries
+		icon = GFX_focus_generic_fascist_propaganda
+		prerequisite = { focus = BYZ_met_national_radicalisation }
+		x = 10
+		y = 6
+		cost = 4
+		ai_will_do = { factor = 18 }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_manpower = 25000
+			add_war_support = 0.10
+			set_temp_variable = { BYZ_fac_delta = -10 }
+			BYZ_fac_shift_communists_effect = yes
+		}
+	}
+
+	focus = {
+		id = BYZ_met_state_war_syndicates
+		icon = GFX_focus_generic_military_industry
+		prerequisite = { focus = BYZ_met_eee_paramilitaries }
+		x = 10
+		y = 7
+		cost = 5
+		ai_will_do = { factor = 18 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = arms_factory size > 1 include_locked = yes } }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_met_autarkic_corporatism
+		icon = GFX_goal_generic_production2
+		prerequisite = { focus = BYZ_met_state_war_syndicates }
+		x = 10
+		y = 8
+		cost = 5
+		available = { BYZ_is_fail_state = no }
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_resolve_debt_tt
+			BYZ_resolve_debt_crisis_effect = yes
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = BYZ_met_axis_accord
+		icon = GFX_goal_join_axis
+		prerequisite = { focus = BYZ_met_autarkic_corporatism }
+		mutually_exclusive = { focus = BYZ_met_aegean_legion }
+		x = 9
+		y = 9
+		cost = 5
+		available = {
+			is_subject = no
+			is_in_faction = no
+			GER = { exists = yes is_faction_leader = yes NOT = { has_war_with = ROOT } }
+		}
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			GER = { add_to_faction = ROOT }
+			add_mastery_bonus = {
+				name = BYZ_met_axis_accord
+				bonus = 0.15
+				days = 365
+				track = armor
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_met_aegean_legion
+		icon = GFX_goal_byz_faction
+		prerequisite = { focus = BYZ_met_autarkic_corporatism }
+		mutually_exclusive = { focus = BYZ_met_axis_accord }
+		x = 11
+		y = 9
+		cost = 5
+		available = {
+			is_subject = no
+			is_in_faction = no
+		}
+		ai_will_do = { factor = 14 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			set_rule = { can_create_factions = yes }
+			if = {
+				limit = { has_dlc = "No Compromise, No Surrender" }
+				create_faction_from_template = {
+					template = faction_template_european_dominance_fascist
+					name = BYZ_hellenic_axis_name
+				}
+			}
+			else = {
+				create_faction = BYZ_hellenic_axis_name
+			}
+			add_war_support = 0.05
+		}
+	}
+
+	### DYNAMIC POLITICAL BRANCH 5: SOCIAL-DEMOCRATIC & AGRARIAN LEFT ###
+
+	focus = {
+		id = BYZ_sd_reformist_charter
+		icon = GFX_focus_spr_torchbearers_of_tomorrow
+		allow_branch = {
+			has_country_flag = BYZ_branch_socdem
+		}
+		x = 7
+		y = 0
+		cost = 3
+		available = {
+			has_country_flag = BYZ_branch_socdem
+		}
+		ai_will_do = { factor = 35 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_dem_core_limit_tt
+			set_country_flag = BYZ_route_democracy
+			set_country_flag = BYZ_route_socdem
+			if = { limit = { has_idea = BYZ_george_ii } remove_ideas = BYZ_george_ii }
+			promote_character = {
+				character = GRE_georgios_papandreou
+				ideology = socialism
+			}
+			set_politics = {
+				ruling_party = democratic
+				elections_allowed = yes
+			}
+			add_popularity = { ideology = democratic popularity = 0.20 }
+			add_ideas = BYZ_progressive
+			BYZ_sync_economy_dm_effect = yes
+		}
+	}
+
+	focus = {
+		id = BYZ_sd_progressive_taxation
+		icon = GFX_focus_generic_treaty
+		prerequisite = { focus = BYZ_sd_reformist_charter }
+		x = 4
+		y = 1
+		cost = 4
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_debt_focus_relief_5_tt
+			if = {
+				limit = { check_variable = { BYZ_debt_balance > 0 } }
+				subtract_from_variable = { BYZ_debt_balance = 5 }
+			}
+			add_to_variable = { BYZ_credit_score = 6 }
+			BYZ_update_credit_modifier_effect = yes
+			if = {
+				limit = { has_active_mission = BYZ_debt_installment_mission }
+				add_days_mission_timeout = { mission = BYZ_debt_installment_mission days = 60 }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_sd_labour_bill
+		icon = GFX_focus_eng_concessions_to_the_trade_unions
+		prerequisite = { focus = BYZ_sd_reformist_charter }
+		x = 7
+		y = 1
+		cost = 4
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_ideas = BYZ_social_labour_code_idea
+			set_temp_variable = { BYZ_fac_delta = -6 }
+			BYZ_fac_shift_communists_effect = yes
+		}
+	}
+
+	focus = {
+		id = BYZ_sd_rural_debt_moratorium
+		icon = GFX_focus_generic_land_reclamation
+		prerequisite = { focus = BYZ_sd_reformist_charter }
+		x = 10
+		y = 1
+		cost = 4
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_debt_focus_relief_5_tt
+			if = {
+				limit = { check_variable = { BYZ_debt_balance > 0 } }
+				subtract_from_variable = { BYZ_debt_balance = 5 }
+				BYZ_update_credit_modifier_effect = yes
+			}
+			set_temp_variable = { BYZ_fac_delta = 8 }
+			BYZ_fac_shift_agrarians_effect = yes
+			BYZ_resolve_agrarian_crisis_effect = yes
+		}
+	}
+
+	focus = {
+		id = BYZ_sd_democratic_elections
+		icon = GFX_focus_generic_diplomatic_treaty
+		prerequisite = { focus = BYZ_sd_progressive_taxation }
+		prerequisite = { focus = BYZ_sd_labour_bill }
+		prerequisite = { focus = BYZ_sd_rural_debt_moratorium }
+		x = 7
+		y = 2
+		cost = 4
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			set_country_flag = BYZ_dem_elections_completed
+			add_stability = 0.05
+			add_political_power = 50
+			custom_effect_tooltip = BYZ_dem_elections_unlock_tt
+		}
+	}
+
+	focus = {
+		id = BYZ_sd_anatolian_brotherhood
+		icon = GFX_focus_generic_concessions
+		prerequisite = { focus = BYZ_sd_democratic_elections }
+		x = 7
+		y = 3
+		cost = 5
+		ai_will_do = { factor = 24 }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			BYZ_apply_anatolian_reconciliation_effect = yes
+			add_ideas = BYZ_anatolian_reconciliation
+			add_stability = 0.05
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_sd_papandreou_centre
+		icon = GFX_goal_support_democracy
+		prerequisite = { focus = BYZ_sd_anatolian_brotherhood }
+		mutually_exclusive = { focus = BYZ_sd_agrarian_coalition }
+		x = 4
+		y = 4
+		cost = 5
+		ai_will_do = { factor = 18 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			promote_character = {
+				character = GRE_georgios_papandreou
+				ideology = socialism
+			}
+			custom_effect_tooltip = BYZ_debt_focus_relief_5_tt
+			if = {
+				limit = { check_variable = { BYZ_debt_balance > 0 } }
+				subtract_from_variable = { BYZ_debt_balance = 5 }
+			}
+			add_to_variable = { BYZ_credit_score = 8 }
+			BYZ_update_credit_modifier_effect = yes
+		}
+	}
+
+	focus = {
+		id = BYZ_sd_welfare_republic
+		icon = GFX_focus_generic_workers
+		prerequisite = { focus = BYZ_sd_papandreou_centre }
+		x = 4
+		y = 5
+		cost = 4
+		ai_will_do = { factor = 18 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_ideas = BYZ_wom_suff
+			add_stability = 0.05
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_sd_western_social_accords
+		icon = GFX_goal_generic_positive_trade_relations
+		prerequisite = { focus = BYZ_sd_welfare_republic }
+		x = 4
+		y = 6
+		cost = 5
+		ai_will_do = { factor = 18 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_offsite_building = { type = industrial_complex level = 1 }
+			add_to_variable = { BYZ_credit_score = 8 }
+			BYZ_update_credit_modifier_effect = yes
+			if = {
+				limit = { ENG = { exists = yes NOT = { has_war_with = ROOT } } }
+				ENG = { add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission } give_guarantee = ROOT }
+			}
+			if = {
+				limit = { FRA = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } }
+				FRA = { add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission } give_guarantee = ROOT }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_sd_mixed_economy_pact
+		icon = GFX_focus_generic_industry_3
+		prerequisite = { focus = BYZ_sd_western_social_accords }
+		x = 4
+		y = 7
+		cost = 4
+		ai_will_do = { factor = 18 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			if = {
+				limit = { check_variable = { BYZ_debt_balance > 0 } }
+				subtract_from_variable = { BYZ_debt_balance = 5 }
+				BYZ_update_credit_modifier_effect = yes
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_sd_agrarian_coalition
+		icon = GFX_focus_generic_self_management
+		prerequisite = { focus = BYZ_sd_anatolian_brotherhood }
+		mutually_exclusive = { focus = BYZ_sd_papandreou_centre }
+		x = 10
+		y = 4
+		cost = 5
+		ai_will_do = { factor = 16 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			promote_character = {
+				character = BYZ_alexandros_svolos
+				ideology = socialism
+			}
+			add_ideas = BYZ_agrarian_coop_idea
+		}
+	}
+
+	focus = {
+		id = BYZ_sd_land_redistribution
+		icon = GFX_goal_generic_construction2
+		prerequisite = { focus = BYZ_sd_agrarian_coalition }
+		x = 10
+		y = 5
+		cost = 4
+		ai_will_do = { factor = 18 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			random_owned_controlled_state = { limit = { is_core_of = ROOT } add_extra_state_shared_building_slots = 2 }
+			random_owned_controlled_state = { limit = { is_core_of = ROOT } add_extra_state_shared_building_slots = 2 }
+			random_owned_controlled_state = { limit = { is_core_of = ROOT } add_extra_state_shared_building_slots = 2 }
+			if = {
+				limit = { check_variable = { BYZ_debt_balance > 0 } }
+				subtract_from_variable = { BYZ_debt_balance = 5 }
+				BYZ_update_credit_modifier_effect = yes
+			}
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = BYZ_sd_cooperative_banks
+		icon = GFX_goal_generic_consumer_goods
+		prerequisite = { focus = BYZ_sd_land_redistribution }
+		x = 10
+		y = 6
+		cost = 5
+		ai_will_do = { factor = 18 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			if = {
+				limit = { check_variable = { BYZ_debt_balance > 0 } }
+				subtract_from_variable = { BYZ_debt_balance = 5 }
+			}
+			add_to_variable = { BYZ_credit_score = 8 }
+			BYZ_update_credit_modifier_effect = yes
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = infrastructure size > 0 } }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_sd_peasant_militia
+		icon = GFX_goal_generic_allies_build_infantry
+		prerequisite = { focus = BYZ_sd_cooperative_banks }
+		x = 10
+		y = 7
+		cost = 4
+		ai_will_do = { factor = 18 }
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			add_manpower = 20000
+			army_experience = 15
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_sd_aegean_coop_trade
+		icon = GFX_goal_generic_trade
+		prerequisite = { focus = BYZ_sd_mixed_economy_pact focus = BYZ_sd_peasant_militia }
+		x = 7
+		y = 8
+		cost = 4
+		ai_will_do = { factor = 20 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_debt_focus_relief_5_tt
+			if = {
+				limit = { check_variable = { BYZ_debt_balance > 0 } }
+				subtract_from_variable = { BYZ_debt_balance = 5 }
+			}
+			add_to_variable = { BYZ_credit_score = 6 }
+			BYZ_update_credit_modifier_effect = yes
+			add_equipment_to_stockpile = { type = convoy amount = 30 }
+		}
+	}
+
+	focus = {
+		id = BYZ_sd_citizens_solvency
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = BYZ_sd_aegean_coop_trade }
+		x = 7
+		y = 9
+		cost = 5
+		available = {
+			BYZ_is_fail_state = no
+			check_variable = { var = BYZ_debt_balance value = 10 compare = less_than_or_equals }
+		}
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_resolve_debt_tt
+			BYZ_resolve_debt_crisis_effect = yes
+			if = { limit = { NOT = { has_idea = BYZ_civic_recovery } } add_ideas = BYZ_civic_recovery }
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = BYZ_sd_mediterranean_peace
+		icon = GFX_focus_generic_anti_fascist_diplomacy
+		prerequisite = { focus = BYZ_sd_citizens_solvency }
+		x = 7
+		y = 10
+		cost = 5
+		ai_will_do = { factor = 18 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_war_support = 0.05
+			add_political_power = 75
+			add_mastery_bonus = {
+				name = BYZ_sd_mediterranean_peace
+				bonus = 0.15
+				days = 365
+				track = operations
+			}
+		}
+	}
+
+	### DYNAMIC POLITICAL BRANCH 6: VENIZELIST MILITARY REPUBLIC (PLASTIRAS) ###
+
+	focus = {
+		id = BYZ_mil_plastiras_manifesto
+		icon = GFX_focus_generic_military_academy
+		allow_branch = {
+			has_country_flag = BYZ_branch_military_republic
+		}
+		x = 7
+		y = 0
+		cost = 3
+		available = {
+			has_country_flag = BYZ_branch_military_republic
+		}
+		ai_will_do = { factor = 35 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			set_country_flag = BYZ_route_military_republic
+			if = { limit = { has_idea = BYZ_george_ii } remove_ideas = BYZ_george_ii }
+			promote_character = {
+				character = GRE_nikolaos_plastiras
+				ideology = centrism
+			}
+			set_politics = {
+				ruling_party = neutrality
+				elections_allowed = no
+			}
+			set_temp_variable = { BYZ_fac_delta = -15 }
+			BYZ_fac_shift_royalists_effect = yes
+			BYZ_sync_officer_corps_effect = yes
+		}
+	}
+
+	focus = {
+		id = BYZ_mil_emergency_directorate
+		icon = GFX_focus_generic_treaty
+		prerequisite = { focus = BYZ_mil_plastiras_manifesto }
+		x = 5
+		y = 1
+		cost = 4
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_debt_focus_relief_5_tt
+			if = {
+				limit = { check_variable = { BYZ_debt_balance > 0 } }
+				subtract_from_variable = { BYZ_debt_balance = 5 }
+				BYZ_update_credit_modifier_effect = yes
+			}
+			if = {
+				limit = { has_active_mission = BYZ_debt_installment_mission }
+				add_days_mission_timeout = { mission = BYZ_debt_installment_mission days = 60 }
+			}
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = BYZ_mil_republican_guard
+		icon = GFX_goal_generic_allies_build_infantry
+		prerequisite = { focus = BYZ_mil_plastiras_manifesto }
+		x = 9
+		y = 1
+		cost = 4
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			army_experience = 20
+			add_war_support = 0.10
+			add_ideas = BYZ_republican_guard_idea
+		}
+	}
+
+	focus = {
+		id = BYZ_mil_audit_crown_estates
+		icon = GFX_goal_generic_forceful_treaty
+		prerequisite = { focus = BYZ_mil_emergency_directorate }
+		x = 5
+		y = 2
+		cost = 4
+		ai_will_do = { factor = 22 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			if = {
+				limit = { check_variable = { BYZ_debt_balance > 0 } }
+				subtract_from_variable = { BYZ_debt_balance = 10 }
+			}
+			add_to_variable = { BYZ_credit_score = 6 }
+			BYZ_update_credit_modifier_effect = yes
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_mil_anatolian_defense_plan
+		icon = GFX_goal_support_patriarch
+		prerequisite = { focus = BYZ_mil_republican_guard }
+		x = 9
+		y = 2
+		cost = 4
+		ai_will_do = { factor = 22 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			country_event = byz_reborn.112
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_mil_officer_tribunals
+		icon = GFX_focus_hol_the_foundations_of_defense
+		prerequisite = { focus = BYZ_mil_audit_crown_estates }
+		prerequisite = { focus = BYZ_mil_anatolian_defense_plan }
+		x = 7
+		y = 3
+		cost = 4
+		ai_will_do = { factor = 24 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_stability = 0.05
+			add_command_power = 30
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = BYZ_mil_return_to_civilians
+		icon = GFX_goal_support_democracy
+		prerequisite = { focus = BYZ_mil_officer_tribunals }
+		mutually_exclusive = { focus = BYZ_mil_indefinite_junta }
+		x = 4
+		y = 4
+		cost = 5
+		available = { BYZ_is_fail_state = no }
+		ai_will_do = {
+			factor = 14
+			modifier = { factor = 10 BYZ_ai_wants_milrep_civ = yes }
+			modifier = { factor = 0 BYZ_ai_wants_milrep_junta = yes }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_dem_core_limit_tt
+			clr_country_flag = BYZ_route_military_republic
+			set_country_flag = BYZ_route_democracy
+			set_country_flag = BYZ_route_dem_republic
+			set_country_flag = BYZ_dem_elections_completed
+			promote_character = BYZ_themistoklis_sofoulis
+			set_politics = {
+				ruling_party = democratic
+				elections_allowed = yes
+			}
+			add_popularity = { ideology = democratic popularity = 0.25 }
+			BYZ_sync_officer_corps_effect = yes
+			BYZ_sync_economy_dm_effect = yes
+			custom_effect_tooltip = BYZ_dem_elections_unlock_tt
+		}
+	}
+
+	focus = {
+		id = BYZ_mil_civic_amnesty
+		icon = GFX_focus_generic_diplomatic_treaty
+		prerequisite = { focus = BYZ_mil_return_to_civilians }
+		x = 4
+		y = 5
+		cost = 4
+		ai_will_do = { factor = 18 }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_stability = 0.10
+			if = {
+				limit = { check_variable = { BYZ_debt_balance > 0 } }
+				subtract_from_variable = { BYZ_debt_balance = 5 }
+			}
+			add_to_variable = { BYZ_credit_score = 8 }
+			BYZ_update_credit_modifier_effect = yes
+		}
+	}
+
+	focus = {
+		id = BYZ_mil_republican_solvency
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = BYZ_mil_civic_amnesty }
+		x = 4
+		y = 6
+		cost = 5
+		available = {
+			BYZ_is_fail_state = no
+			check_variable = { var = BYZ_debt_balance value = 10 compare = less_than_or_equals }
+		}
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_resolve_debt_tt
+			BYZ_resolve_debt_crisis_effect = yes
+			add_ideas = BYZ_parliamentary_republic
+		}
+	}
+
+	focus = {
+		id = BYZ_mil_indefinite_junta
+		icon = GFX_focus_generic_military_mission
+		prerequisite = { focus = BYZ_mil_officer_tribunals }
+		mutually_exclusive = { focus = BYZ_mil_return_to_civilians }
+		x = 10
+		y = 4
+		cost = 5
+		available = { BYZ_is_fail_state = no }
+		ai_will_do = {
+			factor = 14
+			modifier = { factor = 10 BYZ_ai_wants_milrep_junta = yes }
+			modifier = { factor = 0 BYZ_ai_wants_milrep_civ = yes }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_ideas = BYZ_venizelist_junta_idea
+			BYZ_repudiate_or_default_debt_effect = yes
+			custom_effect_tooltip = BYZ_debt_stabilization_tt
+		}
+	}
+
+	focus = {
+		id = BYZ_mil_militarize_bureaucracy
+		icon = GFX_focus_generic_industry_2
+		prerequisite = { focus = BYZ_mil_indefinite_junta }
+		x = 10
+		y = 5
+		cost = 4
+		ai_will_do = { factor = 18 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_mil_venizelist_youth_corps
+		icon = GFX_focus_generic_manpower
+		prerequisite = { focus = BYZ_mil_militarize_bureaucracy }
+		x = 10
+		y = 6
+		cost = 4
+		ai_will_do = { factor = 18 }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_ideas = BYZ_eon_youth_idea
+			add_war_support = 0.10
+		}
+	}
+
+	focus = {
+		id = BYZ_mil_aegean_rearmament
+		icon = GFX_focus_generic_military_industry
+		prerequisite = { focus = BYZ_mil_venizelist_youth_corps }
+		x = 10
+		y = 7
+		cost = 5
+		ai_will_do = { factor = 18 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = arms_factory size > 1 include_locked = yes } }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			add_mastery_bonus = {
+				name = BYZ_mil_aegean_rearmament
+				bonus = 0.15
+				days = 365
+				track = infantry
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_mil_junta_treasury_order
+		icon = GFX_goal_generic_production2
+		prerequisite = { focus = BYZ_mil_aegean_rearmament }
+		x = 10
+		y = 8
+		cost = 5
+		available = { BYZ_is_fail_state = no }
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_resolve_debt_tt
+			BYZ_resolve_debt_crisis_effect = yes
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = BYZ_mil_balkan_republican_pact
+		icon = GFX_goal_byz_faction
+		prerequisite = { focus = BYZ_mil_junta_treasury_order }
+		mutually_exclusive = { focus = BYZ_mil_entente_alignment }
+		x = 9
+		y = 9
+		cost = 5
+		available = { is_subject = no is_in_faction = no }
+		ai_will_do = { factor = 14 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			set_rule = { can_create_factions = yes }
+			if = {
+				limit = { has_dlc = "No Compromise, No Surrender" }
+				create_faction_from_template = {
+					template = faction_template_defensive_democratic
+					name = BYZ_republican_pact_name
+				}
+			}
+			else = {
+				create_faction = BYZ_republican_pact_name
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_mil_entente_alignment
+		icon = GFX_goal_generic_positive_trade_relations
+		prerequisite = { focus = BYZ_mil_junta_treasury_order }
+		mutually_exclusive = { focus = BYZ_mil_balkan_republican_pact }
+		x = 11
+		y = 9
+		cost = 5
+		available = { ENG = { exists = yes NOT = { has_war_with = ROOT } } }
+		ai_will_do = { factor = 14 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			if = {
+				limit = { ENG = { exists = yes NOT = { has_war_with = ROOT } } }
+				ENG = { add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission } give_guarantee = ROOT }
+			}
+			if = {
+				limit = { FRA = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } }
+				FRA = { add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission } give_guarantee = ROOT }
+			}
+		}
+	}
+
 	###################################
 	########### MEGALI IDEA ###########
 	###################################
@@ -1582,7 +2823,11 @@ focus_tree = {
 				NOT = { has_government = democratic }
 			}
 		}
-		ai_will_do = { factor = 25 }
+		ai_will_do = {
+			factor = 25
+			modifier = { factor = 3 BYZ_ai_expansion_aggressive = yes }
+			modifier = { factor = 0 BYZ_ai_expansion_conservative = yes }
+		}
 		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
@@ -2318,6 +3563,7 @@ focus_tree = {
 	focus = {
 		id = BYZ_marine_effort
 		icon = GFX_goal_generic_amphibious_assault
+		allow_branch = { BYZ_mil_fam_crown = yes }
 		prerequisite = { focus = BYZ_doctrine_effort }
 		x = 30
 		y = 2
@@ -2338,7 +3584,7 @@ focus_tree = {
 			}
 			custom_effect_tooltip = BYZ_imperial_army_dm_tt
 			add_to_variable = {
-				BYZ_army_sf_cap = 0.05
+				BYZ_army_sf_cap = 0.03
 				tooltip = BYZ_army_sf_cap_tt
 			}
 		}
@@ -2347,6 +3593,7 @@ focus_tree = {
 	focus = {
 		id = BYZ_mountain_effort
 		icon = GFX_goal_generic_special_forces
+		allow_branch = { BYZ_mil_fam_crown = yes }
 		prerequisite = { focus = BYZ_doctrine_effort }
 		x = 32
 		y = 2
@@ -2367,8 +3614,8 @@ focus_tree = {
 			}
 			custom_effect_tooltip = BYZ_imperial_army_dm_tt
 			add_to_variable = {
-				BYZ_army_sf_cap = 0.05
-				tooltip = BYZ_army_sf_cap_tt
+				BYZ_army_defence_factor = 0.05
+				tooltip = BYZ_army_defence_factor_tt
 			}
 		}
 	}
@@ -2376,6 +3623,7 @@ focus_tree = {
 	focus = {
 		id = BYZ_artillery_effort
 		icon = GFX_goal_generic_army_artillery2
+		allow_branch = { BYZ_mil_fam_crown = yes }
 		prerequisite = { focus = BYZ_equipment_effort }
 		x = 34
 		y = 2
@@ -2405,96 +3653,94 @@ focus_tree = {
 	}
 
 	focus = {
-		id = BYZ_mechanization_effort
-		icon = GFX_goal_generic_build_tank
-		prerequisite = { focus = BYZ_motorization_effort }
-		x = 36
-		y = 2
-		cost = 8
-		ai_will_do = { factor = 8 }
-		search_filters = { FOCUS_FILTER_RESEARCH }
+		id = BYZ_crown_theodosian_fortresses
+		icon = GFX_goal_generic_fortify_city
+		prerequisite = { focus = BYZ_mountain_effort focus = BYZ_artillery_effort }
+		x = 33
+		y = 3
+		cost = 6
+		ai_will_do = { factor = 14 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
-			add_tech_bonus = {
-				name = BYZ_mechanization_effort
-				bonus = 1.0
-				uses = 1
-				category = cat_mechanized_equipment
-				category = armor
-			}
-			add_mastery_bonus = {
-				name = BYZ_mechanization_effort
-				bonus = 0.20
-				days = 365
-				track = armor
-			}
 			if = {
-				limit = { has_dlc = "Arms Against Tyranny" }
-				mio:GRE_biamax_organization = {
-					add_mio_size = 1
-					add_mio_funds = 750
+				limit = { 797 = { is_controlled_by = ROOT } }
+				797 = {
+					add_building_construction = { type = bunker province = 9833 level = 2 instant_build = yes }
+					add_building_construction = { type = coastal_bunker province = 9833 level = 2 instant_build = yes }
 				}
 			}
-		}
-	}
-
-	focus = {
-		id = BYZ_doctrine_effort_2
-		icon = GFX_goal_generic_army_doctrines
-		prerequisite = { focus = BYZ_marine_effort focus = BYZ_mountain_effort }
-		x = 31
-		y = 3
-		cost = 8
-		ai_will_do = { factor = 12 }
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
-
-		completion_reward = {
-			add_mastery = {
-				amount = 80
-				track = operations
-			}
-			add_mastery_bonus = {
-				name = BYZ_doctrine_effort_2
-				bonus = 0.15
-				days = 365
-				track = operations
+			if = {
+				limit = { 339 = { is_controlled_by = ROOT } }
+				339 = {
+					add_building_construction = { type = coastal_bunker province = 4112 level = 2 instant_build = yes }
+				}
 			}
 			custom_effect_tooltip = BYZ_imperial_army_dm_tt
 			add_to_variable = {
-				BYZ_army_max_planning = 0.10
-				tooltip = BYZ_army_max_planning_tt
-			}
-			add_to_variable = {
-				BYZ_army_land_mastery_gain_factor = 0.05
-				tooltip = BYZ_army_land_mastery_gain_factor_tt
+				BYZ_army_max_dig_in = 0.10
+				tooltip = BYZ_army_max_dig_in_tt
 			}
 		}
 	}
 
 	focus = {
-		id = BYZ_equipment_effort_2
-		icon = GFX_goal_generic_small_arms
+		id = BYZ_crown_themata_reserves
+		icon = GFX_focus_generic_manpower
+		prerequisite = { focus = BYZ_crown_theodosian_fortresses }
+		mutually_exclusive = { focus = BYZ_crown_cataphract_corps }
+		x = 31
+		y = 4
+		cost = 8
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_conscription = 0.02
+				tooltip = BYZ_army_conscription_tt
+			}
+			add_to_variable = {
+				BYZ_army_core_defence = 0.10
+				tooltip = BYZ_army_core_defence_tt
+			}
+			add_to_variable = {
+				BYZ_army_training_time = -0.10
+				tooltip = BYZ_army_training_time_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_crown_cataphract_corps
+		icon = GFX_focus_generic_tank_production
+		prerequisite = { focus = BYZ_motorization_effort }
 		prerequisite = { focus = BYZ_artillery_effort }
-		prerequisite = { focus = BYZ_mechanization_effort }
-		x = 34
-		y = 3
+		mutually_exclusive = { focus = BYZ_crown_themata_reserves }
+		x = 35
+		y = 4
 		cost = 8
 		ai_will_do = { factor = 10 }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 
 		completion_reward = {
 			add_tech_bonus = {
-				name = BYZ_equipment_effort_2
+				name = BYZ_crown_cataphract_corps
 				bonus = 1.0
-				uses = 1
-				category = infantry_weapons
-				category = artillery
+				uses = 2
+				category = armor
+				category = cat_mechanized_equipment
 			}
 			add_mastery = {
 				amount = 60
-				track = combat_support
+				track = armor
 			}
 			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_attack_factor = 0.08
+				tooltip = BYZ_army_attack_factor_tt
+			}
 			add_to_variable = {
 				BYZ_army_org_factor = 0.05
 				tooltip = BYZ_army_org_factor_tt
@@ -2503,66 +3749,11 @@ focus_tree = {
 	}
 
 	focus = {
-		id = BYZ_armor_effort
-		icon = GFX_focus_generic_tank_production
-		prerequisite = { focus = BYZ_mechanization_effort }
-		x = 36
-		y = 3
-		cost = 8
-		ai_will_do = { factor = 10 }
-		search_filters = { FOCUS_FILTER_RESEARCH }
-
-		completion_reward = {
-			add_tech_bonus = {
-				name = BYZ_armor_effort
-				bonus = 1.0
-				uses = 2
-				category = armor
-			}
-			add_mastery = {
-				amount = 60
-				track = armor
-			}
-			custom_effect_tooltip = BYZ_imperial_army_dm_tt
-			add_to_variable = {
-				BYZ_army_attack_factor = 0.05
-				tooltip = BYZ_army_attack_factor_tt
-			}
-		}
-	}
-
-	focus = {
-		id = BYZ_paratrooper_effort
-		icon = GFX_goal_generic_special_forces
-		prerequisite = { focus = BYZ_doctrine_effort_2 }
-		x = 30
-		y = 4
-		cost = 8
-		ai_will_do = { factor = 5 }
-		search_filters = { FOCUS_FILTER_RESEARCH }
-
-		completion_reward = {
-			add_tech_bonus = {
-				name = BYZ_paratrooper_effort
-				bonus = 1.0
-				uses = 1
-				category = para_tech
-			}
-			add_mastery_bonus = {
-				name = BYZ_paratrooper_effort
-				bonus = 0.20
-				days = 365
-				track = special_forces_first
-			}
-		}
-	}
-
-	focus = {
 		id = BYZ_varangian_guard
 		icon = GFX_goal_byz_faction
-		prerequisite = { focus = BYZ_doctrine_effort_2 }
-		x = 32
-		y = 4
+		prerequisite = { focus = BYZ_crown_themata_reserves focus = BYZ_crown_cataphract_corps }
+		x = 31
+		y = 5
 		cost = 8
 		ai_will_do = { factor = 15 }
 		search_filters = { FOCUS_FILTER_MANPOWER }
@@ -2579,12 +3770,40 @@ focus_tree = {
 	}
 
 	focus = {
+		id = BYZ_crown_varangian_armored_charter
+		icon = GFX_focus_generic_combined_arms
+		prerequisite = { focus = BYZ_varangian_guard }
+		x = 30
+		y = 6
+		cost = 6
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			byz_varangian_update_templates = yes
+			if = {
+				limit = { 797 = { is_controlled_by = ROOT } }
+				797 = { byz_spawn_varangian_unit_in_state = yes }
+			}
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_sf_cap = 0.08
+				tooltip = BYZ_army_sf_cap_tt
+			}
+			add_to_variable = {
+				BYZ_army_attack_factor = 0.05
+				tooltip = BYZ_army_attack_factor_tt
+			}
+		}
+	}
+
+	focus = {
 		id = BYZ_xeni_legeona_focus
 		icon = GFX_focus_generic_manpower
 		prerequisite = { focus = BYZ_varangian_guard }
 		x = 32
-		y = 5
-		cost = 8
+		y = 6
+		cost = 6
 		ai_will_do = { factor = 12 }
 		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_ARMY_XP }
 
@@ -2598,9 +3817,9 @@ focus_tree = {
 	focus = {
 		id = BYZ_land_facility_focus
 		icon = GFX_focus_generic_combined_arms
-		prerequisite = { focus = BYZ_equipment_effort_2 focus = BYZ_armor_effort }
+		prerequisite = { focus = BYZ_crown_themata_reserves focus = BYZ_crown_cataphract_corps }
 		x = 35
-		y = 4
+		y = 5
 		cost = 8
 		ai_will_do = { factor = 10 }
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -2648,6 +3867,1023 @@ focus_tree = {
 		}
 	}
 
+	### ARMY FAMILY 2: DEMOCRACY ###
+	focus = {
+		id = BYZ_dem_anglo_french_staff
+		icon = GFX_goal_generic_army_doctrines
+		allow_branch = { BYZ_mil_fam_democracy = yes }
+		prerequisite = { focus = BYZ_doctrine_effort }
+		x = 31
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 15 }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			army_experience = 25
+			add_mastery_bonus = {
+				name = BYZ_dem_anglo_french_staff
+				bonus = 0.20
+				days = 365
+				track = operations
+			}
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_max_planning = 0.10
+				tooltip = BYZ_army_max_planning_tt
+			}
+			add_to_variable = {
+				BYZ_army_xp_gain_factor = 0.10
+				tooltip = BYZ_army_xp_gain_factor_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_allied_ordnance_standards
+		icon = GFX_goal_generic_army_artillery2
+		allow_branch = { BYZ_mil_fam_democracy = yes }
+		prerequisite = { focus = BYZ_equipment_effort }
+		x = 33
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_dem_allied_ordnance_standards
+				bonus = 1.0
+				uses = 2
+				category = infantry_weapons
+				category = artillery
+			}
+			if = {
+				limit = { has_dlc = "Arms Against Tyranny" }
+				mio:GRE_pyrkal_organization = {
+					add_mio_funds = 500
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_motorized_logistics
+		icon = GFX_goal_generic_army_motorized
+		allow_branch = { BYZ_mil_fam_democracy = yes }
+		prerequisite = { focus = BYZ_motorization_effort }
+		x = 35
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_dem_motorized_logistics
+				bonus = 1.0
+				uses = 2
+				category = logistics_tech
+				category = motorized_equipment
+			}
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_supply_consumption = -0.10
+				tooltip = BYZ_army_supply_consumption_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_volunteer_core
+		icon = GFX_focus_generic_manpower
+		prerequisite = { focus = BYZ_dem_anglo_french_staff }
+		mutually_exclusive = { focus = BYZ_dem_citizens_reserve }
+		x = 30
+		y = 3
+		cost = 8
+		ai_will_do = {
+			factor = 14
+			modifier = { factor = 0 has_country_flag = BYZ_branch_socdem }
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			set_rule = { can_send_volunteers = yes }
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_org_factor = 0.10
+				tooltip = BYZ_army_org_factor_tt
+			}
+			add_to_variable = {
+				BYZ_army_sf_cap = 0.06
+				tooltip = BYZ_army_sf_cap_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_citizens_reserve
+		icon = GFX_goal_generic_defence
+		prerequisite = { focus = BYZ_dem_anglo_french_staff }
+		mutually_exclusive = { focus = BYZ_dem_volunteer_core }
+		x = 32
+		y = 3
+		cost = 8
+		ai_will_do = {
+			factor = 12
+			modifier = { factor = 3 has_country_flag = BYZ_branch_socdem }
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_conscription = 0.015
+				tooltip = BYZ_army_conscription_tt
+			}
+			add_to_variable = {
+				BYZ_army_core_defence = 0.10
+				tooltip = BYZ_army_core_defence_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_joint_allied_artillery
+		icon = GFX_goal_generic_army_artillery
+		prerequisite = { focus = BYZ_dem_allied_ordnance_standards }
+		x = 34
+		y = 3
+		cost = 6
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_dem_joint_allied_artillery
+				bonus = 1.0
+				uses = 2
+				category = cat_anti_tank
+				category = cat_anti_air
+			}
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_attack_factor = 0.05
+				tooltip = BYZ_army_attack_factor_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_combined_arms_exercises
+		icon = GFX_focus_generic_combined_arms
+		prerequisite = { focus = BYZ_dem_volunteer_core focus = BYZ_dem_citizens_reserve }
+		x = 31
+		y = 4
+		cost = 8
+		ai_will_do = { factor = 14 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			army_experience = 35
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_attack_factor = 0.06
+				tooltip = BYZ_army_attack_factor_tt
+			}
+			add_to_variable = {
+				BYZ_army_defence_factor = 0.06
+				tooltip = BYZ_army_defence_factor_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_expeditionary_command
+		icon = GFX_goal_generic_amphibious_assault
+		prerequisite = { focus = BYZ_dem_combined_arms_exercises }
+		x = 31
+		y = 5
+		cost = 6
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_dem_expeditionary_command
+				bonus = 1.0
+				uses = 1
+				category = marine_tech
+			}
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_recon = 0.10
+				tooltip = BYZ_army_recon_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_allied_research_board
+		icon = GFX_focus_research
+		prerequisite = { focus = BYZ_dem_expeditionary_command }
+		prerequisite = { focus = BYZ_dem_joint_allied_artillery }
+		x = 33
+		y = 6
+		cost = 8
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			if = {
+				limit = {
+					47 = { is_controlled_by = ROOT can_construct_building = land_facility }
+				}
+				47 = {
+					add_building_construction = { type = land_facility level = 1 instant_build = yes province = 4109 }
+				}
+			}
+			add_breakthrough_progress = { specialization = specialization_land value = 0.5 }
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_sp_speed = 0.12
+				tooltip = BYZ_army_sp_speed_tt
+			}
+		}
+	}
+
+	### ARMY FAMILY 3: SOCIALIST REPUBLIC ###
+	focus = {
+		id = BYZ_soc_peoples_militias
+		icon = GFX_focus_YUG_pan_slavic_congress
+		allow_branch = { BYZ_mil_fam_socialist = yes }
+		prerequisite = { focus = BYZ_doctrine_effort }
+		x = 31
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 15 }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_conscription = 0.025
+				tooltip = BYZ_army_conscription_tt
+			}
+			add_to_variable = {
+				BYZ_army_training_time = -0.15
+				tooltip = BYZ_army_training_time_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_factory_arsenals
+		icon = GFX_goal_generic_small_arms
+		allow_branch = { BYZ_mil_fam_socialist = yes }
+		prerequisite = { focus = BYZ_equipment_effort }
+		x = 33
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 14 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_soc_factory_arsenals
+				bonus = 1.0
+				uses = 2
+				category = infantry_weapons
+				category = support_tech
+			}
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 1500
+				producer = GRE
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_partisan_warfare
+		icon = GFX_goal_generic_defence
+		prerequisite = { focus = BYZ_soc_peoples_militias }
+		mutually_exclusive = { focus = BYZ_soc_red_army_doctrine }
+		x = 30
+		y = 3
+		cost = 8
+		ai_will_do = {
+			factor = 14
+			modifier = { factor = 0 has_country_flag = BYZ_route_soc_soviet }
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_mastery = { amount = 60 track = infantry }
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_core_defence = 0.15
+				tooltip = BYZ_army_core_defence_tt
+			}
+			add_to_variable = {
+				BYZ_army_supply_consumption = -0.15
+				tooltip = BYZ_army_supply_consumption_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_red_army_doctrine
+		icon = GFX_goal_generic_war_with_comintern
+		prerequisite = { focus = BYZ_soc_peoples_militias }
+		mutually_exclusive = { focus = BYZ_soc_partisan_warfare }
+		x = 32
+		y = 3
+		cost = 8
+		available = { NOT = { has_war_with = SOV } }
+		ai_will_do = {
+			factor = 10
+			modifier = { factor = 4 has_country_flag = BYZ_route_soc_soviet }
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			if = {
+				limit = { has_country_flag = BYZ_route_soc_autonomous }
+				custom_effect_tooltip = BYZ_soviet_leverage_up_1_tt
+				add_to_variable = { BYZ_soviet_leverage = 1 }
+			}
+			add_mastery_bonus = {
+				name = BYZ_soc_red_army_doctrine
+				bonus = 0.25
+				days = 365
+				track = armor
+			}
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_attack_factor = 0.08
+				tooltip = BYZ_army_attack_factor_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_soviet_tank_mission
+		icon = GFX_goal_generic_build_tank
+		prerequisite = { focus = BYZ_motorization_effort }
+		prerequisite = { focus = BYZ_soc_factory_arsenals }
+		x = 35
+		y = 3
+		cost = 8
+		available = { NOT = { has_war_with = SOV } }
+		ai_will_do = {
+			factor = 10
+			modifier = { factor = 0.5 has_country_flag = BYZ_route_soc_autonomous }
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			if = {
+				limit = { has_country_flag = BYZ_route_soc_autonomous }
+				custom_effect_tooltip = BYZ_soviet_leverage_up_1_tt
+				add_to_variable = { BYZ_soviet_leverage = 1 }
+			}
+			add_tech_bonus = {
+				name = BYZ_soc_soviet_tank_mission
+				bonus = 1.0
+				uses = 2
+				category = armor
+			}
+			if = {
+				limit = { SOV = { exists = yes NOT = { has_war_with = ROOT } } }
+				add_equipment_to_stockpile = {
+					type = light_tank_chassis
+					amount = 100
+					producer = SOV
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_mass_conscription
+		icon = GFX_focus_generic_manpower
+		prerequisite = { focus = BYZ_soc_partisan_warfare focus = BYZ_soc_red_army_doctrine }
+		x = 31
+		y = 4
+		cost = 8
+		ai_will_do = { factor = 15 }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_manpower = 25000
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_conscription = 0.03
+				tooltip = BYZ_army_conscription_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_political_commissars
+		icon = GFX_goal_support_communism
+		prerequisite = { focus = BYZ_soc_mass_conscription }
+		x = 31
+		y = 5
+		cost = 6
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_org_factor = 0.08
+				tooltip = BYZ_army_org_factor_tt
+			}
+			add_to_variable = {
+				BYZ_army_core_attack = 0.08
+				tooltip = BYZ_army_core_attack_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_workers_shock_divisions
+		icon = GFX_focus_generic_combined_arms
+		prerequisite = { focus = BYZ_soc_political_commissars focus = BYZ_soc_soviet_tank_mission }
+		x = 33
+		y = 5
+		cost = 6
+		ai_will_do = { factor = 14 }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			division_template = {
+				name = "Erythra Froura"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					artillery_brigade = { x = 2 y = 0 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					recon = { x = 0 y = 1 }
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				prioritize = { 797 339 731 }
+				create_unit = {
+					division = "name = \"1. Erythra Froura\" division_template = \"Erythra Froura\" start_experience_factor = 0.3"
+					owner = ROOT
+					count = 3
+				}
+			}
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_sf_cap = 0.04
+				tooltip = BYZ_army_sf_cap_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_peoples_science_corps
+		icon = GFX_focus_research
+		prerequisite = { focus = BYZ_soc_workers_shock_divisions }
+		x = 32
+		y = 6
+		cost = 8
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			if = {
+				limit = {
+					797 = { is_controlled_by = ROOT can_construct_building = land_facility }
+				}
+				797 = {
+					add_building_construction = { type = land_facility level = 1 instant_build = yes province = 9833 }
+				}
+			}
+			add_breakthrough_progress = { specialization = specialization_land value = 0.5 }
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_sp_speed = 0.10
+				tooltip = BYZ_army_sp_speed_tt
+			}
+		}
+	}
+
+	### ARMY FAMILY 4: METAXAS / 4TH OF AUGUST ###
+	focus = {
+		id = BYZ_met_mil_border_fortresses
+		icon = GFX_goal_generic_construct_military
+		allow_branch = { BYZ_mil_fam_metaxas = yes }
+		prerequisite = { focus = BYZ_doctrine_effort }
+		x = 31
+		y = 2
+		cost = 8
+		ai_will_do = { factor = 18 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			every_owned_state = {
+				limit = {
+					is_controlled_by = ROOT
+					OR = { state = 184 state = 731 state = 341 state = 339 state = 340 state = 347 }
+				}
+				add_building_construction = { type = bunker level = 2 instant_build = yes }
+			}
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_max_dig_in = 0.15
+				tooltip = BYZ_army_max_dig_in_tt
+			}
+			add_to_variable = {
+				BYZ_army_dig_in_speed = 0.15
+				tooltip = BYZ_army_dig_in_speed_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_met_mil_heavy_artillery_wall
+		icon = GFX_goal_generic_army_artillery2
+		allow_branch = { BYZ_mil_fam_metaxas = yes }
+		prerequisite = { focus = BYZ_equipment_effort }
+		x = 33
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_met_mil_heavy_artillery_wall
+				bonus = 1.0
+				uses = 2
+				category = artillery
+				category = cat_anti_tank
+			}
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_defence_factor = 0.08
+				tooltip = BYZ_army_defence_factor_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_met_mil_anatolian_rail_supply
+		icon = GFX_goal_generic_army_motorized
+		allow_branch = { BYZ_mil_fam_metaxas = yes }
+		prerequisite = { focus = BYZ_motorization_effort }
+		x = 35
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_met_mil_anatolian_rail_supply
+				bonus = 1.0
+				uses = 1
+				category = logistics_tech
+			}
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_supply_consumption = -0.10
+				tooltip = BYZ_army_supply_consumption_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_met_mil_mountain_corps
+		icon = GFX_goal_generic_special_forces
+		prerequisite = { focus = BYZ_met_mil_border_fortresses }
+		x = 30
+		y = 3
+		cost = 6
+		ai_will_do = { factor = 14 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_met_mil_mountain_corps
+				bonus = 1.0
+				uses = 2
+				category = mountaineers_tech
+			}
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_sf_cap = 0.06
+				tooltip = BYZ_army_sf_cap_tt
+			}
+			add_to_variable = {
+				BYZ_army_core_defence = 0.10
+				tooltip = BYZ_army_core_defence_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_met_mil_eon_paramilitaries
+		icon = GFX_focus_generic_manpower
+		prerequisite = { focus = BYZ_met_mil_border_fortresses }
+		mutually_exclusive = { focus = BYZ_met_mil_regular_officer_cadre }
+		x = 32
+		y = 3
+		cost = 6
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_conscription = 0.02
+				tooltip = BYZ_army_conscription_tt
+			}
+			add_to_variable = {
+				BYZ_army_training_time = -0.15
+				tooltip = BYZ_army_training_time_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_met_mil_regular_officer_cadre
+		icon = GFX_focus_generic_military_mission
+		prerequisite = { focus = BYZ_met_mil_heavy_artillery_wall }
+		mutually_exclusive = { focus = BYZ_met_mil_eon_paramilitaries }
+		x = 34
+		y = 3
+		cost = 6
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_org_factor = 0.08
+				tooltip = BYZ_army_org_factor_tt
+			}
+			add_to_variable = {
+				BYZ_army_max_planning = 0.10
+				tooltip = BYZ_army_max_planning_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_met_mil_fortress_garrisons
+		icon = GFX_goal_generic_fortify_city
+		prerequisite = { focus = BYZ_met_mil_mountain_corps }
+		prerequisite = { focus = BYZ_met_mil_heavy_artillery_wall }
+		x = 31
+		y = 4
+		cost = 6
+		ai_will_do = { factor = 14 }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			division_template = {
+				name = "Evzonon Oreinou"
+				regiments = {
+					mountaineers = { x = 0 y = 0 }
+					mountaineers = { x = 0 y = 1 }
+					mountaineers = { x = 0 y = 2 }
+					mountaineers = { x = 1 y = 0 }
+					mountaineers = { x = 1 y = 1 }
+					mountaineers = { x = 1 y = 2 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					artillery = { x = 0 y = 1 }
+				}
+			}
+			if = {
+				limit = { 341 = { is_controlled_by = ROOT } }
+				341 = {
+					create_unit = {
+						division = "name = \"1. Oreinon Evzonon\" division_template = \"Evzonon Oreinou\" start_experience_factor = 0.5"
+						owner = ROOT
+						count = 2
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_met_mil_total_national_defence
+		icon = GFX_goal_generic_defence
+		prerequisite = { focus = BYZ_met_mil_eon_paramilitaries focus = BYZ_met_mil_regular_officer_cadre }
+		x = 33
+		y = 4
+		cost = 8
+		ai_will_do = { factor = 14 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			army_experience = 30
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_core_attack = 0.10
+				tooltip = BYZ_army_core_attack_tt
+			}
+			add_to_variable = {
+				BYZ_army_attack_factor = 0.06
+				tooltip = BYZ_army_attack_factor_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_met_mil_state_ordnance_bureau
+		icon = GFX_focus_research
+		prerequisite = { focus = BYZ_met_mil_fortress_garrisons focus = BYZ_met_mil_total_national_defence }
+		x = 32
+		y = 5
+		cost = 8
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			if = {
+				limit = { 47 = { is_controlled_by = ROOT can_construct_building = land_facility } }
+				47 = {
+					add_building_construction = { type = land_facility level = 1 instant_build = yes province = 4109 }
+				}
+			}
+			add_breakthrough_progress = { specialization = specialization_land value = 0.5 }
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_sp_speed = 0.10
+				tooltip = BYZ_army_sp_speed_tt
+			}
+		}
+	}
+
+	### ARMY FAMILY 5: MILITARY REPUBLIC ###
+	focus = {
+		id = BYZ_mr_general_staff_supremacy
+		icon = GFX_focus_generic_military_mission
+		allow_branch = { BYZ_mil_fam_milrep = yes }
+		prerequisite = { focus = BYZ_doctrine_effort }
+		x = 31
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 15 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			army_experience = 25
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_max_planning = 0.12
+				tooltip = BYZ_army_max_planning_tt
+			}
+			add_to_variable = {
+				BYZ_army_command_power = 0.15
+				tooltip = BYZ_army_command_power_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_mr_modern_field_artillery
+		icon = GFX_goal_generic_army_artillery2
+		allow_branch = { BYZ_mil_fam_milrep = yes }
+		prerequisite = { focus = BYZ_equipment_effort }
+		x = 33
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_mr_modern_field_artillery
+				bonus = 1.0
+				uses = 2
+				category = artillery
+				category = cat_anti_tank
+			}
+			if = {
+				limit = { has_dlc = "Arms Against Tyranny" }
+				mio:GRE_pyrkal_organization = {
+					add_mio_funds = 500
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_mr_mechanized_spearhead
+		icon = GFX_goal_generic_build_tank
+		allow_branch = { BYZ_mil_fam_milrep = yes }
+		prerequisite = { focus = BYZ_motorization_effort }
+		x = 35
+		y = 2
+		cost = 8
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_mr_mechanized_spearhead
+				bonus = 1.0
+				uses = 2
+				category = cat_mechanized_equipment
+				category = armor
+			}
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_attack_factor = 0.05
+				tooltip = BYZ_army_attack_factor_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_mr_republican_officer_vetting
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = BYZ_mr_general_staff_supremacy }
+		mutually_exclusive = { focus = BYZ_mr_meritocratic_reintegration }
+		x = 30
+		y = 3
+		cost = 6
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			add_stability = -0.03
+			set_temp_variable = { BYZ_fac_delta = -10 }
+			BYZ_fac_shift_royalists_effect = yes
+			BYZ_sync_officer_corps_effect = yes
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_org_factor = 0.10
+				tooltip = BYZ_army_org_factor_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_mr_meritocratic_reintegration
+		icon = GFX_focus_generic_diplomatic_treaty
+		prerequisite = { focus = BYZ_mr_general_staff_supremacy }
+		mutually_exclusive = { focus = BYZ_mr_republican_officer_vetting }
+		x = 32
+		y = 3
+		cost = 6
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			add_stability = 0.05
+			BYZ_sync_officer_corps_effect = yes
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_xp_gain_factor = 0.15
+				tooltip = BYZ_army_xp_gain_factor_tt
+			}
+			add_to_variable = {
+				BYZ_army_land_mastery_gain_factor = 0.10
+				tooltip = BYZ_army_land_mastery_gain_factor_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_mr_professional_corps
+		icon = GFX_goal_generic_allies_build_infantry
+		prerequisite = { focus = BYZ_mr_republican_officer_vetting focus = BYZ_mr_meritocratic_reintegration }
+		x = 31
+		y = 4
+		cost = 8
+		ai_will_do = { factor = 14 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_attack_factor = 0.08
+				tooltip = BYZ_army_attack_factor_tt
+			}
+			add_to_variable = {
+				BYZ_army_defence_factor = 0.06
+				tooltip = BYZ_army_defence_factor_tt
+			}
+			add_to_variable = {
+				BYZ_army_sf_cap = 0.05
+				tooltip = BYZ_army_sf_cap_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_mr_mobile_corps_doctrine
+		icon = GFX_focus_generic_combined_arms
+		prerequisite = { focus = BYZ_mr_professional_corps }
+		prerequisite = { focus = BYZ_mr_mechanized_spearhead }
+		x = 34
+		y = 4
+		cost = 8
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			army_experience = 35
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_recon = 0.15
+				tooltip = BYZ_army_recon_tt
+			}
+			add_to_variable = {
+				BYZ_army_supply_consumption = -0.08
+				tooltip = BYZ_army_supply_consumption_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_mr_republican_guards_elite
+		icon = GFX_focus_generic_manpower
+		prerequisite = { focus = BYZ_mr_professional_corps }
+		x = 31
+		y = 5
+		cost = 6
+		ai_will_do = { factor = 14 }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			division_template = {
+				name = "Dimokratiki Froura"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					artillery_brigade = { x = 2 y = 0 }
+					artillery_brigade = { x = 2 y = 1 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					recon = { x = 0 y = 1 }
+				}
+			}
+			if = {
+				limit = { 797 = { is_controlled_by = ROOT } }
+				797 = {
+					create_unit = {
+						division = "name = \"1. Dimokratiki Froura\" division_template = \"Dimokratiki Froura\" start_experience_factor = 0.6"
+						owner = ROOT
+						count = 2
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_mr_military_academy_research
+		icon = GFX_focus_research
+		prerequisite = { focus = BYZ_mr_mobile_corps_doctrine }
+		prerequisite = { focus = BYZ_mr_republican_guards_elite }
+		x = 33
+		y = 6
+		cost = 8
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			if = {
+				limit = { 797 = { is_controlled_by = ROOT can_construct_building = land_facility } }
+				797 = {
+					add_building_construction = { type = land_facility level = 1 instant_build = yes province = 9833 }
+				}
+			}
+			add_breakthrough_progress = { specialization = specialization_land value = 0.5 }
+			custom_effect_tooltip = BYZ_imperial_army_dm_tt
+			add_to_variable = {
+				BYZ_army_sp_speed = 0.12
+				tooltip = BYZ_army_sp_speed_tt
+			}
+		}
+	}
+
 	###################################
 	############ AEROPORIA ############
 	###################################
@@ -2688,7 +4924,12 @@ focus_tree = {
 		x = 39
 		y = 1
 		cost = 8
-		available = { NOT = { has_war_with = ENG } }
+		available = {
+			NOT = { has_war_with = ENG }
+			NOT = { has_country_flag = BYZ_route_soc_soviet }
+			NOT = { has_country_flag = BYZ_metaxas_axis }
+			NOT = { is_in_faction_with = GER }
+		}
 		ai_will_do = { factor = 8 }
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
 
@@ -2718,7 +4959,11 @@ focus_tree = {
 		x = 41
 		y = 1
 		cost = 8
-		available = { NOT = { has_war_with = GER } }
+		available = {
+			NOT = { has_war_with = GER }
+			NOT = { BYZ_mil_fam_democracy = yes }
+			NOT = { BYZ_mil_fam_socialist = yes }
+		}
 		ai_will_do = { factor = 8 }
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
 
@@ -2748,11 +4993,19 @@ focus_tree = {
 		x = 43
 		y = 1
 		cost = 8
-		available = { NOT = { has_war_with = SOV } }
+		available = {
+			NOT = { has_war_with = SOV }
+			BYZ_mil_fam_socialist = yes
+		}
 		ai_will_do = { factor = 5 }
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
 
 		completion_reward = {
+			if = {
+				limit = { has_country_flag = BYZ_route_soc_autonomous }
+				custom_effect_tooltip = BYZ_soviet_leverage_up_1_tt
+				add_to_variable = { BYZ_soviet_leverage = 1 }
+			}
 			air_experience = 30
 			add_mastery_bonus = {
 				name = BYZ_russian_instructors
@@ -2773,11 +5026,12 @@ focus_tree = {
 	focus = {
 		id = BYZ_fighter_focus
 		icon = GFX_goal_generic_air_fighter
+		allow_branch = { BYZ_mil_fam_crown = yes }
 		prerequisite = { focus = BYZ_british_instructors focus = BYZ_german_instructors focus = BYZ_russian_instructors }
 		mutually_exclusive = { focus = BYZ_bomber_focus }
 		x = 40
 		y = 2
-		cost = 8
+		cost = 6
 		ai_will_do = { factor = 10 }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 
@@ -2804,11 +5058,12 @@ focus_tree = {
 	focus = {
 		id = BYZ_bomber_focus
 		icon = GFX_goal_generic_air_bomber
+		allow_branch = { BYZ_mil_fam_crown = yes }
 		prerequisite = { focus = BYZ_british_instructors focus = BYZ_german_instructors focus = BYZ_russian_instructors }
 		mutually_exclusive = { focus = BYZ_fighter_focus }
 		x = 42
 		y = 2
-		cost = 8
+		cost = 6
 		ai_will_do = { factor = 6 }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 
@@ -2838,7 +5093,7 @@ focus_tree = {
 		prerequisite = { focus = BYZ_fighter_focus }
 		x = 39
 		y = 3
-		cost = 8
+		cost = 6
 		ai_will_do = { factor = 8 }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 
@@ -2881,29 +5136,13 @@ focus_tree = {
 			if = {
 				limit = { 797 = { is_controlled_by = ROOT } }
 				797 = {
-					add_building_construction = {
-						type = anti_air_building
-						level = 2
-						instant_build = yes
-					}
-					if = {
-						limit = { ROOT = { has_tech = radio_detection } }
-						add_building_construction = {
-							type = radar_station
-							level = 1
-							instant_build = yes
-						}
-					}
+					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
 				}
 			}
 			if = {
 				limit = { 47 = { is_controlled_by = ROOT } }
 				47 = {
-					add_building_construction = {
-						type = anti_air_building
-						level = 2
-						instant_build = yes
-					}
+					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
 				}
 			}
 			custom_effect_tooltip = BYZ_imperial_air_force_dm_tt
@@ -2915,32 +5154,24 @@ focus_tree = {
 	}
 
 	focus = {
-		id = BYZ_NAV_effort
+		id = BYZ_crown_straits_air_umbrella
 		icon = GFX_goal_generic_air_naval_bomber
-		prerequisite = { focus = BYZ_bomber_focus }
+		prerequisite = { focus = BYZ_bomber_focus focus = BYZ_fighter_focus }
 		x = 43
 		y = 3
-		cost = 8
-		ai_will_do = { factor = 6 }
-		search_filters = { FOCUS_FILTER_RESEARCH }
+		cost = 6
+		ai_will_do = { factor = 8 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
-			add_tech_bonus = {
-				name = BYZ_NAV_effort
-				bonus = 1.0
-				uses = 1
-				category = naval_bomber
-			}
-			add_mastery_bonus = {
-				name = BYZ_NAV_effort
-				bonus = 0.15
-				days = 365
-				track = strike_aircraft
+			if = {
+				limit = { 339 = { is_controlled_by = ROOT } }
+				339 = { add_building_construction = { type = anti_air_building level = 2 instant_build = yes } }
 			}
 			custom_effect_tooltip = BYZ_imperial_air_force_dm_tt
 			add_to_variable = {
-				BYZ_air_mission_efficiency = 0.05
-				tooltip = BYZ_air_mission_efficiency_tt
+				BYZ_air_defence = 0.10
+				tooltip = BYZ_air_defence_tt
 			}
 		}
 	}
@@ -2951,7 +5182,7 @@ focus_tree = {
 		prerequisite = { focus = BYZ_aviation_effort_2 }
 		x = 40
 		y = 4
-		cost = 8
+		cost = 6
 		ai_will_do = { factor = 8 }
 		search_filters = { FOCUS_FILTER_AIR_XP }
 
@@ -2970,9 +5201,9 @@ focus_tree = {
 	}
 
 	focus = {
-		id = BYZ_air_focus
+		id = BYZ_crown_imperial_air_guard
 		icon = GFX_focus_generic_aircraft_production
-		prerequisite = { focus = BYZ_aviation_effort_2 }
+		prerequisite = { focus = BYZ_aviation_effort_2 focus = BYZ_crown_straits_air_umbrella }
 		x = 42
 		y = 4
 		cost = 8
@@ -2981,11 +5212,10 @@ focus_tree = {
 
 		completion_reward = {
 			add_ideas = BYZ_krazy_kamperos
-			if = {
-				limit = { has_dlc = "Arms Against Tyranny" }
-				mio:GRE_gnaf_organization = {
-					add_mio_funds = 500
-				}
+			custom_effect_tooltip = BYZ_imperial_air_force_dm_tt
+			add_to_variable = {
+				BYZ_air_superiority = 0.10
+				tooltip = BYZ_air_superiority_tt
 			}
 		}
 	}
@@ -2994,7 +5224,7 @@ focus_tree = {
 		id = BYZ_fire_sky
 		icon = GFX_focus_rocketry
 		prerequisite = { focus = BYZ_ace_effort }
-		prerequisite = { focus = BYZ_air_focus }
+		prerequisite = { focus = BYZ_crown_imperial_air_guard }
 		x = 41
 		y = 5
 		cost = 8
@@ -3003,44 +5233,798 @@ focus_tree = {
 
 		completion_reward = {
 			if = {
-				limit = {
-					47 = {
-						is_controlled_by = ROOT
-						can_construct_building = air_facility
-					}
-				}
+				limit = { 47 = { is_controlled_by = ROOT can_construct_building = air_facility } }
 				47 = {
-					add_building_construction = {
-						type = air_facility
-						level = 1
-						instant_build = yes
-						province = 4109
-					}
+					add_building_construction = { type = air_facility level = 1 instant_build = yes province = 4109 }
 				}
 			}
-			else_if = {
-				limit = {
-					any_owned_state = {
-						is_controlled_by = ROOT
-						can_construct_building = air_facility
-					}
-				}
-				random_owned_controlled_state = {
-					limit = { can_construct_building = air_facility }
-					construct_building_in_random_province = {
-						air_facility = 1
-					}
-				}
-			}
-			add_breakthrough_progress = {
-				specialization = specialization_air
-				value = 0.5
-			}
+			add_breakthrough_progress = { specialization = specialization_air value = 0.5 }
 			add_tech_bonus = {
 				name = BYZ_fire_sky
 				bonus = 1.0
 				uses = 2
 				category = rocketry
+				category = jet_technology
+			}
+		}
+	}
+
+	### AIR FAMILY 2: DEMOCRACY ###
+	focus = {
+		id = BYZ_dem_allied_air_licences
+		icon = GFX_goal_generic_air_fighter
+		allow_branch = { BYZ_mil_fam_democracy = yes }
+		prerequisite = { focus = BYZ_british_instructors focus = BYZ_german_instructors focus = BYZ_russian_instructors }
+		x = 41
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_dem_allied_air_licences
+				bonus = 1.0
+				uses = 2
+				category = light_fighter
+			}
+			add_mastery = { amount = 50 track = fighter_aircraft }
+			custom_effect_tooltip = BYZ_imperial_air_force_dm_tt
+			add_to_variable = {
+				BYZ_air_fighter_mastery_gain = 0.15
+				tooltip = BYZ_air_fighter_mastery_gain_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_aegean_radar_chain
+		icon = GFX_focus_generic_air_defense
+		prerequisite = { focus = BYZ_dem_allied_air_licences }
+		x = 39
+		y = 3
+		cost = 6
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_dem_aegean_radar_chain
+				bonus = 1.0
+				uses = 1
+				category = radar_tech
+			}
+			every_owned_state = {
+				limit = { is_controlled_by = ROOT OR = { state = 47 state = 797 state = 339 } }
+				add_building_construction = { type = anti_air_building level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = BYZ_imperial_air_force_dm_tt
+			add_to_variable = {
+				BYZ_air_defence = 0.12
+				tooltip = BYZ_air_defence_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_raf_training_schools
+		icon = GFX_goal_generic_air_doctrine
+		prerequisite = { focus = BYZ_dem_allied_air_licences }
+		x = 41
+		y = 3
+		cost = 6
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+
+		completion_reward = {
+			air_experience = 30
+			custom_effect_tooltip = BYZ_imperial_air_force_dm_tt
+			add_to_variable = {
+				BYZ_air_accidents_factor = -0.15
+				tooltip = BYZ_air_accidents_factor_tt
+			}
+			add_to_variable = {
+				BYZ_air_ace_chance = 0.15
+				tooltip = BYZ_air_ace_chance_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_maritime_patrol_wings
+		icon = GFX_goal_generic_air_naval_bomber
+		prerequisite = { focus = BYZ_dem_allied_air_licences }
+		x = 43
+		y = 3
+		cost = 6
+		ai_will_do = { factor = 8 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_dem_maritime_patrol_wings
+				bonus = 1.0
+				uses = 1
+				category = naval_bomber
+			}
+			custom_effect_tooltip = BYZ_imperial_air_force_dm_tt
+			add_to_variable = {
+				BYZ_air_naval_strike = 0.10
+				tooltip = BYZ_air_naval_strike_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_escort_fighters
+		icon = GFX_goal_generic_air_fighter2
+		prerequisite = { focus = BYZ_dem_aegean_radar_chain }
+		prerequisite = { focus = BYZ_dem_raf_training_schools }
+		x = 40
+		y = 4
+		cost = 6
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_dem_escort_fighters
+				bonus = 1.0
+				uses = 1
+				category = cat_heavy_fighter
+			}
+			custom_effect_tooltip = BYZ_imperial_air_force_dm_tt
+			add_to_variable = {
+				BYZ_air_range = 0.15
+				tooltip = BYZ_air_range_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_tactical_air_support
+		icon = GFX_goal_generic_CAS
+		prerequisite = { focus = BYZ_dem_raf_training_schools }
+		prerequisite = { focus = BYZ_dem_maritime_patrol_wings }
+		x = 42
+		y = 4
+		cost = 6
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_dem_tactical_air_support
+				bonus = 1.0
+				uses = 1
+				category = cas_bomber
+			}
+			custom_effect_tooltip = BYZ_imperial_air_force_dm_tt
+			add_to_variable = {
+				BYZ_air_cas = 0.10
+				tooltip = BYZ_air_cas_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_allied_air_command
+		icon = GFX_focus_generic_aircraft_production
+		prerequisite = { focus = BYZ_dem_escort_fighters focus = BYZ_dem_tactical_air_support }
+		x = 41
+		y = 5
+		cost = 8
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_imperial_air_force_dm_tt
+			add_to_variable = {
+				BYZ_air_mission_efficiency = 0.10
+				tooltip = BYZ_air_mission_efficiency_tt
+			}
+			add_to_variable = {
+				BYZ_air_superiority = 0.08
+				tooltip = BYZ_air_superiority_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_jet_exchange
+		icon = GFX_focus_rocketry
+		prerequisite = { focus = BYZ_dem_allied_air_command }
+		x = 41
+		y = 6
+		cost = 8
+		ai_will_do = { factor = 8 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			if = {
+				limit = { 47 = { is_controlled_by = ROOT can_construct_building = air_facility } }
+				47 = {
+					add_building_construction = { type = air_facility level = 1 instant_build = yes province = 4109 }
+				}
+			}
+			add_breakthrough_progress = { specialization = specialization_air value = 0.5 }
+			add_tech_bonus = {
+				name = BYZ_dem_jet_exchange
+				bonus = 1.0
+				uses = 2
+				category = jet_technology
+			}
+		}
+	}
+
+	### AIR FAMILY 3: SOCIALIST REPUBLIC ###
+	focus = {
+		id = BYZ_soc_ground_support_doctrine
+		icon = GFX_goal_generic_CAS
+		allow_branch = { BYZ_mil_fam_socialist = yes }
+		prerequisite = { focus = BYZ_british_instructors focus = BYZ_german_instructors focus = BYZ_russian_instructors }
+		x = 40
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_soc_ground_support_doctrine
+				bonus = 1.0
+				uses = 1
+				category = cas_bomber
+			}
+			custom_effect_tooltip = BYZ_imperial_air_force_dm_tt
+			add_to_variable = {
+				BYZ_air_cas = 0.12
+				tooltip = BYZ_air_cas_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_soviet_air_mission
+		icon = GFX_goal_russian_instructors
+		allow_branch = { BYZ_mil_fam_socialist = yes }
+		prerequisite = { focus = BYZ_british_instructors focus = BYZ_german_instructors focus = BYZ_russian_instructors }
+		x = 42
+		y = 2
+		cost = 6
+		available = { NOT = { has_war_with = SOV } }
+		ai_will_do = {
+			factor = 10
+			modifier = { factor = 0.5 has_country_flag = BYZ_route_soc_autonomous }
+		}
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			if = {
+				limit = { has_country_flag = BYZ_route_soc_autonomous }
+				custom_effect_tooltip = BYZ_soviet_leverage_up_1_tt
+				add_to_variable = { BYZ_soviet_leverage = 1 }
+			}
+			air_experience = 35
+			add_tech_bonus = {
+				name = BYZ_soc_soviet_air_mission
+				bonus = 1.0
+				uses = 1
+				category = light_fighter
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_dispersed_airfields
+		icon = GFX_goal_generic_build_airforce
+		prerequisite = { focus = BYZ_soc_ground_support_doctrine }
+		x = 39
+		y = 3
+		cost = 6
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			every_owned_state = {
+				limit = { is_controlled_by = ROOT OR = { state = 731 state = 339 state = 340 } }
+				add_building_construction = { type = air_base level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = BYZ_imperial_air_force_dm_tt
+			add_to_variable = {
+				BYZ_air_accidents_factor = -0.12
+				tooltip = BYZ_air_accidents_factor_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_mass_airframe_production
+		icon = GFX_focus_generic_aircraft_production
+		prerequisite = { focus = BYZ_soc_ground_support_doctrine focus = BYZ_soc_soviet_air_mission }
+		x = 41
+		y = 3
+		cost = 8
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_ideas = BYZ_krazy_kamperos
+			if = {
+				limit = { has_dlc = "Arms Against Tyranny" }
+				mio:GRE_aekkea_organization = { add_mio_funds = 500 }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_night_raiders
+		icon = GFX_goal_generic_air_bomber
+		prerequisite = { focus = BYZ_soc_soviet_air_mission }
+		x = 43
+		y = 3
+		cost = 6
+		ai_will_do = { factor = 8 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_soc_night_raiders
+				bonus = 1.0
+				uses = 1
+				category = tactical_bomber
+			}
+			custom_effect_tooltip = BYZ_imperial_air_force_dm_tt
+			add_to_variable = {
+				BYZ_air_medium_mastery_gain = 0.15
+				tooltip = BYZ_air_medium_mastery_gain_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_womens_aviation_regiments
+		icon = GFX_goal_generic_air_doctrine
+		prerequisite = { focus = BYZ_soc_dispersed_airfields }
+		prerequisite = { focus = BYZ_soc_mass_airframe_production }
+		x = 40
+		y = 4
+		cost = 6
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+
+		completion_reward = {
+			add_manpower = 4000
+			custom_effect_tooltip = BYZ_imperial_air_force_dm_tt
+			add_to_variable = {
+				BYZ_air_ace_chance = 0.20
+				tooltip = BYZ_air_ace_chance_tt
+			}
+			add_to_variable = {
+				BYZ_air_xp_gain_factor = 0.10
+				tooltip = BYZ_air_xp_gain_factor_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_peoples_air_shield
+		icon = GFX_focus_generic_air_defense
+		prerequisite = { focus = BYZ_soc_mass_airframe_production }
+		prerequisite = { focus = BYZ_soc_night_raiders }
+		x = 42
+		y = 4
+		cost = 6
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_imperial_air_force_dm_tt
+			add_to_variable = {
+				BYZ_air_defence = 0.10
+				tooltip = BYZ_air_defence_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_red_skies
+		icon = GFX_focus_rocketry
+		prerequisite = { focus = BYZ_soc_womens_aviation_regiments }
+		prerequisite = { focus = BYZ_soc_peoples_air_shield }
+		x = 41
+		y = 5
+		cost = 8
+		ai_will_do = { factor = 8 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			if = {
+				limit = { 47 = { is_controlled_by = ROOT can_construct_building = air_facility } }
+				47 = { add_building_construction = { type = air_facility level = 1 instant_build = yes province = 4109 } }
+			}
+			add_breakthrough_progress = { specialization = specialization_air value = 0.5 }
+			custom_effect_tooltip = BYZ_imperial_air_force_dm_tt
+			add_to_variable = {
+				BYZ_air_mission_efficiency = 0.10
+				tooltip = BYZ_air_mission_efficiency_tt
+			}
+		}
+	}
+
+	### AIR FAMILY 4: METAXAS / 4TH OF AUGUST ###
+	focus = {
+		id = BYZ_met_air_interceptor_command
+		icon = GFX_goal_generic_air_fighter
+		allow_branch = { BYZ_mil_fam_metaxas = yes }
+		prerequisite = { focus = BYZ_british_instructors focus = BYZ_german_instructors focus = BYZ_russian_instructors }
+		x = 40
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_met_air_interceptor_command
+				bonus = 1.0
+				uses = 1
+				category = light_fighter
+			}
+			custom_effect_tooltip = BYZ_imperial_air_force_dm_tt
+			add_to_variable = {
+				BYZ_air_defence = 0.10
+				tooltip = BYZ_air_defence_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_met_air_dive_bombers
+		icon = GFX_goal_generic_CAS
+		allow_branch = { BYZ_mil_fam_metaxas = yes }
+		prerequisite = { focus = BYZ_british_instructors focus = BYZ_german_instructors focus = BYZ_russian_instructors }
+		x = 42
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_met_air_dive_bombers
+				bonus = 1.0
+				uses = 1
+				category = cas_bomber
+			}
+			custom_effect_tooltip = BYZ_imperial_air_force_dm_tt
+			add_to_variable = {
+				BYZ_air_cas = 0.10
+				tooltip = BYZ_air_cas_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_met_air_bunker_hangars
+		icon = GFX_focus_generic_air_defense
+		prerequisite = { focus = BYZ_met_air_interceptor_command }
+		x = 39
+		y = 3
+		cost = 6
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			every_owned_state = {
+				limit = { is_controlled_by = ROOT OR = { state = 731 state = 797 } }
+				add_building_construction = { type = air_base level = 1 instant_build = yes }
+				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_met_air_eon_glider_schools
+		icon = GFX_goal_generic_air_doctrine
+		prerequisite = { focus = BYZ_met_air_interceptor_command focus = BYZ_met_air_dive_bombers }
+		x = 41
+		y = 3
+		cost = 6
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+
+		completion_reward = {
+			air_experience = 25
+			custom_effect_tooltip = BYZ_imperial_air_force_dm_tt
+			add_to_variable = {
+				BYZ_air_xp_gain_factor = 0.15
+				tooltip = BYZ_air_xp_gain_factor_tt
+			}
+			add_to_variable = {
+				BYZ_air_ace_chance = 0.15
+				tooltip = BYZ_air_ace_chance_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_met_air_coastal_recon
+		icon = GFX_goal_generic_air_naval_bomber
+		prerequisite = { focus = BYZ_met_air_dive_bombers }
+		x = 43
+		y = 3
+		cost = 6
+		ai_will_do = { factor = 8 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_met_air_coastal_recon
+				bonus = 1.0
+				uses = 1
+				category = naval_bomber
+			}
+			custom_effect_tooltip = BYZ_imperial_air_force_dm_tt
+			add_to_variable = {
+				BYZ_air_naval_strike = 0.08
+				tooltip = BYZ_air_naval_strike_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_met_air_state_aircraft_works
+		icon = GFX_focus_generic_aircraft_production
+		prerequisite = { focus = BYZ_met_air_bunker_hangars }
+		prerequisite = { focus = BYZ_met_air_eon_glider_schools }
+		x = 40
+		y = 4
+		cost = 8
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				prioritize = { 47 797 }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			if = {
+				limit = { has_dlc = "Arms Against Tyranny" }
+				mio:GRE_phaliron_aircraft_organization = { add_mio_funds = 500 }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_met_air_iron_wings
+		icon = GFX_goal_generic_air_fighter2
+		prerequisite = { focus = BYZ_met_air_eon_glider_schools }
+		prerequisite = { focus = BYZ_met_air_coastal_recon }
+		x = 42
+		y = 4
+		cost = 6
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_imperial_air_force_dm_tt
+			add_to_variable = {
+				BYZ_air_mission_efficiency = 0.10
+				tooltip = BYZ_air_mission_efficiency_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_met_air_experimental_wings
+		icon = GFX_focus_rocketry
+		prerequisite = { focus = BYZ_met_air_state_aircraft_works }
+		prerequisite = { focus = BYZ_met_air_iron_wings }
+		x = 41
+		y = 5
+		cost = 8
+		ai_will_do = { factor = 8 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			if = {
+				limit = { 47 = { is_controlled_by = ROOT can_construct_building = air_facility } }
+				47 = { add_building_construction = { type = air_facility level = 1 instant_build = yes province = 4109 } }
+			}
+			add_breakthrough_progress = { specialization = specialization_air value = 0.5 }
+		}
+	}
+
+	### AIR FAMILY 5: MILITARY REPUBLIC ###
+	focus = {
+		id = BYZ_mr_independent_air_command
+		icon = GFX_goal_generic_air_doctrine
+		allow_branch = { BYZ_mil_fam_milrep = yes }
+		prerequisite = { focus = BYZ_british_instructors focus = BYZ_german_instructors focus = BYZ_russian_instructors }
+		x = 41
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 14 }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+
+		completion_reward = {
+			air_experience = 30
+			custom_effect_tooltip = BYZ_imperial_air_force_dm_tt
+			add_to_variable = {
+				BYZ_air_mission_efficiency = 0.08
+				tooltip = BYZ_air_mission_efficiency_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_mr_modern_fighter_squadrons
+		icon = GFX_goal_generic_air_fighter
+		prerequisite = { focus = BYZ_mr_independent_air_command }
+		x = 39
+		y = 3
+		cost = 6
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_mr_modern_fighter_squadrons
+				bonus = 1.0
+				uses = 2
+				category = light_fighter
+			}
+			custom_effect_tooltip = BYZ_imperial_air_force_dm_tt
+			add_to_variable = {
+				BYZ_air_superiority = 0.12
+				tooltip = BYZ_air_superiority_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_mr_tactical_strike_wings
+		icon = GFX_goal_generic_CAS
+		prerequisite = { focus = BYZ_mr_independent_air_command }
+		x = 41
+		y = 3
+		cost = 6
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_mr_tactical_strike_wings
+				bonus = 1.0
+				uses = 2
+				category = cas_bomber
+				category = tactical_bomber
+			}
+			custom_effect_tooltip = BYZ_imperial_air_force_dm_tt
+			add_to_variable = {
+				BYZ_air_cas = 0.12
+				tooltip = BYZ_air_cas_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_mr_airborne_assault_corps
+		icon = GFX_goal_generic_special_forces
+		prerequisite = { focus = BYZ_mr_independent_air_command }
+		x = 43
+		y = 3
+		cost = 6
+		ai_will_do = { factor = 8 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_mr_airborne_assault_corps
+				bonus = 1.0
+				uses = 1
+				category = para_tech
+			}
+			if = {
+				limit = { has_tech = transport_plane1 }
+				add_equipment_to_stockpile = { type = transport_plane_equipment amount = 20 producer = GRE }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_mr_aegean_airbase_grid
+		icon = GFX_goal_generic_build_airforce
+		prerequisite = { focus = BYZ_mr_modern_fighter_squadrons }
+		prerequisite = { focus = BYZ_mr_tactical_strike_wings }
+		x = 40
+		y = 4
+		cost = 6
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			every_owned_state = {
+				limit = { is_controlled_by = ROOT OR = { state = 47 state = 797 state = 339 state = 182 } }
+				add_building_construction = { type = air_base level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = BYZ_imperial_air_force_dm_tt
+			add_to_variable = {
+				BYZ_air_range = 0.15
+				tooltip = BYZ_air_range_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_mr_air_staff_college
+		icon = GFX_focus_generic_aircraft_production
+		prerequisite = { focus = BYZ_mr_tactical_strike_wings }
+		prerequisite = { focus = BYZ_mr_airborne_assault_corps }
+		x = 42
+		y = 4
+		cost = 6
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_imperial_air_force_dm_tt
+			add_to_variable = {
+				BYZ_air_ace_chance = 0.20
+				tooltip = BYZ_air_ace_chance_tt
+			}
+			add_to_variable = {
+				BYZ_air_accidents_factor = -0.15
+				tooltip = BYZ_air_accidents_factor_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_mr_joint_air_land_doctrine
+		icon = GFX_focus_generic_combined_arms
+		prerequisite = { focus = BYZ_mr_aegean_airbase_grid }
+		prerequisite = { focus = BYZ_mr_air_staff_college }
+		x = 41
+		y = 5
+		cost = 8
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			air_experience = 25
+			army_experience = 25
+			custom_effect_tooltip = BYZ_imperial_air_force_dm_tt
+			add_to_variable = {
+				BYZ_air_mission_efficiency = 0.08
+				tooltip = BYZ_air_mission_efficiency_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_mr_supersonic_studies
+		icon = GFX_focus_rocketry
+		prerequisite = { focus = BYZ_mr_joint_air_land_doctrine }
+		x = 41
+		y = 6
+		cost = 8
+		ai_will_do = { factor = 8 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			if = {
+				limit = { 47 = { is_controlled_by = ROOT can_construct_building = air_facility } }
+				47 = { add_building_construction = { type = air_facility level = 1 instant_build = yes province = 4109 } }
+			}
+			add_breakthrough_progress = { specialization = specialization_air value = 0.5 }
+			add_tech_bonus = {
+				name = BYZ_mr_supersonic_studies
+				bonus = 1.0
+				uses = 2
 				category = jet_technology
 			}
 		}
@@ -3088,7 +6072,12 @@ focus_tree = {
 		x = 45
 		y = 1
 		cost = 8
-		available = { NOT = { has_war_with = ENG } }
+		available = {
+			NOT = { has_war_with = ENG }
+			NOT = { has_country_flag = BYZ_route_soc_soviet }
+			NOT = { has_country_flag = BYZ_metaxas_axis }
+			NOT = { is_in_faction_with = GER }
+		}
 		ai_will_do = { factor = 6 }
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVY_XP }
 
@@ -3124,7 +6113,11 @@ focus_tree = {
 		x = 47
 		y = 1
 		cost = 8
-		available = { NOT = { has_war_with = GER } }
+		available = {
+			NOT = { has_war_with = GER }
+			NOT = { BYZ_mil_fam_democracy = yes }
+			NOT = { BYZ_mil_fam_socialist = yes }
+		}
 		ai_will_do = { factor = 8 }
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVY_XP }
 
@@ -3167,11 +6160,19 @@ focus_tree = {
 		x = 49
 		y = 1
 		cost = 8
-		available = { NOT = { has_war_with = SOV } }
+		available = {
+			NOT = { has_war_with = SOV }
+			BYZ_mil_fam_socialist = yes
+		}
 		ai_will_do = { factor = 5 }
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVY_XP }
 
 		completion_reward = {
+			if = {
+				limit = { has_country_flag = BYZ_route_soc_autonomous }
+				custom_effect_tooltip = BYZ_soviet_leverage_up_1_tt
+				add_to_variable = { BYZ_soviet_leverage = 1 }
+			}
 			navy_experience = 30
 			add_mastery = {
 				amount = 60
@@ -3203,51 +6204,56 @@ focus_tree = {
 	}
 
 	focus = {
-		id = BYZ_carrier_ships_effort
-		icon = GFX_goal_generic_navy_carrier
-		prerequisite = { focus = BYZ_british_carrier }
+		id = BYZ_cruiser_effort
+		icon = GFX_focus_generic_cruiser2
+		allow_branch = { BYZ_mil_fam_crown = yes }
+		prerequisite = { focus = BYZ_british_carrier focus = BYZ_german_submarines focus = BYZ_russian_battleship }
 		x = 45
 		y = 2
-		cost = 8
-		ai_will_do = { factor = 6 }
-		search_filters = { FOCUS_FILTER_RESEARCH }
-
-		completion_reward = {
-			add_tech_bonus = {
-				name = BYZ_carrier_ships_effort
-				bonus = 1.0
-				uses = 1
-				category = cv_tech
-			}
-			custom_effect_tooltip = BYZ_imperial_navy_dm_tt
-			add_to_variable = {
-				BYZ_navy_positioning = 0.10
-				tooltip = BYZ_navy_positioning_tt
-			}
-		}
-	}
-
-	focus = {
-		id = BYZ_submarine_effort
-		icon = GFX_goal_generic_navy_submarine
-		prerequisite = { focus = BYZ_german_submarines }
-		x = 47
-		y = 2
-		cost = 8
+		cost = 6
 		ai_will_do = { factor = 8 }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 
 		completion_reward = {
 			add_tech_bonus = {
-				name = BYZ_submarine_effort
+				name = BYZ_cruiser_effort
 				bonus = 1.0
 				uses = 1
-				category = ss_tech
+				category = ca_tech
 			}
+			add_mastery = { amount = 50 track = screens }
 			custom_effect_tooltip = BYZ_imperial_navy_dm_tt
 			add_to_variable = {
-				BYZ_navy_sub_attack = 0.10
-				tooltip = BYZ_navy_sub_attack_tt
+				BYZ_navy_screen_attack = 0.08
+				tooltip = BYZ_navy_screen_attack_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_destroyer_effort
+		icon = GFX_focus_generic_destroyer
+		allow_branch = { BYZ_mil_fam_crown = yes }
+		prerequisite = { focus = BYZ_british_carrier focus = BYZ_german_submarines focus = BYZ_russian_battleship }
+		x = 47
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 8 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_destroyer_effort
+				bonus = 1.0
+				uses = 1
+				category = dd_tech
+			}
+			if = {
+				limit = { has_dlc = "Arms Against Tyranny" }
+				mio:GRE_astilleros_onassis_organization = {
+					add_mio_size = 1
+					add_mio_funds = 500
+				}
 			}
 		}
 	}
@@ -3255,11 +6261,12 @@ focus_tree = {
 	focus = {
 		id = BYZ_capital_ships_effort
 		icon = GFX_goal_generic_navy_battleship
-		prerequisite = { focus = BYZ_russian_battleship }
+		allow_branch = { BYZ_mil_fam_crown = yes }
+		prerequisite = { focus = BYZ_british_carrier focus = BYZ_german_submarines focus = BYZ_russian_battleship }
 		x = 49
 		y = 2
 		cost = 8
-		ai_will_do = { factor = 6 }
+		ai_will_do = { factor = 10 }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 
 		completion_reward = {
@@ -3279,63 +6286,69 @@ focus_tree = {
 	}
 
 	focus = {
-		id = BYZ_cruiser_effort
-		icon = GFX_focus_generic_cruiser2
-		prerequisite = { focus = BYZ_carrier_ships_effort focus = BYZ_submarine_effort focus = BYZ_capital_ships_effort }
+		id = BYZ_crown_dardanelles_batteries
+		icon = GFX_focus_generic_coastal_fort
+		prerequisite = { focus = BYZ_cruiser_effort focus = BYZ_destroyer_effort }
 		x = 46
 		y = 3
-		cost = 8
-		ai_will_do = { factor = 8 }
-		search_filters = { FOCUS_FILTER_RESEARCH }
+		cost = 6
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
-			add_tech_bonus = {
-				name = BYZ_cruiser_effort
-				bonus = 1.0
-				uses = 1
-				category = ca_tech
-			}
-			add_mastery = {
-				amount = 50
-				track = screens
+			every_owned_state = {
+				limit = { is_controlled_by = ROOT OR = { state = 797 state = 340 state = 341 } }
+				add_building_construction = { type = coastal_bunker level = 2 instant_build = yes }
 			}
 			custom_effect_tooltip = BYZ_imperial_navy_dm_tt
 			add_to_variable = {
-				BYZ_navy_screen_attack = 0.08
-				tooltip = BYZ_navy_screen_attack_tt
+				BYZ_navy_defense = 0.10
+				tooltip = BYZ_navy_defense_tt
 			}
 		}
 	}
 
 	focus = {
-		id = BYZ_destroyer_effort
-		icon = GFX_focus_generic_destroyer
-		prerequisite = { focus = BYZ_carrier_ships_effort focus = BYZ_submarine_effort focus = BYZ_capital_ships_effort }
-		x = 48
+		id = BYZ_crown_flagship_basileus
+		icon = GFX_goal_byz_navy
+		prerequisite = { focus = BYZ_capital_ships_effort }
+		x = 49
 		y = 3
 		cost = 8
-		ai_will_do = { factor = 8 }
-		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
-			add_tech_bonus = {
-				name = BYZ_destroyer_effort
-				bonus = 1.0
-				uses = 1
-				category = dd_tech
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes is_core_of = ROOT }
+				prioritize = { 797 340 }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
 			}
-			add_mastery_bonus = {
-				name = BYZ_destroyer_effort
-				bonus = 0.20
-				days = 365
-				track = screens
+			custom_effect_tooltip = BYZ_imperial_navy_dm_tt
+			add_to_variable = {
+				BYZ_navy_capital_attack = 0.12
+				tooltip = BYZ_navy_capital_attack_tt
 			}
-			if = {
-				limit = { has_dlc = "Arms Against Tyranny" }
-				mio:GRE_astilleros_onassis_organization = {
-					add_mio_size = 1
-					add_mio_funds = 500
-				}
+		}
+	}
+
+	focus = {
+		id = BYZ_crown_black_sea_dominance
+		icon = GFX_goal_generic_navy_cruiser
+		prerequisite = { focus = BYZ_cruiser_effort }
+		prerequisite = { focus = BYZ_crown_dardanelles_batteries }
+		x = 45
+		y = 4
+		cost = 6
+		ai_will_do = { factor = 8 }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_imperial_navy_dm_tt
+			add_to_variable = {
+				BYZ_navy_positioning = 0.10
+				tooltip = BYZ_navy_positioning_tt
 			}
 		}
 	}
@@ -3343,8 +6356,7 @@ focus_tree = {
 	focus = {
 		id = BYZ_naval_effort_2
 		icon = GFX_focus_generic_refit_civilian_ships
-		prerequisite = { focus = BYZ_cruiser_effort }
-		prerequisite = { focus = BYZ_destroyer_effort }
+		prerequisite = { focus = BYZ_crown_dardanelles_batteries focus = BYZ_crown_flagship_basileus }
 		x = 47
 		y = 4
 		cost = 8
@@ -3353,17 +6365,9 @@ focus_tree = {
 
 		completion_reward = {
 			random_owned_controlled_state = {
-				limit = {
-					is_coastal = yes
-					is_core_of = ROOT
-					free_building_slots = { building = dockyard size > 2 include_locked = yes }
-				}
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = {
-					type = dockyard
-					level = 3
-					instant_build = yes
-				}
+				limit = { is_coastal = yes is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
 			}
 			custom_effect_tooltip = BYZ_imperial_navy_dm_tt
 			add_to_variable = {
@@ -3389,40 +6393,757 @@ focus_tree = {
 
 		completion_reward = {
 			if = {
-				limit = {
-					339 = {
-						is_controlled_by = ROOT
-						can_construct_building = naval_facility
-					}
-				}
-				339 = {
-					add_building_construction = {
-						type = naval_facility
-						level = 1
-						instant_build = yes
-						province = 4112
-					}
-				}
+				limit = { 339 = { is_controlled_by = ROOT can_construct_building = naval_facility } }
+				339 = { add_building_construction = { type = naval_facility level = 1 instant_build = yes province = 4112 } }
 			}
-			else_if = {
-				limit = {
-					any_owned_state = {
-						is_controlled_by = ROOT
-						can_construct_building = naval_facility
-					}
-				}
-				random_owned_controlled_state = {
-					limit = { can_construct_building = naval_facility }
-					construct_building_in_random_province = {
-						naval_facility = 1
-					}
-				}
-			}
-			add_breakthrough_progress = {
-				specialization = specialization_naval
-				value = 0.5
-			}
+			add_breakthrough_progress = { specialization = specialization_naval value = 0.5 }
 			add_ideas = BYZ_manos_institute
+		}
+	}
+
+	### NAVY FAMILY 2: DEMOCRACY ###
+	focus = {
+		id = BYZ_dem_merchant_escort_conversion
+		icon = GFX_focus_generic_refit_civilian_ships
+		allow_branch = { BYZ_mil_fam_democracy = yes }
+		prerequisite = { focus = BYZ_british_carrier focus = BYZ_german_submarines focus = BYZ_russian_battleship }
+		x = 46
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_equipment_to_stockpile = { type = convoy amount = 40 }
+			add_tech_bonus = {
+				name = BYZ_dem_merchant_escort_conversion
+				bonus = 1.0
+				uses = 1
+				category = dd_tech
+			}
+			custom_effect_tooltip = BYZ_imperial_navy_dm_tt
+			add_to_variable = {
+				BYZ_navy_convoy_escort = 0.15
+				tooltip = BYZ_navy_convoy_escort_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_piraeus_smyrna_yards
+		icon = GFX_goal_generic_construct_naval_dockyard
+		allow_branch = { BYZ_mil_fam_democracy = yes }
+		prerequisite = { focus = BYZ_british_carrier focus = BYZ_german_submarines focus = BYZ_russian_battleship }
+		x = 48
+		y = 2
+		cost = 8
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes is_core_of = ROOT }
+				prioritize = { 47 339 }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = dockyard level = 3 instant_build = yes }
+			}
+			custom_effect_tooltip = BYZ_imperial_navy_dm_tt
+			add_to_variable = {
+				BYZ_navy_dockyard_output = 0.10
+				tooltip = BYZ_navy_dockyard_output_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_asw_destroyer_flotillas
+		icon = GFX_focus_generic_destroyer
+		prerequisite = { focus = BYZ_dem_merchant_escort_conversion }
+		x = 46
+		y = 3
+		cost = 6
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_imperial_navy_dm_tt
+			add_to_variable = {
+				BYZ_navy_screen_attack = 0.10
+				tooltip = BYZ_navy_screen_attack_tt
+			}
+			add_to_variable = {
+				BYZ_navy_screening = 0.10
+				tooltip = BYZ_navy_screening_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_allied_naval_bases
+		icon = GFX_focus_generic_coastal_fort
+		prerequisite = { focus = BYZ_dem_piraeus_smyrna_yards }
+		x = 48
+		y = 3
+		cost = 6
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_imperial_navy_dm_tt
+			add_to_variable = {
+				BYZ_navy_refit_speed = 0.15
+				tooltip = BYZ_navy_refit_speed_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_carrier_task_forces
+		icon = GFX_goal_generic_navy_carrier
+		prerequisite = { focus = BYZ_dem_asw_destroyer_flotillas focus = BYZ_dem_allied_naval_bases }
+		mutually_exclusive = { focus = BYZ_dem_mediterranean_cruisers }
+		x = 45
+		y = 4
+		cost = 8
+		ai_will_do = { factor = 8 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_dem_carrier_task_forces
+				bonus = 1.0
+				uses = 1
+				category = cv_tech
+			}
+			custom_effect_tooltip = BYZ_imperial_navy_dm_tt
+			add_to_variable = {
+				BYZ_navy_carrier_air = 0.12
+				tooltip = BYZ_navy_carrier_air_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_mediterranean_cruisers
+		icon = GFX_focus_generic_cruiser2
+		prerequisite = { focus = BYZ_dem_asw_destroyer_flotillas focus = BYZ_dem_allied_naval_bases }
+		mutually_exclusive = { focus = BYZ_dem_carrier_task_forces }
+		x = 49
+		y = 4
+		cost = 8
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_dem_mediterranean_cruisers
+				bonus = 1.0
+				uses = 2
+				category = cl_tech
+				category = ca_tech
+			}
+			custom_effect_tooltip = BYZ_imperial_navy_dm_tt
+			add_to_variable = {
+				BYZ_navy_positioning = 0.12
+				tooltip = BYZ_navy_positioning_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_joint_mediterranean_patrol
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		prerequisite = { focus = BYZ_dem_carrier_task_forces focus = BYZ_dem_mediterranean_cruisers }
+		x = 47
+		y = 5
+		cost = 6
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+
+		completion_reward = {
+			navy_experience = 35
+			add_mastery = { amount = 60 track = screens }
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_blue_water_command
+		icon = GFX_focus_research
+		prerequisite = { focus = BYZ_dem_joint_mediterranean_patrol }
+		x = 47
+		y = 6
+		cost = 8
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			if = {
+				limit = { 339 = { is_controlled_by = ROOT can_construct_building = naval_facility } }
+				339 = { add_building_construction = { type = naval_facility level = 1 instant_build = yes province = 4112 } }
+			}
+			add_breakthrough_progress = { specialization = specialization_naval value = 0.5 }
+		}
+	}
+
+	### NAVY FAMILY 3: SOCIALIST REPUBLIC ###
+	focus = {
+		id = BYZ_soc_coastal_defence_fleet
+		icon = GFX_focus_generic_coastal_fort
+		allow_branch = { BYZ_mil_fam_socialist = yes }
+		prerequisite = { focus = BYZ_british_carrier focus = BYZ_german_submarines focus = BYZ_russian_battleship }
+		x = 46
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_imperial_navy_dm_tt
+			add_to_variable = {
+				BYZ_navy_mines = 0.20
+				tooltip = BYZ_navy_mines_tt
+			}
+			add_to_variable = {
+				BYZ_navy_defense = 0.12
+				tooltip = BYZ_navy_defense_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_soviet_black_sea_advisers
+		icon = GFX_goal_russian_battleship
+		allow_branch = { BYZ_mil_fam_socialist = yes }
+		prerequisite = { focus = BYZ_british_carrier focus = BYZ_german_submarines focus = BYZ_russian_battleship }
+		x = 48
+		y = 2
+		cost = 6
+		available = { NOT = { has_war_with = SOV } }
+		ai_will_do = {
+			factor = 10
+			modifier = { factor = 0.5 has_country_flag = BYZ_route_soc_autonomous }
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP }
+
+		completion_reward = {
+			if = {
+				limit = { has_country_flag = BYZ_route_soc_autonomous }
+				custom_effect_tooltip = BYZ_soviet_leverage_up_1_tt
+				add_to_variable = { BYZ_soviet_leverage = 1 }
+			}
+			navy_experience = 30
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_wolfpacks_of_aegean
+		icon = GFX_goal_generic_navy_submarine
+		prerequisite = { focus = BYZ_soc_coastal_defence_fleet }
+		x = 46
+		y = 3
+		cost = 8
+		ai_will_do = { factor = 14 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_soc_wolfpacks_of_aegean
+				bonus = 1.0
+				uses = 2
+				category = ss_tech
+			}
+			custom_effect_tooltip = BYZ_imperial_navy_dm_tt
+			add_to_variable = {
+				BYZ_navy_sub_attack = 0.15
+				tooltip = BYZ_navy_sub_attack_tt
+			}
+			add_to_variable = {
+				BYZ_navy_torpedo = 0.10
+				tooltip = BYZ_navy_torpedo_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_torpedo_boat_swarms
+		icon = GFX_focus_generic_destroyer
+		prerequisite = { focus = BYZ_soc_coastal_defence_fleet focus = BYZ_soc_soviet_black_sea_advisers }
+		x = 48
+		y = 3
+		cost = 6
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_soc_torpedo_boat_swarms
+				bonus = 1.0
+				uses = 1
+				category = dd_tech
+			}
+			custom_effect_tooltip = BYZ_imperial_navy_dm_tt
+			add_to_variable = {
+				BYZ_navy_screen_attack = 0.10
+				tooltip = BYZ_navy_screen_attack_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_straits_mine_barrier
+		icon = GFX_goal_generic_fortify_city
+		prerequisite = { focus = BYZ_soc_wolfpacks_of_aegean }
+		x = 45
+		y = 4
+		cost = 6
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			every_owned_state = {
+				limit = { is_controlled_by = ROOT OR = { state = 797 state = 341 state = 347 } }
+				add_building_construction = { type = coastal_bunker level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_red_marines
+		icon = GFX_goal_generic_amphibious_assault
+		prerequisite = { focus = BYZ_soc_torpedo_boat_swarms }
+		x = 47
+		y = 4
+		cost = 6
+		ai_will_do = { factor = 8 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_soc_red_marines
+				bonus = 1.0
+				uses = 1
+				category = marine_tech
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_peoples_shipyards
+		icon = GFX_goal_generic_construct_naval_dockyard
+		prerequisite = { focus = BYZ_soc_torpedo_boat_swarms }
+		x = 49
+		y = 4
+		cost = 8
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_imperial_navy_dm_tt
+			add_to_variable = {
+				BYZ_navy_dockyard_output = 0.15
+				tooltip = BYZ_navy_dockyard_output_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_red_fleet_capstone
+		icon = GFX_focus_research
+		prerequisite = { focus = BYZ_soc_straits_mine_barrier focus = BYZ_soc_red_marines }
+		prerequisite = { focus = BYZ_soc_peoples_shipyards }
+		x = 47
+		y = 5
+		cost = 8
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			if = {
+				limit = { 339 = { is_controlled_by = ROOT can_construct_building = naval_facility } }
+				339 = { add_building_construction = { type = naval_facility level = 1 instant_build = yes province = 4112 } }
+			}
+			add_breakthrough_progress = { specialization = specialization_naval value = 0.5 }
+		}
+	}
+
+	### NAVY FAMILY 4: METAXAS / 4TH OF AUGUST ###
+	focus = {
+		id = BYZ_met_nav_aegean_barrage
+		icon = GFX_focus_generic_coastal_fort
+		allow_branch = { BYZ_mil_fam_metaxas = yes }
+		prerequisite = { focus = BYZ_british_carrier focus = BYZ_german_submarines focus = BYZ_russian_battleship }
+		x = 46
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			every_owned_state = {
+				limit = { is_controlled_by = ROOT OR = { state = 797 state = 339 state = 182 } }
+				add_building_construction = { type = coastal_bunker level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = BYZ_imperial_navy_dm_tt
+			add_to_variable = {
+				BYZ_navy_mines = 0.15
+				tooltip = BYZ_navy_mines_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_met_nav_modern_destroyers
+		icon = GFX_focus_generic_destroyer
+		allow_branch = { BYZ_mil_fam_metaxas = yes }
+		prerequisite = { focus = BYZ_british_carrier focus = BYZ_german_submarines focus = BYZ_russian_battleship }
+		x = 48
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_met_nav_modern_destroyers
+				bonus = 1.0
+				uses = 1
+				category = dd_tech
+			}
+			custom_effect_tooltip = BYZ_imperial_navy_dm_tt
+			add_to_variable = {
+				BYZ_navy_screen_attack = 0.12
+				tooltip = BYZ_navy_screen_attack_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_met_nav_submarine_ambush
+		icon = GFX_goal_generic_navy_submarine
+		prerequisite = { focus = BYZ_met_nav_aegean_barrage }
+		mutually_exclusive = { focus = BYZ_met_nav_surface_raiders }
+		x = 45
+		y = 3
+		cost = 8
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_met_nav_submarine_ambush
+				bonus = 1.0
+				uses = 1
+				category = ss_tech
+			}
+			custom_effect_tooltip = BYZ_imperial_navy_dm_tt
+			add_to_variable = {
+				BYZ_navy_sub_attack = 0.15
+				tooltip = BYZ_navy_sub_attack_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_met_nav_surface_raiders
+		icon = GFX_focus_generic_cruiser2
+		prerequisite = { focus = BYZ_met_nav_modern_destroyers }
+		mutually_exclusive = { focus = BYZ_met_nav_submarine_ambush }
+		x = 49
+		y = 3
+		cost = 8
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_met_nav_surface_raiders
+				bonus = 1.0
+				uses = 2
+				category = cl_tech
+				category = ca_tech
+			}
+			custom_effect_tooltip = BYZ_imperial_navy_dm_tt
+			add_to_variable = {
+				BYZ_navy_capital_attack = 0.10
+				tooltip = BYZ_navy_capital_attack_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_met_nav_skaramangas_expansion
+		icon = GFX_goal_generic_construct_naval_dockyard
+		prerequisite = { focus = BYZ_met_nav_aegean_barrage focus = BYZ_met_nav_modern_destroyers }
+		x = 47
+		y = 3
+		cost = 8
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes is_core_of = ROOT }
+				prioritize = { 47 }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
+			custom_effect_tooltip = BYZ_imperial_navy_dm_tt
+			add_to_variable = {
+				BYZ_navy_dockyard_output = 0.10
+				tooltip = BYZ_navy_dockyard_output_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_met_nav_island_garrisons
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		prerequisite = { focus = BYZ_met_nav_skaramangas_expansion }
+		x = 46
+		y = 4
+		cost = 6
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_imperial_navy_dm_tt
+			add_to_variable = {
+				BYZ_navy_defense = 0.10
+				tooltip = BYZ_navy_defense_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_met_nav_strait_blockade
+		icon = GFX_goal_generic_navy_cruiser
+		prerequisite = { focus = BYZ_met_nav_skaramangas_expansion }
+		x = 48
+		y = 4
+		cost = 6
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_imperial_navy_dm_tt
+			add_to_variable = {
+				BYZ_navy_positioning = 0.10
+				tooltip = BYZ_navy_positioning_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_met_nav_fleet_capstone
+		icon = GFX_focus_research
+		prerequisite = { focus = BYZ_met_nav_island_garrisons }
+		prerequisite = { focus = BYZ_met_nav_strait_blockade }
+		x = 47
+		y = 5
+		cost = 8
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			if = {
+				limit = { 339 = { is_controlled_by = ROOT can_construct_building = naval_facility } }
+				339 = { add_building_construction = { type = naval_facility level = 1 instant_build = yes province = 4112 } }
+			}
+			add_breakthrough_progress = { specialization = specialization_naval value = 0.5 }
+		}
+	}
+
+	### NAVY FAMILY 5: MILITARY REPUBLIC ###
+	focus = {
+		id = BYZ_mr_fast_cruiser_doctrine
+		icon = GFX_focus_generic_cruiser2
+		allow_branch = { BYZ_mil_fam_milrep = yes }
+		prerequisite = { focus = BYZ_british_carrier focus = BYZ_german_submarines focus = BYZ_russian_battleship }
+		x = 46
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_mr_fast_cruiser_doctrine
+				bonus = 1.0
+				uses = 2
+				category = cl_tech
+				category = ca_tech
+			}
+			custom_effect_tooltip = BYZ_imperial_navy_dm_tt
+			add_to_variable = {
+				BYZ_navy_positioning = 0.12
+				tooltip = BYZ_navy_positioning_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_mr_destroyer_strike_flotillas
+		icon = GFX_focus_generic_destroyer
+		allow_branch = { BYZ_mil_fam_milrep = yes }
+		prerequisite = { focus = BYZ_british_carrier focus = BYZ_german_submarines focus = BYZ_russian_battleship }
+		x = 48
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_mr_destroyer_strike_flotillas
+				bonus = 1.0
+				uses = 1
+				category = dd_tech
+			}
+			custom_effect_tooltip = BYZ_imperial_navy_dm_tt
+			add_to_variable = {
+				BYZ_navy_screen_attack = 0.12
+				tooltip = BYZ_navy_screen_attack_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_mr_naval_aviation_integration
+		icon = GFX_goal_generic_air_naval_bomber
+		prerequisite = { focus = BYZ_mr_fast_cruiser_doctrine }
+		mutually_exclusive = { focus = BYZ_mr_heavy_gunnery_line }
+		x = 45
+		y = 3
+		cost = 8
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_mr_naval_aviation_integration
+				bonus = 1.0
+				uses = 1
+				category = cv_tech
+			}
+			custom_effect_tooltip = BYZ_imperial_navy_dm_tt
+			add_to_variable = {
+				BYZ_navy_carrier_air = 0.10
+				tooltip = BYZ_navy_carrier_air_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_mr_heavy_gunnery_line
+		icon = GFX_goal_generic_navy_battleship
+		prerequisite = { focus = BYZ_mr_destroyer_strike_flotillas }
+		mutually_exclusive = { focus = BYZ_mr_naval_aviation_integration }
+		x = 49
+		y = 3
+		cost = 8
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_mr_heavy_gunnery_line
+				bonus = 1.0
+				uses = 1
+				category = bb_tech
+			}
+			custom_effect_tooltip = BYZ_imperial_navy_dm_tt
+			add_to_variable = {
+				BYZ_navy_capital_attack = 0.12
+				tooltip = BYZ_navy_capital_attack_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_mr_modern_dockyards
+		icon = GFX_goal_generic_construct_naval_dockyard
+		prerequisite = { focus = BYZ_mr_fast_cruiser_doctrine focus = BYZ_mr_destroyer_strike_flotillas }
+		x = 47
+		y = 3
+		cost = 8
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
+			custom_effect_tooltip = BYZ_imperial_navy_dm_tt
+			add_to_variable = {
+				BYZ_navy_refit_speed = 0.15
+				tooltip = BYZ_navy_refit_speed_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_mr_aegean_amphibious_corps
+		icon = GFX_goal_generic_amphibious_assault
+		prerequisite = { focus = BYZ_mr_modern_dockyards }
+		x = 46
+		y = 4
+		cost = 6
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_mr_aegean_amphibious_corps
+				bonus = 1.0
+				uses = 1
+				category = marine_tech
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_mr_high_seas_command
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		prerequisite = { focus = BYZ_mr_modern_dockyards }
+		x = 48
+		y = 4
+		cost = 6
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_imperial_navy_dm_tt
+			add_to_variable = {
+				BYZ_navy_screening = 0.10
+				tooltip = BYZ_navy_screening_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_mr_fleet_capstone
+		icon = GFX_focus_research
+		prerequisite = { focus = BYZ_mr_aegean_amphibious_corps }
+		prerequisite = { focus = BYZ_mr_high_seas_command }
+		x = 47
+		y = 5
+		cost = 8
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			if = {
+				limit = { 339 = { is_controlled_by = ROOT can_construct_building = naval_facility } }
+				339 = { add_building_construction = { type = naval_facility level = 1 instant_build = yes province = 4112 } }
+			}
+			add_breakthrough_progress = { specialization = specialization_naval value = 0.5 }
 		}
 	}
 
@@ -5276,7 +8997,11 @@ focus_tree = {
 		y = 1
 		cost = 8
 		available = {
-			has_country_flag = BYZ_route_monarchy
+			OR = {
+				has_country_flag = BYZ_route_monarchy
+				has_country_flag = BYZ_route_metaxas
+				has_country_flag = BYZ_route_military_republic
+			}
 			BYZ_is_fail_state = no
 		}
 		ai_will_do = { factor = 18 }

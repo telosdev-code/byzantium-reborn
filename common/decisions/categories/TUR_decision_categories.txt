@@ -5,6 +5,7 @@
 TUR_anatolian_crusade_category = {
 	priority = 95
 	icon = generic_crisis
+	scripted_gui = BYZ_tur_status_ui
 
 	allowed = {
 		original_tag = TUR

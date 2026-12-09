@@ -2032,3 +2032,7 @@ KUR_TUR_INSPECTORATE = {
 	color = rgb { 128 112 72 }
 	color_ui = rgb { 128 112 72 }
 }
+BYZ_ANATOLIAN_REVANCHIST = {
+	color = rgb { 165 55 50 }
+	color_ui = rgb { 165 55 50 }
+}

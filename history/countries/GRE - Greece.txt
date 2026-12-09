@@ -156,6 +156,14 @@ set_convoys = 80
 	set_country_flag = BYZ_agrarian_crisis_resolved
 	set_country_flag = BYZ_route_monarchy
 	set_country_flag = BYZ_route_const_george
+	set_country_flag = BYZ_factions_initialized
+	set_country_flag = BYZ_1936_crisis_resolved
+	set_variable = { BYZ_fac_royalists = 55 }
+	set_variable = { BYZ_fac_liberals = 35 }
+	set_variable = { BYZ_fac_officers = 25 }
+	set_variable = { BYZ_fac_communists = 10 }
+	set_variable = { BYZ_fac_agrarians = 20 }
+	set_variable = { BYZ_fac_socdems = 15 }
 	set_variable = { BYZ_debt_balance = 0 }
 	set_variable = { BYZ_credit_score = 75 }
 	set_variable = { BYZ_debt_missed_payments = 0 }
@@ -302,6 +310,10 @@ recruit_character = BYZ_constantine_vlachopoulos
 recruit_character = BYZ_dimitrios_kamberos
 recruit_character = BYZ_ioannis_kelalis
 recruit_character = BYZ_nikolaos_tsipouras
+recruit_character = BYZ_konstantinos_kotzias
+recruit_character = BYZ_theologos_nikoloudis
+recruit_character = BYZ_ioannis_sofianopoulos
+recruit_character = BYZ_elias_tsirimokos
 
 promote_character = {
 	character = BYZ_konstantinos_tsaldaris
@@ -380,6 +392,7 @@ if = {
 	recruit_character = GRE_damaskinos
 	recruit_character = GRE_evripidis_bakirtris
 	recruit_character = GRE_georgios_papandreou
+	recruit_character = GRE_konstantinos_maniadakis
 }
 
 if = {

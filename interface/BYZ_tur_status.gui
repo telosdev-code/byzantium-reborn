@@ -1,0 +1,36 @@
+guiTypes = {
+
+	containerWindowType = {
+		name = "BYZ_tur_status_ui_window"
+		position = { x = 0 y = 0 }
+		size = { width = 100% height = 105 }
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_plain_bg_small"
+		}
+
+		instantTextBoxType = {
+			name = "TUR_status_header"
+			position = { x = 15 y = 10 }
+			font = "hoi_18mbs"
+			text = "TUR_STATUS_HEADER_TEXT"
+			format = left
+			maxWidth = 460
+			maxHeight = 25
+			pdx_tooltip = "TUR_STATUS_TT"
+		}
+
+		instantTextBoxType = {
+			name = "TUR_status_details"
+			position = { x = 15 y = 38 }
+			font = "hoi_16mbs"
+			text = "TUR_STATUS_DETAILS_TEXT"
+			format = left
+			maxWidth = 460
+			maxHeight = 55
+			pdx_tooltip = "TUR_STATUS_TT"
+			pdx_tooltip_delayed = "TUR_STATUS_TT_DELAYED"
+		}
+	}
+}

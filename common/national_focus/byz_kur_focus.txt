@@ -1,0 +1,213 @@
+focus_tree = {
+	id = byz_kurdistan_focus
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 60
+			tag = KUR
+		}
+	}
+
+	default = no
+
+	continuous_focus_position = { x = 100 y = 800 }
+
+	focus = {
+		id = KUR_proclaim_republic
+		icon = GFX_focus_generic_self_management
+		x = 5
+		y = 0
+		cost = 5
+		available = {
+			is_subject = no
+		}
+		ai_will_do = { factor = 50 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			if = { limit = { has_idea = KUR_turkish_military_governorate } remove_ideas = KUR_turkish_military_governorate }
+			add_political_power = 100
+			add_stability = 0.10
+		}
+	}
+
+	focus = {
+		id = KUR_peshmerga_mountain_corps
+		icon = GFX_goal_generic_special_forces
+		prerequisite = { focus = KUR_proclaim_republic }
+		x = 2
+		y = 1
+		cost = 6
+		ai_will_do = { factor = 30 }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			army_experience = 25
+			add_tech_bonus = {
+				name = KUR_peshmerga_mountain_corps
+				bonus = 1.0
+				uses = 1
+				category = mountaineers_tech
+			}
+			division_template = {
+				name = "Peshmerga Mountain Brigade"
+				regiments = {
+					mountaineers = { x = 0 y = 0 }
+					mountaineers = { x = 0 y = 1 }
+					mountaineers = { x = 0 y = 2 }
+					mountaineers = { x = 1 y = 0 }
+					mountaineers = { x = 1 y = 1 }
+				}
+			}
+			if = {
+				limit = { 800 = { is_controlled_by = ROOT } }
+				800 = {
+					create_unit = {
+						division = "division_template = \"Peshmerga Mountain Brigade\" start_experience_factor = 0.4"
+						owner = ROOT
+						count = 2
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = KUR_fortify_zagros_passes
+		icon = GFX_goal_generic_fortify_city
+		prerequisite = { focus = KUR_peshmerga_mountain_corps }
+		x = 2
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			every_owned_state = {
+				limit = { is_controlled_by = ROOT OR = { state = 350 state = 352 state = 800 } }
+				add_building_construction = { type = bunker level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = KUR_van_diyarbekir_workshops
+		icon = GFX_goal_generic_construct_mil_factory
+		prerequisite = { focus = KUR_proclaim_republic }
+		x = 5
+		y = 1
+		cost = 8
+		ai_will_do = { factor = 30 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			if = {
+				limit = { 800 = { is_controlled_by = ROOT } }
+				800 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { 350 = { is_controlled_by = ROOT } }
+				350 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = KUR_tribal_assembly
+		icon = GFX_focus_generic_diplomatic_treaty
+		prerequisite = { focus = KUR_proclaim_republic }
+		x = 8
+		y = 1
+		cost = 6
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_ideas = KUR_united_tribes_idea
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = KUR_constantinople_accord
+		icon = GFX_goal_byz_faction
+		prerequisite = { focus = KUR_tribal_assembly }
+		mutually_exclusive = { focus = KUR_allied_protection focus = KUR_red_mountain_front }
+		x = 6
+		y = 2
+		cost = 6
+		available = {
+			GRE = { exists = yes NOT = { has_war_with = ROOT } }
+		}
+		ai_will_do = { factor = 30 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			GRE = { country_event = { id = byz_tur.40 days = 2 } }
+		}
+	}
+
+	focus = {
+		id = KUR_allied_protection
+		icon = GFX_goal_support_democracy
+		prerequisite = { focus = KUR_tribal_assembly }
+		mutually_exclusive = { focus = KUR_constantinople_accord focus = KUR_red_mountain_front }
+		x = 8
+		y = 2
+		cost = 6
+		available = {
+			ENG = { exists = yes NOT = { has_war_with = ROOT } }
+		}
+		ai_will_do = { factor = 20 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			ENG = { country_event = { id = byz_tur.42 days = 2 } }
+		}
+	}
+
+	focus = {
+		id = KUR_red_mountain_front
+		icon = GFX_goal_support_communism
+		prerequisite = { focus = KUR_tribal_assembly }
+		mutually_exclusive = { focus = KUR_constantinople_accord focus = KUR_allied_protection }
+		x = 10
+		y = 2
+		cost = 6
+		available = {
+			SOV = { exists = yes NOT = { has_war_with = ROOT } }
+		}
+		ai_will_do = { factor = 15 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.25 }
+			SOV = { country_event = { id = byz_tur.43 days = 2 } }
+		}
+	}
+
+	focus = {
+		id = KUR_secure_kurdish_sovereignty
+		icon = GFX_focus_research
+		prerequisite = { focus = KUR_fortify_zagros_passes }
+		prerequisite = { focus = KUR_van_diyarbekir_workshops }
+		x = 4
+		y = 3
+		cost = 8
+		ai_will_do = { factor = 35 }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_research_slot = 1
+			add_ideas = KUR_sovereign_republic_idea
+		}
+	}
+}

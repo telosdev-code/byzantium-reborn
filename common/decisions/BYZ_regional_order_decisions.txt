@@ -61,6 +61,14 @@ BYZ_emto_category = {
 			factor = 15
 			modifier = {
 				factor = 2
+				BYZ_ai_expansion_aggressive = yes
+			}
+			modifier = {
+				factor = 0.25
+				BYZ_ai_expansion_conservative = yes
+			}
+			modifier = {
+				factor = 2
 				FROM = { has_government = democratic }
 			}
 			modifier = {

@@ -11,32 +11,74 @@ focus_tree = {
 
 	default = no
 
-	continuous_focus_position = { x = 100 y = 1000 }
+	continuous_focus_position = { x = 100 y = 1400 }
+
+	##########################################
+	### OPENING: THE 1936 STRUGGLE IN ANKARA
+	##########################################
+
+	focus = {
+		id = BYZ_TUR_state_of_the_republic
+		icon = GFX_goal_generic_demand_territory
+		allow_branch = {
+			NOT = { has_country_flag = TUR_islamist_collapse }
+		}
+		x = 9
+		y = 0
+		cost = 5
+		ai_will_do = { factor = 80 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 75
+			if = {
+				limit = {
+					NOT = { has_country_flag = TUR_struggle_resolved }
+				}
+				country_event = { id = byz_tur.1 days = 1 }
+			}
+		}
+	}
 
 	###################################
-	### FASCIST IRREDENTIST DIRECTORATE
+	### FORK A: REVANCHIST DIRECTORATE
 	###################################
 
 	focus = {
 		id = BYZ_TUR_bury_kemalism
 		icon = GFX_focus_TUR_purge_the_kemalists
-		allow_branch = {
-			NOT = { has_country_flag = TUR_islamist_collapse }
-		}
-		x = 7
-		y = 0
+		prerequisite = { focus = BYZ_TUR_state_of_the_republic }
+		mutually_exclusive = { focus = BYZ_TUR_kemalist_restoration }
+		x = 5
+		y = 1
 		cost = 5
-		ai_will_do = { factor = 50 }
+		available = {
+			OR = {
+				has_country_flag = TUR_path_directorate
+				NOT = { has_country_flag = TUR_path_kemalist }
+			}
+		}
+		ai_will_do = {
+			factor = 50
+			modifier = {
+				factor = 0
+				has_country_flag = TUR_path_kemalist
+			}
+			modifier = {
+				factor = 0
+				has_game_rule = { rule = BYZ_TUR_ai_behavior option = KEMALIST_RESTORATION }
+			}
+		}
 		available_if_capitulated = yes
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-			add_political_power = 100
+			set_country_flag = TUR_path_directorate
+			set_country_flag = TUR_struggle_resolved
+			add_political_power = 75
 			add_war_support = 0.05
-			add_popularity = {
-				ideology = fascism
-				popularity = 0.10
-			}
+			add_popularity = { ideology = fascism popularity = 0.10 }
 		}
 	}
 
@@ -44,8 +86,8 @@ focus_tree = {
 		id = BYZ_TUR_anatolian_war_economy
 		icon = GFX_goal_generic_construct_mil_factory
 		prerequisite = { focus = BYZ_TUR_bury_kemalism }
-		x = 3
-		y = 1
+		x = 1
+		y = 2
 		cost = 8
 		ai_will_do = { factor = 40 }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -70,69 +112,11 @@ focus_tree = {
 	}
 
 	focus = {
-		id = BYZ_TUR_tighten_eastern_inspectorate
-		icon = GFX_goal_generic_political_pressure
-		prerequisite = { focus = BYZ_TUR_bury_kemalism }
-		x = 7
-		y = 1
-		cost = 8
-		ai_will_do = { factor = 40 }
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
-
-		completion_reward = {
-			add_political_power = 50
-			if = {
-				limit = { KUR = { is_subject_of = ROOT } }
-				KUR = {
-					random_owned_controlled_state = {
-						add_extra_state_shared_building_slots = 1
-						add_building_construction = { type = arms_factory level = 1 instant_build = yes }
-					}
-				}
-				add_equipment_to_stockpile = {
-					type = infantry_equipment
-					amount = 2000
-					producer = KUR
-				}
-			}
-			else = {
-				add_equipment_to_stockpile = {
-					type = infantry_equipment
-					amount = 1500
-					producer = TUR
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = BYZ_TUR_revanchist_officers
-		icon = GFX_focus_generic_military_mission
-		prerequisite = { focus = BYZ_TUR_bury_kemalism }
-		x = 11
-		y = 1
-		cost = 8
-		ai_will_do = { factor = 40 }
-		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
-
-		completion_reward = {
-			army_experience = 30
-			add_command_power = 25
-			add_mastery_bonus = {
-				name = BYZ_TUR_revanchist_officers
-				bonus = 0.15
-				days = 365
-				track = infantry
-			}
-		}
-	}
-
-	focus = {
 		id = BYZ_TUR_killigil_arsenals
 		icon = GFX_goal_generic_army_artillery2
 		prerequisite = { focus = BYZ_TUR_anatolian_war_economy }
-		x = 3
-		y = 2
+		x = 1
+		y = 3
 		cost = 8
 		ai_will_do = { factor = 35 }
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
@@ -163,47 +147,101 @@ focus_tree = {
 	}
 
 	focus = {
+		id = BYZ_TUR_tighten_eastern_inspectorate
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = BYZ_TUR_bury_kemalism }
+		x = 3
+		y = 2
+		cost = 8
+		ai_will_do = { factor = 40 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_political_power = 50
+			if = {
+				limit = { KUR = { is_subject_of = ROOT } }
+				KUR = {
+					random_owned_controlled_state = {
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+					}
+				}
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = KUR }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = TUR }
+			}
+		}
+	}
+
+	focus = {
 		id = BYZ_TUR_anatolian_rail_logistics
 		icon = GFX_goal_generic_construct_infrastructure
-		prerequisite = { focus = BYZ_TUR_anatolian_war_economy }
 		prerequisite = { focus = BYZ_TUR_tighten_eastern_inspectorate }
-		prerequisite = { focus = BYZ_TUR_revanchist_officers }
-		x = 7
-		y = 2
+		x = 3
+		y = 3
 		cost = 8
 		ai_will_do = { factor = 40 }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
+			every_owned_state = {
+				limit = { is_controlled_by = ROOT OR = { state = 343 state = 346 state = 342 } }
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+			}
 			if = {
 				limit = { 343 = { is_controlled_by = ROOT } }
-				343 = {
-					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
-					add_building_construction = { type = air_base level = 2 instant_build = yes }
-				}
-			}
-			if = {
-				limit = { 346 = { is_controlled_by = ROOT } }
-				346 = {
-					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
-				}
-			}
-			if = {
-				limit = { 342 = { is_controlled_by = ROOT } }
-				342 = {
-					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
-				}
+				343 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
 			}
 			army_experience = 15
 		}
 	}
 
 	focus = {
+		id = BYZ_TUR_revanchist_officers
+		icon = GFX_focus_generic_military_mission
+		prerequisite = { focus = BYZ_TUR_bury_kemalism }
+		x = 6
+		y = 2
+		cost = 8
+		ai_will_do = { factor = 40 }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			army_experience = 30
+			add_command_power = 25
+			add_mastery_bonus = {
+				name = BYZ_TUR_revanchist_officers
+				bonus = 0.15
+				days = 365
+				track = infantry
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_turanist_vanguard
+		icon = GFX_focus_TUR_turanist_ambition
+		prerequisite = { focus = BYZ_TUR_revanchist_officers }
+		mutually_exclusive = { focus = BYZ_TUR_general_staff_plan }
+		x = 5
+		y = 3
+		cost = 6
+		ai_will_do = { factor = 35 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_ideas = TUR_turanist_zeal_idea
+			add_war_support = 0.08
+		}
+	}
+
+	focus = {
 		id = BYZ_TUR_pan_turkist_legions
 		icon = GFX_focus_generic_manpower
-		prerequisite = { focus = BYZ_TUR_revanchist_officers }
-		x = 11
-		y = 2
+		prerequisite = { focus = BYZ_TUR_turanist_vanguard }
+		x = 5
+		y = 4
 		cost = 8
 		ai_will_do = { factor = 35 }
 		search_filters = { FOCUS_FILTER_MANPOWER }
@@ -224,14 +262,88 @@ focus_tree = {
 	}
 
 	focus = {
+		id = BYZ_TUR_iron_grip_on_kurdistan
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = BYZ_TUR_pan_turkist_legions }
+		x = 5
+		y = 5
+		cost = 6
+		ai_will_do = { factor = 30 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_manpower = 15000
+			if = {
+				limit = { KUR = { is_subject_of = ROOT } }
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = KUR }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_general_staff_plan
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = { focus = BYZ_TUR_revanchist_officers }
+		mutually_exclusive = { focus = BYZ_TUR_turanist_vanguard }
+		x = 7
+		y = 3
+		cost = 6
+		ai_will_do = { factor = 30 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			add_ideas = TUR_general_staff_discipline_idea
+			army_experience = 25
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_modern_assault_artillery
+		icon = GFX_goal_generic_army_artillery
+		prerequisite = { focus = BYZ_TUR_general_staff_plan }
+		x = 7
+		y = 4
+		cost = 8
+		ai_will_do = { factor = 30 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_TUR_modern_assault_artillery
+				bonus = 1.0
+				uses = 2
+				category = artillery
+				category = cat_anti_tank
+			}
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 100 producer = TUR }
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_disciplined_conscription
+		icon = GFX_goal_generic_allies_build_infantry
+		prerequisite = { focus = BYZ_TUR_modern_assault_artillery }
+		x = 7
+		y = 5
+		cost = 6
+		ai_will_do = { factor = 30 }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_manpower = 20000
+			add_command_power = 25
+		}
+	}
+
+	focus = {
 		id = BYZ_TUR_mobilize_the_border
 		icon = GFX_goal_generic_territory_or_war
 		prerequisite = { focus = BYZ_TUR_killigil_arsenals }
 		prerequisite = { focus = BYZ_TUR_anatolian_rail_logistics }
-		prerequisite = { focus = BYZ_TUR_pan_turkist_legions }
-		x = 7
-		y = 3
-		cost = 8
+		prerequisite = { focus = BYZ_TUR_iron_grip_on_kurdistan focus = BYZ_TUR_disciplined_conscription }
+		x = 4
+		y = 6
+		cost = 6
 		ai_will_do = { factor = 60 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
 
@@ -251,8 +363,8 @@ focus_tree = {
 		icon = GFX_goal_generic_major_war
 		prerequisite = { focus = BYZ_TUR_mobilize_the_border }
 		will_lead_to_war_with = GRE
-		x = 7
-		y = 4
+		x = 4
+		y = 7
 		cost = 10
 		available = {
 			is_subject = no
@@ -269,6 +381,10 @@ focus_tree = {
 		}
 		ai_will_do = {
 			base = 100
+			modifier = {
+				factor = 0
+				has_game_rule = { rule = BYZ_TUR_ai_behavior option = NEVER_ATTACKS }
+			}
 			modifier = {
 				factor = 5
 				date > 1937.6.1
@@ -311,8 +427,8 @@ focus_tree = {
 		id = BYZ_TUR_triumph_of_the_directorate
 		icon = GFX_focus_TUR_turanist_ambition
 		prerequisite = { focus = BYZ_TUR_reclaim_anatolia }
-		x = 7
-		y = 5
+		x = 4
+		y = 8
 		cost = 8
 		available = {
 			has_country_flag = TUR_anatolian_offensive_succeeded
@@ -332,20 +448,551 @@ focus_tree = {
 		}
 	}
 
+	focus = {
+		id = BYZ_TUR_consolidate_anatolia
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = BYZ_TUR_triumph_of_the_directorate }
+		mutually_exclusive = { focus = BYZ_TUR_push_west }
+		x = 2
+		y = 9
+		cost = 8
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_stability = 0.10
+			if = {
+				limit = { 339 = { is_controlled_by = ROOT } }
+				339 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_aegean_industrial_boom
+		icon = GFX_goal_generic_construct_naval_dockyard
+		prerequisite = { focus = BYZ_TUR_consolidate_anatolia }
+		x = 1
+		y = 10
+		cost = 8
+		ai_will_do = { factor = 20 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			if = {
+				limit = { 339 = { is_controlled_by = ROOT } }
+				339 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { 340 = { is_controlled_by = ROOT } }
+				340 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = dockyard level = 2 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_axis_mediterranean_pact
+		icon = GFX_goal_support_fascism
+		prerequisite = { focus = BYZ_TUR_consolidate_anatolia }
+		x = 3
+		y = 10
+		cost = 6
+		available = {
+			is_subject = no
+			GER = { exists = yes NOT = { has_war_with = ROOT } }
+		}
+		ai_will_do = { factor = 20 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			GER = { add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission } }
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_push_west
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		prerequisite = { focus = BYZ_TUR_triumph_of_the_directorate }
+		mutually_exclusive = { focus = BYZ_TUR_consolidate_anatolia }
+		x = 6
+		y = 9
+		cost = 6
+		ai_will_do = { factor = 20 }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		completion_reward = {
+			add_war_support = 0.10
+			797 = { add_claim_by = ROOT }
+			341 = { add_claim_by = ROOT }
+			184 = { add_claim_by = ROOT }
+			187 = { add_claim_by = ROOT }
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_bosphorus_crossing_plan
+		icon = GFX_goal_generic_amphibious_assault
+		prerequisite = { focus = BYZ_TUR_push_west }
+		x = 6
+		y = 10
+		cost = 6
+		ai_will_do = { factor = 20 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_TUR_bosphorus_crossing_plan
+				bonus = 1.0
+				uses = 1
+				category = marine_tech
+			}
+			army_experience = 25
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_storm_constantinople
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = BYZ_TUR_bosphorus_crossing_plan }
+		x = 6
+		y = 11
+		cost = 8
+		will_lead_to_war_with = GRE
+		available = {
+			is_subject = no
+			GRE = { exists = yes NOT = { is_in_faction_with = ROOT } }
+		}
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		completion_reward = {
+			create_wargoal = {
+				type = take_state_focus
+				target = GRE
+				generator = { 797 341 }
+			}
+		}
+	}
+
 	###################################
-	### MILITARY SUPPORT SIDE BRANCH
+	### FORK B: KEMALIST RESTORATION
 	###################################
 
 	focus = {
-		id = BYZ_TUR_german_military_advisors
+		id = BYZ_TUR_kemalist_restoration
+		icon = GFX_focus_generic_self_management
+		prerequisite = { focus = BYZ_TUR_state_of_the_republic }
+		mutually_exclusive = { focus = BYZ_TUR_bury_kemalism }
+		x = 13
+		y = 1
+		cost = 5
+		available = {
+			has_country_flag = TUR_path_kemalist
+		}
+		ai_will_do = {
+			factor = 40
+			modifier = {
+				factor = 0
+				has_country_flag = TUR_path_directorate
+			}
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			set_country_flag = TUR_struggle_resolved
+			drop_cosmetic_tag = yes
+			promote_character = {
+				character = TUR_ismet_inonu
+				ideology = centrism
+			}
+			set_politics = {
+				ruling_party = neutrality
+				elections_allowed = yes
+			}
+			add_popularity = { ideology = neutrality popularity = 0.20 }
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_dissolve_directorate
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = BYZ_TUR_kemalist_restoration }
+		x = 11
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 40 }
+		search_filters = { FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			if = { limit = { has_idea = TUR_revanchist_fervor } remove_ideas = TUR_revanchist_fervor }
+			if = { limit = { has_idea = TUR_fragile_fascist_coalition } remove_ideas = TUR_fragile_fascist_coalition }
+			add_stability = 0.10
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_revive_six_arrows
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = BYZ_TUR_dissolve_directorate }
+		x = 11
+		y = 3
+		cost = 8
+		ai_will_do = { factor = 35 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			if = { limit = { has_idea = TUR_discredited_kemalism } remove_ideas = TUR_discredited_kemalism }
+			add_ideas = TUR_kemalist_renewal_idea
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_constitutional_guard
 		icon = GFX_focus_generic_diplomatic_treaty
+		prerequisite = { focus = BYZ_TUR_revive_six_arrows }
+		x = 11
+		y = 4
+		cost = 6
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_etatism_five_year_plan
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = BYZ_TUR_kemalist_restoration }
+		x = 13
+		y = 2
+		cost = 8
+		ai_will_do = { factor = 35 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			every_owned_state = {
+				limit = { is_controlled_by = ROOT OR = { state = 49 state = 346 state = 348 } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_anatolian_electrification
+		icon = GFX_focus_research
+		prerequisite = { focus = BYZ_TUR_etatism_five_year_plan }
+		x = 13
+		y = 3
+		cost = 8
+		ai_will_do = { factor = 35 }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_research_slot = 1
+			if = {
+				limit = { 49 = { is_controlled_by = ROOT } }
+				49 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_reform_eastern_inspectorate
+		icon = GFX_focus_generic_self_management
+		prerequisite = { focus = BYZ_TUR_kemalist_restoration }
 		x = 15
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 30 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			country_event = { id = byz_tur.36 days = 1 }
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_balkan_pact_overtures
+		icon = GFX_goal_generic_alliance
+		prerequisite = { focus = BYZ_TUR_reform_eastern_inspectorate }
+		x = 15
+		y = 3
+		cost = 6
+		ai_will_do = { factor = 30 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			every_other_country = {
+				limit = { OR = { tag = GRE tag = YUG tag = ROM } exists = yes }
+				add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_aegean_merchant_navy
+		icon = GFX_goal_generic_construct_naval_dockyard
+		prerequisite = { focus = BYZ_TUR_balkan_pact_overtures }
+		x = 15
+		y = 4
+		cost = 6
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			if = {
+				limit = { 355 = { is_controlled_by = ROOT } }
+				355 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = dockyard level = 2 instant_build = yes }
+				}
+			}
+			add_equipment_to_stockpile = { type = convoy amount = 30 }
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_anatolian_settlement_proposal
+		icon = GFX_focus_generic_diplomatic_treaty
+		prerequisite = { focus = BYZ_TUR_revive_six_arrows }
+		prerequisite = { focus = BYZ_TUR_balkan_pact_overtures }
+		x = 13
+		y = 4
+		cost = 6
+		available = {
+			is_subject = no
+			GRE = { exists = yes NOT = { has_war_with = ROOT } }
+		}
+		ai_will_do = { factor = 45 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			GRE = { country_event = { id = byz_tur.30 days = 2 } }
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_aegean_trade_corridor
+		icon = GFX_goal_generic_positive_trade_relations
+		prerequisite = { focus = BYZ_TUR_anatolian_settlement_proposal }
+		mutually_exclusive = { focus = BYZ_TUR_defensive_deterrence }
+		x = 12
+		y = 5
+		cost = 8
+		available = { has_country_flag = TUR_anatolian_settlement_signed }
+		ai_will_do = { factor = 40 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_ideas = TUR_aegean_trade_accord_idea
+			GRE = { add_ideas = TUR_aegean_trade_accord_idea }
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_defensive_deterrence
+		icon = GFX_goal_generic_construct_military
+		prerequisite = { focus = BYZ_TUR_anatolian_settlement_proposal }
+		mutually_exclusive = { focus = BYZ_TUR_aegean_trade_corridor }
+		x = 14
+		y = 5
+		cost = 8
+		available = { has_country_flag = TUR_settlement_refused }
+		ai_will_do = { factor = 40 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			every_owned_state = {
+				limit = { is_controlled_by = ROOT OR = { state = 342 state = 343 state = 346 } }
+				add_building_construction = { type = bunker level = 2 instant_build = yes }
+			}
+			add_war_support = 0.08
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_modernize_republican_army
+		icon = GFX_goal_generic_allies_build_infantry
+		prerequisite = { focus = BYZ_TUR_aegean_trade_corridor focus = BYZ_TUR_defensive_deterrence }
+		x = 12
+		y = 6
+		cost = 8
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			army_experience = 30
+			add_tech_bonus = {
+				name = BYZ_TUR_modernize_republican_army
+				bonus = 1.0
+				uses = 2
+				category = infantry_weapons
+				category = artillery
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_western_security_ties
+		icon = GFX_goal_support_democracy
+		prerequisite = { focus = BYZ_TUR_aegean_trade_corridor focus = BYZ_TUR_defensive_deterrence }
+		x = 14
+		y = 6
+		cost = 6
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			if = {
+				limit = { ENG = { exists = yes NOT = { has_war_with = ROOT } } }
+				ENG = { add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission } }
+			}
+			if = {
+				limit = { FRA = { exists = yes NOT = { has_war_with = ROOT } } }
+				FRA = { add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission } }
+			}
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_secular_republic_triumphant
+		icon = GFX_focus_generic_treaty
+		prerequisite = { focus = BYZ_TUR_modernize_republican_army }
+		prerequisite = { focus = BYZ_TUR_western_security_ties }
+		x = 13
+		y = 7
+		cost = 8
+		ai_will_do = { factor = 30 }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_stability = 0.12
+			add_political_power = 100
+		}
+	}
+
+	###################################
+	### MILITARY & INDUSTRY SIDE TREE
+	###################################
+
+	focus = {
+		id = BYZ_TUR_anatolian_industrial_base
+		icon = GFX_goal_generic_production
+		x = 19
 		y = 0
+		cost = 8
+		ai_will_do = { factor = 18 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			if = {
+				limit = { 49 = { is_controlled_by = ROOT } }
+				49 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			add_tech_bonus = {
+				name = BYZ_TUR_anatolian_industrial_base
+				bonus = 1.0
+				uses = 1
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_demirag_aircraft_works
+		icon = GFX_focus_generic_aircraft_production
+		prerequisite = { focus = BYZ_TUR_anatolian_industrial_base }
+		x = 18
+		y = 1
+		cost = 8
+		ai_will_do = { factor = 14 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			if = {
+				limit = { 349 = { is_controlled_by = ROOT } }
+				349 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			add_tech_bonus = {
+				name = BYZ_TUR_demirag_aircraft_works
+				bonus = 1.0
+				uses = 1
+				category = light_fighter
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_zonguldak_coal_steel
+		icon = GFX_focus_generic_steel
+		prerequisite = { focus = BYZ_TUR_anatolian_industrial_base }
+		x = 20
+		y = 1
+		cost = 8
+		ai_will_do = { factor = 14 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			if = {
+				limit = { 356 = { is_controlled_by = ROOT } }
+				356 = { add_resource = { type = steel amount = 12 } }
+			}
+			if = {
+				limit = { 49 = { is_controlled_by = ROOT } }
+				49 = { add_resource = { type = steel amount = 6 } }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_foreign_military_missions
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 22
+		y = 0
+		cost = 6
+		ai_will_do = { factor = 15 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			army_experience = 20
+			add_command_power = 20
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_german_military_advisors
+		icon = GFX_goal_german_instructors
+		prerequisite = { focus = BYZ_TUR_foreign_military_missions }
+		mutually_exclusive = { focus = BYZ_TUR_western_military_advisors }
+		x = 21
+		y = 1
 		cost = 8
 		available = {
 			GER = { exists = yes NOT = { has_war_with = ROOT } }
 		}
-		ai_will_do = { factor = 12 }
+		ai_will_do = {
+			factor = 14
+			modifier = { factor = 0 has_country_flag = TUR_path_kemalist }
+		}
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 
 		completion_reward = {
@@ -361,13 +1008,44 @@ focus_tree = {
 	}
 
 	focus = {
-		id = BYZ_TUR_mountain_assault_corps
-		icon = GFX_goal_generic_special_forces
-		prerequisite = { focus = BYZ_TUR_german_military_advisors }
-		x = 15
+		id = BYZ_TUR_western_military_advisors
+		icon = GFX_goal_british_instructors
+		prerequisite = { focus = BYZ_TUR_foreign_military_missions }
+		mutually_exclusive = { focus = BYZ_TUR_german_military_advisors }
+		x = 23
 		y = 1
 		cost = 8
-		ai_will_do = { factor = 10 }
+		available = {
+			ENG = { exists = yes NOT = { has_war_with = ROOT } }
+			OR = {
+				has_country_flag = TUR_path_kemalist
+				has_government = neutrality
+				has_government = democratic
+			}
+		}
+		ai_will_do = { factor = 14 }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			army_experience = 20
+			ENG = { add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission } }
+			add_mastery_bonus = {
+				name = BYZ_TUR_western_military_advisors
+				bonus = 0.15
+				days = 365
+				track = infantry
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_mountain_assault_corps
+		icon = GFX_goal_generic_special_forces
+		prerequisite = { focus = BYZ_TUR_german_military_advisors focus = BYZ_TUR_western_military_advisors }
+		x = 21
+		y = 2
+		cost = 8
+		ai_will_do = { factor = 12 }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 
 		completion_reward = {
@@ -384,11 +1062,11 @@ focus_tree = {
 	focus = {
 		id = BYZ_TUR_anatolian_air_corps
 		icon = GFX_goal_generic_build_airforce
-		prerequisite = { focus = BYZ_TUR_mountain_assault_corps }
-		x = 15
+		prerequisite = { focus = BYZ_TUR_german_military_advisors focus = BYZ_TUR_western_military_advisors }
+		x = 23
 		y = 2
 		cost = 8
-		ai_will_do = { factor = 10 }
+		ai_will_do = { factor = 12 }
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
 
 		completion_reward = {
@@ -399,6 +1077,10 @@ focus_tree = {
 				uses = 1
 				category = cas_bomber
 				category = light_fighter
+			}
+			if = {
+				limit = { 49 = { is_controlled_by = ROOT } }
+				49 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
 			}
 		}
 	}
@@ -413,13 +1095,13 @@ focus_tree = {
 		allow_branch = {
 			has_country_flag = TUR_islamist_collapse
 		}
-		x = 7
+		x = 8
 		y = 0
 		cost = 8
 		available = {
 			has_country_flag = TUR_islamist_collapse
 		}
-		ai_will_do = { factor = 40 }
+		ai_will_do = { factor = 50 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
 		completion_reward = {
@@ -430,17 +1112,127 @@ focus_tree = {
 	}
 
 	focus = {
+		id = BYZ_TUR_reformist_regency
+		icon = GFX_focus_generic_diplomatic_treaty
+		prerequisite = { focus = BYZ_TUR_caliphate_regency }
+		mutually_exclusive = { focus = BYZ_TUR_restore_ulema_courts }
+		x = 4
+		y = 1
+		cost = 6
+		ai_will_do = { factor = 30 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_ideas = TUR_reformist_regency_idea
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_anatolian_reconstruction_loans
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = BYZ_TUR_reformist_regency }
+		x = 4
+		y = 2
+		cost = 8
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			if = {
+				limit = { 49 = { is_controlled_by = ROOT } }
+				49 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_pragmatic_neutrality
+		icon = GFX_goal_generic_neutrality_focus
+		prerequisite = { focus = BYZ_TUR_anatolian_reconstruction_loans }
+		x = 4
+		y = 3
+		cost = 6
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_stability = 0.08
+			every_other_country = {
+				limit = { OR = { tag = ENG tag = GRE tag = YUG } exists = yes }
+				add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_restore_ulema_courts
+		icon = GFX_focus_TUR_loosen_the_laws_on_secularism
+		prerequisite = { focus = BYZ_TUR_caliphate_regency }
+		mutually_exclusive = { focus = BYZ_TUR_reformist_regency }
+		x = 12
+		y = 1
+		cost = 8
+		ai_will_do = { factor = 30 }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_ideas = TUR_ulema_supremacy_idea
+			add_stability = 0.08
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_traditionalist_mobilization
+		icon = GFX_focus_generic_manpower
+		prerequisite = { focus = BYZ_TUR_restore_ulema_courts }
+		x = 12
+		y = 2
+		cost = 8
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_manpower = 25000
+			add_war_support = 0.10
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_islamic_solidarity
+		icon = GFX_goal_generic_alliance
+		prerequisite = { focus = BYZ_TUR_traditionalist_mobilization }
+		x = 12
+		y = 3
+		cost = 8
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_war_support = 0.08
+			every_other_country = {
+				limit = { OR = { tag = IRQ tag = PER tag = AFG } exists = yes NOT = { has_war_with = ROOT } }
+				add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission }
+			}
+		}
+	}
+
+	focus = {
 		id = BYZ_TUR_crush_kurdish_revolt
 		icon = GFX_goal_generic_territory_or_war
 		prerequisite = { focus = BYZ_TUR_caliphate_regency }
-		x = 5
-		y = 1
+		mutually_exclusive = { focus = BYZ_TUR_kurdish_autonomy_accord focus = BYZ_TUR_recognize_kurdish_state }
+		x = 6
+		y = 2
 		cost = 8
 		ai_will_do = { factor = 35 }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
-			army_experience = 20
+			army_experience = 25
 			if = { limit = { has_idea = TUR_shattered_army_morale } remove_ideas = TUR_shattered_army_morale }
 			if = {
 				limit = { 349 = { is_controlled_by = ROOT } }
@@ -453,52 +1245,59 @@ focus_tree = {
 	}
 
 	focus = {
-		id = BYZ_TUR_restore_ulema_courts
-		icon = GFX_focus_TUR_loosen_the_laws_on_secularism
+		id = BYZ_TUR_kurdish_autonomy_accord
+		icon = GFX_focus_generic_self_management
 		prerequisite = { focus = BYZ_TUR_caliphate_regency }
-		x = 9
-		y = 1
-		cost = 8
-		ai_will_do = { factor = 30 }
-		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
-
-		completion_reward = {
-			add_stability = 0.10
-			if = {
-				limit = { 49 = { is_controlled_by = ROOT } }
-				49 = {
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = BYZ_TUR_islamic_solidarity
-		icon = GFX_goal_generic_alliance
-		prerequisite = { focus = BYZ_TUR_crush_kurdish_revolt }
-		prerequisite = { focus = BYZ_TUR_restore_ulema_courts }
-		x = 7
+		mutually_exclusive = { focus = BYZ_TUR_crush_kurdish_revolt focus = BYZ_TUR_recognize_kurdish_state }
+		x = 8
 		y = 2
-		cost = 8
+		cost = 6
+		available = {
+			KUR = { exists = yes NOT = { is_subject_of = ROOT } }
+		}
 		ai_will_do = { factor = 25 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-			add_war_support = 0.10
+			KUR = { country_event = { id = byz_tur.37 days = 1 } }
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_recognize_kurdish_state
+		icon = GFX_goal_generic_positive_trade_relations
+		prerequisite = { focus = BYZ_TUR_caliphate_regency }
+		mutually_exclusive = { focus = BYZ_TUR_crush_kurdish_revolt focus = BYZ_TUR_kurdish_autonomy_accord }
+		x = 10
+		y = 2
+		cost = 5
+		ai_will_do = { factor = 15 }
+		search_filters = { FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
 			if = {
-				limit = { IRQ = { exists = yes NOT = { has_war_with = ROOT } } }
-				IRQ = { add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission } }
+				limit = { has_war_with = KUR }
+				white_peace = KUR
 			}
-			if = {
-				limit = { PER = { exists = yes NOT = { has_war_with = ROOT } } }
-				PER = { add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission } }
-			}
-			if = {
-				limit = { AFG = { exists = yes NOT = { has_war_with = ROOT } } }
-				AFG = { add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission } }
-			}
+			add_stability = 0.10
+		}
+	}
+
+	focus = {
+		id = BYZ_TUR_rebuild_ottoman_corps
+		icon = GFX_goal_generic_allies_build_infantry
+		prerequisite = { focus = BYZ_TUR_pragmatic_neutrality focus = BYZ_TUR_islamic_solidarity }
+		prerequisite = { focus = BYZ_TUR_crush_kurdish_revolt focus = BYZ_TUR_kurdish_autonomy_accord focus = BYZ_TUR_recognize_kurdish_state }
+		x = 8
+		y = 4
+		cost = 8
+		ai_will_do = { factor = 30 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			if = { limit = { has_idea = TUR_shattered_army_morale } remove_ideas = TUR_shattered_army_morale }
+			army_experience = 35
+			add_command_power = 25
 		}
 	}
 }

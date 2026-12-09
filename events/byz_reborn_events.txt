@@ -1679,6 +1679,7 @@ country_event = {
 		}
 		set_country_flag = BYZ_monarchy_question_answered
 		set_country_flag = BYZ_branch_democratic
+		if = { limit = { has_country_flag = BYZ_provisional_liberal_center } add_political_power = 15 }
 		add_popularity = {
 			ideology = democratic
 			popularity = 0.10
@@ -1704,24 +1705,32 @@ country_event = {
 		if = {
 			limit = {
 				NOT = { has_country_flag = BYZ_branch_socialist }
+				NOT = { has_country_flag = BYZ_agrarian_crisis_succeeded }
 				NOT = { has_country_flag = BYZ_subordinated_regime }
 			}
+			BYZ_clear_branch_flags_effect = yes
+			set_country_flag = BYZ_1936_crisis_resolved
 			set_country_flag = BYZ_agrarian_crisis_resolved
 			clr_country_flag = BYZ_agrarian_crisis_active
 			if = {
 				limit = { has_active_mission = BYZ_agrarian_unrest_mission }
 				remove_mission = BYZ_agrarian_unrest_mission
 			}
-			clr_country_flag = BYZ_branch_monarchy
-			clr_country_flag = BYZ_branch_democratic
 			clr_country_flag = BYZ_route_monarchy
 			clr_country_flag = BYZ_route_const_george
 			clr_country_flag = BYZ_route_auth_george
 			clr_country_flag = BYZ_route_democracy
 			clr_country_flag = BYZ_route_dem_alexander
 			clr_country_flag = BYZ_route_dem_republic
+			clr_country_flag = BYZ_route_metaxas
+			clr_country_flag = BYZ_route_socdem
+			clr_country_flag = BYZ_route_military_republic
 			clr_country_flag = BYZ_dem_conference_fired
 			clr_country_flag = BYZ_mon_crisis_fired
+			add_timed_idea = {
+				idea = BYZ_agrarian_collapse_regime_idea
+				days = 180
+			}
 			if = { limit = { has_idea = BYZ_george_ii } remove_ideas = BYZ_george_ii }
 			if = { limit = { has_idea = BYZ_progressive } remove_ideas = BYZ_progressive }
 			if = { limit = { has_idea = BYZ_church_support } remove_ideas = BYZ_church_support }
@@ -2431,5 +2440,870 @@ country_event = {
 
 	option = {
 		name = byz_reborn.186.a
+	}
+}
+
+#########################################################
+#### 1936 POLITICAL STRUGGLE, NEW PATHS & CIVIL WARS ####
+#########################################################
+
+# Spring 1936: Parliamentary Deadlock in Athens
+country_event = {
+	id = byz_reborn.200
+	title = byz_reborn.200.t
+	desc = byz_reborn.200.d
+	picture = GFX_report_event_generic_parliament
+
+	is_triggered_only = yes
+
+	immediate = {
+		country_event = { id = byz_reborn.201 days = 120 }
+	}
+
+	option = {
+		name = byz_reborn.200.a
+		ai_chance = {
+			base = 35
+			modifier = {
+				factor = 8
+				OR = { BYZ_ai_wants_metaxas = yes BYZ_ai_wants_crown = yes }
+			}
+			modifier = {
+				factor = 0
+				OR = { BYZ_ai_wants_democracy = yes BYZ_ai_wants_socdem = yes BYZ_ai_wants_socialism = yes }
+			}
+		}
+		set_country_flag = BYZ_provisional_palace_officers
+		set_temp_variable = { BYZ_fac_delta = 8 }
+		BYZ_fac_shift_officers_effect = yes
+		set_temp_variable = { BYZ_fac_delta = 6 }
+		BYZ_fac_shift_royalists_effect = yes
+		set_temp_variable = { BYZ_fac_delta = -4 }
+		BYZ_fac_shift_communists_effect = yes
+	}
+
+	option = {
+		name = byz_reborn.200.b
+		ai_chance = {
+			base = 35
+			modifier = {
+				factor = 8
+				OR = { BYZ_ai_wants_democracy = yes BYZ_ai_wants_socdem = yes BYZ_ai_wants_milrep = yes }
+			}
+			modifier = {
+				factor = 0.05
+				OR = { BYZ_ai_wants_metaxas = yes BYZ_ai_wants_crown = yes BYZ_ai_wants_socialism = yes }
+			}
+		}
+		set_country_flag = BYZ_provisional_liberal_center
+		set_temp_variable = { BYZ_fac_delta = 8 }
+		BYZ_fac_shift_liberals_effect = yes
+		set_temp_variable = { BYZ_fac_delta = 6 }
+		BYZ_fac_shift_socdems_effect = yes
+		set_temp_variable = { BYZ_fac_delta = -5 }
+		BYZ_fac_shift_royalists_effect = yes
+	}
+
+	option = {
+		name = byz_reborn.200.c
+		ai_chance = {
+			base = 20
+			modifier = {
+				factor = 10
+				OR = { BYZ_ai_wants_socialism = yes BYZ_ai_wants_socdem = yes }
+			}
+			modifier = {
+				factor = 0
+				OR = { BYZ_ai_wants_metaxas = yes BYZ_ai_wants_crown = yes }
+			}
+		}
+		set_country_flag = BYZ_provisional_popular_front
+		set_temp_variable = { BYZ_fac_delta = 8 }
+		BYZ_fac_shift_communists_effect = yes
+		set_temp_variable = { BYZ_fac_delta = 8 }
+		BYZ_fac_shift_agrarians_effect = yes
+		set_temp_variable = { BYZ_fac_delta = 4 }
+		BYZ_fac_shift_socdems_effect = yes
+		set_temp_variable = { BYZ_fac_delta = -6 }
+		BYZ_fac_shift_officers_effect = yes
+	}
+}
+
+# Summer 1936: Crisis Climax Router (Hidden)
+country_event = {
+	id = byz_reborn.201
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_country_flag = BYZ_1936_crisis_resolved }
+				NOT = { has_country_flag = BYZ_subordinated_regime }
+			}
+			if = {
+				limit = {
+					is_ai = yes
+					OR = {
+						BYZ_ai_wants_metaxas = yes
+						BYZ_ai_wants_milrep = yes
+						BYZ_ai_wants_socialism = yes
+						BYZ_ai_wants_socdem = yes
+						BYZ_ai_wants_democracy = yes
+						BYZ_ai_wants_crown = yes
+					}
+				}
+				if = { limit = { BYZ_ai_wants_metaxas = yes } country_event = { id = byz_reborn.202 days = 1 } }
+				else_if = { limit = { BYZ_ai_wants_milrep = yes } country_event = { id = byz_reborn.203 days = 1 } }
+				else_if = { limit = { BYZ_ai_wants_socialism = yes } country_event = { id = byz_reborn.204 days = 1 } }
+				else_if = { limit = { BYZ_ai_wants_socdem = yes } country_event = { id = byz_reborn.205 days = 1 } }
+				else_if = { limit = { BYZ_ai_wants_democracy = yes } country_event = { id = byz_reborn.206 days = 1 } }
+				else = { country_event = { id = byz_reborn.207 days = 1 } }
+			}
+			else_if = {
+				limit = {
+					OR = {
+						BYZ_fac_officers_can_coup = yes
+						AND = {
+							is_historical_focus_on = yes
+							is_ai = yes
+							has_country_flag = BYZ_provisional_palace_officers
+						}
+					}
+				}
+				country_event = { id = byz_reborn.202 days = 1 }
+			}
+			else_if = {
+				limit = { BYZ_fac_venizelist_coup_ready = yes }
+				country_event = { id = byz_reborn.203 days = 1 }
+			}
+			else_if = {
+				limit = { BYZ_fac_socialist_uprising_ready = yes }
+				country_event = { id = byz_reborn.204 days = 1 }
+			}
+			else_if = {
+				limit = { BYZ_fac_socdems_is_dominant = yes }
+				country_event = { id = byz_reborn.205 days = 1 }
+			}
+			else_if = {
+				limit = { BYZ_fac_liberals_is_dominant = yes }
+				country_event = { id = byz_reborn.206 days = 1 }
+			}
+			else_if = {
+				limit = { BYZ_fac_royalists_is_dominant = yes }
+				country_event = { id = byz_reborn.207 days = 1 }
+			}
+			else = {
+				# Defer to strongest bloc if still balanced, guaranteeing BYZ_1936_crisis_resolved isn't left empty
+				country_event = { id = byz_reborn.208 days = 1 }
+			}
+		}
+	}
+}
+
+# Summer 1936: The 4th of August
+country_event = {
+	id = byz_reborn.202
+	title = byz_reborn.202.t
+	desc = byz_reborn.202.d
+	picture = GFX_report_event_fascist_militia
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.202.a
+		ai_chance = {
+			base = 50
+			modifier = {
+				factor = 5
+				is_historical_focus_on = yes
+			}
+		}
+		BYZ_clear_branch_flags_effect = yes
+		set_country_flag = BYZ_1936_crisis_resolved
+		set_country_flag = BYZ_branch_metaxas
+		mark_focus_tree_layout_dirty = yes
+		custom_effect_tooltip = BYZ_switch_to_metaxas_tree_tt
+	}
+
+	option = {
+		name = byz_reborn.202.b
+		ai_chance = {
+			base = 25
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = BYZ_cw_metaxas_triggered }
+				check_variable = { var = BYZ_fac_officers value = 28 compare = greater_than_or_equals }
+			}
+			set_country_flag = BYZ_cw_metaxas_triggered
+			set_country_flag = BYZ_cw_metaxas_active
+			activate_mission = BYZ_cw_metaxas_warning_mission
+			country_event = { id = byz_reborn.210 days = 1 }
+		}
+		else = {
+			set_temp_variable = { BYZ_fac_delta = -15 }
+			BYZ_fac_shift_officers_effect = yes
+			BYZ_clear_branch_flags_effect = yes
+			set_country_flag = BYZ_1936_crisis_resolved
+			if = {
+				limit = { check_variable = { var = BYZ_fac_liberals value = BYZ_fac_royalists compare = greater_than } }
+				set_country_flag = BYZ_branch_democratic
+		if = { limit = { has_country_flag = BYZ_provisional_liberal_center } add_political_power = 15 }
+			}
+			else = {
+				set_country_flag = BYZ_branch_monarchy
+			}
+			mark_focus_tree_layout_dirty = yes
+		}
+	}
+
+	option = {
+		name = byz_reborn.202.c
+		ai_chance = {
+			base = 25
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		if = {
+			limit = { check_variable = { var = BYZ_fac_officers value = 38 compare = greater_than_or_equals } }
+			BYZ_clear_branch_flags_effect = yes
+			set_country_flag = BYZ_1936_crisis_resolved
+			set_country_flag = BYZ_branch_metaxas
+			mark_focus_tree_layout_dirty = yes
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = BYZ_cw_metaxas_triggered }
+				check_variable = { var = BYZ_fac_officers value = 28 compare = greater_than_or_equals }
+			}
+			set_country_flag = BYZ_cw_metaxas_triggered
+			set_country_flag = BYZ_cw_metaxas_active
+			activate_mission = BYZ_cw_metaxas_warning_mission
+			country_event = { id = byz_reborn.210 days = 1 }
+		}
+		else = {
+			set_temp_variable = { BYZ_fac_delta = -15 }
+			BYZ_fac_shift_officers_effect = yes
+			BYZ_clear_branch_flags_effect = yes
+			set_country_flag = BYZ_1936_crisis_resolved
+			set_country_flag = BYZ_branch_democratic
+		if = { limit = { has_country_flag = BYZ_provisional_liberal_center } add_political_power = 15 }
+			mark_focus_tree_layout_dirty = yes
+		}
+	}
+}
+
+# Summer 1936: Plastiras Moves on the Palace (Venizelist Military Republic)
+country_event = {
+	id = byz_reborn.203
+	title = byz_reborn.203.t
+	desc = byz_reborn.203.d
+	picture = GFX_report_event_generic_military_parade
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.203.a
+		ai_chance = { factor = 75 }
+		BYZ_clear_branch_flags_effect = yes
+		set_country_flag = BYZ_1936_crisis_resolved
+		set_country_flag = BYZ_branch_military_republic
+		mark_focus_tree_layout_dirty = yes
+		custom_effect_tooltip = BYZ_switch_to_milrep_tree_tt
+	}
+
+	option = {
+		name = byz_reborn.203.b
+		ai_chance = { factor = 25 }
+		BYZ_clear_branch_flags_effect = yes
+		set_country_flag = BYZ_1936_crisis_resolved
+		if = {
+			limit = { check_variable = { var = BYZ_fac_liberals value = BYZ_fac_royalists compare = greater_than_or_equals } }
+			set_country_flag = BYZ_branch_democratic
+		if = { limit = { has_country_flag = BYZ_provisional_liberal_center } add_political_power = 15 }
+		}
+		else = {
+			set_country_flag = BYZ_branch_monarchy
+		}
+		mark_focus_tree_layout_dirty = yes
+	}
+}
+
+# Summer 1936: Deliberate Socialist Uprising
+country_event = {
+	id = byz_reborn.204
+	title = byz_reborn.204.t
+	desc = byz_reborn.204.d
+	picture = GFX_report_event_worker_protests
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.204.a
+		ai_chance = {
+			base = 75
+			modifier = {
+				factor = 10
+				BYZ_ai_wants_socialism = yes
+			}
+		}
+		BYZ_clear_branch_flags_effect = yes
+		set_country_flag = BYZ_1936_crisis_resolved
+		set_country_flag = BYZ_agrarian_crisis_resolved
+		clr_country_flag = BYZ_agrarian_crisis_active
+		if = { limit = { has_active_mission = BYZ_agrarian_unrest_mission } remove_mission = BYZ_agrarian_unrest_mission }
+		set_country_flag = BYZ_branch_socialist
+		set_politics = {
+			ruling_party = communism
+			elections_allowed = no
+		}
+		add_popularity = { ideology = communism popularity = 0.30 }
+		if = {
+			limit = { has_dlc = "Battle for the Bosporus" }
+			promote_character = GRE_nikos_zachariadis
+		}
+		else = {
+			promote_character = GRE_markos_vafiadis
+		}
+		add_ideas = BYZ_church_oppose
+		add_ideas = BYZ_deliberate_revolution_idea
+		if = { limit = { has_country_flag = BYZ_provisional_popular_front } add_political_power = 15 }
+		BYZ_repudiate_or_default_debt_effect = yes
+		set_country_flag = BYZ_debt_repudiated
+		set_country_flag = BYZ_consolidation_active
+		set_country_flag = BYZ_garrisons_secured
+		set_variable = { BYZ_consolidation_done = 1 }
+		if = {
+			limit = { NOT = { has_active_mission = BYZ_socialist_consolidation_mission } }
+			activate_mission = BYZ_socialist_consolidation_mission
+		}
+		mark_focus_tree_layout_dirty = yes
+		unlock_national_focus = BYZ_support_socialism
+		BYZ_sync_officer_corps_effect = yes
+	}
+
+	option = {
+		name = byz_reborn.204.b
+		ai_chance = {
+			base = 25
+			modifier = {
+				factor = 0
+				BYZ_ai_wants_socialism = yes
+			}
+			modifier = {
+				factor = 0
+				check_variable = { var = BYZ_fac_communists value = 40 compare = greater_than_or_equals }
+			}
+		}
+		add_stability = -0.05
+		set_temp_variable = { BYZ_fac_delta = -12 }
+		BYZ_fac_shift_communists_effect = yes
+		set_temp_variable = { BYZ_fac_delta = 6 }
+		BYZ_fac_shift_officers_effect = yes
+		BYZ_clear_branch_flags_effect = yes
+		set_country_flag = BYZ_1936_crisis_resolved
+		if = {
+			limit = {
+				check_variable = { var = BYZ_fac_royalists value = BYZ_fac_liberals compare = greater_than_or_equals }
+				check_variable = { var = BYZ_fac_royalists value = BYZ_fac_socdems compare = greater_than_or_equals }
+			}
+			set_country_flag = BYZ_branch_monarchy
+		}
+		else_if = {
+			limit = {
+				check_variable = { var = BYZ_fac_socdems value = BYZ_fac_liberals compare = greater_than }
+				check_variable = { var = BYZ_fac_socdems value = BYZ_fac_royalists compare = greater_than }
+			}
+			set_country_flag = BYZ_branch_socdem
+		}
+		else = {
+			set_country_flag = BYZ_branch_democratic
+		}
+		mark_focus_tree_layout_dirty = yes
+	}
+}
+
+# Summer 1936: Reformist Mandate (Social-Democratic & Agrarian Left)
+country_event = {
+	id = byz_reborn.205
+	title = byz_reborn.205.t
+	desc = byz_reborn.205.d
+	picture = GFX_report_event_generic_parliament
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.205.a
+		BYZ_clear_branch_flags_effect = yes
+		set_country_flag = BYZ_1936_crisis_resolved
+		set_country_flag = BYZ_branch_socdem
+		if = { limit = { has_country_flag = BYZ_provisional_popular_front } add_political_power = 15 }
+		if = { limit = { has_country_flag = BYZ_provisional_liberal_center } add_stability = 0.02 }
+		mark_focus_tree_layout_dirty = yes
+		custom_effect_tooltip = BYZ_switch_to_socdem_tree_tt
+	}
+}
+
+# Summer 1936: Venizelist Electoral Victory (Parliamentary Democracy)
+country_event = {
+	id = byz_reborn.206
+	title = byz_reborn.206.t
+	desc = byz_reborn.206.d
+	picture = GFX_report_event_generic_parliament
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.206.a
+		BYZ_clear_branch_flags_effect = yes
+		set_country_flag = BYZ_1936_crisis_resolved
+		set_country_flag = BYZ_branch_democratic
+		if = { limit = { has_country_flag = BYZ_provisional_liberal_center } add_political_power = 15 }
+		add_popularity = { ideology = democratic popularity = 0.10 }
+		mark_focus_tree_layout_dirty = yes
+		custom_effect_tooltip = BYZ_switch_to_democratic_tree_tt
+	}
+}
+
+# Summer 1936: Triumph of the Crown (Royalist Monarchy)
+country_event = {
+	id = byz_reborn.207
+	title = byz_reborn.207.t
+	desc = byz_reborn.207.d
+	picture = GFX_report_event_royal_parade
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.207.a
+		BYZ_clear_branch_flags_effect = yes
+		set_country_flag = BYZ_1936_crisis_resolved
+		set_country_flag = BYZ_branch_monarchy
+		add_political_power = 25
+		mark_focus_tree_layout_dirty = yes
+	}
+}
+
+# Late 1936: Hard Backstop Router by Strongest Faction (Hidden)
+country_event = {
+	id = byz_reborn.208
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_country_flag = BYZ_1936_crisis_resolved }
+				NOT = { has_country_flag = BYZ_subordinated_regime }
+			}
+			if = {
+				limit = {
+					is_ai = yes
+					BYZ_ai_wants_metaxas = yes
+				}
+				country_event = { id = byz_reborn.202 days = 1 }
+			}
+			else_if = { limit = { is_ai = yes BYZ_ai_wants_milrep = yes } country_event = { id = byz_reborn.203 days = 1 } }
+			else_if = { limit = { is_ai = yes BYZ_ai_wants_socialism = yes } country_event = { id = byz_reborn.204 days = 1 } }
+			else_if = { limit = { is_ai = yes BYZ_ai_wants_socdem = yes } country_event = { id = byz_reborn.205 days = 1 } }
+			else_if = { limit = { is_ai = yes BYZ_ai_wants_democracy = yes } country_event = { id = byz_reborn.206 days = 1 } }
+			else_if = { limit = { is_ai = yes BYZ_ai_wants_crown = yes } country_event = { id = byz_reborn.207 days = 1 } }
+			else_if = {
+				limit = {
+					check_variable = { var = BYZ_fac_officers value = BYZ_fac_royalists compare = greater_than_or_equals }
+					check_variable = { var = BYZ_fac_officers value = BYZ_fac_liberals compare = greater_than_or_equals }
+					check_variable = { var = BYZ_fac_officers value = BYZ_fac_communists compare = greater_than_or_equals }
+					check_variable = { var = BYZ_fac_officers value = BYZ_fac_socdems compare = greater_than_or_equals }
+				}
+				country_event = { id = byz_reborn.202 days = 1 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { var = BYZ_fac_communists value = BYZ_fac_royalists compare = greater_than_or_equals }
+					check_variable = { var = BYZ_fac_communists value = BYZ_fac_liberals compare = greater_than_or_equals }
+					check_variable = { var = BYZ_fac_communists value = BYZ_fac_socdems compare = greater_than_or_equals }
+				}
+				country_event = { id = byz_reborn.204 days = 1 }
+			}
+			else_if = {
+				limit = {
+					OR = {
+						check_variable = { var = BYZ_fac_socdems value = BYZ_fac_liberals compare = greater_than_or_equals }
+						check_variable = { var = BYZ_fac_agrarians value = 28 compare = greater_than_or_equals }
+					}
+					check_variable = { var = BYZ_fac_socdems value = BYZ_fac_royalists compare = greater_than_or_equals }
+				}
+				country_event = { id = byz_reborn.205 days = 1 }
+			}
+			else_if = {
+				limit = { check_variable = { var = BYZ_fac_liberals value = BYZ_fac_royalists compare = greater_than } }
+				country_event = { id = byz_reborn.206 days = 1 }
+			}
+			else = {
+				country_event = { id = byz_reborn.207 days = 1 }
+			}
+		}
+	}
+}
+
+# Civil War 3a Warning: Barracks Revolt Brewing
+country_event = {
+	id = byz_reborn.210
+	title = byz_reborn.210.t
+	desc = byz_reborn.210.d
+	picture = GFX_report_event_generic_military_parade
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.210.a
+	}
+}
+
+# Civil War 3a Start: Loyalist Government vs Metaxas Officers
+country_event = {
+	id = byz_reborn.211
+	title = byz_reborn.211.t
+	desc = byz_reborn.211.d
+	picture = GFX_report_event_fascist_militia
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			set_country_flag = BYZ_loyalist_cw_anchor
+			BYZ_clear_branch_flags_effect = yes
+			set_country_flag = BYZ_1936_crisis_resolved
+			if = {
+				limit = { check_variable = { var = BYZ_fac_liberals value = BYZ_fac_royalists compare = greater_than_or_equals } }
+				set_country_flag = BYZ_branch_democratic
+		if = { limit = { has_country_flag = BYZ_provisional_liberal_center } add_political_power = 15 }
+				set_politics = { ruling_party = democratic elections_allowed = yes }
+			}
+			else = {
+				set_country_flag = BYZ_branch_monarchy
+			}
+			mark_focus_tree_layout_dirty = yes
+			start_civil_war = {
+				ideology = fascism
+				size = 0.40
+				capital = 731
+				states_filter = {
+					BYZ_is_metaxas_cw_state = yes
+				}
+				keep_unit_leaders_trigger = {
+					always = yes
+				}
+			}
+			random_other_country = {
+				limit = {
+					original_tag = GRE
+					has_war_with = ROOT
+					NOT = { has_country_flag = BYZ_loyalist_cw_anchor }
+				}
+				set_country_flag = BYZ_cw_metaxas_side
+				set_country_flag = BYZ_cw_metaxas_active
+				set_country_flag = BYZ_branch_metaxas
+				set_country_flag = BYZ_route_metaxas
+				set_country_flag = BYZ_1936_crisis_resolved
+				save_event_target_as = BYZ_cw_metaxas_tag
+				ROOT = {
+					if = {
+						limit = { has_character = GRE_ioannis_metaxas }
+						GRE_ioannis_metaxas = { set_nationality = event_target:BYZ_cw_metaxas_tag }
+					}
+				}
+				promote_character = {
+					character = GRE_ioannis_metaxas
+					ideology = fascism_ideology
+				}
+			}
+		}
+	}
+
+	option = {
+		name = byz_reborn.211.a
+		effect_tooltip = {
+			start_civil_war = {
+				ideology = fascism
+				size = 0.40
+			}
+		}
+	}
+}
+
+# Civil War 3b Warning: Royalist Conspiracy in the Provinces
+country_event = {
+	id = byz_reborn.212
+	title = byz_reborn.212.t
+	desc = byz_reborn.212.d
+	picture = GFX_report_event_royal_parade
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.212.a
+	}
+}
+
+# Civil War 3b Start: Royalist Rising Against Socialism
+country_event = {
+	id = byz_reborn.213
+	title = byz_reborn.213.t
+	desc = byz_reborn.213.d
+	picture = GFX_report_event_royal_parade
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			set_country_flag = BYZ_loyalist_cw_anchor
+			start_civil_war = {
+				ideology = neutrality
+				size = 0.35
+				capital = 186
+				states_filter = {
+					BYZ_is_royalist_cw_state = yes
+				}
+				keep_unit_leaders_trigger = {
+					always = yes
+				}
+			}
+			random_other_country = {
+				limit = {
+					original_tag = GRE
+					has_war_with = ROOT
+					NOT = { has_country_flag = BYZ_loyalist_cw_anchor }
+				}
+				set_country_flag = BYZ_cw_royalist_active
+				set_country_flag = BYZ_branch_monarchy
+				set_country_flag = BYZ_route_monarchy
+				set_country_flag = BYZ_1936_crisis_resolved
+				save_event_target_as = BYZ_cw_royalist_tag
+				ROOT = {
+					if = {
+						limit = { has_character = BYZ_emperor_george_ii }
+						BYZ_emperor_george_ii = { set_nationality = event_target:BYZ_cw_royalist_tag }
+					}
+				}
+				if = {
+					limit = {
+						BYZ_emperor_george_ii = { NOT = { has_ideology = despotism } }
+					}
+					add_country_leader_role = {
+						character = BYZ_emperor_george_ii
+						promote_leader = yes
+						country_leader = {
+							ideology = despotism
+							expire = "1965.1.1.1"
+							traits = { anti_communist popular_figurehead2 }
+						}
+					}
+				}
+				else = {
+					promote_character = {
+						character = BYZ_emperor_george_ii
+						ideology = despotism
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = byz_reborn.213.a
+		effect_tooltip = {
+			start_civil_war = {
+				ideology = neutrality
+				size = 0.35
+			}
+		}
+	}
+}
+
+# Civil War 3c Warning: Anatolian & Thracian Separatist Ferment
+country_event = {
+	id = byz_reborn.214
+	title = byz_reborn.214.t
+	desc = byz_reborn.214.d
+	picture = GFX_report_event_tur_turkish_soldiers
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.214.a
+	}
+}
+
+# Civil War 3c Start: Turkish-Aligned Anatolian-Thracian Breakaway
+country_event = {
+	id = byz_reborn.215
+	title = byz_reborn.215.t
+	desc = byz_reborn.215.d
+	picture = GFX_report_event_tur_turkish_soldiers
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			set_country_flag = BYZ_loyalist_cw_anchor
+			if = {
+				limit = { has_government = fascism }
+				start_civil_war = {
+					ideology = neutrality
+					size = 0.35
+					capital = 339
+					states_filter = {
+						BYZ_is_anatolian_breakaway_state = yes
+					}
+					keep_unit_leaders_trigger = { always = yes }
+				}
+			}
+			else = {
+				start_civil_war = {
+					ideology = fascism
+					size = 0.35
+					capital = 339
+					states_filter = {
+						BYZ_is_anatolian_breakaway_state = yes
+					}
+					keep_unit_leaders_trigger = { always = yes }
+				}
+			}
+			random_other_country = {
+				limit = {
+					original_tag = GRE
+					has_war_with = ROOT
+					NOT = { has_country_flag = BYZ_loyalist_cw_anchor }
+				}
+				set_cosmetic_tag = BYZ_ANATOLIAN_REVANCHIST
+				set_country_flag = BYZ_cw_anatolian_breakaway
+				set_country_flag = BYZ_cw_anatolian_active
+			}
+			if = {
+				limit = { TUR = { exists = yes NOT = { is_subject_of = ROOT } } }
+				TUR = { country_event = { id = byz_reborn.216 days = 2 } }
+			}
+		}
+	}
+
+	option = {
+		name = byz_reborn.215.a
+		effect_tooltip = {
+			start_civil_war = {
+				ideology = fascism
+				size = 0.35
+			}
+		}
+	}
+}
+
+# Turkey Receives Plea From Anatolian-Thracian Breakaway
+country_event = {
+	id = byz_reborn.216
+	title = byz_reborn.216.t
+	desc = byz_reborn.216.d
+	picture = GFX_report_event_tur_turkish_soldiers
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.216.a
+		ai_chance = {
+			base = 55
+			modifier = {
+				factor = 2
+				has_government = fascism
+			}
+		}
+		random_other_country = {
+			limit = {
+				original_tag = GRE
+				has_country_flag = BYZ_cw_anatolian_breakaway
+			}
+			save_event_target_as = anatolian_rebels
+		}
+		if = {
+			limit = { is_in_faction = yes is_faction_leader = yes }
+			add_to_faction = event_target:anatolian_rebels
+		}
+		give_guarantee = event_target:anatolian_rebels
+		add_equipment_to_stockpile = { type = infantry_equipment amount = -1500 }
+		event_target:anatolian_rebels = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 2500 }
+		}
+	}
+
+	option = {
+		name = byz_reborn.216.b
+		ai_chance = { factor = 45 }
+		random_other_country = {
+			limit = {
+				original_tag = GRE
+				has_country_flag = BYZ_cw_anatolian_breakaway
+			}
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 }
+		}
+	}
+}
+
+# Metaxas Death & Succession to Konstantinos Maniadakis (Fascist Fork)
+country_event = {
+	id = byz_reborn.235
+	title = byz_reborn.235.t
+	desc = byz_reborn.235.d
+	picture = GFX_report_event_generic_funeral
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.235.a
+		if = {
+			limit = { has_government = fascism }
+			set_country_flag = GRE_metaxas_is_dead_crab_rave_flag
+			promote_character = {
+				character = GRE_konstantinos_maniadakis
+				ideology = fascism_ideology
+			}
+			add_stability = -0.05
+		}
+	}
+}
+
+# Metaxas Fail State: Crown-Dictator Rupture
+country_event = {
+	id = byz_reborn.236
+	title = byz_reborn.236.t
+	desc = byz_reborn.236.d
+	picture = GFX_report_event_royal_parade
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.236.a
+		BYZ_clear_independent_regime_effect = yes
+		add_ideas = BYZ_domestic_regency_crisis
+		BYZ_sync_officer_corps_effect = yes
+		add_stability = -0.10
+	}
+
+	option = {
+		name = byz_reborn.236.b
+		trigger = {
+			GER = { exists = yes is_faction_leader = yes NOT = { has_war_with = ROOT } }
+		}
+		BYZ_clear_independent_regime_effect = yes
+		if = { limit = { is_in_faction = yes } leave_faction = yes }
+		GER = { set_autonomy = { target = ROOT autonomous_state = autonomy_puppet } }
+		set_cosmetic_tag = BYZ_GER_RK
+		add_ideas = BYZ_german_rk_administration
+		BYZ_sync_officer_corps_effect = yes
 	}
 }

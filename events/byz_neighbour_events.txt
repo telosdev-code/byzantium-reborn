@@ -1,0 +1,415 @@
+add_namespace = byz_nbr
+
+########################################
+#### BULGARIA: THRACE & MACEDONIA ######
+########################################
+
+# BUL reacts to Byzantine path & border consolidation around 341
+country_event = {
+	id = byz_nbr.1
+	title = byz_nbr.1.t
+	desc = byz_nbr.1.d
+	picture = GFX_report_event_generic_military_parade
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_nbr.1.a
+		trigger = {
+			GRE = {
+				NOT = { has_country_flag = BYZ_route_democracy }
+				NOT = { has_government = communism }
+			}
+		}
+		ai_chance = { base = 75 }
+		set_country_flag = BUL_alarmed_by_byzantium
+		add_war_support = 0.05
+		add_opinion_modifier = { target = GRE modifier = BYZ_roman_rivalry }
+	}
+
+	option = {
+		name = byz_nbr.1.b
+		trigger = {
+			GRE = {
+				OR = {
+					has_country_flag = BYZ_route_democracy
+					has_country_flag = BYZ_route_socdem
+				}
+			}
+		}
+		ai_chance = { base = 70 }
+		set_country_flag = BUL_byzantine_detente
+		add_opinion_modifier = { target = GRE modifier = BYZ_diplomatic_mission }
+		GRE = { country_event = { id = byz_nbr.2 days = 2 } }
+	}
+
+	option = {
+		name = byz_nbr.1.c
+		trigger = {
+			GRE = { has_government = communism }
+		}
+		ai_chance = { base = 70 }
+		add_popularity = { ideology = communism popularity = 0.08 }
+		add_stability = -0.05
+		set_country_flag = BUL_alarmed_by_byzantium
+	}
+}
+
+# GRE receives Bulgarian trade & border detente message
+country_event = {
+	id = byz_nbr.2
+	title = byz_nbr.2.t
+	desc = byz_nbr.2.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = byz_nbr.2.a
+		add_political_power = 25
+		diplomatic_relation = { country = BUL relation = non_aggression_pact active = yes }
+	}
+}
+
+# BUL reacts when GRE claims or pushes Macedonian/Thracian states (106/970/211/212/48)
+country_event = {
+	id = byz_nbr.3
+	title = byz_nbr.3.t
+	desc = byz_nbr.3.d
+	picture = GFX_report_event_tur_turkish_soldiers
+	is_triggered_only = yes
+
+	option = {
+		name = byz_nbr.3.a
+		ai_chance = { base = 80 }
+		set_country_flag = BUL_alarmed_by_byzantium
+		add_war_support = 0.10
+		GRE = { country_event = { id = byz_nbr.4 days = 2 } }
+	}
+
+	option = {
+		name = byz_nbr.3.b
+		ai_chance = { base = 20 }
+		add_stability = -0.05
+	}
+}
+
+country_event = {
+	id = byz_nbr.4
+	title = byz_nbr.4.t
+	desc = byz_nbr.4.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = { name = byz_nbr.4.a add_command_power = 15 }
+}
+
+country_event = {
+	id = byz_nbr.5
+	title = byz_nbr.5.t
+	desc = byz_nbr.5.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+	option = { name = byz_nbr.5.a GER = { add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission } } }
+}
+
+country_event = {
+	id = byz_nbr.6
+	title = byz_nbr.6.t
+	desc = byz_nbr.6.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = { name = byz_nbr.6.a add_war_support = 0.05 }
+}
+
+########################################
+#### YUGOSLAVIA & ALBANIA ##############
+########################################
+
+# YUG assesses Balkan Pact after 1936 Byzantine crisis resolves
+country_event = {
+	id = byz_nbr.10
+	title = byz_nbr.10.t
+	desc = byz_nbr.10.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = byz_nbr.10.a
+		trigger = {
+			GRE = {
+				OR = {
+					has_country_flag = BYZ_route_democracy
+					has_country_flag = BYZ_route_socdem
+					has_country_flag = BYZ_route_metaxas
+				}
+			}
+		}
+		ai_chance = { base = 75 }
+		set_country_flag = YUG_balkan_pact_active
+		give_guarantee = GRE
+		GRE = { country_event = { id = byz_nbr.11 days = 2 } }
+	}
+
+	option = {
+		name = byz_nbr.10.b
+		trigger = {
+			GRE = {
+				OR = {
+					has_country_flag = BYZ_route_monarchy
+					has_country_flag = BYZ_route_military_republic
+					has_government = communism
+				}
+			}
+		}
+		ai_chance = { base = 75 }
+		add_war_support = 0.05
+		add_opinion_modifier = { target = GRE modifier = BYZ_roman_rivalry }
+	}
+}
+
+country_event = {
+	id = byz_nbr.11
+	title = byz_nbr.11.t
+	desc = byz_nbr.11.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = { name = byz_nbr.11.a add_stability = 0.03 }
+}
+
+# ALB reacts to Northern Epirus (805) pressure / Byzantine path
+country_event = {
+	id = byz_nbr.12
+	title = byz_nbr.12.t
+	desc = byz_nbr.12.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = byz_nbr.12.a
+		trigger = { GRE = { NOT = { has_country_flag = BYZ_route_democracy } } }
+		ai_chance = { base = 80 }
+		set_country_flag = ALB_seeks_rome_protection
+		ITA = { country_event = { id = byz_nbr.13 days = 2 } }
+	}
+
+	option = {
+		name = byz_nbr.12.b
+		trigger = { GRE = { has_country_flag = BYZ_route_democracy } }
+		ai_chance = { base = 60 }
+		GRE = { country_event = { id = byz_nbr.14 days = 2 } }
+	}
+}
+
+country_event = {
+	id = byz_nbr.13
+	title = byz_nbr.13.t
+	desc = byz_nbr.13.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = { name = byz_nbr.13.a give_guarantee = ALB }
+}
+
+country_event = {
+	id = byz_nbr.14
+	title = byz_nbr.14.t
+	desc = byz_nbr.14.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = { name = byz_nbr.14.a add_political_power = 25 }
+}
+
+########################################
+#### ITALY & DODECANESE RIVALRY ########
+########################################
+
+# ITA reacts to Byzantine regime & Dodecanese (164) ambition
+country_event = {
+	id = byz_nbr.20
+	title = byz_nbr.20.t
+	desc = byz_nbr.20.d
+	picture = GFX_report_event_generic_navy
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_nbr.20.a
+		trigger = {
+			GRE = {
+				OR = {
+					has_country_flag = BYZ_route_auth_george
+					has_country_flag = BYZ_metaxas_axis
+					has_government = fascism
+				}
+			}
+		}
+		ai_chance = { base = 65 }
+		set_country_flag = ITA_considers_aegean_bargain
+		GRE = { country_event = { id = byz_nbr.21 days = 2 } }
+	}
+
+	option = {
+		name = byz_nbr.20.b
+		ai_chance = { base = 70 }
+		set_country_flag = ITA_fortifies_rhodes
+		if = {
+			limit = { 164 = { is_controlled_by = ITA } }
+			164 = { add_building_construction = { type = coastal_bunker level = 2 instant_build = yes } }
+		}
+		add_opinion_modifier = { target = GRE modifier = BYZ_roman_rivalry }
+	}
+}
+
+country_event = {
+	id = byz_nbr.21
+	title = byz_nbr.21.t
+	desc = byz_nbr.21.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = byz_nbr.21.a
+		ai_chance = { base = 70 }
+		if = {
+			limit = { ITA = { controls_state = 164 owns_state = 164 } }
+			transfer_state = 164
+			164 = { add_core_of = GRE }
+		}
+		give_military_access = ITA
+		ITA = { country_event = { id = byz_nbr.22 days = 1 } }
+	}
+
+	option = {
+		name = byz_nbr.21.b
+		ai_chance = { base = 30 }
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = byz_nbr.22
+	title = byz_nbr.22.t
+	desc = byz_nbr.22.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = { name = byz_nbr.22.a add_political_power = 40 }
+}
+
+########################################
+#### GREAT POWERS & REGIONAL ORDER #####
+########################################
+
+# ENG reacts to post-1936 Byzantine government (tied to EMTO / Regional Order)
+country_event = {
+	id = byz_nbr.30
+	title = byz_nbr.30.t
+	desc = byz_nbr.30.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = byz_nbr.30.a
+		trigger = { GRE = { has_government = democratic } }
+		ai_chance = { base = 85 }
+		set_country_flag = ENG_backs_byzantine_democracy
+		give_guarantee = GRE
+		GRE = { country_event = { id = byz_nbr.31 days = 1 } }
+	}
+
+	option = {
+		name = byz_nbr.30.b
+		trigger = { GRE = { NOT = { has_government = democratic } NOT = { has_government = communism } } }
+		ai_chance = { base = 70 }
+		add_political_power = 15
+	}
+
+	option = {
+		name = byz_nbr.30.c
+		trigger = { GRE = { has_government = communism } }
+		ai_chance = { base = 85 }
+		add_opinion_modifier = { target = GRE modifier = BYZ_roman_rivalry }
+	}
+}
+
+country_event = {
+	id = byz_nbr.31
+	title = byz_nbr.31.t
+	desc = byz_nbr.31.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = { name = byz_nbr.31.a add_stability = 0.05 }
+}
+
+# FRA reacts to Byzantine path & Regional Order (EMTO / IEDC)
+country_event = {
+	id = byz_nbr.32
+	title = byz_nbr.32.t
+	desc = byz_nbr.32.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = byz_nbr.32.a
+		trigger = { GRE = { has_government = democratic } }
+		ai_chance = { base = 80 }
+		give_guarantee = GRE
+	}
+
+	option = {
+		name = byz_nbr.32.b
+		trigger = { GRE = { NOT = { has_government = democratic } } }
+		ai_chance = { base = 70 }
+		add_political_power = 15
+	}
+}
+
+# SOV reacts to Byzantine settlement (especially Socialist Commonwealth / Autonomous vs Soviet)
+country_event = {
+	id = byz_nbr.34
+	title = byz_nbr.34.t
+	desc = byz_nbr.34.d
+	picture = GFX_report_event_worker_protests
+	is_triggered_only = yes
+
+	option = {
+		name = byz_nbr.34.a
+		trigger = { GRE = { has_government = communism } }
+		ai_chance = { base = 80 }
+		set_country_flag = SOV_monitors_byzantium
+		GRE = { country_event = { id = byz_nbr.35 days = 2 } }
+	}
+
+	option = {
+		name = byz_nbr.34.b
+		trigger = { GRE = { NOT = { has_government = communism } } }
+		ai_chance = { base = 80 }
+		add_opinion_modifier = { target = GRE modifier = BYZ_roman_rivalry }
+	}
+}
+
+country_event = {
+	id = byz_nbr.35
+	title = byz_nbr.35.t
+	desc = byz_nbr.35.d
+	picture = GFX_report_event_worker_protests
+	is_triggered_only = yes
+
+	option = {
+		name = byz_nbr.35.a
+		ai_chance = {
+			base = 35
+			modifier = { factor = 0.1 has_country_flag = BYZ_route_soc_autonomous }
+		}
+		if = {
+			limit = { has_country_flag = BYZ_route_soc_autonomous }
+			custom_effect_tooltip = BYZ_soviet_leverage_up_1_tt
+			add_to_variable = { BYZ_soviet_leverage = 1 }
+		}
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = SOV }
+		add_political_power = 40
+	}
+
+	option = {
+		name = byz_nbr.35.b
+		ai_chance = { base = 65 }
+		add_stability = 0.03
+	}
+}

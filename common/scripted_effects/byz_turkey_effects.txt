@@ -9,6 +9,8 @@ BYZ_TUR_start_anatolian_clock_effect = {
 			NOT = { has_country_flag = TUR_anatolian_offensive_succeeded }
 		}
 		set_country_flag = TUR_byzantine_war_started
+		set_variable = { TUR_anatolian_days_remaining = 120 }
+		set_variable = { TUR_anatolia_states_held = 0 }
 		clr_country_flag = TUR_preparing_byzantine_war
 		if = {
 			limit = { NOT = { has_active_mission = TUR_seize_western_anatolia_mission } }
@@ -72,47 +74,51 @@ BYZ_TUR_trigger_collapse_and_kurdish_revolt_effect = {
 		add_war_support = -0.25
 		mark_focus_tree_layout_dirty = yes
 
-		# Kurdish Rebellion
+		# Kurdish Rebellion (gated by BYZ_kurdish_revolt_rule)
 		if = {
-			limit = { NOT = { country_exists = KUR } }
-			release = KUR
-		}
-		if = {
-			limit = { KUR = { is_subject_of = TUR } }
-			end_puppet = KUR
-		}
-		KUR = {
+			limit = { BYZ_kurdish_revolt_enabled = yes }
 			if = {
-				limit = { is_in_faction_with = TUR }
-				leave_faction = yes
+				limit = { NOT = { country_exists = KUR } }
+				release = KUR
 			}
 			if = {
-				limit = { has_war_with = GRE }
-				white_peace = GRE
+				limit = { KUR = { is_subject_of = TUR } }
+				end_puppet = KUR
 			}
-			if = {
-				limit = { has_idea = KUR_turkish_military_governorate }
-				remove_ideas = KUR_turkish_military_governorate
-			}
-			drop_cosmetic_tag = yes
-			promote_character = KUR_seyid_riza
-			set_politics = {
-				ruling_party = democratic
-				elections_allowed = yes
-			}
-			add_popularity = {
-				ideology = democratic
-				popularity = 0.45
-			}
-			add_ideas = KUR_kurdish_uprising_spirit
-			load_oob = "KUR_rebellion"
-			declare_war_on = {
-				target = TUR
-				type = independence_wargoal
+			KUR = {
+				if = {
+					limit = { is_in_faction_with = TUR }
+					leave_faction = yes
+				}
+				if = {
+					limit = { has_war_with = GRE }
+					white_peace = GRE
+				}
+				if = {
+					limit = { has_idea = KUR_turkish_military_governorate }
+					remove_ideas = KUR_turkish_military_governorate
+				}
+				drop_cosmetic_tag = yes
+				promote_character = KUR_seyid_riza
+				set_politics = {
+					ruling_party = democratic
+					elections_allowed = yes
+				}
+				add_popularity = {
+					ideology = democratic
+					popularity = 0.45
+				}
+				add_ideas = KUR_kurdish_uprising_spirit
+				load_oob = "KUR_rebellion"
+				declare_war_on = {
+					target = TUR
+					type = independence_wargoal
+				}
 			}
 		}
 
-		GRE = {
+		every_country = {
+			limit = { original_tag = GRE }
 			if = {
 				limit = { has_active_mission = BYZ_turkish_war_warning_mission }
 				remove_mission = BYZ_turkish_war_warning_mission

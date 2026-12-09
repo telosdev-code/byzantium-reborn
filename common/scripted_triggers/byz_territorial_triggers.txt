@@ -6,6 +6,9 @@ BYZ_has_settled_politics = {
 		has_country_flag = BYZ_route_monarchy
 		has_country_flag = BYZ_route_soc_autonomous
 		has_country_flag = BYZ_route_soc_soviet
+		has_country_flag = BYZ_route_metaxas
+		has_country_flag = BYZ_route_socdem
+		has_country_flag = BYZ_route_military_republic
 	}
 }
 
@@ -93,6 +96,28 @@ BYZ_is_megali_standard_core_state = {
 	BYZ_is_socialist_claim_state = yes
 }
 
+# Metaxas regime coring belt (16 Aegean-Thracian-Epirote-Pontic coastal/frontier states, looser than Democracy, tighter than Autocratic Monarchy)
+BYZ_is_metaxas_core_state = {
+	OR = {
+		state = 164 # Rhodes
+		state = 183 # Cyprus
+		state = 805 # Northern Epirus
+		state = 44  # Albania
+		state = 934 # Shkoder
+		state = 48  # Sofia
+		state = 211 # Burgas
+		state = 212 # Plovdiv
+		state = 106 # Macedonia
+		state = 970 # Western Macedonia
+		state = 342 # Antalya
+		state = 343 # Afyon
+		state = 345 # Mersin
+		state = 354 # Trabzon
+		state = 355 # Samsun
+		state = 356 # Sinop
+	}
+}
+
 # Authoritarian Emperor extended core regions (80% compliance)
 BYZ_is_levant_core_state = {
 	OR = {
@@ -175,6 +200,24 @@ BYZ_state_eligible_for_core = {
 	else_if = {
 		limit = { ROOT = { has_country_flag = BYZ_route_soc_autonomous } }
 		BYZ_is_socialist_claim_state = yes
+	}
+	else_if = {
+		limit = {
+			ROOT = {
+				has_country_flag = BYZ_route_metaxas
+				BYZ_is_fail_state = no
+			}
+		}
+		BYZ_is_metaxas_core_state = yes
+	}
+	else_if = {
+		limit = {
+			ROOT = {
+				has_country_flag = BYZ_route_military_republic
+				BYZ_is_fail_state = no
+			}
+		}
+		BYZ_is_megali_standard_core_state = yes
 	}
 	else_if = {
 		limit = {
@@ -291,4 +334,185 @@ BYZ_is_releasable_regional_tag = {
 
 BYZ_is_socialist_invite_tag = {
 	BYZ_is_releasable_regional_tag = yes
+}
+
+#############################################
+#### 1936 POLITICAL FACTION TRIGGERS ########
+#############################################
+
+BYZ_fac_royalists_is_dominant = {
+	check_variable = { var = BYZ_fac_royalists value = 32 compare = greater_than_or_equals }
+	check_variable = { var = BYZ_fac_royalists value = BYZ_fac_liberals compare = greater_than_or_equals }
+	check_variable = { var = BYZ_fac_royalists value = BYZ_fac_socdems compare = greater_than_or_equals }
+	check_variable = { var = BYZ_fac_royalists value = BYZ_fac_communists compare = greater_than_or_equals }
+}
+
+BYZ_fac_liberals_is_dominant = {
+	check_variable = { var = BYZ_fac_liberals value = 32 compare = greater_than_or_equals }
+	check_variable = { var = BYZ_fac_liberals value = BYZ_fac_royalists compare = greater_than_or_equals }
+	check_variable = { var = BYZ_fac_liberals value = BYZ_fac_socdems compare = greater_than_or_equals }
+	check_variable = { var = BYZ_fac_liberals value = BYZ_fac_communists compare = greater_than_or_equals }
+}
+
+BYZ_fac_officers_is_dominant = {
+	check_variable = { var = BYZ_fac_officers value = 30 compare = greater_than_or_equals }
+	check_variable = { var = BYZ_fac_officers value = BYZ_fac_liberals compare = greater_than_or_equals }
+}
+
+BYZ_fac_communists_is_dominant = {
+	check_variable = { var = BYZ_fac_communists value = 28 compare = greater_than_or_equals }
+	check_variable = { var = BYZ_fac_communists value = BYZ_fac_royalists compare = greater_than_or_equals }
+	check_variable = { var = BYZ_fac_communists value = BYZ_fac_liberals compare = greater_than_or_equals }
+}
+
+BYZ_fac_agrarians_is_dominant = {
+	check_variable = { var = BYZ_fac_agrarians value = 30 compare = greater_than_or_equals }
+	check_variable = { var = BYZ_fac_agrarians value = BYZ_fac_royalists compare = greater_than_or_equals }
+}
+
+BYZ_fac_socdems_is_dominant = {
+	OR = {
+		AND = {
+			check_variable = { var = BYZ_fac_socdems value = 28 compare = greater_than_or_equals }
+			check_variable = { var = BYZ_fac_socdems value = BYZ_fac_royalists compare = greater_than_or_equals }
+		}
+		AND = {
+			check_variable = { var = BYZ_fac_socdems value = 18 compare = greater_than_or_equals }
+			check_variable = { var = BYZ_fac_agrarians value = 30 compare = greater_than_or_equals }
+			check_variable = { BYZ_fac_communists < 25 }
+		}
+	}
+}
+
+BYZ_fac_royalists_can_coup = {
+	has_government = communism
+	check_variable = { var = BYZ_fac_royalists value = 25 compare = greater_than_or_equals }
+}
+
+BYZ_fac_liberals_can_coup = {
+	check_variable = { var = BYZ_fac_liberals value = 26 compare = greater_than_or_equals }
+	check_variable = { var = BYZ_fac_officers value = 26 compare = greater_than_or_equals }
+	check_variable = { var = BYZ_fac_royalists value = 20 compare = less_than_or_equals }
+}
+
+BYZ_fac_officers_can_coup = {
+	check_variable = { var = BYZ_fac_officers value = 30 compare = greater_than_or_equals }
+	OR = {
+		check_variable = { var = BYZ_fac_royalists value = 26 compare = less_than_or_equals }
+		has_country_flag = BYZ_provisional_palace_officers
+	}
+}
+
+BYZ_fac_communists_can_coup = {
+	OR = {
+		check_variable = { var = BYZ_fac_communists value = 36 compare = greater_than_or_equals }
+		AND = {
+			NOT = { has_country_flag = BYZ_agrarian_crisis_succeeded }
+			check_variable = { var = BYZ_fac_communists value = 26 compare = greater_than_or_equals }
+			set_temp_variable = { BYZ_red_front = BYZ_fac_communists }
+			add_to_temp_variable = { BYZ_red_front = BYZ_fac_agrarians }
+			check_variable = { var = BYZ_red_front value = 52 compare = greater_than_or_equals }
+		}
+	}
+}
+
+BYZ_fac_agrarians_can_coup = {
+	BYZ_fac_communists_can_coup = yes
+}
+
+BYZ_fac_socdems_can_coup = {
+	check_variable = { var = BYZ_fac_socdems value = 35 compare = greater_than_or_equals }
+}
+
+BYZ_fac_venizelist_coup_ready = {
+	BYZ_fac_liberals_can_coup = yes
+}
+
+BYZ_fac_socialist_uprising_ready = {
+	BYZ_fac_communists_can_coup = yes
+}
+
+# Civil war state split helpers (state scope)
+BYZ_is_metaxas_cw_state = {
+	OR = {
+		state = 731
+		state = 184
+		state = 341
+		AND = {
+			state = 185
+			GRE = { check_variable = { var = BYZ_fac_officers value = 40 compare = greater_than_or_equals } }
+		}
+	}
+}
+
+BYZ_is_royalist_cw_state = {
+	OR = {
+		state = 185
+		state = 186
+		state = 182
+		state = 187
+		AND = {
+			state = 47
+			GRE = { check_variable = { var = BYZ_fac_royalists value = 35 compare = greater_than_or_equals } }
+		}
+	}
+}
+
+BYZ_is_anatolian_breakaway_state = {
+	OR = {
+		state = 339
+		state = 340
+		state = 347
+		state = 341
+	}
+}
+
+# Military Focus Path Family Triggers
+BYZ_mil_fam_democracy = {
+	OR = {
+		has_country_flag = BYZ_branch_democratic
+		has_country_flag = BYZ_branch_socdem
+		has_country_flag = BYZ_route_dem_republic
+	}
+}
+
+BYZ_mil_fam_socialist = {
+	has_country_flag = BYZ_branch_socialist
+}
+
+BYZ_mil_fam_metaxas = {
+	has_country_flag = BYZ_branch_metaxas
+}
+
+BYZ_mil_fam_milrep = {
+	AND = {
+		has_country_flag = BYZ_branch_military_republic
+		NOT = { has_country_flag = BYZ_route_dem_republic }
+	}
+}
+
+BYZ_mil_fam_crown = {
+	NOT = {
+		BYZ_mil_fam_democracy = yes
+		BYZ_mil_fam_socialist = yes
+		BYZ_mil_fam_metaxas = yes
+		BYZ_mil_fam_milrep = yes
+	}
+}
+
+# Shared Turkish hostility check usable by any Byzantine path, decision, or AI strategy
+BYZ_turkey_is_hostile = {
+	TUR = {
+		exists = yes
+		NOT = { is_subject_of = GRE }
+		NOT = { is_in_faction_with = GRE }
+		NOT = { has_country_flag = TUR_anatolian_settlement_signed }
+		OR = {
+			has_government = fascism
+			has_country_flag = TUR_path_directorate
+			has_country_flag = TUR_preparing_byzantine_war
+			has_war_with = GRE
+			has_country_flag = TUR_settlement_refused
+		}
+	}
 }
