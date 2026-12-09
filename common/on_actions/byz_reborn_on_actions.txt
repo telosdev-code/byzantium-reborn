@@ -89,6 +89,7 @@ on_actions = {
 				limit = { original_tag = GRE }
 				BYZ_sync_officer_corps_effect = yes
 				BYZ_update_ethnic_tension_effect = yes
+				BYZ_sync_regional_order_effect = yes
 			}
 		}
 	}
@@ -129,6 +130,14 @@ on_actions = {
 			}
 			if = {
 				limit = {
+					FROM = { original_tag = GRE }
+					ROOT = { NOT = { original_tag = GRE } }
+					FROM.FROM = { state = 797 }
+				}
+				GRE = { set_country_flag = byz_lost_constantinople }
+			}
+			if = {
+				limit = {
 					OR = {
 						ROOT = { original_tag = GRE }
 						FROM = { original_tag = GRE }
@@ -141,6 +150,7 @@ on_actions = {
 
 	on_war_relation_added = {
 		effect = {
+			BYZ_handle_member_war_expulsion_effect = yes
 			if = {
 				limit = {
 					OR = {
@@ -169,14 +179,20 @@ on_actions = {
 		effect = {
 			if = {
 				limit = { GRE = { exists = yes } }
-				GRE = { BYZ_update_ethnic_tension_effect = yes }
+				GRE = {
+					BYZ_update_ethnic_tension_effect = yes
+					BYZ_sync_regional_order_effect = yes
+					BYZ_auto_core_compliant_states_effect = yes
+				}
 			}
 		}
 	}
 
 	on_weekly_GRE = {
 		effect = {
+			BYZ_auto_core_compliant_states_effect = yes
 			BYZ_update_ethnic_tension_effect = yes
+			BYZ_sync_regional_order_effect = yes
 		}
 	}
 }

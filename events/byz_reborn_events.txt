@@ -1117,6 +1117,7 @@ country_event = {
 	option = {
 		name = byz_reborn.112.a
 		ai_chance = { factor = 55 }
+		custom_effect_tooltip = BYZ_anatolia_reconcile_tt
 		BYZ_apply_anatolian_reconciliation_effect = yes
 		add_ideas = BYZ_imperial_charter
 		add_stability = 0.05
@@ -1125,6 +1126,7 @@ country_event = {
 	option = {
 		name = byz_reborn.112.b
 		ai_chance = { factor = 45 }
+		custom_effect_tooltip = BYZ_anatolia_pacify_tt
 		BYZ_apply_anatolian_pacification_effect = yes
 		add_ideas = BYZ_royal_police
 		add_political_power = 50
@@ -1855,5 +1857,508 @@ country_event = {
 				target = FROM
 			}
 		}
+	}
+}
+
+# Re-activate overdue debt installment mission outside its own timeout_effect
+country_event = {
+	id = byz_reborn.167
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				check_variable = { BYZ_debt_balance > 0 }
+				NOT = { has_country_flag = BYZ_debt_resolved }
+				NOT = { has_country_flag = BYZ_debt_category_closed }
+				NOT = { has_country_flag = BYZ_dem_conference_fired }
+				NOT = { has_active_mission = BYZ_debt_installment_mission }
+			}
+			activate_mission = BYZ_debt_installment_mission
+		}
+	}
+}
+
+# EMTO Charter Invitation (Recipient Decides)
+country_event = {
+	id = byz_reborn.170
+	title = byz_reborn.170.t
+	desc = byz_reborn.170.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.170.a
+		ai_chance = {
+			base = 20
+			modifier = {
+				add = 80
+				has_government = democratic
+			}
+			modifier = {
+				add = 100
+				OR = {
+					is_in_faction_with = GRE
+					AND = {
+						is_in_faction_with = ENG
+						GRE = { is_in_faction_with = ENG }
+					}
+				}
+			}
+			modifier = {
+				add = 25
+				has_government = neutrality
+				has_opinion = { target = GRE value > 24 }
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					has_war_with = GRE
+					AND = {
+						has_government = fascism
+						NOT = { is_subject_of = GRE }
+					}
+				}
+			}
+		}
+		set_country_flag = BYZ_emto_member
+		clr_country_flag = BYZ_emto_refused
+		add_ideas = BYZ_emto_member_idea
+		diplomatic_relation = {
+			country = GRE
+			relation = non_aggression_pact
+			active = yes
+		}
+		add_opinion_modifier = { target = GRE modifier = BYZ_diplomatic_mission }
+		GRE = {
+			add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission }
+			BYZ_sync_regional_order_effect = yes
+			country_event = { id = byz_reborn.171 days = 1 }
+		}
+	}
+
+	option = {
+		name = byz_reborn.170.b
+		ai_chance = {
+			base = 30
+			modifier = {
+				factor = 0.05
+				has_government = democratic
+			}
+			modifier = {
+				factor = 0.02
+				OR = {
+					is_in_faction_with = GRE
+					AND = {
+						is_in_faction_with = ENG
+						GRE = { is_in_faction_with = ENG }
+					}
+				}
+			}
+			modifier = {
+				factor = 3
+				OR = {
+					has_government = fascism
+					has_government = communism
+				}
+			}
+		}
+		set_country_flag = { flag = BYZ_emto_refused days = 180 value = 1 }
+		GRE = {
+			country_event = { id = byz_reborn.172 days = 1 }
+		}
+	}
+}
+
+country_event = {
+	id = byz_reborn.171
+	title = byz_reborn.171.t
+	desc = byz_reborn.171.d
+	picture = GFX_report_event_generic_sign_treaty2
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.171.a
+	}
+}
+
+country_event = {
+	id = byz_reborn.172
+	title = byz_reborn.172.t
+	desc = byz_reborn.172.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.172.a
+	}
+}
+
+# Eastern People's Commonwealth Invitation
+country_event = {
+	id = byz_reborn.175
+	title = byz_reborn.175.t
+	desc = byz_reborn.175.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.175.a
+		ai_chance = {
+			base = 20
+			modifier = {
+				add = 80
+				has_government = communism
+			}
+			modifier = {
+				add = 100
+				OR = {
+					is_in_faction_with = GRE
+					is_subject_of = GRE
+				}
+			}
+			modifier = {
+				factor = 0
+				has_war_with = GRE
+			}
+		}
+		set_country_flag = BYZ_socialist_commonwealth_member
+		clr_country_flag = BYZ_soc_commonwealth_refused
+		GRE = {
+			BYZ_sync_regional_order_effect = yes
+			country_event = { id = byz_reborn.176 days = 1 }
+		}
+	}
+
+	option = {
+		name = byz_reborn.175.b
+		ai_chance = {
+			base = 25
+			modifier = {
+				factor = 0.05
+				OR = {
+					is_in_faction_with = GRE
+					is_subject_of = GRE
+				}
+			}
+		}
+		set_country_flag = { flag = BYZ_soc_commonwealth_refused days = 180 value = 1 }
+		GRE = {
+			country_event = { id = byz_reborn.177 days = 1 }
+		}
+	}
+}
+
+country_event = {
+	id = byz_reborn.176
+	title = byz_reborn.176.t
+	desc = byz_reborn.176.d
+	picture = GFX_report_event_generic_sign_treaty2
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.176.a
+	}
+}
+
+country_event = {
+	id = byz_reborn.177
+	title = byz_reborn.177.t
+	desc = byz_reborn.177.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.177.a
+	}
+}
+
+# EMTO Diplomatic Request for Rhodes (164)
+country_event = {
+	id = byz_reborn.178
+	title = byz_reborn.178.t
+	desc = byz_reborn.178.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.178.a
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 70
+				has_country_flag = BYZ_emto_member
+			}
+			modifier = {
+				add = 50
+				has_government = democratic
+			}
+			modifier = {
+				add = 50
+				is_in_faction_with = GRE
+			}
+			modifier = {
+				factor = 0
+				has_war_with = GRE
+			}
+			modifier = {
+				factor = 0.1
+				has_government = fascism
+				NOT = { is_subject_of = GRE }
+			}
+		}
+		164 = {
+			transfer_state_to = GRE
+			if = {
+				limit = { NOT = { is_core_of = GRE } }
+				add_core_of = GRE
+			}
+		}
+		diplomatic_relation = {
+			country = GRE
+			relation = non_aggression_pact
+			active = yes
+		}
+		add_opinion_modifier = { target = GRE modifier = BYZ_diplomatic_mission }
+		GRE = {
+			BYZ_update_ethnic_tension_effect = yes
+			country_event = { id = byz_reborn.179 days = 1 }
+		}
+	}
+
+	option = {
+		name = byz_reborn.178.b
+		ai_chance = {
+			base = 40
+			modifier = {
+				factor = 0.05
+				OR = {
+					has_country_flag = BYZ_emto_member
+					is_subject_of = GRE
+					AND = {
+						has_government = democratic
+						is_in_faction_with = GRE
+					}
+				}
+			}
+		}
+		GRE = {
+			country_event = { id = byz_reborn.180 days = 1 }
+		}
+	}
+}
+
+country_event = {
+	id = byz_reborn.179
+	title = byz_reborn.179.t
+	desc = byz_reborn.179.d
+	picture = GFX_report_event_generic_sign_treaty2
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.179.a
+	}
+}
+
+country_event = {
+	id = byz_reborn.180
+	title = byz_reborn.180.t
+	desc = byz_reborn.180.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.180.a
+	}
+}
+
+# EMTO Diplomatic Request for Northern Epirus (805) ONLY
+country_event = {
+	id = byz_reborn.181
+	title = byz_reborn.181.t
+	desc = byz_reborn.181.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.181.a
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 75
+				has_country_flag = BYZ_emto_member
+			}
+			modifier = {
+				add = 50
+				has_government = democratic
+			}
+			modifier = {
+				add = 50
+				is_in_faction_with = GRE
+			}
+			modifier = {
+				add = 100
+				is_subject_of = GRE
+			}
+			modifier = {
+				factor = 0
+				has_war_with = GRE
+			}
+		}
+		805 = {
+			transfer_state_to = GRE
+			if = {
+				limit = { NOT = { is_core_of = GRE } }
+				add_core_of = GRE
+			}
+		}
+		diplomatic_relation = {
+			country = GRE
+			relation = non_aggression_pact
+			active = yes
+		}
+		add_opinion_modifier = { target = GRE modifier = BYZ_diplomatic_mission }
+		GRE = {
+			BYZ_update_ethnic_tension_effect = yes
+			country_event = { id = byz_reborn.182 days = 1 }
+		}
+	}
+
+	option = {
+		name = byz_reborn.181.b
+		ai_chance = {
+			base = 40
+			modifier = {
+				factor = 0.05
+				OR = {
+					has_country_flag = BYZ_emto_member
+					is_subject_of = GRE
+					AND = {
+						has_government = democratic
+						is_in_faction_with = GRE
+					}
+				}
+			}
+		}
+		GRE = {
+			country_event = { id = byz_reborn.183 days = 1 }
+		}
+	}
+}
+
+country_event = {
+	id = byz_reborn.182
+	title = byz_reborn.182.t
+	desc = byz_reborn.182.d
+	picture = GFX_report_event_generic_sign_treaty2
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.182.a
+	}
+}
+
+country_event = {
+	id = byz_reborn.183
+	title = byz_reborn.183.t
+	desc = byz_reborn.183.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.183.a
+	}
+}
+
+# IEDC Associate Customs Pressure
+country_event = {
+	id = byz_reborn.184
+	title = byz_reborn.184.t
+	desc = byz_reborn.184.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.184.a
+		ai_chance = {
+			base = 25
+			modifier = {
+				add = 45
+				has_government = neutrality
+			}
+			modifier = {
+				add = 35
+				strength_ratio = { tag = GRE ratio < 0.4 }
+			}
+			modifier = {
+				factor = 0
+				has_war_with = GRE
+			}
+		}
+		set_country_flag = BYZ_iedc_associate
+		set_country_flag = BYZ_iedc_member
+		clr_country_flag = BYZ_iedc_refused
+		GRE = {
+			BYZ_sync_regional_order_effect = yes
+			country_event = { id = byz_reborn.185 days = 1 }
+		}
+	}
+
+	option = {
+		name = byz_reborn.184.b
+		ai_chance = {
+			base = 35
+			modifier = {
+				factor = 2
+				OR = {
+					has_government = democratic
+					has_government = communism
+				}
+			}
+		}
+		set_country_flag = { flag = BYZ_iedc_refused days = 180 value = 1 }
+		GRE = {
+			country_event = { id = byz_reborn.186 days = 1 }
+		}
+	}
+}
+
+country_event = {
+	id = byz_reborn.185
+	title = byz_reborn.185.t
+	desc = byz_reborn.185.d
+	picture = GFX_report_event_generic_sign_treaty2
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.185.a
+	}
+}
+
+country_event = {
+	id = byz_reborn.186
+	title = byz_reborn.186.t
+	desc = byz_reborn.186.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.186.a
 	}
 }

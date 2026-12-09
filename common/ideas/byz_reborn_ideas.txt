@@ -850,5 +850,98 @@ ideas = {
 				industrial_capacity_factory = -0.10
 			}
 		}
+
+		BYZ_emto_member_idea = {
+			picture = generic_democratic_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.05
+				industrial_capacity_factory = 0.05
+				army_core_defence_factor = 0.05
+				trade_opinion_factor = 0.15
+			}
+		}
+
+		BYZ_iedc_member_idea = {
+			picture = generic_foreign_capital
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				cic_to_overlord_factor = 0.15
+				mic_to_overlord_factor = 0.10
+				extra_trade_to_overlord_factor = 0.30
+				overlord_trade_cost_factor = -0.30
+				production_speed_infrastructure_factor = 0.10
+			}
+		}
+
+		BYZ_iedc_member_idea_2 = {
+			picture = generic_foreign_capital
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				cic_to_overlord_factor = 0.25
+				mic_to_overlord_factor = 0.20
+				extra_trade_to_overlord_factor = 0.50
+				overlord_trade_cost_factor = -0.50
+				production_speed_infrastructure_factor = 0.10
+				autonomy_gain = -0.3
+			}
+		}
+
+		BYZ_socialist_commonwealth_member_idea = {
+			picture = generic_communism_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 0.10
+				cic_to_overlord_factor = 0.10
+				extra_trade_to_overlord_factor = 0.25
+				overlord_trade_cost_factor = -0.25
+				production_speed_buildings_factor = 0.05
+			}
+		}
+
+		BYZ_socialist_commonwealth_member_idea_2 = {
+			picture = generic_communism_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 0.15
+				cic_to_overlord_factor = 0.15
+				mic_to_overlord_factor = 0.10
+				extra_trade_to_overlord_factor = 0.35
+				overlord_trade_cost_factor = -0.35
+				production_speed_buildings_factor = 0.08
+			}
+		}
+
+		BYZ_imperial_pacification_idea = {
+			picture = generic_secret_police
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				compliance_growth = 0.10
+			}
+		}
+
+		BYZ_imperial_pacification_idea_2 = {
+			picture = generic_secret_police
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				compliance_growth = 0.20
+				required_garrison_factor = -0.10
+				resistance_damage_to_garrison = -0.10
+			}
+		}
 	}
 }

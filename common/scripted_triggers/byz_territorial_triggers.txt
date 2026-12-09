@@ -9,6 +9,22 @@ BYZ_has_settled_politics = {
 	}
 }
 
+# Blocks access to the post-debt-crisis Regional Order tree for ALL fail states
+BYZ_is_fail_state = {
+	OR = {
+		is_subject = yes
+		has_country_flag = BYZ_subordinated_regime
+		has_country_flag = BYZ_route_soc_soviet
+		has_idea = BYZ_creditor_protectorate
+		has_idea = BYZ_italian_colonial_administration
+		has_idea = BYZ_german_rk_administration
+		has_idea = BYZ_soviet_tutelage
+		has_idea = BYZ_domestic_receivership
+		has_idea = BYZ_domestic_regency_crisis
+		has_idea = BYZ_revolutionary_emergency
+	}
+}
+
 # Democratic Byzantium may core only Rhodes (164), Cyprus (183), and Northern Epirus (805)
 BYZ_is_democratic_core_state = {
 	OR = {
@@ -65,11 +81,83 @@ BYZ_is_socialist_inland_claim_state = {
 	}
 }
 
-# Full socialist claim region shared by Autonomous Socialism and Soviet-Dependent Socialism (33 states)
+# Full socialist & Megali Balkan/Anatolian claim region (33 states)
 BYZ_is_socialist_claim_state = {
 	OR = {
 		BYZ_is_socialist_coastal_core_state = yes
 		BYZ_is_socialist_inland_claim_state = yes
+	}
+}
+
+BYZ_is_megali_standard_core_state = {
+	BYZ_is_socialist_claim_state = yes
+}
+
+# Authoritarian Emperor extended core regions (80% compliance)
+BYZ_is_levant_core_state = {
+	OR = {
+		state = 453 # Sinai
+		state = 454 # Israel / Palestine
+		state = 455 # Jordan
+		state = 553 # Lebanon
+		state = 554 # Syria
+		state = 677 # Aleppo
+		state = 680 # Deir-az-Zur
+		state = 799 # Hatay
+	}
+}
+
+BYZ_is_crimea_caucasus_core_state = {
+	OR = {
+		state = 137 # Crimea
+		state = 229 # Baku / Azerbaijan
+		state = 230 # Armenia
+		state = 231 # Georgia
+		state = 826 # Abkhazia
+	}
+}
+
+BYZ_is_egypt_libya_core_state = {
+	OR = {
+		state = 446 # Cairo
+		state = 447 # Alexandria
+		state = 452 # Marsa Matruh
+		state = 456 # Luxor
+		state = 457 # Aswan
+		state = 552 # Western Egypt
+		state = 907 # Cairo East
+		state = 273 # Italian Africa
+		state = 448 # Tripoli
+		state = 449 # Libyan Coast
+		state = 450 # Benghazi
+		state = 451 # Derna
+		state = 661 # Tripolitania
+		state = 662 # Sirte
+		state = 663 # Cyrenaica
+	}
+}
+
+BYZ_is_auth_extended_core_state = {
+	OR = {
+		AND = {
+			BYZ_is_levant_core_state = yes
+			ROOT = { has_country_flag = BYZ_auth_levant_coring_unlocked }
+		}
+		AND = {
+			BYZ_is_crimea_caucasus_core_state = yes
+			ROOT = { has_country_flag = BYZ_auth_caucasus_coring_unlocked }
+		}
+		AND = {
+			BYZ_is_egypt_libya_core_state = yes
+			ROOT = { has_country_flag = BYZ_auth_africa_coring_unlocked }
+		}
+		AND = {
+			ROOT = { has_completed_focus = BYZ_justinians_dream }
+			NOT = { BYZ_is_megali_standard_core_state = yes }
+			NOT = { BYZ_is_levant_core_state = yes }
+			NOT = { BYZ_is_crimea_caucasus_core_state = yes }
+			NOT = { BYZ_is_egypt_libya_core_state = yes }
+		}
 	}
 }
 
@@ -92,13 +180,32 @@ BYZ_state_eligible_for_core = {
 		limit = {
 			ROOT = {
 				has_country_flag = BYZ_route_monarchy
-				NOT = { has_country_flag = BYZ_subordinated_regime }
+				BYZ_is_fail_state = no
 			}
 		}
-		always = yes
+		OR = {
+			BYZ_is_megali_standard_core_state = yes
+			AND = {
+				ROOT = { has_country_flag = BYZ_route_auth_george }
+				BYZ_is_auth_extended_core_state = yes
+			}
+		}
 	}
 	else = {
 		always = no
+	}
+}
+
+# Compliance threshold: 50% for standard Balkan/Anatolian states, 80% for Authoritarian extended imperial states
+BYZ_state_meets_integration_compliance = {
+	if = {
+		limit = {
+			BYZ_is_megali_standard_core_state = yes
+		}
+		NOT = { compliance < 50 }
+	}
+	else = {
+		NOT = { compliance < 80 }
 	}
 }
 
@@ -127,4 +234,61 @@ BYZ_state_can_be_demanded = {
 			}
 		}
 	}
+}
+
+# Regional tag triggers for EMTO, IEDC, and Socialist Commonwealth
+BYZ_is_emto_balkan_anatolian_tag = {
+	OR = {
+		tag = BUL
+		tag = YUG
+		tag = ALB
+		tag = ROM
+		tag = TUR
+		tag = KUR
+		tag = SER
+		tag = CRO
+		tag = BOS
+		tag = MNT
+		tag = MAC
+		tag = SLV
+		tag = KOS
+	}
+}
+
+BYZ_is_emto_middle_east_tag = {
+	OR = {
+		tag = SYR
+		tag = LEB
+		tag = PAL
+		tag = JOR
+		tag = ISR
+		tag = EGY
+		tag = IRQ
+		tag = PER
+		tag = SAU
+		tag = YEM
+		tag = OMA
+		tag = KUW
+		tag = QAT
+		tag = UAE
+		tag = CYP
+	}
+}
+
+BYZ_is_releasable_regional_tag = {
+	OR = {
+		BYZ_is_emto_balkan_anatolian_tag = yes
+		BYZ_is_emto_middle_east_tag = yes
+		tag = GEO
+		tag = ARM
+		tag = AZR
+		tag = ABK
+		tag = CRI
+		tag = LBA
+		tag = TUN
+	}
+}
+
+BYZ_is_socialist_invite_tag = {
+	BYZ_is_releasable_regional_tag = yes
 }

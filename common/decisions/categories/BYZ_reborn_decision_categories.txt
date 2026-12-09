@@ -12,25 +12,6 @@ the_byz_category = {
 	}
 }
 
-BYZ_state_integration_category = {
-	icon = generic_formable_nations
-	picture = GFX_decision_cat_the_byz
-	priority = 89
-
-	allowed = {
-		original_tag = GRE
-	}
-
-	visible = {
-		BYZ_has_settled_politics = yes
-		any_controlled_state = {
-			NOT = { is_core_of = ROOT }
-			is_claimed_by = ROOT
-			BYZ_state_eligible_for_core = yes
-		}
-	}
-}
-
 varangian_category = {
 	icon = decision_category_military_operation
 	picture = GFX_decision_cat_varangian
@@ -118,5 +99,47 @@ BYZ_turkish_threat_category = {
 			has_active_mission = BYZ_turkish_war_warning_mission
 			has_active_mission = BYZ_hold_anatolia_mission
 		}
+	}
+}
+
+BYZ_emto_category = {
+	icon = generic_democracy
+	priority = 92
+
+	allowed = {
+		original_tag = GRE
+	}
+
+	visible = {
+		has_country_flag = BYZ_emto_established
+		is_subject = no
+	}
+}
+
+BYZ_iedc_category = {
+	icon = generic_economy
+	priority = 92
+
+	allowed = {
+		original_tag = GRE
+	}
+
+	visible = {
+		has_country_flag = BYZ_iedc_established
+		is_subject = no
+	}
+}
+
+BYZ_socialist_commonwealth_category = {
+	icon = generic_communism
+	priority = 92
+
+	allowed = {
+		original_tag = GRE
+	}
+
+	visible = {
+		has_country_flag = BYZ_socialist_commonwealth_established
+		is_subject = no
 	}
 }

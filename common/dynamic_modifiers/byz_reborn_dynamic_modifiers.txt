@@ -100,3 +100,35 @@ BYZ_ethnic_tension_dm = {
 	required_garrison_factor = BYZ_ethnic_required_garrison
 	stability_factor = BYZ_ethnic_stability
 }
+
+BYZ_emto_leader_dm = {
+	icon = GFX_idea_generic_democratic_drift_bonus
+	enable = { is_subject = no }
+
+	industrial_capacity_factory = BYZ_emto_factory_output
+	production_speed_buildings_factor = BYZ_emto_construction_speed
+	army_org_factor = BYZ_emto_army_org
+	training_time_factor = BYZ_emto_training_time
+	mobilization_speed = BYZ_emto_mobilization_speed
+	army_core_defence_factor = BYZ_emto_core_defence
+}
+
+BYZ_iedc_overlord_dm = {
+	icon = GFX_idea_generic_foreign_capital
+	enable = { is_subject = no }
+
+	industrial_capacity_factory = BYZ_iedc_factory_output
+	production_speed_buildings_factor = BYZ_iedc_construction_speed
+	local_resources_factor = BYZ_iedc_resources
+	consumer_goods_factor = BYZ_iedc_consumer_goods
+}
+
+BYZ_socialist_metropole_dm = {
+	icon = GFX_idea_generic_communism_drift_bonus
+	enable = { is_subject = no }
+
+	monthly_population = BYZ_soc_metro_pop_growth
+	conscription_factor = BYZ_soc_metro_conscription
+	industrial_capacity_factory = BYZ_soc_metro_factory_output
+	local_resources_factor = BYZ_soc_metro_resources
+}

@@ -152,7 +152,6 @@ set_convoys = 80
 	set_variable = { BYZ_credit_score = 75 }
 	set_variable = { BYZ_debt_missed_payments = 0 }
 	set_variable = { BYZ_debt_extensions_used = 0 }
-	set_variable = { BYZ_imperial_integrations_count = 0 }
 	set_variable = { BYZ_foreign_bailouts = 0 }
 	set_variable = { BYZ_parliament_backing = 65 }
 	set_variable = { BYZ_soviet_leverage = 0 }
@@ -303,19 +302,6 @@ promote_character = {
 promote_character = {
 	character = BYZ_themistoklis_sofoulis
 	ideology = liberalism
-}
-
-1939.1.1 = {
-	BYZ_emperor_george_ii = {
-		add_country_leader_role = {
-			country_leader = {
-				ideology = despotism
-				traits = { byz_imperial_restorer }
-				expire = "1965.1.1.1"
-			}
-			promote_leader = yes
-		}
-	}
 }
 
 if = {

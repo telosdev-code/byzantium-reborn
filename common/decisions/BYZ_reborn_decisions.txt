@@ -4,41 +4,6 @@
 
 the_byz_category = {
 
-	byz_proclaim_byzantium = {
-		icon = generic_form_nation
-
-		allowed = {
-			original_tag = GRE
-		}
-
-		available = {
-			is_subject = no
-			OR = {
-				has_completed_focus = BYZ_megali_idea
-				controls_state = 797
-			}
-		}
-
-		visible = {
-			NOT = { has_country_flag = byz_reborn_proclaimed }
-		}
-
-		cost = 25
-		fire_only_once = yes
-
-		complete_effect = {
-			set_cosmetic_tag = BYZ_REBORN
-			set_country_flag = byz_reborn_proclaimed
-			set_global_flag = form_byzantine_empire_flag
-			add_stability = 0.05
-			add_war_support = 0.05
-		}
-
-		ai_will_do = {
-			factor = 200
-		}
-	}
-
 	byz_restore_constantinople = {
 		icon = generic_form_nation
 
@@ -52,6 +17,7 @@ the_byz_category = {
 		}
 
 		visible = {
+			has_country_flag = byz_lost_constantinople
 			NOT = { has_country_flag = byz_constantinople_restored }
 		}
 
@@ -82,6 +48,7 @@ the_byz_category = {
 		visible = {
 			is_ai = no
 			has_country_flag = byz_reborn_proclaimed
+			NOT = { has_country_flag = BYZ_subordinated_regime }
 		}
 
 		complete_effect = {
@@ -123,6 +90,7 @@ the_byz_category = {
 				has_completed_focus = BYZ_megali_idea
 				has_completed_focus = BYZ_balkan_socialist_federation
 				has_completed_focus = BYZ_soviet_regional_claims
+				has_completed_focus = BYZ_authoritarian_imperial_mandate
 			}
 		}
 
@@ -193,82 +161,6 @@ the_byz_category = {
 			}
 		}
 		ai_will_do = { factor = 80 }
-	}
-}
-
-###################################
-#### PER-STATE INTEGRATION     ####
-###################################
-
-BYZ_state_integration_category = {
-
-	BYZ_integrate_state = {
-		icon = generic_form_nation
-
-		allowed = {
-			original_tag = GRE
-		}
-
-		state_target = yes
-		on_map_mode = map_and_decisions_view
-		target_array = controlled_states
-
-		target_root_trigger = {
-			original_tag = GRE
-		}
-
-		target_trigger = {
-			FROM = {
-				is_controlled_by = ROOT
-				NOT = { is_core_of = ROOT }
-				is_claimed_by = ROOT
-				BYZ_state_eligible_for_core = yes
-			}
-		}
-
-		visible = {
-			BYZ_has_settled_politics = yes
-			FROM = {
-				is_controlled_by = ROOT
-				NOT = { is_core_of = ROOT }
-				is_claimed_by = ROOT
-				BYZ_state_eligible_for_core = yes
-			}
-		}
-
-		available = {
-			FROM = {
-				is_fully_controlled_by = ROOT
-			}
-		}
-
-		cost = 50
-		days_remove = 120
-		fire_only_once = no
-
-		cancel_trigger = {
-			OR = {
-				FROM = {
-					OR = {
-						NOT = { is_controlled_by = ROOT }
-						is_core_of = ROOT
-					}
-				}
-				NOT = { FROM = { BYZ_state_eligible_for_core = yes } }
-			}
-		}
-
-		remove_effect = {
-			FROM = {
-				add_core_of = ROOT
-			}
-			BYZ_apply_escalating_imperial_cost_effect = yes
-			BYZ_update_ethnic_tension_effect = yes
-		}
-
-		ai_will_do = {
-			factor = 100
-		}
 	}
 }
 

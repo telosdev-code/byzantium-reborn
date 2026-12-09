@@ -59,7 +59,7 @@ BYZ_debt_category = {
 						NOT = { has_country_flag = BYZ_debt_resolved }
 						NOT = { has_country_flag = BYZ_dem_conference_fired }
 					}
-					activate_mission = BYZ_debt_installment_mission
+					country_event = { id = byz_reborn.167 days = 1 }
 				}
 			}
 		}

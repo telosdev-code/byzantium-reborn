@@ -8,7 +8,6 @@ BYZ_init_debt_system_effect = {
 		set_variable = { BYZ_credit_score = 35 }
 		set_variable = { BYZ_debt_missed_payments = 0 }
 		set_variable = { BYZ_debt_extensions_used = 0 }
-		set_variable = { BYZ_imperial_integrations_count = 0 }
 		set_variable = { BYZ_foreign_bailouts = 0 }
 		set_variable = { BYZ_parliament_backing = 60 }
 		set_variable = { BYZ_soviet_leverage = 0 }
@@ -50,9 +49,8 @@ BYZ_init_debt_system_effect = {
 	}
 }
 
-BYZ_update_credit_modifier_effect = {
+BYZ_recalculate_credit_tier_effect = {
 	clamp_variable = { var = BYZ_credit_score min = 0 max = 100 }
-	clamp_variable = { var = BYZ_debt_balance min = 0 max = 200 }
 	if = {
 		limit = { check_variable = { var = BYZ_credit_score value = 75 compare = greater_than_or_equals } }
 		set_variable = { BYZ_credit_cg_mod = -0.05 }
@@ -76,6 +74,11 @@ BYZ_update_credit_modifier_effect = {
 		set_variable = { BYZ_credit_build_mod = -0.10 }
 		set_variable = { BYZ_credit_trade_mod = -0.30 }
 	}
+}
+
+BYZ_update_credit_modifier_effect = {
+	clamp_variable = { var = BYZ_debt_balance min = 0 max = 200 }
+	BYZ_recalculate_credit_tier_effect = yes
 
 	if = {
 		limit = {
@@ -102,10 +105,7 @@ BYZ_update_credit_modifier_effect = {
 				NOT = { has_country_flag = BYZ_debt_defaulted }
 			}
 			add_to_variable = { BYZ_credit_score = 10 }
-			clamp_variable = { var = BYZ_credit_score min = 0 max = 100 }
-			set_variable = { BYZ_credit_cg_mod = -0.05 }
-			set_variable = { BYZ_credit_build_mod = 0.08 }
-			set_variable = { BYZ_credit_trade_mod = 0.25 }
+			BYZ_recalculate_credit_tier_effect = yes
 			add_stability = 0.05
 			if = {
 				limit = { has_country_flag = BYZ_route_democracy NOT = { has_idea = BYZ_civic_recovery } }
@@ -138,11 +138,33 @@ BYZ_repudiate_or_default_debt_effect = {
 BYZ_apply_anatolian_reconciliation_effect = {
 	if = { limit = { has_idea = BYZ_turk_opposition } remove_ideas = BYZ_turk_opposition }
 	if = { limit = { has_idea = BYZ_turk_discontent } remove_ideas = BYZ_turk_discontent }
+	every_owned_state = {
+		limit = { OR = { state = 339 state = 340 state = 347 } }
+		if = {
+			limit = { has_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm } }
+			remove_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm }
+		}
+		if = {
+			limit = { has_dynamic_modifier = { modifier = BYZ_anatolian_pacified_dm } }
+			remove_dynamic_modifier = { modifier = BYZ_anatolian_pacified_dm }
+		}
+	}
 }
 
 BYZ_apply_anatolian_pacification_effect = {
 	if = { limit = { has_idea = BYZ_turk_opposition } remove_ideas = BYZ_turk_opposition }
 	if = { limit = { has_idea = BYZ_turk_discontent } remove_ideas = BYZ_turk_discontent }
+	every_owned_state = {
+		limit = { OR = { state = 339 state = 340 state = 347 } }
+		if = {
+			limit = { has_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm } }
+			remove_dynamic_modifier = { modifier = BYZ_anatolian_unrest_dm }
+		}
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = BYZ_anatolian_pacified_dm } } }
+			add_dynamic_modifier = { modifier = BYZ_anatolian_pacified_dm }
+		}
+	}
 }
 
 BYZ_clear_independent_regime_effect = {
@@ -163,13 +185,415 @@ BYZ_clear_independent_regime_effect = {
 	if = { limit = { has_idea = BYZ_civic_recovery } remove_ideas = BYZ_civic_recovery }
 	if = { limit = { has_idea = BYZ_constitutional_crown_idea } remove_ideas = BYZ_constitutional_crown_idea }
 	if = { limit = { has_idea = BYZ_autocratic_crown_idea } remove_ideas = BYZ_autocratic_crown_idea }
+	if = { limit = { has_idea = BYZ_imperial_pacification_idea } remove_ideas = BYZ_imperial_pacification_idea }
+	if = { limit = { has_idea = BYZ_imperial_pacification_idea_2 } remove_ideas = BYZ_imperial_pacification_idea_2 }
+	BYZ_update_ethnic_tension_effect = yes
+	BYZ_sync_regional_order_effect = yes
+}
+
+# Automatically core eligible claimed non-core states once compliance hits threshold (50% standard, 80% Authoritarian extended)
+BYZ_auto_core_compliant_states_effect = {
+	if = {
+		limit = { BYZ_has_settled_politics = yes }
+		set_temp_variable = { BYZ_newly_cored_any = 0 }
+		every_controlled_state = {
+			limit = {
+				is_fully_controlled_by = ROOT
+				NOT = { is_core_of = ROOT }
+				is_claimed_by = ROOT
+				BYZ_state_eligible_for_core = yes
+				BYZ_state_meets_integration_compliance = yes
+			}
+			add_core_of = ROOT
+			set_temp_variable = { BYZ_newly_cored_any = 1 }
+		}
+		if = {
+			limit = { check_variable = { BYZ_newly_cored_any > 0 } }
+			BYZ_update_ethnic_tension_effect = yes
+		}
+	}
+}
+
+# Safely transfer only non-core states cored by FROM so Byzantine cores (e.g. Constantinople, Smyrna) are never lost
+BYZ_transfer_non_core_puppet_states_effect = {
+	every_owned_state = {
+		limit = {
+			is_controlled_by = ROOT
+			is_core_of = FROM
+			NOT = { is_core_of = ROOT }
+		}
+		transfer_state_to = FROM
+	}
+}
+
+BYZ_release_emto_supervised_effect = {
+	BYZ_transfer_non_core_puppet_states_effect = yes
+	if = {
+		limit = { has_dlc = "Man the Guns" }
+		set_autonomy = {
+			target = FROM
+			autonomous_state = autonomy_supervised_state
+			freedom_level = 0.75
+		}
+	}
+	else_if = {
+		limit = { has_dlc = "Together for Victory" }
+		set_autonomy = {
+			target = FROM
+			autonomous_state = autonomy_puppet
+			freedom_level = 0.5
+		}
+	}
+	else = {
+		puppet = FROM
+	}
+	FROM = {
+		set_politics = {
+			ruling_party = democratic
+			elections_allowed = yes
+		}
+		set_popularities = {
+			democratic = 70
+			neutrality = 15
+			communism = 10
+			fascism = 5
+		}
+		set_country_flag = BYZ_emto_member
+		if = {
+			limit = { NOT = { has_idea = BYZ_emto_member_idea } }
+			add_ideas = BYZ_emto_member_idea
+		}
+	}
+	if = {
+		limit = { is_faction_leader = yes }
+		add_to_faction = FROM
+	}
+	BYZ_sync_regional_order_effect = yes
 	BYZ_update_ethnic_tension_effect = yes
 }
 
-BYZ_apply_escalating_imperial_cost_effect = {
+BYZ_release_iedc_puppet_effect = {
+	BYZ_transfer_non_core_puppet_states_effect = yes
 	if = {
-		limit = { has_country_flag = BYZ_route_monarchy }
-		add_to_variable = { BYZ_imperial_integrations_count = 1 }
+		limit = { has_dlc = "Together for Victory" }
+		set_autonomy = {
+			target = FROM
+			autonomous_state = autonomy_puppet
+			freedom_level = 0.25
+		}
+	}
+	else = {
+		puppet = FROM
+	}
+	FROM = {
+		set_politics = {
+			ruling_party = neutrality
+			elections_allowed = no
+		}
+		set_popularities = {
+			neutrality = 70
+			democratic = 15
+			fascism = 10
+			communism = 5
+		}
+		set_country_flag = BYZ_iedc_member
+	}
+	BYZ_sync_regional_order_effect = yes
+	BYZ_update_ethnic_tension_effect = yes
+}
+
+BYZ_release_socialist_puppet_effect = {
+	BYZ_transfer_non_core_puppet_states_effect = yes
+	if = {
+		limit = { has_dlc = "Together for Victory" }
+		set_autonomy = {
+			target = FROM
+			autonomous_state = autonomy_puppet
+			freedom_level = 0.25
+		}
+	}
+	else = {
+		puppet = FROM
+	}
+	FROM = {
+		set_politics = {
+			ruling_party = communism
+			elections_allowed = no
+		}
+		set_popularities = {
+			communism = 70
+			neutrality = 10
+			democratic = 15
+			fascism = 5
+		}
+		set_country_flag = BYZ_socialist_commonwealth_member
+	}
+	if = {
+		limit = { is_faction_leader = yes }
+		add_to_faction = FROM
+	}
+	BYZ_sync_regional_order_effect = yes
+	BYZ_update_ethnic_tension_effect = yes
+}
+
+# Immediate expulsion check on on_war_relation_added (ROOT = attacker/joiner, FROM = defender)
+BYZ_handle_member_war_expulsion_effect = {
+	if = {
+		limit = {
+			OR = {
+				has_country_flag = BYZ_emto_member
+				has_country_flag = BYZ_iedc_member
+				has_country_flag = BYZ_socialist_commonwealth_member
+				original_tag = GRE
+			}
+			FROM = {
+				OR = {
+					has_country_flag = BYZ_emto_member
+					has_country_flag = BYZ_iedc_member
+					has_country_flag = BYZ_socialist_commonwealth_member
+					original_tag = GRE
+				}
+			}
+		}
+		GRE = { BYZ_sync_regional_order_effect = yes }
+	}
+}
+
+# Reconciles EMTO, IEDC, and Socialist Commonwealth membership, member-vs-member war expulsions, and dynamic spirit scaling.
+# Byzantium NEVER loses its dynamic spirit unless it becomes a subject of another state (is_subject = yes).
+BYZ_sync_regional_order_effect = {
+	if = {
+		limit = { is_subject = yes }
+		if = {
+			limit = { has_dynamic_modifier = { modifier = BYZ_emto_leader_dm } }
+			remove_dynamic_modifier = { modifier = BYZ_emto_leader_dm }
+		}
+		if = {
+			limit = { has_dynamic_modifier = { modifier = BYZ_iedc_overlord_dm } }
+			remove_dynamic_modifier = { modifier = BYZ_iedc_overlord_dm }
+		}
+		if = {
+			limit = { has_dynamic_modifier = { modifier = BYZ_socialist_metropole_dm } }
+			remove_dynamic_modifier = { modifier = BYZ_socialist_metropole_dm }
+		}
+	}
+
+	# --- 1. EMTO two-pass mark-and-sweep expulsion ---
+	every_other_country = {
+		limit = {
+			has_country_flag = BYZ_emto_member
+			OR = {
+				exists = no
+				has_war_with = GRE
+				any_other_country = {
+					has_country_flag = BYZ_emto_member
+					has_war_with = PREV
+				}
+			}
+		}
+		set_country_flag = BYZ_emto_expel_pending
+	}
+	every_other_country = {
+		limit = { has_country_flag = BYZ_emto_expel_pending }
+		clr_country_flag = BYZ_emto_expel_pending
+		clr_country_flag = BYZ_emto_member
+		if = {
+			limit = { has_idea = BYZ_emto_member_idea }
+			remove_ideas = BYZ_emto_member_idea
+		}
+	}
+
+	set_variable = { BYZ_emto_member_count = 0 }
+	every_other_country = {
+		limit = {
+			exists = yes
+			has_country_flag = BYZ_emto_member
+		}
+		if = {
+			limit = { NOT = { has_idea = BYZ_emto_member_idea } }
+			add_ideas = BYZ_emto_member_idea
+		}
+		GRE = { add_to_variable = { BYZ_emto_member_count = 1 } }
+	}
+	set_temp_variable = { BYZ_emto_eff = BYZ_emto_member_count }
+	if = {
+		limit = { check_variable = { BYZ_emto_eff > 10 } }
+		set_temp_variable = { BYZ_emto_eff = 10 }
+	}
+	set_variable = { BYZ_emto_factory_output = BYZ_emto_eff }
+	multiply_variable = { BYZ_emto_factory_output = 0.02 }
+	set_variable = { BYZ_emto_construction_speed = BYZ_emto_eff }
+	multiply_variable = { BYZ_emto_construction_speed = 0.02 }
+	set_variable = { BYZ_emto_mobilization_speed = BYZ_emto_eff }
+	multiply_variable = { BYZ_emto_mobilization_speed = 0.02 }
+	set_variable = { BYZ_emto_core_defence = BYZ_emto_eff }
+	multiply_variable = { BYZ_emto_core_defence = 0.015 }
+	if = {
+		limit = { has_country_flag = BYZ_emto_readiness_upgraded }
+		set_variable = { BYZ_emto_army_org = BYZ_emto_eff }
+		multiply_variable = { BYZ_emto_army_org = 0.02 }
+		set_variable = { BYZ_emto_training_time = BYZ_emto_eff }
+		multiply_variable = { BYZ_emto_training_time = -0.02 }
+	}
+	else = {
+		set_variable = { BYZ_emto_army_org = BYZ_emto_eff }
+		multiply_variable = { BYZ_emto_army_org = 0.015 }
+		set_variable = { BYZ_emto_training_time = BYZ_emto_eff }
+		multiply_variable = { BYZ_emto_training_time = -0.015 }
+	}
+
+	# --- 2. IEDC two-pass mark-and-sweep expulsion ---
+	every_other_country = {
+		limit = {
+			has_country_flag = BYZ_iedc_member
+			OR = {
+				exists = no
+				has_war_with = GRE
+				AND = {
+					NOT = { is_subject_of = GRE }
+					NOT = { has_country_flag = BYZ_iedc_associate }
+				}
+				any_other_country = {
+					has_country_flag = BYZ_iedc_member
+					has_war_with = PREV
+				}
+			}
+		}
+		set_country_flag = BYZ_iedc_expel_pending
+	}
+	every_other_country = {
+		limit = { has_country_flag = BYZ_iedc_expel_pending }
+		clr_country_flag = BYZ_iedc_expel_pending
+		clr_country_flag = BYZ_iedc_member
+		clr_country_flag = BYZ_iedc_associate
+		if = { limit = { has_idea = BYZ_iedc_member_idea } remove_ideas = BYZ_iedc_member_idea }
+		if = { limit = { has_idea = BYZ_iedc_member_idea_2 } remove_ideas = BYZ_iedc_member_idea_2 }
+	}
+
+	set_variable = { BYZ_iedc_member_count = 0 }
+	every_other_country = {
+		limit = {
+			exists = yes
+			has_country_flag = BYZ_iedc_member
+		}
+		if = {
+			limit = {
+				GRE = {
+					OR = {
+						has_country_flag = BYZ_iedc_resources_upgraded
+						has_country_flag = BYZ_iedc_industry_upgraded
+					}
+				}
+			}
+			if = { limit = { has_idea = BYZ_iedc_member_idea } remove_ideas = BYZ_iedc_member_idea }
+			if = { limit = { NOT = { has_idea = BYZ_iedc_member_idea_2 } } add_ideas = BYZ_iedc_member_idea_2 }
+		}
+		else = {
+			if = { limit = { NOT = { has_idea = BYZ_iedc_member_idea } } add_ideas = BYZ_iedc_member_idea }
+		}
+		GRE = { add_to_variable = { BYZ_iedc_member_count = 1 } }
+	}
+	set_temp_variable = { BYZ_iedc_eff = BYZ_iedc_member_count }
+	if = {
+		limit = { check_variable = { BYZ_iedc_eff > 10 } }
+		set_temp_variable = { BYZ_iedc_eff = 10 }
+	}
+	set_variable = { BYZ_iedc_construction_speed = BYZ_iedc_eff }
+	multiply_variable = { BYZ_iedc_construction_speed = 0.02 }
+	if = {
+		limit = { has_country_flag = BYZ_iedc_industry_upgraded }
+		set_variable = { BYZ_iedc_factory_output = BYZ_iedc_eff }
+		multiply_variable = { BYZ_iedc_factory_output = 0.025 }
+		set_variable = { BYZ_iedc_consumer_goods = BYZ_iedc_eff }
+		multiply_variable = { BYZ_iedc_consumer_goods = -0.01 }
+	}
+	else = {
+		set_variable = { BYZ_iedc_factory_output = BYZ_iedc_eff }
+		multiply_variable = { BYZ_iedc_factory_output = 0.02 }
+		set_variable = { BYZ_iedc_consumer_goods = BYZ_iedc_eff }
+		multiply_variable = { BYZ_iedc_consumer_goods = -0.005 }
+	}
+	if = {
+		limit = { has_country_flag = BYZ_iedc_resources_upgraded }
+		set_variable = { BYZ_iedc_resources = BYZ_iedc_eff }
+		multiply_variable = { BYZ_iedc_resources = 0.035 }
+	}
+	else = {
+		set_variable = { BYZ_iedc_resources = BYZ_iedc_eff }
+		multiply_variable = { BYZ_iedc_resources = 0.025 }
+	}
+
+	# --- 3. Socialist Commonwealth two-pass mark-and-sweep expulsion ---
+	every_other_country = {
+		limit = {
+			has_country_flag = BYZ_socialist_commonwealth_member
+			OR = {
+				exists = no
+				has_war_with = GRE
+				any_other_country = {
+					has_country_flag = BYZ_socialist_commonwealth_member
+					has_war_with = PREV
+				}
+			}
+		}
+		set_country_flag = BYZ_soc_expel_pending
+	}
+	every_other_country = {
+		limit = { has_country_flag = BYZ_soc_expel_pending }
+		clr_country_flag = BYZ_soc_expel_pending
+		clr_country_flag = BYZ_socialist_commonwealth_member
+		if = { limit = { has_idea = BYZ_socialist_commonwealth_member_idea } remove_ideas = BYZ_socialist_commonwealth_member_idea }
+		if = { limit = { has_idea = BYZ_socialist_commonwealth_member_idea_2 } remove_ideas = BYZ_socialist_commonwealth_member_idea_2 }
+	}
+
+	set_variable = { BYZ_socialist_member_count = 0 }
+	every_other_country = {
+		limit = {
+			exists = yes
+			has_country_flag = BYZ_socialist_commonwealth_member
+		}
+		if = {
+			limit = { GRE = { has_country_flag = BYZ_socialist_metropole_upgraded } }
+			if = { limit = { has_idea = BYZ_socialist_commonwealth_member_idea } remove_ideas = BYZ_socialist_commonwealth_member_idea }
+			if = { limit = { NOT = { has_idea = BYZ_socialist_commonwealth_member_idea_2 } } add_ideas = BYZ_socialist_commonwealth_member_idea_2 }
+		}
+		else = {
+			if = { limit = { NOT = { has_idea = BYZ_socialist_commonwealth_member_idea } } add_ideas = BYZ_socialist_commonwealth_member_idea }
+		}
+		GRE = { add_to_variable = { BYZ_socialist_member_count = 1 } }
+	}
+	set_temp_variable = { BYZ_soc_eff = BYZ_socialist_member_count }
+	if = {
+		limit = { check_variable = { BYZ_soc_eff > 10 } }
+		set_temp_variable = { BYZ_soc_eff = 10 }
+	}
+	if = {
+		limit = { has_country_flag = BYZ_socialist_demo_upgraded }
+		set_variable = { BYZ_soc_metro_pop_growth = BYZ_soc_eff }
+		multiply_variable = { BYZ_soc_metro_pop_growth = 0.06 }
+		add_to_variable = { BYZ_soc_metro_pop_growth = 0.05 }
+		set_variable = { BYZ_soc_metro_conscription = BYZ_soc_eff }
+		multiply_variable = { BYZ_soc_metro_conscription = 0.015 }
+	}
+	else = {
+		set_variable = { BYZ_soc_metro_pop_growth = BYZ_soc_eff }
+		multiply_variable = { BYZ_soc_metro_pop_growth = 0.04 }
+		add_to_variable = { BYZ_soc_metro_pop_growth = 0.05 }
+		set_variable = { BYZ_soc_metro_conscription = BYZ_soc_eff }
+		multiply_variable = { BYZ_soc_metro_conscription = 0.01 }
+	}
+	if = {
+		limit = { has_country_flag = BYZ_socialist_metropole_upgraded }
+		set_variable = { BYZ_soc_metro_factory_output = BYZ_soc_eff }
+		multiply_variable = { BYZ_soc_metro_factory_output = 0.015 }
+		set_variable = { BYZ_soc_metro_resources = BYZ_soc_eff }
+		multiply_variable = { BYZ_soc_metro_resources = 0.025 }
+	}
+	else = {
+		set_variable = { BYZ_soc_metro_factory_output = BYZ_soc_eff }
+		multiply_variable = { BYZ_soc_metro_factory_output = 0.01 }
+		set_variable = { BYZ_soc_metro_resources = BYZ_soc_eff }
+		multiply_variable = { BYZ_soc_metro_resources = 0.015 }
 	}
 }
 
@@ -369,7 +793,10 @@ BYZ_sync_officer_corps_effect = {
 BYZ_update_ethnic_tension_effect = {
 	set_variable = { BYZ_ethnic_tension_states = 0 }
 	every_controlled_state = {
-		limit = { NOT = { is_core_of = PREV } }
+		limit = {
+			is_owned_by = PREV
+			NOT = { is_core_of = PREV }
+		}
 		PREV = { add_to_variable = { BYZ_ethnic_tension_states = 1 } }
 	}
 	if = {
