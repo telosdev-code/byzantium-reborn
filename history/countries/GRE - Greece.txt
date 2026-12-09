@@ -121,9 +121,17 @@ set_convoys = 80
 
 	complete_national_focus = BYZ_political_effort
 	complete_national_focus = BYZ_royal_debt_commission
+	complete_national_focus = BYZ_crown_customs_levy
+	complete_national_focus = BYZ_royal_bank_audit
 	complete_national_focus = BYZ_support_monarchism
 	complete_national_focus = BYZ_constitutional_george
+	complete_national_focus = BYZ_crown_parliamentary_audit
+	complete_national_focus = BYZ_crown_parliamentary_industry
+	complete_national_focus = BYZ_crown_bond_redemption
 	complete_national_focus = BYZ_crown_anatolia_settlement
+	complete_national_focus = BYZ_crown_officer_loyalty
+	complete_national_focus = BYZ_theos_walls
+	complete_national_focus = BYZ_const_solvency_act
 	complete_national_focus = BYZ_megali_idea
 	complete_national_focus = BYZ_army_effort
 	complete_national_focus = BYZ_doctrine_effort

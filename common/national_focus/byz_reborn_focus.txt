@@ -28,7 +28,7 @@ focus_tree = {
 		}
 		x = 7
 		y = 0
-		cost = 5
+		cost = 3
 		ai_will_do = { factor = 35 }
 		available_if_capitulated = yes
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -47,16 +47,16 @@ focus_tree = {
 		prerequisite = { focus = BYZ_political_effort }
 		x = 7
 		y = 1
-		cost = 5
+		cost = 4
 		ai_will_do = { factor = 30 }
 		available_if_capitulated = yes
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
-			custom_effect_tooltip = BYZ_debt_focus_relief_tt
+			custom_effect_tooltip = BYZ_debt_focus_relief_5_tt
 			if = {
 				limit = { check_variable = { BYZ_debt_balance > 0 } }
-				subtract_from_variable = { BYZ_debt_balance = 10 }
+				subtract_from_variable = { BYZ_debt_balance = 5 }
 			}
 			add_to_variable = { BYZ_credit_score = 6 }
 			BYZ_update_credit_modifier_effect = yes
@@ -71,12 +71,61 @@ focus_tree = {
 	}
 
 	focus = {
+		id = BYZ_crown_customs_levy
+		icon = GFX_goal_generic_positive_trade_relations
+		prerequisite = { focus = BYZ_royal_debt_commission }
+		x = 5
+		y = 2
+		cost = 3
+		ai_will_do = { factor = 25 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_debt_focus_relief_5_tt
+			if = {
+				limit = { check_variable = { BYZ_debt_balance > 0 } }
+				subtract_from_variable = { BYZ_debt_balance = 5 }
+			}
+			add_to_variable = { BYZ_credit_score = 4 }
+			BYZ_update_credit_modifier_effect = yes
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = BYZ_royal_bank_audit
+		icon = GFX_focus_generic_treaty
+		prerequisite = { focus = BYZ_royal_debt_commission }
+		x = 9
+		y = 2
+		cost = 4
+		ai_will_do = { factor = 25 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_to_variable = { BYZ_credit_score = 5 }
+			BYZ_update_credit_modifier_effect = yes
+			add_stability = 0.03
+			if = {
+				limit = { has_active_mission = BYZ_debt_installment_mission }
+				add_days_mission_timeout = {
+					mission = BYZ_debt_installment_mission
+					days = 30
+				}
+			}
+		}
+	}
+
+	focus = {
 		id = BYZ_support_monarchism
 		icon = GFX_goal_support_monarchism
-		prerequisite = { focus = BYZ_royal_debt_commission }
+		prerequisite = { focus = BYZ_crown_customs_levy }
+		prerequisite = { focus = BYZ_royal_bank_audit }
 		x = 7
-		y = 2
-		cost = 8
+		y = 3
+		cost = 5
 		ai_will_do = { factor = 22 }
 		available_if_capitulated = yes
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -122,9 +171,9 @@ focus_tree = {
 		icon = GFX_focus_generic_court
 		prerequisite = { focus = BYZ_support_monarchism }
 		mutually_exclusive = { focus = BYZ_authoritarian_george }
-		x = 5
-		y = 3
-		cost = 8
+		x = 4
+		y = 4
+		cost = 5
 		available = {
 			NOT = { has_country_flag = BYZ_subordinated_regime }
 		}
@@ -153,9 +202,9 @@ focus_tree = {
 		icon = GFX_focus_rom_royal_dictatorship
 		prerequisite = { focus = BYZ_support_monarchism }
 		mutually_exclusive = { focus = BYZ_constitutional_george }
-		x = 9
-		y = 3
-		cost = 8
+		x = 10
+		y = 4
+		cost = 5
 		available = {
 			NOT = { has_country_flag = BYZ_subordinated_regime }
 		}
@@ -170,17 +219,44 @@ focus_tree = {
 			}
 			add_ideas = BYZ_autocratic_crown_idea
 			BYZ_sync_officer_corps_effect = yes
+			custom_effect_tooltip = BYZ_debt_stabilization_tt
 			country_event = byz_reborn.110
+		}
+	}
+
+	focus = {
+		id = BYZ_crown_parliamentary_audit
+		icon = GFX_focus_generic_treaty
+		prerequisite = { focus = BYZ_constitutional_george }
+		x = 3
+		y = 5
+		cost = 4
+		available = {
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+		}
+		ai_will_do = { factor = 16 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_debt_focus_relief_5_tt
+			if = {
+				limit = { check_variable = { BYZ_debt_balance > 0 } }
+				subtract_from_variable = { BYZ_debt_balance = 5 }
+			}
+			add_to_variable = { BYZ_credit_score = 6 }
+			BYZ_update_credit_modifier_effect = yes
+			add_to_variable = { BYZ_parliament_backing = 10 }
+			clamp_variable = { var = BYZ_parliament_backing min = 0 max = 100 }
 		}
 	}
 
 	focus = {
 		id = BYZ_crown_parliamentary_industry
 		icon = GFX_focus_generic_industry_3
-		prerequisite = { focus = BYZ_constitutional_george }
-		x = 4
-		y = 4
-		cost = 8
+		prerequisite = { focus = BYZ_crown_parliamentary_audit }
+		x = 3
+		y = 6
+		cost = 5
 		available = {
 			NOT = { has_country_flag = BYZ_subordinated_regime }
 		}
@@ -191,7 +267,7 @@ focus_tree = {
 			add_ideas = BYZ_royal_industrial_charter
 			if = {
 				limit = { check_variable = { BYZ_debt_balance > 0 } }
-				subtract_from_variable = { BYZ_debt_balance = 10 }
+				subtract_from_variable = { BYZ_debt_balance = 5 }
 				BYZ_update_credit_modifier_effect = yes
 			}
 			random_owned_controlled_state = {
@@ -208,12 +284,67 @@ focus_tree = {
 	}
 
 	focus = {
+		id = BYZ_crown_bond_redemption
+		icon = GFX_goal_generic_consumer_goods
+		prerequisite = { focus = BYZ_crown_parliamentary_industry }
+		x = 3
+		y = 7
+		cost = 4
+		available = {
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+		}
+		ai_will_do = { factor = 16 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_debt_focus_relief_5_tt
+			if = {
+				limit = { check_variable = { BYZ_debt_balance > 0 } }
+				subtract_from_variable = { BYZ_debt_balance = 5 }
+			}
+			add_to_variable = { BYZ_credit_score = 8 }
+			BYZ_update_credit_modifier_effect = yes
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = BYZ_const_solvency_act
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = BYZ_crown_bond_redemption }
+		prerequisite = { focus = BYZ_theos_walls }
+		x = 3
+		y = 8
+		cost = 5
+		available = {
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+			check_variable = { var = BYZ_debt_balance value = 10 compare = less_than_or_equals }
+		}
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_resolve_debt_tt
+			BYZ_resolve_debt_crisis_effect = yes
+			add_stability = 0.05
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
 		id = BYZ_crown_anatolia_settlement
 		icon = GFX_goal_support_patriarch
 		prerequisite = { focus = BYZ_constitutional_george focus = BYZ_authoritarian_george }
 		x = 7
-		y = 4
-		cost = 8
+		y = 5
+		cost = 4
 		ai_will_do = { factor = 22 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
@@ -223,12 +354,94 @@ focus_tree = {
 	}
 
 	focus = {
+		id = BYZ_crown_officer_loyalty
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = { focus = BYZ_crown_anatolia_settlement }
+		x = 7
+		y = 6
+		cost = 4
+		available = {
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+		}
+		ai_will_do = { factor = 16 }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			army_experience = 20
+			add_command_power = 25
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = BYZ_auth_seize_foreign_concessions
+		icon = GFX_goal_generic_forceful_treaty
+		prerequisite = { focus = BYZ_authoritarian_george }
+		x = 11
+		y = 5
+		cost = 4
+		available = {
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+		}
+		ai_will_do = { factor = 16 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			if = {
+				limit = { check_variable = { BYZ_debt_balance > 0 } }
+				subtract_from_variable = { BYZ_debt_balance = 10 }
+				BYZ_update_credit_modifier_effect = yes
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = arms_factory size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_auth_currency_controls
+		icon = GFX_goal_generic_consumer_goods
+		prerequisite = { focus = BYZ_auth_seize_foreign_concessions }
+		x = 11
+		y = 6
+		cost = 4
+		available = {
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+		}
+		ai_will_do = { factor = 16 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+			if = {
+				limit = { check_variable = { BYZ_debt_balance > 0 } }
+				subtract_from_variable = { BYZ_debt_balance = 5 }
+				BYZ_update_credit_modifier_effect = yes
+			}
+		}
+	}
+
+	focus = {
 		id = BYZ_crown_state_investment
 		icon = GFX_focus_generic_military_industry
-		prerequisite = { focus = BYZ_authoritarian_george }
-		x = 10
-		y = 4
-		cost = 8
+		prerequisite = { focus = BYZ_auth_currency_controls }
+		x = 11
+		y = 7
+		cost = 5
 		available = {
 			NOT = { has_country_flag = BYZ_subordinated_regime }
 		}
@@ -257,12 +470,76 @@ focus_tree = {
 	}
 
 	focus = {
+		id = BYZ_auth_royal_security_decree
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = BYZ_crown_state_investment }
+		x = 11
+		y = 8
+		cost = 4
+		available = {
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+		}
+		ai_will_do = { factor = 15 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_war_support = 0.10
+			add_political_power = 50
+			add_popularity = {
+				ideology = neutrality
+				popularity = 0.05
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_auth_creditor_embargo_relief
+		icon = GFX_goal_generic_trade
+		prerequisite = { focus = BYZ_auth_royal_security_decree }
+		x = 11
+		y = 9
+		cost = 5
+		available = {
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+		}
+		ai_will_do = { factor = 18 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_to_variable = { BYZ_credit_score = 5 }
+			BYZ_update_credit_modifier_effect = yes
+			add_offsite_building = { type = industrial_complex level = 1 }
+		}
+	}
+
+	focus = {
+		id = BYZ_auth_autarkic_treasury
+		icon = GFX_goal_generic_production2
+		prerequisite = { focus = BYZ_auth_creditor_embargo_relief }
+		prerequisite = { focus = BYZ_theos_walls }
+		x = 11
+		y = 10
+		cost = 5
+		available = {
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+		}
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_resolve_debt_tt
+			BYZ_resolve_debt_crisis_effect = yes
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
 		id = BYZ_theos_walls
 		icon = GFX_goal_generic_fortify_city
-		prerequisite = { focus = BYZ_crown_anatolia_settlement }
+		prerequisite = { focus = BYZ_crown_officer_loyalty }
 		x = 7
-		y = 5
-		cost = 8
+		y = 7
+		cost = 5
 		available = {
 			NOT = { has_country_flag = BYZ_subordinated_regime }
 		}
@@ -297,9 +574,9 @@ focus_tree = {
 		icon = GFX_focus_generic_home_defense
 		prerequisite = { focus = BYZ_theos_walls }
 		mutually_exclusive = { focus = BYZ_berlin_mission }
-		x = 5
-		y = 6
-		cost = 8
+		x = 6
+		y = 8
+		cost = 5
 		available = {
 			NOT = { has_country_flag = BYZ_subordinated_regime }
 		}
@@ -325,9 +602,9 @@ focus_tree = {
 		icon = GFX_focus_generic_diplomatic_treaty
 		prerequisite = { focus = BYZ_theos_walls }
 		mutually_exclusive = { focus = BYZ_stand_byzantium }
-		x = 9
-		y = 6
-		cost = 8
+		x = 8
+		y = 8
+		cost = 5
 		available = {
 			NOT = { has_country_flag = BYZ_subordinated_regime }
 			GER = { exists = yes NOT = { has_war_with = ROOT } }
@@ -357,9 +634,9 @@ focus_tree = {
 		id = BYZ_create_faction
 		icon = GFX_goal_byz_faction
 		prerequisite = { focus = BYZ_stand_byzantium }
-		x = 5
-		y = 7
-		cost = 8
+		x = 6
+		y = 9
+		cost = 5
 		available = {
 			is_subject = no
 			is_in_faction = no
@@ -388,9 +665,9 @@ focus_tree = {
 		id = BYZ_join_axis
 		icon = GFX_goal_join_axis
 		prerequisite = { focus = BYZ_berlin_mission }
-		x = 9
-		y = 7
-		cost = 8
+		x = 8
+		y = 9
+		cost = 5
 		available = {
 			is_subject = no
 			is_in_faction = no
@@ -419,7 +696,7 @@ focus_tree = {
 		}
 		x = 7
 		y = 0
-		cost = 5
+		cost = 3
 		ai_will_do = { factor = 30 }
 		available_if_capitulated = yes
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -440,29 +717,47 @@ focus_tree = {
 		id = BYZ_dem_emergency_budget
 		icon = GFX_focus_generic_treaty
 		prerequisite = { focus = BYZ_support_liberalism }
-		x = 5
+		x = 4
 		y = 1
-		cost = 5
+		cost = 4
 		ai_will_do = { factor = 25 }
 		available_if_capitulated = yes
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
-			custom_effect_tooltip = BYZ_debt_focus_relief_tt
+			custom_effect_tooltip = BYZ_debt_focus_relief_5_tt
 			if = {
 				limit = { check_variable = { BYZ_debt_balance > 0 } }
-				subtract_from_variable = { BYZ_debt_balance = 10 }
+				subtract_from_variable = { BYZ_debt_balance = 5 }
 			}
-			add_to_variable = { BYZ_credit_score = 8 }
+			add_to_variable = { BYZ_credit_score = 6 }
 			BYZ_update_credit_modifier_effect = yes
 			add_stability = 0.03
 			if = {
 				limit = { has_active_mission = BYZ_debt_installment_mission }
 				add_days_mission_timeout = {
 					mission = BYZ_debt_installment_mission
-					days = 90
+					days = 60
 				}
 			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_bank_audit
+		icon = GFX_focus_generic_industry_2
+		prerequisite = { focus = BYZ_support_liberalism }
+		x = 7
+		y = 1
+		cost = 3
+		ai_will_do = { factor = 25 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_to_variable = { BYZ_credit_score = 6 }
+			BYZ_update_credit_modifier_effect = yes
+			add_stability = 0.05
 		}
 	}
 
@@ -470,20 +765,20 @@ focus_tree = {
 		id = BYZ_dem_creditor_accord
 		icon = GFX_goal_generic_positive_trade_relations
 		prerequisite = { focus = BYZ_support_liberalism }
-		x = 9
+		x = 10
 		y = 1
-		cost = 5
+		cost = 4
 		ai_will_do = { factor = 25 }
 		available_if_capitulated = yes
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
-			custom_effect_tooltip = BYZ_debt_focus_relief_tt
+			custom_effect_tooltip = BYZ_debt_focus_relief_5_tt
 			if = {
 				limit = { check_variable = { BYZ_debt_balance > 0 } }
-				subtract_from_variable = { BYZ_debt_balance = 10 }
+				subtract_from_variable = { BYZ_debt_balance = 5 }
 			}
-			add_to_variable = { BYZ_credit_score = 10 }
+			add_to_variable = { BYZ_credit_score = 8 }
 			BYZ_update_credit_modifier_effect = yes
 			if = {
 				limit = { ENG = { exists = yes NOT = { has_war_with = ROOT } } }
@@ -497,14 +792,35 @@ focus_tree = {
 	}
 
 	focus = {
+		id = BYZ_dem_constituent_assembly
+		icon = GFX_goal_generic_improve_relations
+		prerequisite = { focus = BYZ_dem_emergency_budget }
+		prerequisite = { focus = BYZ_dem_bank_audit }
+		prerequisite = { focus = BYZ_dem_creditor_accord }
+		x = 7
+		y = 2
+		cost = 4
+		ai_will_do = { factor = 25 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 50
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.05
+			}
+		}
+	}
+
+	focus = {
 		id = BYZ_crown_alexander
 		icon = GFX_focus_generic_monarchy_1
-		prerequisite = { focus = BYZ_dem_emergency_budget }
-		prerequisite = { focus = BYZ_dem_creditor_accord }
+		prerequisite = { focus = BYZ_dem_constituent_assembly }
 		mutually_exclusive = { focus = BYZ_proclaim_republic }
 		x = 5
-		y = 2
-		cost = 8
+		y = 3
+		cost = 5
 		available = {
 			NOT = { has_country_flag = BYZ_subordinated_regime }
 		}
@@ -541,12 +857,11 @@ focus_tree = {
 	focus = {
 		id = BYZ_proclaim_republic
 		icon = GFX_focus_generic_treaty
-		prerequisite = { focus = BYZ_dem_emergency_budget }
-		prerequisite = { focus = BYZ_dem_creditor_accord }
+		prerequisite = { focus = BYZ_dem_constituent_assembly }
 		mutually_exclusive = { focus = BYZ_crown_alexander }
 		x = 9
-		y = 2
-		cost = 8
+		y = 3
+		cost = 5
 		available = {
 			NOT = { has_country_flag = BYZ_subordinated_regime }
 		}
@@ -577,12 +892,33 @@ focus_tree = {
 	}
 
 	focus = {
+		id = BYZ_dem_general_elections
+		icon = GFX_focus_generic_diplomatic_treaty
+		prerequisite = { focus = BYZ_crown_alexander focus = BYZ_proclaim_republic }
+		x = 7
+		y = 4
+		cost = 4
+		available = {
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+		}
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			set_country_flag = BYZ_dem_elections_completed
+			add_stability = 0.05
+			add_political_power = 50
+			custom_effect_tooltip = BYZ_dem_elections_unlock_tt
+		}
+	}
+
+	focus = {
 		id = BYZ_dem_reconciliation
 		icon = GFX_focus_generic_concessions
-		prerequisite = { focus = BYZ_crown_alexander focus = BYZ_proclaim_republic }
-		x = 5
-		y = 3
-		cost = 8
+		prerequisite = { focus = BYZ_dem_general_elections }
+		x = 4
+		y = 5
+		cost = 5
 		ai_will_do = { factor = 22 }
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
 
@@ -596,17 +932,94 @@ focus_tree = {
 	focus = {
 		id = BYZ_dem_fiscal_reform
 		icon = GFX_focus_generic_industry_2
-		prerequisite = { focus = BYZ_crown_alexander focus = BYZ_proclaim_republic }
-		x = 9
-		y = 3
-		cost = 8
+		prerequisite = { focus = BYZ_dem_general_elections }
+		x = 7
+		y = 5
+		cost = 4
 		ai_will_do = { factor = 18 }
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
 
 		completion_reward = {
-			add_to_variable = { BYZ_credit_score = 10 }
+			custom_effect_tooltip = BYZ_debt_focus_relief_5_tt
+			if = {
+				limit = { check_variable = { BYZ_debt_balance > 0 } }
+				subtract_from_variable = { BYZ_debt_balance = 5 }
+			}
+			add_to_variable = { BYZ_credit_score = 8 }
 			BYZ_update_credit_modifier_effect = yes
-			custom_effect_tooltip = BYZ_credit_boost_10_tt
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_customs_modernization
+		icon = GFX_goal_generic_construct_naval_dockyard
+		prerequisite = { focus = BYZ_dem_general_elections }
+		x = 10
+		y = 5
+		cost = 4
+		ai_will_do = { factor = 16 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_debt_focus_relief_5_tt
+			if = {
+				limit = { check_variable = { BYZ_debt_balance > 0 } }
+				subtract_from_variable = { BYZ_debt_balance = 5 }
+			}
+			add_to_variable = { BYZ_credit_score = 6 }
+			BYZ_update_credit_modifier_effect = yes
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					is_coastal = yes
+					free_building_slots = { building = dockyard size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_civil_service_reform
+		icon = GFX_focus_generic_court
+		prerequisite = { focus = BYZ_dem_reconciliation }
+		x = 4
+		y = 6
+		cost = 4
+		ai_will_do = { factor = 14 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+			add_to_variable = { BYZ_credit_score = 5 }
+			BYZ_update_credit_modifier_effect = yes
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_merchant_marine
+		icon = GFX_goal_generic_navy_cruiser
+		prerequisite = { focus = BYZ_dem_customs_modernization }
+		x = 10
+		y = 6
+		cost = 4
+		ai_will_do = { factor = 14 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_equipment_to_stockpile = { type = convoy amount = 25 }
+			add_to_variable = { BYZ_credit_score = 4 }
+			BYZ_update_credit_modifier_effect = yes
 			random_owned_controlled_state = {
 				limit = {
 					is_core_of = ROOT
@@ -621,10 +1034,10 @@ focus_tree = {
 	focus = {
 		id = BYZ_womens_suffrage
 		icon = GFX_focus_generic_manpower
-		prerequisite = { focus = BYZ_dem_reconciliation }
-		x = 3
-		y = 4
-		cost = 8
+		prerequisite = { focus = BYZ_dem_civil_service_reform }
+		x = 4
+		y = 7
+		cost = 4
 		ai_will_do = { factor = 12 }
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
 
@@ -644,11 +1057,11 @@ focus_tree = {
 	focus = {
 		id = BYZ_anglo_french_guarantees
 		icon = GFX_goal_generic_positive_trade_relations
-		prerequisite = { focus = BYZ_dem_reconciliation }
+		prerequisite = { focus = BYZ_dem_civil_service_reform }
 		prerequisite = { focus = BYZ_dem_fiscal_reform }
 		x = 7
-		y = 4
-		cost = 8
+		y = 7
+		cost = 5
 		available = {
 			NOT = { has_country_flag = BYZ_subordinated_regime }
 			check_variable = { var = BYZ_credit_score value = 50 compare = greater_than_or_equals }
@@ -685,78 +1098,65 @@ focus_tree = {
 	}
 
 	focus = {
-		id = BYZ_cyprus_diplomacy
-		icon = GFX_focus_generic_diplomatic_treaty
+		id = BYZ_dem_civic_investment
+		icon = GFX_goal_generic_construction2
+		prerequisite = { focus = BYZ_dem_merchant_marine }
 		prerequisite = { focus = BYZ_dem_fiscal_reform }
-		x = 11
-		y = 4
-		cost = 8
-		available = {
-			NOT = { has_idea = BYZ_debt_crisis }
-			NOT = { has_country_flag = BYZ_subordinated_regime }
-			check_variable = { var = BYZ_credit_score value = 55 compare = greater_than_or_equals }
-			183 = { NOT = { is_owned_by = ROOT } }
-		}
-		ai_will_do = { factor = 15 }
-		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_POLITICAL }
+		x = 10
+		y = 7
+		cost = 5
+		ai_will_do = { factor = 16 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
+			custom_effect_tooltip = BYZ_debt_focus_relief_5_tt
 			if = {
-				limit = { 183 = { NOT = { is_core_of = ROOT } } }
-				183 = { add_core_of = ROOT }
+				limit = { check_variable = { BYZ_debt_balance > 0 } }
+				subtract_from_variable = { BYZ_debt_balance = 5 }
 			}
-			country_event = byz_reborn.101
+			add_to_variable = { BYZ_credit_score = 8 }
+			BYZ_update_credit_modifier_effect = yes
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = infrastructure size > 0 }
+				}
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
 		}
 	}
 
 	focus = {
-		id = BYZ_join_allies
-		icon = GFX_goal_join_allies
+		id = BYZ_dem_debt_redemption
+		icon = GFX_goal_generic_construct_civ_factory
 		prerequisite = { focus = BYZ_anglo_french_guarantees }
+		prerequisite = { focus = BYZ_dem_civic_investment }
 		x = 7
-		y = 5
-		cost = 8
+		y = 8
+		cost = 5
 		available = {
-			is_subject = no
-			is_in_faction = no
 			NOT = { has_country_flag = BYZ_subordinated_regime }
-			check_variable = { var = BYZ_credit_score value = 50 compare = greater_than_or_equals }
+			check_variable = { var = BYZ_debt_balance value = 10 compare = less_than_or_equals }
 		}
-		ai_will_do = {
-			factor = 14
-			modifier = {
-				factor = 0.25
-				has_war = no
-				ENG = { has_war = yes }
-			}
-		}
-		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
+			custom_effect_tooltip = BYZ_resolve_debt_tt
+			BYZ_resolve_debt_crisis_effect = yes
 			if = {
-				limit = {
-					ENG = {
-						exists = yes
-						is_faction_leader = yes
-						has_government = democratic
-						NOT = { has_war_with = ROOT }
-					}
-				}
-				ENG = { add_to_faction = ROOT }
+				limit = { NOT = { has_idea = BYZ_civic_recovery } }
+				add_ideas = BYZ_civic_recovery
 			}
-			else = {
-				set_rule = { can_create_factions = yes }
-				if = {
-					limit = { has_dlc = "No Compromise, No Surrender" }
-					create_faction_from_template = {
-						template = faction_template_defensive_democratic
-						name = BYZ_democratic_faction_name
-					}
-				}
-				else = {
-					create_faction = BYZ_democratic_faction_name
-				}
-			}
+			add_stability = 0.05
 		}
 	}
 
@@ -770,7 +1170,7 @@ focus_tree = {
 		}
 		x = 7
 		y = 0
-		cost = 5
+		cost = 3
 		available = {
 			has_country_flag = BYZ_branch_socialist
 		}
@@ -797,7 +1197,7 @@ focus_tree = {
 		mutually_exclusive = { focus = BYZ_soviet_intervention_branch }
 		x = 5
 		y = 1
-		cost = 8
+		cost = 5
 		available = {
 			has_country_flag = BYZ_consolidation_succeeded
 			NOT = { has_country_flag = BYZ_subordinated_regime }
@@ -818,6 +1218,7 @@ focus_tree = {
 			BYZ_apply_anatolian_reconciliation_effect = yes
 			add_ideas = BYZ_workers_councils
 			add_ideas = BYZ_red_spread
+			custom_effect_tooltip = BYZ_debt_stabilization_tt
 		}
 	}
 
@@ -828,7 +1229,7 @@ focus_tree = {
 		mutually_exclusive = { focus = BYZ_autonomous_socialism }
 		x = 10
 		y = 1
-		cost = 8
+		cost = 5
 		available = {
 			always = no
 			custom_trigger_tooltip = {
@@ -847,13 +1248,29 @@ focus_tree = {
 	}
 
 	focus = {
-		id = BYZ_agrarian_reform
-		icon = GFX_focus_generic_land_reclamation
+		id = BYZ_soc_peoples_bank
+		icon = GFX_goal_generic_consumer_goods
 		prerequisite = { focus = BYZ_autonomous_socialism }
 		x = 3
 		y = 2
-		cost = 8
-		ai_will_do = { factor = 15 }
+		cost = 4
+		ai_will_do = { factor = 16 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = BYZ_agrarian_reform
+		icon = GFX_focus_generic_land_reclamation
+		prerequisite = { focus = BYZ_autonomous_socialism }
+		x = 5
+		y = 2
+		cost = 4
+		ai_will_do = { factor = 16 }
 		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
@@ -866,12 +1283,73 @@ focus_tree = {
 	}
 
 	focus = {
-		id = BYZ_rural_health_housing
-		icon = GFX_focus_generic_workers
+		id = BYZ_soc_port_syndicates
+		icon = GFX_goal_generic_construct_naval_dockyard
 		prerequisite = { focus = BYZ_autonomous_socialism }
 		x = 7
 		y = 2
-		cost = 8
+		cost = 4
+		ai_will_do = { factor = 16 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					is_coastal = yes
+					free_building_slots = { building = dockyard size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_factory_committees
+		icon = GFX_goal_generic_production2
+		prerequisite = { focus = BYZ_soc_peoples_bank }
+		x = 3
+		y = 3
+		cost = 4
+		ai_will_do = { factor = 16 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = arms_factory size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_rural_health_housing
+		icon = GFX_focus_generic_workers
+		prerequisite = { focus = BYZ_agrarian_reform }
+		x = 5
+		y = 3
+		cost = 5
 		ai_will_do = { factor = 18 }
 		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_STABILITY }
 
@@ -889,13 +1367,67 @@ focus_tree = {
 	}
 
 	focus = {
+		id = BYZ_soc_militia_cadres
+		icon = GFX_goal_generic_allies_build_infantry
+		prerequisite = { focus = BYZ_soc_port_syndicates }
+		x = 7
+		y = 3
+		cost = 4
+		ai_will_do = { factor = 18 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			army_experience = 20
+			add_war_support = 0.10
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_end_capital_flight
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = BYZ_soc_factory_committees }
+		prerequisite = { focus = BYZ_rural_health_housing }
+		prerequisite = { focus = BYZ_soc_militia_cadres }
+		x = 5
+		y = 4
+		cost = 5
+		available = {
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+		}
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_resolve_debt_tt
+			BYZ_resolve_debt_crisis_effect = yes
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_anatolian_solidarity
+		icon = GFX_focus_generic_manpower
+		prerequisite = { focus = BYZ_soc_end_capital_flight }
+		x = 5
+		y = 5
+		cost = 4
+		ai_will_do = { factor = 18 }
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_stability = 0.05
+			add_war_support = 0.05
+			add_manpower = 25000
+		}
+	}
+
+	focus = {
 		id = BYZ_balkan_socialist_federation
 		icon = GFX_goal_byz_faction
-		prerequisite = { focus = BYZ_agrarian_reform }
-		prerequisite = { focus = BYZ_rural_health_housing }
+		prerequisite = { focus = BYZ_soc_anatolian_solidarity }
 		x = 5
-		y = 3
-		cost = 8
+		y = 6
+		cost = 5
 		available = {
 			NOT = { has_idea = BYZ_debt_crisis }
 			is_subject = no
@@ -930,12 +1462,39 @@ focus_tree = {
 	}
 
 	focus = {
-		id = BYZ_soviet_military_investment
-		icon = GFX_goal_generic_soviet_construction
+		id = BYZ_soviet_emergency_credits
+		icon = GFX_goal_generic_positive_trade_relations
 		prerequisite = { focus = BYZ_soviet_intervention_branch }
 		x = 10
 		y = 2
-		cost = 8
+		cost = 4
+		available = {
+			has_country_flag = BYZ_route_soc_soviet
+		}
+		ai_will_do = { factor = 22 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_resolve_debt_tt
+			BYZ_resolve_debt_crisis_effect = yes
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soviet_military_investment
+		icon = GFX_goal_generic_soviet_construction
+		prerequisite = { focus = BYZ_soviet_emergency_credits }
+		x = 10
+		y = 3
+		cost = 5
 		available = {
 			has_country_flag = BYZ_route_soc_soviet
 		}
@@ -966,8 +1525,8 @@ focus_tree = {
 		icon = GFX_goal_labor_camp
 		prerequisite = { focus = BYZ_soviet_military_investment }
 		x = 10
-		y = 3
-		cost = 8
+		y = 4
+		cost = 4
 		available = {
 			has_country_flag = BYZ_route_soc_soviet
 		}
@@ -985,8 +1544,8 @@ focus_tree = {
 		icon = GFX_goal_russian_mission
 		prerequisite = { focus = BYZ_nkvd_suppression }
 		x = 10
-		y = 4
-		cost = 8
+		y = 5
+		cost = 5
 		available = {
 			NOT = { has_idea = BYZ_debt_crisis }
 			has_country_flag = BYZ_route_soc_soviet
@@ -2874,6 +3433,10 @@ focus_tree = {
 	focus = {
 		id = BYZ_industrial_effort
 		icon = GFX_focus_generic_modernize_industry
+		allow_branch = {
+			NOT = { has_government = democratic }
+			NOT = { has_government = communism }
+		}
 		x = 54
 		y = 0
 		cost = 8
@@ -3386,6 +3949,1186 @@ focus_tree = {
 			}
 			add_tech_bonus = {
 				name = BYZ_nuclear_effort
+				bonus = 1.0
+				uses = 1
+				category = nuclear
+			}
+		}
+	}
+
+	################################################
+	### DYNAMIC ECONOMY 2: DEMOCRATIC COMMERCE   ###
+	################################################
+
+	focus = {
+		id = BYZ_dem_econ_root
+		icon = GFX_goal_generic_positive_trade_relations
+		allow_branch = {
+			has_government = democratic
+		}
+		x = 54
+		y = 0
+		cost = 8
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			set_variable = { BYZ_dem_econ_trade_opinion = 0.15 }
+			set_variable = { BYZ_dem_econ_civ_speed = 0.05 }
+			add_dynamic_modifier = { modifier = BYZ_democratic_economy_dm }
+			add_tech_bonus = {
+				name = BYZ_dem_econ_root
+				bonus = 1.0
+				uses = 2
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_econ_bosporus_entrepot
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = BYZ_dem_econ_root }
+		x = 52
+		y = 1
+		cost = 8
+		ai_will_do = { factor = 22 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			if = {
+				limit = { 797 = { is_controlled_by = ROOT } }
+				797 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+					if = {
+						limit = { free_building_slots = { building = infrastructure size > 0 } }
+						add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+					}
+				}
+			}
+			else = {
+				random_owned_controlled_state = {
+					limit = {
+						is_core_of = ROOT
+						free_building_slots = { building = industrial_complex size > 1 include_locked = yes }
+					}
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = BYZ_democratic_economy_dm_tt
+			add_to_variable = {
+				BYZ_dem_econ_trade_opinion = 0.15
+				tooltip = BYZ_dem_econ_trade_opinion_tt
+			}
+			add_to_variable = {
+				BYZ_dem_econ_cg_factor = -0.03
+				tooltip = BYZ_dem_econ_cg_factor_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_econ_aegean_shipping
+		icon = GFX_goal_generic_construct_naval_dockyard
+		prerequisite = { focus = BYZ_dem_econ_root }
+		x = 54
+		y = 1
+		cost = 8
+		ai_will_do = { factor = 18 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_equipment_to_stockpile = { type = convoy amount = 40 }
+			if = {
+				limit = {
+					339 = {
+						is_controlled_by = ROOT
+						is_coastal = yes
+					}
+				}
+				339 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = dockyard level = 1 instant_build = yes }
+				}
+			}
+			if = {
+				limit = {
+					47 = {
+						is_controlled_by = ROOT
+						is_coastal = yes
+					}
+				}
+				47 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = dockyard level = 1 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = BYZ_democratic_economy_dm_tt
+			add_to_variable = {
+				BYZ_dem_econ_dockyard_speed = 0.10
+				tooltip = BYZ_dem_econ_dockyard_speed_tt
+			}
+			add_to_variable = {
+				BYZ_dem_econ_dockyard_output = 0.08
+				tooltip = BYZ_dem_econ_dockyard_output_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_econ_foreign_credit_hubs
+		icon = GFX_goal_generic_trade
+		prerequisite = { focus = BYZ_dem_econ_root }
+		x = 56
+		y = 1
+		cost = 8
+		ai_will_do = { factor = 20 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_offsite_building = { type = industrial_complex level = 1 }
+			if = {
+				limit = {
+					797 = {
+						is_controlled_by = ROOT
+						free_building_slots = { building = infrastructure size > 0 }
+					}
+				}
+				797 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			if = {
+				limit = {
+					339 = {
+						is_controlled_by = ROOT
+						free_building_slots = { building = infrastructure size > 0 }
+					}
+				}
+				339 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			custom_effect_tooltip = BYZ_democratic_economy_dm_tt
+			add_to_variable = {
+				BYZ_dem_econ_civ_speed = 0.08
+				tooltip = BYZ_dem_econ_civ_speed_tt
+			}
+			add_to_variable = {
+				BYZ_dem_econ_cg_factor = -0.03
+				tooltip = BYZ_dem_econ_cg_factor_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_econ_smyrna_commercial_core
+		icon = GFX_focus_generic_industry_2
+		prerequisite = { focus = BYZ_dem_econ_bosporus_entrepot }
+		x = 51
+		y = 2
+		cost = 8
+		ai_will_do = { factor = 20 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			if = {
+				limit = { 339 = { is_controlled_by = ROOT } }
+				339 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+					if = {
+						limit = { free_building_slots = { building = infrastructure size > 0 } }
+						add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+					}
+				}
+			}
+			else = {
+				random_owned_controlled_state = {
+					limit = {
+						is_core_of = ROOT
+						free_building_slots = { building = industrial_complex size > 1 include_locked = yes }
+					}
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = BYZ_democratic_economy_dm_tt
+			add_to_variable = {
+				BYZ_dem_econ_infra_speed = 0.10
+				tooltip = BYZ_dem_econ_infra_speed_tt
+			}
+			add_to_variable = {
+				BYZ_dem_econ_eff_gain = 0.06
+				tooltip = BYZ_dem_econ_eff_gain_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_econ_athens_thessaloniki_corridor
+		icon = GFX_focus_generic_railroad
+		prerequisite = { focus = BYZ_dem_econ_bosporus_entrepot }
+		prerequisite = { focus = BYZ_dem_econ_aegean_shipping }
+		x = 53
+		y = 2
+		cost = 8
+		ai_will_do = { factor = 18 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			if = {
+				limit = { 47 = { is_controlled_by = ROOT } }
+				47 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				random_owned_controlled_state = {
+					limit = {
+						is_core_of = ROOT
+						free_building_slots = { building = industrial_complex size > 1 include_locked = yes }
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = {
+					47 = { is_controlled_by = ROOT }
+					186 = { is_controlled_by = ROOT }
+				}
+				build_railway = {
+					level = 1
+					path = { 4109 3988 7096 4178 11965 }
+				}
+			}
+			custom_effect_tooltip = BYZ_democratic_economy_dm_tt
+			add_to_variable = {
+				BYZ_dem_econ_civ_speed = 0.07
+				tooltip = BYZ_dem_econ_civ_speed_tt
+			}
+			add_to_variable = {
+				BYZ_dem_econ_resources = 0.08
+				tooltip = BYZ_dem_econ_resources_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_econ_merchant_shipyards
+		icon = GFX_goal_generic_navy_cruiser
+		prerequisite = { focus = BYZ_dem_econ_aegean_shipping }
+		x = 55
+		y = 2
+		cost = 8
+		ai_will_do = { factor = 16 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_equipment_to_stockpile = { type = convoy amount = 30 }
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					is_coastal = yes
+					free_building_slots = { building = dockyard size > 1 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
+			custom_effect_tooltip = BYZ_democratic_economy_dm_tt
+			add_to_variable = {
+				BYZ_dem_econ_dockyard_speed = 0.10
+				tooltip = BYZ_dem_econ_dockyard_speed_tt
+			}
+			add_to_variable = {
+				BYZ_dem_econ_dockyard_output = 0.07
+				tooltip = BYZ_dem_econ_dockyard_output_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_econ_precision_exports
+		icon = GFX_goal_generic_consumer_goods
+		prerequisite = { focus = BYZ_dem_econ_foreign_credit_hubs }
+		x = 57
+		y = 2
+		cost = 8
+		ai_will_do = { factor = 18 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = arms_factory size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_tech_bonus = {
+				name = BYZ_dem_econ_precision_exports
+				bonus = 1.0
+				uses = 2
+				category = electronics
+			}
+			custom_effect_tooltip = BYZ_democratic_economy_dm_tt
+			add_to_variable = {
+				BYZ_dem_econ_research_speed = 0.05
+				tooltip = BYZ_dem_econ_research_speed_tt
+			}
+			add_to_variable = {
+				BYZ_dem_econ_trade_opinion = 0.10
+				tooltip = BYZ_dem_econ_trade_opinion_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_econ_focused_urban_retooling
+		icon = GFX_focus_generic_industry_3
+		prerequisite = { focus = BYZ_dem_econ_smyrna_commercial_core }
+		x = 51
+		y = 3
+		cost = 8
+		ai_will_do = { factor = 18 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			if = {
+				limit = { 797 = { is_controlled_by = ROOT } }
+				797 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				random_owned_controlled_state = {
+					limit = {
+						is_core_of = ROOT
+						free_building_slots = { building = arms_factory size > 1 include_locked = yes }
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = BYZ_democratic_economy_dm_tt
+			add_to_variable = {
+				BYZ_dem_econ_eff_gain = 0.08
+				tooltip = BYZ_dem_econ_eff_gain_tt
+			}
+			add_to_variable = {
+				BYZ_dem_econ_factory_output = 0.05
+				tooltip = BYZ_dem_econ_factory_output_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_econ_anatolian_rail_trade
+		icon = GFX_focus_generic_steel
+		prerequisite = { focus = BYZ_dem_econ_athens_thessaloniki_corridor }
+		x = 53
+		y = 3
+		cost = 8
+		ai_will_do = { factor = 16 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			if = {
+				limit = { 347 = { is_controlled_by = ROOT } }
+				add_resource = { type = steel amount = 8 state = 347 }
+			}
+			if = {
+				limit = { 339 = { is_controlled_by = ROOT } }
+				add_resource = { type = chromium amount = 8 state = 339 }
+			}
+			if = {
+				limit = { 340 = { is_controlled_by = ROOT } }
+				340 = {
+					add_building_construction = {
+						type = supply_node
+						level = 1
+						instant_build = yes
+						province = 947
+					}
+				}
+			}
+			custom_effect_tooltip = BYZ_democratic_economy_dm_tt
+			add_to_variable = {
+				BYZ_dem_econ_resources = 0.10
+				tooltip = BYZ_dem_econ_resources_tt
+			}
+			add_to_variable = {
+				BYZ_dem_econ_trade_opinion = 0.10
+				tooltip = BYZ_dem_econ_trade_opinion_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_econ_allied_licences
+		icon = GFX_focus_generic_modernize_industry
+		prerequisite = { focus = BYZ_dem_econ_merchant_shipyards }
+		prerequisite = { focus = BYZ_dem_econ_precision_exports }
+		x = 55
+		y = 3
+		cost = 8
+		ai_will_do = { factor = 18 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_offsite_building = { type = arms_factory level = 1 }
+			add_offsite_building = { type = industrial_complex level = 1 }
+			custom_effect_tooltip = BYZ_democratic_economy_dm_tt
+			add_to_variable = {
+				BYZ_dem_econ_research_speed = 0.04
+				tooltip = BYZ_dem_econ_research_speed_tt
+			}
+			add_to_variable = {
+				BYZ_dem_econ_all_build_speed = 0.05
+				tooltip = BYZ_dem_econ_all_build_speed_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_econ_research_slot_1
+		icon = GFX_focus_research
+		prerequisite = { focus = BYZ_dem_econ_precision_exports }
+		x = 57
+		y = 3
+		cost = 10
+		ai_will_do = { factor = 30 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_econ_mediterranean_clearinghouse
+		icon = GFX_focus_generic_the_giant_wakes
+		prerequisite = { focus = BYZ_dem_econ_focused_urban_retooling }
+		prerequisite = { focus = BYZ_dem_econ_anatolian_rail_trade }
+		x = 52
+		y = 4
+		cost = 8
+		ai_will_do = { factor = 22 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_offsite_building = { type = industrial_complex level = 2 }
+			if = {
+				limit = { 797 = { is_controlled_by = ROOT } }
+				797 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = BYZ_democratic_economy_dm_tt
+			add_to_variable = {
+				BYZ_dem_econ_cg_factor = -0.04
+				tooltip = BYZ_dem_econ_cg_factor_tt
+			}
+			add_to_variable = {
+				BYZ_dem_econ_civ_speed = 0.10
+				tooltip = BYZ_dem_econ_civ_speed_tt
+			}
+			add_to_variable = {
+				BYZ_dem_econ_trade_opinion = 0.15
+				tooltip = BYZ_dem_econ_trade_opinion_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_econ_research_slot_2
+		icon = GFX_focus_research2
+		prerequisite = { focus = BYZ_dem_econ_research_slot_1 }
+		available = { num_of_factories > 45 }
+		x = 56
+		y = 4
+		cost = 10
+		ai_will_do = { factor = 30 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_econ_secret_weapons
+		icon = GFX_focus_generic_cryptologic_bomb
+		prerequisite = { focus = BYZ_dem_econ_research_slot_2 }
+		x = 55
+		y = 5
+		cost = 8
+		ai_will_do = { factor = 8 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_dem_econ_secret_weapons
+				bonus = 1.0
+				uses = 2
+				category = electronics
+				category = rocketry
+			}
+			custom_effect_tooltip = BYZ_democratic_economy_dm_tt
+			add_to_variable = {
+				BYZ_dem_econ_sp_speed = 0.15
+				tooltip = BYZ_dem_econ_sp_speed_tt
+			}
+			add_to_variable = {
+				BYZ_dem_econ_research_speed = 0.03
+				tooltip = BYZ_dem_econ_research_speed_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_dem_econ_nuclear_effort
+		icon = GFX_focus_wonderweapons
+		prerequisite = { focus = BYZ_dem_econ_research_slot_2 }
+		x = 57
+		y = 5
+		cost = 8
+		ai_will_do = { factor = 6 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			if = {
+				limit = {
+					any_owned_state = {
+						is_controlled_by = ROOT
+						can_construct_building = nuclear_facility
+					}
+				}
+				random_owned_controlled_state = {
+					limit = { can_construct_building = nuclear_facility }
+					construct_building_in_random_province = {
+						nuclear_facility = 1
+					}
+				}
+			}
+			add_breakthrough_progress = {
+				specialization = specialization_nuclear
+				value = 0.5
+			}
+			add_tech_bonus = {
+				name = BYZ_dem_econ_nuclear_effort
+				bonus = 1.0
+				uses = 1
+				category = nuclear
+			}
+		}
+	}
+
+	################################################
+	### DYNAMIC ECONOMY 3: AGRARIAN COOPERATIVES ###
+	################################################
+
+	focus = {
+		id = BYZ_soc_econ_root
+		icon = GFX_focus_generic_land_reclamation
+		allow_branch = {
+			has_government = communism
+		}
+		x = 54
+		y = 0
+		cost = 8
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			set_variable = { BYZ_soc_econ_pop_growth = 0.10 }
+			set_variable = { BYZ_soc_econ_building_slots = 0.05 }
+			add_dynamic_modifier = { modifier = BYZ_socialist_economy_dm }
+			add_tech_bonus = {
+				name = BYZ_soc_econ_root
+				bonus = 1.0
+				uses = 2
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_econ_land_collectives
+		icon = GFX_focus_generic_workers
+		prerequisite = { focus = BYZ_soc_econ_root }
+		x = 52
+		y = 1
+		cost = 8
+		ai_will_do = { factor = 20 }
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 1
+				if = {
+					limit = { free_building_slots = { building = infrastructure size > 0 } }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 1
+				if = {
+					limit = { free_building_slots = { building = infrastructure size > 0 } }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 1
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 1
+			}
+			custom_effect_tooltip = BYZ_socialist_economy_dm_tt
+			add_to_variable = {
+				BYZ_soc_econ_pop_growth = 0.10
+				tooltip = BYZ_soc_econ_pop_growth_tt
+			}
+			add_to_variable = {
+				BYZ_soc_econ_stability = 0.04
+				tooltip = BYZ_soc_econ_stability_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_econ_tractor_stations
+		icon = GFX_goal_generic_construction2
+		prerequisite = { focus = BYZ_soc_econ_root }
+		x = 54
+		y = 1
+		cost = 8
+		ai_will_do = { factor = 20 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = arms_factory size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_tech_bonus = {
+				name = BYZ_soc_econ_tractor_stations
+				bonus = 1.0
+				uses = 1
+				category = industry
+			}
+			custom_effect_tooltip = BYZ_socialist_economy_dm_tt
+			add_to_variable = {
+				BYZ_soc_econ_build_speed = 0.06
+				tooltip = BYZ_soc_econ_build_speed_tt
+			}
+			add_to_variable = {
+				BYZ_soc_econ_resources = 0.08
+				tooltip = BYZ_soc_econ_resources_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_econ_rural_electrification
+		icon = GFX_focus_generic_hydroelectric_energy
+		prerequisite = { focus = BYZ_soc_econ_root }
+		x = 56
+		y = 1
+		cost = 8
+		ai_will_do = { factor = 18 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			if = {
+				limit = { 731 = { is_controlled_by = ROOT } }
+				731 = {
+					add_building_construction = {
+						type = dam
+						level = 1
+						instant_build = yes
+						province = {
+							id = 11818
+						}
+					}
+					custom_effect_tooltip = {
+						localization_key = building_state_modifier|dam
+						INDENT = "    "
+					}
+				}
+			}
+			if = {
+				limit = { 347 = { is_controlled_by = ROOT } }
+				add_resource = { type = coal amount = 6 state = 347 }
+			}
+			if = {
+				limit = { 731 = { is_controlled_by = ROOT } }
+				add_resource = { type = coal amount = 6 state = 731 }
+			}
+			custom_effect_tooltip = BYZ_socialist_economy_dm_tt
+			add_to_variable = {
+				BYZ_soc_econ_building_slots = 0.10
+				tooltip = BYZ_soc_econ_building_slots_tt
+			}
+			add_to_variable = {
+				BYZ_soc_econ_cg_factor = -0.03
+				tooltip = BYZ_soc_econ_cg_factor_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_econ_rural_clinics
+		icon = GFX_focus_generic_manpower
+		prerequisite = { focus = BYZ_soc_econ_land_collectives }
+		x = 51
+		y = 2
+		cost = 8
+		ai_will_do = { factor = 18 }
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = BYZ_socialist_economy_dm_tt
+			add_to_variable = {
+				BYZ_soc_econ_pop_growth = 0.10
+				tooltip = BYZ_soc_econ_pop_growth_tt
+			}
+			add_to_variable = {
+				BYZ_soc_econ_conscription = 0.08
+				tooltip = BYZ_soc_econ_conscription_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_econ_provincial_workshops
+		icon = GFX_goal_generic_production2
+		prerequisite = { focus = BYZ_soc_econ_land_collectives }
+		prerequisite = { focus = BYZ_soc_econ_tractor_stations }
+		x = 53
+		y = 2
+		cost = 8
+		ai_will_do = { factor = 18 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = BYZ_socialist_economy_dm_tt
+			add_to_variable = {
+				BYZ_soc_econ_eff_base = 0.10
+				tooltip = BYZ_soc_econ_eff_base_tt
+			}
+			add_to_variable = {
+				BYZ_soc_econ_eff_retention = 0.12
+				tooltip = BYZ_soc_econ_eff_retention_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_econ_cooperative_mines
+		icon = GFX_focus_generic_coal_mining
+		prerequisite = { focus = BYZ_soc_econ_tractor_stations }
+		prerequisite = { focus = BYZ_soc_econ_rural_electrification }
+		x = 55
+		y = 2
+		cost = 8
+		ai_will_do = { factor = 16 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_soc_econ_cooperative_mines
+				bonus = 1.0
+				uses = 2
+				category = excavation_tech
+			}
+			if = {
+				limit = { 347 = { is_controlled_by = ROOT } }
+				add_resource = { type = steel amount = 8 state = 347 }
+			}
+			if = {
+				limit = { 185 = { is_controlled_by = ROOT } }
+				add_resource = { type = steel amount = 6 state = 185 }
+			}
+			if = {
+				limit = { 340 = { is_controlled_by = ROOT } }
+				add_resource = { type = chromium amount = 8 state = 340 }
+			}
+			custom_effect_tooltip = BYZ_socialist_economy_dm_tt
+			add_to_variable = {
+				BYZ_soc_econ_resources = 0.12
+				tooltip = BYZ_soc_econ_resources_tt
+			}
+			add_to_variable = {
+				BYZ_soc_econ_factory_output = 0.05
+				tooltip = BYZ_soc_econ_factory_output_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_econ_agrarian_logistics
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = BYZ_soc_econ_rural_electrification }
+		x = 57
+		y = 2
+		cost = 8
+		ai_will_do = { factor = 16 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			if = {
+				limit = { 340 = { is_controlled_by = ROOT } }
+				340 = {
+					add_building_construction = {
+						type = supply_node
+						level = 1
+						instant_build = yes
+						province = 947
+					}
+				}
+			}
+			if = {
+				limit = {
+					47 = { is_controlled_by = ROOT }
+					186 = { is_controlled_by = ROOT }
+				}
+				build_railway = {
+					level = 1
+					path = { 4109 3988 7096 4178 11965 }
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = infrastructure size > 0 }
+				}
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = infrastructure size > 0 }
+				}
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = BYZ_socialist_economy_dm_tt
+			add_to_variable = {
+				BYZ_soc_econ_supply_use = -0.08
+				tooltip = BYZ_soc_econ_supply_use_tt
+			}
+			add_to_variable = {
+				BYZ_soc_econ_infra_speed = 0.15
+				tooltip = BYZ_soc_econ_infra_speed_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_econ_peoples_militia_arsenals
+		icon = GFX_focus_generic_military_industry
+		prerequisite = { focus = BYZ_soc_econ_rural_clinics }
+		x = 51
+		y = 3
+		cost = 8
+		ai_will_do = { factor = 18 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_manpower = 15000
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = arms_factory size > 1 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			custom_effect_tooltip = BYZ_socialist_economy_dm_tt
+			add_to_variable = {
+				BYZ_soc_econ_conscription = 0.07
+				tooltip = BYZ_soc_econ_conscription_tt
+			}
+			add_to_variable = {
+				BYZ_soc_econ_mil_speed = 0.10
+				tooltip = BYZ_soc_econ_mil_speed_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_econ_modular_factories
+		icon = GFX_goal_generic_soviet_construction
+		prerequisite = { focus = BYZ_soc_econ_provincial_workshops }
+		x = 53
+		y = 3
+		cost = 8
+		ai_will_do = { factor = 18 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = arms_factory size > 1 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			custom_effect_tooltip = BYZ_socialist_economy_dm_tt
+			add_to_variable = {
+				BYZ_soc_econ_eff_base = 0.10
+				tooltip = BYZ_soc_econ_eff_base_tt
+			}
+			add_to_variable = {
+				BYZ_soc_econ_eff_retention = 0.13
+				tooltip = BYZ_soc_econ_eff_retention_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_econ_bio_synthetics
+		icon = GFX_goal_synthetic
+		prerequisite = { focus = BYZ_soc_econ_cooperative_mines }
+		prerequisite = { focus = BYZ_soc_econ_agrarian_logistics }
+		x = 55
+		y = 3
+		cost = 8
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_soc_econ_bio_synthetics
+				bonus = 1.0
+				uses = 2
+				category = synth_resources
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = synthetic_refinery size > 1 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes }
+				add_building_construction = { type = fuel_silo level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = BYZ_socialist_economy_dm_tt
+			add_to_variable = {
+				BYZ_soc_econ_supply_use = -0.07
+				tooltip = BYZ_soc_econ_supply_use_tt
+			}
+			add_to_variable = {
+				BYZ_soc_econ_factory_output = 0.05
+				tooltip = BYZ_soc_econ_factory_output_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_econ_research_slot_1
+		icon = GFX_focus_research
+		prerequisite = { focus = BYZ_soc_econ_agrarian_logistics }
+		x = 57
+		y = 3
+		cost = 10
+		ai_will_do = { factor = 30 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_econ_agro_industrial_union
+		icon = GFX_focus_generic_the_giant_wakes
+		prerequisite = { focus = BYZ_soc_econ_peoples_militia_arsenals }
+		prerequisite = { focus = BYZ_soc_econ_modular_factories }
+		x = 52
+		y = 4
+		cost = 8
+		ai_will_do = { factor = 22 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = arms_factory size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = BYZ_socialist_economy_dm_tt
+			add_to_variable = {
+				BYZ_soc_econ_pop_growth = 0.10
+				tooltip = BYZ_soc_econ_pop_growth_tt
+			}
+			add_to_variable = {
+				BYZ_soc_econ_building_slots = 0.10
+				tooltip = BYZ_soc_econ_building_slots_tt
+			}
+			add_to_variable = {
+				BYZ_soc_econ_stability = 0.06
+				tooltip = BYZ_soc_econ_stability_tt
+			}
+			add_to_variable = {
+				BYZ_soc_econ_cg_factor = -0.04
+				tooltip = BYZ_soc_econ_cg_factor_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_econ_research_slot_2
+		icon = GFX_focus_research2
+		prerequisite = { focus = BYZ_soc_econ_research_slot_1 }
+		available = { num_of_factories > 45 }
+		x = 56
+		y = 4
+		cost = 10
+		ai_will_do = { factor = 30 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_econ_secret_weapons
+		icon = GFX_focus_generic_cryptologic_bomb
+		prerequisite = { focus = BYZ_soc_econ_research_slot_2 }
+		x = 55
+		y = 5
+		cost = 8
+		ai_will_do = { factor = 8 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = BYZ_soc_econ_secret_weapons
+				bonus = 1.0
+				uses = 2
+				category = electronics
+				category = rocketry
+			}
+			custom_effect_tooltip = BYZ_socialist_economy_dm_tt
+			add_to_variable = {
+				BYZ_soc_econ_sp_speed = 0.15
+				tooltip = BYZ_soc_econ_sp_speed_tt
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_soc_econ_nuclear_effort
+		icon = GFX_focus_wonderweapons
+		prerequisite = { focus = BYZ_soc_econ_research_slot_2 }
+		x = 57
+		y = 5
+		cost = 8
+		ai_will_do = { factor = 6 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			if = {
+				limit = {
+					any_owned_state = {
+						is_controlled_by = ROOT
+						can_construct_building = nuclear_facility
+					}
+				}
+				random_owned_controlled_state = {
+					limit = { can_construct_building = nuclear_facility }
+					construct_building_in_random_province = {
+						nuclear_facility = 1
+					}
+				}
+			}
+			add_breakthrough_progress = {
+				specialization = specialization_nuclear
+				value = 0.5
+			}
+			add_tech_bonus = {
+				name = BYZ_soc_econ_nuclear_effort
 				bonus = 1.0
 				uses = 1
 				category = nuclear

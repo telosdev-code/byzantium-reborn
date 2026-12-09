@@ -143,3 +143,18 @@ BYZ_socialist_commonwealth_category = {
 		is_subject = no
 	}
 }
+
+BYZ_democratic_diplomacy_category = {
+	icon = generic_democracy
+	priority = 93
+
+	allowed = {
+		original_tag = GRE
+	}
+
+	visible = {
+		has_country_flag = BYZ_route_democracy
+		is_subject = no
+		BYZ_is_fail_state = no
+	}
+}

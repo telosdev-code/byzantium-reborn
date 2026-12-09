@@ -43,7 +43,10 @@ BYZ_imperial_navy_dm = {
 
 BYZ_imperial_economy_dm = {
 	icon = GFX_idea_byz_basileia_romaion
-	enable = { always = yes }
+	enable = {
+		NOT = { has_government = democratic }
+		NOT = { has_government = communism }
+	}
 
 	production_speed_buildings_factor = BYZ_econ_construction_speed
 	consumer_goods_factor = BYZ_econ_consumer_goods_factor
@@ -131,4 +134,42 @@ BYZ_socialist_metropole_dm = {
 	conscription_factor = BYZ_soc_metro_conscription
 	industrial_capacity_factory = BYZ_soc_metro_factory_output
 	local_resources_factor = BYZ_soc_metro_resources
+}
+
+BYZ_democratic_economy_dm = {
+	icon = GFX_idea_generic_foreign_capital
+	enable = { has_government = democratic }
+
+	trade_opinion_factor = BYZ_dem_econ_trade_opinion
+	production_speed_industrial_complex_factor = BYZ_dem_econ_civ_speed
+	production_speed_dockyard_factor = BYZ_dem_econ_dockyard_speed
+	production_speed_infrastructure_factor = BYZ_dem_econ_infra_speed
+	production_speed_buildings_factor = BYZ_dem_econ_all_build_speed
+	consumer_goods_factor = BYZ_dem_econ_cg_factor
+	industrial_capacity_dockyard = BYZ_dem_econ_dockyard_output
+	industrial_capacity_factory = BYZ_dem_econ_factory_output
+	production_factory_efficiency_gain_factor = BYZ_dem_econ_eff_gain
+	local_resources_factor = BYZ_dem_econ_resources
+	research_speed_factor = BYZ_dem_econ_research_speed
+	special_project_speed_factor = BYZ_dem_econ_sp_speed
+}
+
+BYZ_socialist_economy_dm = {
+	icon = GFX_idea_generic_communism_drift_bonus
+	enable = { has_government = communism }
+
+	monthly_population = BYZ_soc_econ_pop_growth
+	conscription_factor = BYZ_soc_econ_conscription
+	global_building_slots_factor = BYZ_soc_econ_building_slots
+	production_speed_buildings_factor = BYZ_soc_econ_build_speed
+	production_speed_arms_factory_factor = BYZ_soc_econ_mil_speed
+	production_speed_infrastructure_factor = BYZ_soc_econ_infra_speed
+	industrial_capacity_factory = BYZ_soc_econ_factory_output
+	production_factory_start_efficiency_factor = BYZ_soc_econ_eff_base
+	line_change_production_efficiency_factor = BYZ_soc_econ_eff_retention
+	supply_consumption_factor = BYZ_soc_econ_supply_use
+	stability_factor = BYZ_soc_econ_stability
+	consumer_goods_factor = BYZ_soc_econ_cg_factor
+	local_resources_factor = BYZ_soc_econ_resources
+	special_project_speed_factor = BYZ_soc_econ_sp_speed
 }

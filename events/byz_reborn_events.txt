@@ -955,7 +955,7 @@ country_event = {
 	}
 }
 
-# Cyprus Diplomacy - Britain Responds
+# Cyprus Diplomacy - Holder Responds
 country_event = {
 	id = byz_reborn.102
 	title = byz_reborn.102.t
@@ -967,39 +967,86 @@ country_event = {
 	option = {
 		name = byz_reborn.102.a
 		ai_chance = {
-			factor = 60
+			base = 30
 			modifier = {
-				factor = 2
-				FROM = { check_variable = { var = BYZ_credit_score value = 65 compare = greater_than_or_equals } }
+				add = 200
+				OR = {
+					is_in_faction_with = FROM
+					AND = {
+						is_in_faction_with = ENG
+						FROM = { is_in_faction_with = ENG }
+					}
+					is_subject_of = FROM
+				}
 			}
 			modifier = {
-				factor = 1.5
+				add = 80
+				has_country_flag = BYZ_emto_member
+			}
+			modifier = {
+				add = 40
+				has_government = democratic
+				FROM = { check_variable = { var = BYZ_credit_score value = 55 compare = greater_than_or_equals } }
+			}
+			modifier = {
+				add = 25
 				has_opinion = { target = FROM value > 40 }
+			}
+			modifier = {
+				factor = 0
+				has_war_with = FROM
+			}
+			modifier = {
+				factor = 0.1
+				has_government = fascism
+				NOT = { is_in_faction_with = FROM }
+				NOT = { is_subject_of = FROM }
+			}
+		}
+		183 = {
+			transfer_state_to = FROM
+			if = {
+				limit = { NOT = { is_core_of = FROM } }
+				add_core_of = FROM
 			}
 		}
 		FROM = {
-			transfer_state = 183
-			if = {
-				limit = { 183 = { NOT = { is_core_of = FROM } } }
-				183 = { add_core_of = FROM }
-			}
+			set_country_flag = BYZ_cyprus_petition_succeeded
 			diplomatic_relation = {
-				country = ENG
+				country = ROOT
 				relation = docking_rights
 				active = yes
 			}
 			diplomatic_relation = {
-				country = ENG
+				country = ROOT
 				relation = military_access
 				active = yes
 			}
+			BYZ_update_ethnic_tension_effect = yes
 			country_event = { id = byz_reborn.103 days = 1 }
 		}
 	}
 
 	option = {
 		name = byz_reborn.102.b
-		ai_chance = { factor = 30 }
+		ai_chance = {
+			base = 30
+			modifier = {
+				factor = 0.01
+				OR = {
+					is_in_faction_with = FROM
+					AND = {
+						is_in_faction_with = ENG
+						FROM = { is_in_faction_with = ENG }
+					}
+					is_subject_of = FROM
+				}
+			}
+			modifier = {
+				factor = 0.05
+				has_country_flag = BYZ_emto_member
+			}
+		}
 		FROM = { country_event = { id = byz_reborn.104 days = 1 } }
 	}
 }
@@ -1065,9 +1112,10 @@ country_event = {
 		trigger = { GER = { exists = yes NOT = { has_war_with = ROOT } } }
 		ai_chance = { factor = 30 }
 		set_country_flag = BYZ_debt_defaulted
+		set_country_flag = BYZ_debt_stabilization_required
 		set_country_flag = BYZ_sponsor_GER
 		set_country_flag = BYZ_concession_GER
-		set_variable = { BYZ_debt_balance = 20 }
+		set_variable = { BYZ_debt_balance = 15 }
 		set_variable = { BYZ_credit_score = 25 }
 		BYZ_update_credit_modifier_effect = yes
 		GER = { add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission } }
@@ -1080,9 +1128,10 @@ country_event = {
 		trigger = { ITA = { exists = yes NOT = { has_war_with = ROOT } } }
 		ai_chance = { factor = 20 }
 		set_country_flag = BYZ_debt_defaulted
+		set_country_flag = BYZ_debt_stabilization_required
 		set_country_flag = BYZ_sponsor_ITA
 		set_country_flag = BYZ_concession_ITA
-		set_variable = { BYZ_debt_balance = 20 }
+		set_variable = { BYZ_debt_balance = 15 }
 		set_variable = { BYZ_credit_score = 25 }
 		BYZ_update_credit_modifier_effect = yes
 		ITA = { add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission } }
@@ -1095,9 +1144,10 @@ country_event = {
 		trigger = { ENG = { exists = yes NOT = { has_war_with = ROOT } } }
 		ai_chance = { factor = 10 }
 		set_country_flag = BYZ_debt_defaulted
+		set_country_flag = BYZ_debt_stabilization_required
 		set_country_flag = BYZ_sponsor_ENG
 		set_country_flag = BYZ_concession_ENG
-		set_variable = { BYZ_debt_balance = 20 }
+		set_variable = { BYZ_debt_balance = 15 }
 		set_variable = { BYZ_credit_score = 25 }
 		BYZ_update_credit_modifier_effect = yes
 		ENG = { add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission } }
@@ -2080,7 +2130,7 @@ country_event = {
 	}
 }
 
-# EMTO Diplomatic Request for Rhodes (164)
+# Democratic Petition for Rhodes (164)
 country_event = {
 	id = byz_reborn.178
 	title = byz_reborn.178.t
@@ -2094,6 +2144,17 @@ country_event = {
 		ai_chance = {
 			base = 10
 			modifier = {
+				add = 200
+				OR = {
+					is_in_faction_with = GRE
+					AND = {
+						is_in_faction_with = ENG
+						GRE = { is_in_faction_with = ENG }
+					}
+					is_subject_of = GRE
+				}
+			}
+			modifier = {
 				add = 70
 				has_country_flag = BYZ_emto_member
 			}
@@ -2102,16 +2163,13 @@ country_event = {
 				has_government = democratic
 			}
 			modifier = {
-				add = 50
-				is_in_faction_with = GRE
-			}
-			modifier = {
 				factor = 0
 				has_war_with = GRE
 			}
 			modifier = {
 				factor = 0.1
 				has_government = fascism
+				NOT = { is_in_faction_with = GRE }
 				NOT = { is_subject_of = GRE }
 			}
 		}
@@ -2129,6 +2187,7 @@ country_event = {
 		}
 		add_opinion_modifier = { target = GRE modifier = BYZ_diplomatic_mission }
 		GRE = {
+			set_country_flag = BYZ_rhodes_petition_succeeded
 			BYZ_update_ethnic_tension_effect = yes
 			country_event = { id = byz_reborn.179 days = 1 }
 		}
@@ -2139,15 +2198,19 @@ country_event = {
 		ai_chance = {
 			base = 40
 			modifier = {
-				factor = 0.05
+				factor = 0.01
 				OR = {
-					has_country_flag = BYZ_emto_member
-					is_subject_of = GRE
+					is_in_faction_with = GRE
 					AND = {
-						has_government = democratic
-						is_in_faction_with = GRE
+						is_in_faction_with = ENG
+						GRE = { is_in_faction_with = ENG }
 					}
+					is_subject_of = GRE
 				}
+			}
+			modifier = {
+				factor = 0.05
+				has_country_flag = BYZ_emto_member
 			}
 		}
 		GRE = {
@@ -2182,7 +2245,7 @@ country_event = {
 	}
 }
 
-# EMTO Diplomatic Request for Northern Epirus (805) ONLY
+# Democratic Petition for Northern Epirus (805) ONLY
 country_event = {
 	id = byz_reborn.181
 	title = byz_reborn.181.t
@@ -2196,20 +2259,23 @@ country_event = {
 		ai_chance = {
 			base = 10
 			modifier = {
+				add = 200
+				OR = {
+					is_in_faction_with = GRE
+					AND = {
+						is_in_faction_with = ENG
+						GRE = { is_in_faction_with = ENG }
+					}
+					is_subject_of = GRE
+				}
+			}
+			modifier = {
 				add = 75
 				has_country_flag = BYZ_emto_member
 			}
 			modifier = {
 				add = 50
 				has_government = democratic
-			}
-			modifier = {
-				add = 50
-				is_in_faction_with = GRE
-			}
-			modifier = {
-				add = 100
-				is_subject_of = GRE
 			}
 			modifier = {
 				factor = 0
@@ -2230,6 +2296,7 @@ country_event = {
 		}
 		add_opinion_modifier = { target = GRE modifier = BYZ_diplomatic_mission }
 		GRE = {
+			set_country_flag = BYZ_epirus_petition_succeeded
 			BYZ_update_ethnic_tension_effect = yes
 			country_event = { id = byz_reborn.182 days = 1 }
 		}
@@ -2240,15 +2307,19 @@ country_event = {
 		ai_chance = {
 			base = 40
 			modifier = {
-				factor = 0.05
+				factor = 0.01
 				OR = {
-					has_country_flag = BYZ_emto_member
-					is_subject_of = GRE
+					is_in_faction_with = GRE
 					AND = {
-						has_government = democratic
-						is_in_faction_with = GRE
+						is_in_faction_with = ENG
+						GRE = { is_in_faction_with = ENG }
 					}
+					is_subject_of = GRE
 				}
+			}
+			modifier = {
+				factor = 0.05
+				has_country_flag = BYZ_emto_member
 			}
 		}
 		GRE = {

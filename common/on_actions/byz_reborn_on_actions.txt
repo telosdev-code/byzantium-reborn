@@ -90,6 +90,7 @@ on_actions = {
 				BYZ_sync_officer_corps_effect = yes
 				BYZ_update_ethnic_tension_effect = yes
 				BYZ_sync_regional_order_effect = yes
+				BYZ_sync_economy_dm_effect = yes
 			}
 		}
 	}

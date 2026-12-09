@@ -4,7 +4,7 @@ BYZ_init_debt_system_effect = {
 	if = {
 		limit = { NOT = { has_country_flag = BYZ_debt_initialized } }
 		set_country_flag = BYZ_debt_initialized
-		set_variable = { BYZ_debt_balance = 80 }
+		set_variable = { BYZ_debt_balance = 60 }
 		set_variable = { BYZ_credit_score = 35 }
 		set_variable = { BYZ_debt_missed_payments = 0 }
 		set_variable = { BYZ_debt_extensions_used = 0 }
@@ -84,6 +84,7 @@ BYZ_update_credit_modifier_effect = {
 		limit = {
 			check_variable = { var = BYZ_debt_balance value = 0 compare = less_than_or_equals }
 			NOT = { has_country_flag = BYZ_debt_resolved }
+			NOT = { has_country_flag = BYZ_debt_stabilization_required }
 		}
 		set_country_flag = BYZ_debt_resolved
 		clr_country_flag = BYZ_debt_payment_in_progress
@@ -118,12 +119,9 @@ BYZ_update_credit_modifier_effect = {
 BYZ_repudiate_or_default_debt_effect = {
 	set_variable = { BYZ_debt_balance = 0 }
 	set_variable = { BYZ_credit_score = 10 }
-	set_country_flag = BYZ_debt_resolved
+	set_country_flag = BYZ_debt_stabilization_required
+	set_country_flag = BYZ_debt_category_closed
 	clr_country_flag = BYZ_debt_payment_in_progress
-	if = {
-		limit = { has_idea = BYZ_debt_crisis }
-		remove_ideas = BYZ_debt_crisis
-	}
 	if = {
 		limit = { has_active_mission = BYZ_debt_installment_mission }
 		remove_mission = BYZ_debt_installment_mission
@@ -132,6 +130,14 @@ BYZ_repudiate_or_default_debt_effect = {
 		limit = { has_active_mission = BYZ_last_chance_settlement_mission }
 		remove_mission = BYZ_last_chance_settlement_mission
 	}
+	BYZ_update_credit_modifier_effect = yes
+}
+
+BYZ_resolve_debt_crisis_effect = {
+	clr_country_flag = BYZ_debt_stabilization_required
+	set_variable = { BYZ_debt_balance = 0 }
+	set_country_flag = BYZ_debt_category_closed
+	clr_country_flag = BYZ_debt_payment_in_progress
 	BYZ_update_credit_modifier_effect = yes
 }
 
@@ -169,6 +175,7 @@ BYZ_apply_anatolian_pacification_effect = {
 
 BYZ_clear_independent_regime_effect = {
 	set_country_flag = BYZ_subordinated_regime
+	clr_country_flag = BYZ_debt_stabilization_required
 	clr_country_flag = BYZ_consolidation_active
 	clr_country_flag = BYZ_debt_payment_in_progress
 	set_country_flag = BYZ_debt_category_closed
@@ -851,6 +858,64 @@ BYZ_update_ethnic_tension_effect = {
 		if = {
 			limit = { NOT = { has_dynamic_modifier = { modifier = BYZ_ethnic_tension_dm } } }
 			add_dynamic_modifier = { modifier = BYZ_ethnic_tension_dm }
+		}
+	}
+}
+
+# Dynamically swaps Byzantium's single active economy national spirit to match the ruling ideology
+BYZ_sync_economy_dm_effect = {
+	mark_focus_tree_layout_dirty = yes
+	if = {
+		limit = { has_government = democratic }
+		if = {
+			limit = { has_dynamic_modifier = { modifier = BYZ_imperial_economy_dm } }
+			remove_dynamic_modifier = { modifier = BYZ_imperial_economy_dm }
+		}
+		if = {
+			limit = { has_dynamic_modifier = { modifier = BYZ_socialist_economy_dm } }
+			remove_dynamic_modifier = { modifier = BYZ_socialist_economy_dm }
+		}
+		if = {
+			limit = {
+				has_completed_focus = BYZ_dem_econ_root
+				NOT = { has_dynamic_modifier = { modifier = BYZ_democratic_economy_dm } }
+			}
+			add_dynamic_modifier = { modifier = BYZ_democratic_economy_dm }
+		}
+	}
+	else_if = {
+		limit = { has_government = communism }
+		if = {
+			limit = { has_dynamic_modifier = { modifier = BYZ_imperial_economy_dm } }
+			remove_dynamic_modifier = { modifier = BYZ_imperial_economy_dm }
+		}
+		if = {
+			limit = { has_dynamic_modifier = { modifier = BYZ_democratic_economy_dm } }
+			remove_dynamic_modifier = { modifier = BYZ_democratic_economy_dm }
+		}
+		if = {
+			limit = {
+				has_completed_focus = BYZ_soc_econ_root
+				NOT = { has_dynamic_modifier = { modifier = BYZ_socialist_economy_dm } }
+			}
+			add_dynamic_modifier = { modifier = BYZ_socialist_economy_dm }
+		}
+	}
+	else = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = BYZ_democratic_economy_dm } }
+			remove_dynamic_modifier = { modifier = BYZ_democratic_economy_dm }
+		}
+		if = {
+			limit = { has_dynamic_modifier = { modifier = BYZ_socialist_economy_dm } }
+			remove_dynamic_modifier = { modifier = BYZ_socialist_economy_dm }
+		}
+		if = {
+			limit = {
+				has_completed_focus = BYZ_industrial_effort
+				NOT = { has_dynamic_modifier = { modifier = BYZ_imperial_economy_dm } }
+			}
+			add_dynamic_modifier = { modifier = BYZ_imperial_economy_dm }
 		}
 	}
 }
