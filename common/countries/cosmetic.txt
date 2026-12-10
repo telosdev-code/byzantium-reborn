@@ -2036,3 +2036,267 @@ BYZ_ANATOLIAN_REVANCHIST = {
 	color = rgb { 165 55 50 }
 	color_ui = rgb { 165 55 50 }
 }
+#############################################
+#### BYZANTINE PUPPETS & SOCIALIST BYZANTIUM ####
+#############################################
+
+BYZ_SOCIALIST = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_ITA = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_ITA = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_BUL = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_BUL = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_YUG = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_YUG = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_SER = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_SER = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_CRO = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_CRO = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_MNT = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_MNT = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_ALB = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_ALB = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_ROM = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_ROM = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_HUN = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_HUN = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_TUR = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_TUR = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_KUR = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_KUR = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_SYR = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_SYR = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_LEB = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_LEB = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_PAL = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_PAL = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_JOR = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_JOR = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_IRQ = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_IRQ = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_EGY = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_EGY = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_LBA = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_LBA = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_TUN = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_TUN = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_ALG = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_ALG = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_MOR = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_MOR = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_SPR = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_SPR = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_POR = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_POR = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_FRA = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_FRA = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_ENG = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_ENG = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_ARM = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_ARM = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_GEO = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_GEO = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_AZR = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_AZR = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_ABK = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_ABK = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_CYP = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_CYP = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_CRI = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_CRI = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}
+BYZ_TH_UKR = {
+	color = rgb { 147 82 173 }
+	color_ui = rgb { 87 0 127 }
+}
+BYZ_SR_UKR = {
+	color = rgb { 172 62 120 }
+	color_ui = rgb { 120 10 70 }
+}

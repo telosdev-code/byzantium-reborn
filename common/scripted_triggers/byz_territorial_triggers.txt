@@ -93,7 +93,35 @@ BYZ_is_socialist_claim_state = {
 }
 
 BYZ_is_megali_standard_core_state = {
-	BYZ_is_socialist_claim_state = yes
+	OR = {
+		BYZ_is_socialist_claim_state = yes
+		BYZ_is_hatay_core_state = yes
+	}
+}
+
+# Alexandretta & Antioch (Hatay, 799): cores at the standard 50% compliance once Byzantium has demanded it
+BYZ_is_hatay_core_state = {
+	state = 799
+	ROOT = { has_country_flag = BYZ_hatay_claimed }
+}
+
+# Byzantium owns Ankara, Konya and the Cilician coast (Mersin/Adana)
+BYZ_has_taken_anatolia = {
+	owns_state = 49
+	owns_state = 345
+	owns_state = 346
+}
+
+# Routes that can core Anatolia, and therefore Hatay
+BYZ_route_can_core_hatay = {
+	BYZ_is_fail_state = no
+	OR = {
+		has_country_flag = BYZ_route_monarchy
+		has_country_flag = BYZ_route_military_republic
+		has_country_flag = BYZ_route_metaxas
+		has_country_flag = BYZ_route_soc_autonomous
+	}
+	NOT = { has_country_flag = BYZ_route_soc_soviet }
 }
 
 # Metaxas regime coring belt (16 Aegean-Thracian-Epirote-Pontic coastal/frontier states, looser than Democracy, tighter than Autocratic Monarchy)
@@ -199,7 +227,10 @@ BYZ_state_eligible_for_core = {
 	}
 	else_if = {
 		limit = { ROOT = { has_country_flag = BYZ_route_soc_autonomous } }
-		BYZ_is_socialist_claim_state = yes
+		OR = {
+			BYZ_is_socialist_claim_state = yes
+			BYZ_is_hatay_core_state = yes
+		}
 	}
 	else_if = {
 		limit = {
@@ -208,7 +239,10 @@ BYZ_state_eligible_for_core = {
 				BYZ_is_fail_state = no
 			}
 		}
-		BYZ_is_metaxas_core_state = yes
+		OR = {
+			BYZ_is_metaxas_core_state = yes
+			BYZ_is_hatay_core_state = yes
+		}
 	}
 	else_if = {
 		limit = {

@@ -115,6 +115,11 @@ on_actions = {
 				}
 			}
 			if = {
+				limit = { tag = GRE }
+				BYZ_sync_byzantine_cosmetic_effect = yes
+				BYZ_sync_puppet_cosmetics_effect = yes
+			}
+			if = {
 				limit = { original_tag = GRE }
 				BYZ_sync_officer_corps_effect = yes
 				BYZ_update_ethnic_tension_effect = yes
@@ -220,6 +225,8 @@ on_actions = {
 
 	on_weekly_GRE = {
 		effect = {
+			BYZ_sync_byzantine_cosmetic_effect = yes
+			BYZ_sync_puppet_cosmetics_effect = yes
 			BYZ_auto_core_compliant_states_effect = yes
 			BYZ_update_ethnic_tension_effect = yes
 			BYZ_sync_regional_order_effect = yes

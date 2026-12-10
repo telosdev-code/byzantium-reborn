@@ -285,6 +285,7 @@ BYZ_release_emto_supervised_effect = {
 	}
 	BYZ_sync_regional_order_effect = yes
 	BYZ_update_ethnic_tension_effect = yes
+	if = { limit = { tag = GRE } BYZ_sync_puppet_cosmetics_effect = yes }
 }
 
 BYZ_release_iedc_puppet_effect = {
@@ -315,6 +316,7 @@ BYZ_release_iedc_puppet_effect = {
 	}
 	BYZ_sync_regional_order_effect = yes
 	BYZ_update_ethnic_tension_effect = yes
+	if = { limit = { tag = GRE } BYZ_sync_puppet_cosmetics_effect = yes }
 }
 
 BYZ_release_socialist_puppet_effect = {
@@ -349,6 +351,7 @@ BYZ_release_socialist_puppet_effect = {
 	}
 	BYZ_sync_regional_order_effect = yes
 	BYZ_update_ethnic_tension_effect = yes
+	if = { limit = { tag = GRE } BYZ_sync_puppet_cosmetics_effect = yes }
 }
 
 # Immediate expulsion check on on_war_relation_added (ROOT = attacker/joiner, FROM = defender)

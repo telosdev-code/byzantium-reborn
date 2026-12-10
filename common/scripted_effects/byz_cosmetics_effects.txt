@@ -1,0 +1,403 @@
+# Cosmetic tags for Byzantium and its puppets.
+# - Socialist Byzantium uses BYZ_SOCIALIST (a redder purple) instead of BYZ_REBORN.
+# - Every puppet of Byzantium that is not an EMTO member takes a themed cosmetic tag
+#   (BYZ_TH_<TAG>, imperial names in Byzantine purple) or, when Byzantium is socialist,
+#   BYZ_SR_<TAG> (socialist names in the socialist colour). Released puppets drop it again.
+
+# GRE scope
+BYZ_sync_byzantine_cosmetic_effect = {
+	if = {
+		limit = {
+			has_government = communism
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+			NOT = { has_cosmetic_tag = BYZ_SOCIALIST }
+		}
+		set_cosmetic_tag = BYZ_SOCIALIST
+	}
+	else_if = {
+		limit = {
+			NOT = { has_government = communism }
+			has_cosmetic_tag = BYZ_SOCIALIST
+		}
+		set_cosmetic_tag = BYZ_REBORN
+	}
+}
+
+# GRE scope
+BYZ_sync_puppet_cosmetics_effect = {
+	every_country = {
+		limit = {
+			is_subject_of = GRE
+			NOT = { has_country_flag = BYZ_emto_member }
+		}
+		BYZ_apply_puppet_theme_effect = yes
+	}
+	every_country = {
+		limit = {
+			has_country_flag = BYZ_themed_puppet
+			OR = {
+				NOT = { is_subject_of = GRE }
+				has_country_flag = BYZ_emto_member
+			}
+		}
+		drop_cosmetic_tag = yes
+		clr_country_flag = BYZ_themed_puppet
+	}
+}
+
+# Puppet scope. Applies the Byzantine themed cosmetic tag for this puppet's original tag.
+# Socialist names and colours when Byzantium itself is socialist.
+BYZ_apply_puppet_theme_effect = {
+	if = {
+		limit = { original_tag = ITA }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_ITA } } set_cosmetic_tag = BYZ_SR_ITA }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_ITA } } set_cosmetic_tag = BYZ_TH_ITA }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+	else_if = {
+		limit = { original_tag = BUL }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_BUL } } set_cosmetic_tag = BYZ_SR_BUL }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_BUL } } set_cosmetic_tag = BYZ_TH_BUL }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+	else_if = {
+		limit = { original_tag = YUG }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_YUG } } set_cosmetic_tag = BYZ_SR_YUG }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_YUG } } set_cosmetic_tag = BYZ_TH_YUG }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+	else_if = {
+		limit = { original_tag = SER }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_SER } } set_cosmetic_tag = BYZ_SR_SER }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_SER } } set_cosmetic_tag = BYZ_TH_SER }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+	else_if = {
+		limit = { original_tag = CRO }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_CRO } } set_cosmetic_tag = BYZ_SR_CRO }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_CRO } } set_cosmetic_tag = BYZ_TH_CRO }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+	else_if = {
+		limit = { original_tag = MNT }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_MNT } } set_cosmetic_tag = BYZ_SR_MNT }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_MNT } } set_cosmetic_tag = BYZ_TH_MNT }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+	else_if = {
+		limit = { original_tag = ALB }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_ALB } } set_cosmetic_tag = BYZ_SR_ALB }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_ALB } } set_cosmetic_tag = BYZ_TH_ALB }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+	else_if = {
+		limit = { original_tag = ROM }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_ROM } } set_cosmetic_tag = BYZ_SR_ROM }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_ROM } } set_cosmetic_tag = BYZ_TH_ROM }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+	else_if = {
+		limit = { original_tag = HUN }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_HUN } } set_cosmetic_tag = BYZ_SR_HUN }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_HUN } } set_cosmetic_tag = BYZ_TH_HUN }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+	else_if = {
+		limit = { original_tag = TUR }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_TUR } } set_cosmetic_tag = BYZ_SR_TUR }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_TUR } } set_cosmetic_tag = BYZ_TH_TUR }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+	else_if = {
+		limit = { original_tag = KUR }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_KUR } } set_cosmetic_tag = BYZ_SR_KUR }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_KUR } } set_cosmetic_tag = BYZ_TH_KUR }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+	else_if = {
+		limit = { original_tag = SYR }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_SYR } } set_cosmetic_tag = BYZ_SR_SYR }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_SYR } } set_cosmetic_tag = BYZ_TH_SYR }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+	else_if = {
+		limit = { original_tag = LEB }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_LEB } } set_cosmetic_tag = BYZ_SR_LEB }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_LEB } } set_cosmetic_tag = BYZ_TH_LEB }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+	else_if = {
+		limit = { original_tag = PAL }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_PAL } } set_cosmetic_tag = BYZ_SR_PAL }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_PAL } } set_cosmetic_tag = BYZ_TH_PAL }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+	else_if = {
+		limit = { original_tag = JOR }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_JOR } } set_cosmetic_tag = BYZ_SR_JOR }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_JOR } } set_cosmetic_tag = BYZ_TH_JOR }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+	else_if = {
+		limit = { original_tag = IRQ }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_IRQ } } set_cosmetic_tag = BYZ_SR_IRQ }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_IRQ } } set_cosmetic_tag = BYZ_TH_IRQ }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+	else_if = {
+		limit = { original_tag = EGY }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_EGY } } set_cosmetic_tag = BYZ_SR_EGY }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_EGY } } set_cosmetic_tag = BYZ_TH_EGY }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+	else_if = {
+		limit = { original_tag = LBA }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_LBA } } set_cosmetic_tag = BYZ_SR_LBA }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_LBA } } set_cosmetic_tag = BYZ_TH_LBA }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+	else_if = {
+		limit = { original_tag = TUN }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_TUN } } set_cosmetic_tag = BYZ_SR_TUN }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_TUN } } set_cosmetic_tag = BYZ_TH_TUN }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+	else_if = {
+		limit = { original_tag = ALG }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_ALG } } set_cosmetic_tag = BYZ_SR_ALG }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_ALG } } set_cosmetic_tag = BYZ_TH_ALG }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+	else_if = {
+		limit = { original_tag = MOR }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_MOR } } set_cosmetic_tag = BYZ_SR_MOR }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_MOR } } set_cosmetic_tag = BYZ_TH_MOR }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+	else_if = {
+		limit = { original_tag = SPR }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_SPR } } set_cosmetic_tag = BYZ_SR_SPR }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_SPR } } set_cosmetic_tag = BYZ_TH_SPR }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+	else_if = {
+		limit = { original_tag = POR }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_POR } } set_cosmetic_tag = BYZ_SR_POR }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_POR } } set_cosmetic_tag = BYZ_TH_POR }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+	else_if = {
+		limit = { original_tag = FRA }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_FRA } } set_cosmetic_tag = BYZ_SR_FRA }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_FRA } } set_cosmetic_tag = BYZ_TH_FRA }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+	else_if = {
+		limit = { original_tag = ENG }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_ENG } } set_cosmetic_tag = BYZ_SR_ENG }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_ENG } } set_cosmetic_tag = BYZ_TH_ENG }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+	else_if = {
+		limit = { original_tag = ARM }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_ARM } } set_cosmetic_tag = BYZ_SR_ARM }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_ARM } } set_cosmetic_tag = BYZ_TH_ARM }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+	else_if = {
+		limit = { original_tag = GEO }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_GEO } } set_cosmetic_tag = BYZ_SR_GEO }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_GEO } } set_cosmetic_tag = BYZ_TH_GEO }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+	else_if = {
+		limit = { original_tag = AZR }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_AZR } } set_cosmetic_tag = BYZ_SR_AZR }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_AZR } } set_cosmetic_tag = BYZ_TH_AZR }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+	else_if = {
+		limit = { original_tag = ABK }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_ABK } } set_cosmetic_tag = BYZ_SR_ABK }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_ABK } } set_cosmetic_tag = BYZ_TH_ABK }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+	else_if = {
+		limit = { original_tag = CYP }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_CYP } } set_cosmetic_tag = BYZ_SR_CYP }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_CYP } } set_cosmetic_tag = BYZ_TH_CYP }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+	else_if = {
+		limit = { original_tag = CRI }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_CRI } } set_cosmetic_tag = BYZ_SR_CRI }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_CRI } } set_cosmetic_tag = BYZ_TH_CRI }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+	else_if = {
+		limit = { original_tag = UKR }
+		if = {
+			limit = { GRE = { has_government = communism } }
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_SR_UKR } } set_cosmetic_tag = BYZ_SR_UKR }
+		}
+		else = {
+			if = { limit = { NOT = { has_cosmetic_tag = BYZ_TH_UKR } } set_cosmetic_tag = BYZ_TH_UKR }
+		}
+		set_country_flag = BYZ_themed_puppet
+	}
+}

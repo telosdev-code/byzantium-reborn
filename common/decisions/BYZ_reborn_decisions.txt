@@ -49,6 +49,7 @@ the_byz_category = {
 			is_ai = no
 			has_country_flag = byz_reborn_proclaimed
 			NOT = { has_country_flag = BYZ_subordinated_regime }
+			NOT = { has_government = communism }
 		}
 
 		complete_effect = {
@@ -57,6 +58,54 @@ the_byz_category = {
 
 		ai_will_do = {
 			factor = 0
+		}
+	}
+
+	BYZ_demand_alexandretta = {
+		icon = generic_political_discourse
+
+		allowed = {
+			original_tag = GRE
+		}
+
+		visible = {
+			NOT = { owns_state = 799 }
+			BYZ_route_can_core_hatay = yes
+			OR = {
+				BYZ_has_taken_anatolia = yes
+				has_country_flag = BYZ_hatay_claimed
+			}
+		}
+
+		available = {
+			BYZ_has_taken_anatolia = yes
+			is_subject = no
+			NOT = { has_country_flag = BYZ_hatay_demand_pending }
+			799 = {
+				owner = {
+					NOT = { tag = ROOT }
+					NOT = { has_war_with = ROOT }
+					NOT = { is_subject_of = ROOT }
+				}
+			}
+		}
+
+		cost = 50
+		days_re_enable = 180
+
+		complete_effect = {
+			set_country_flag = BYZ_hatay_claimed
+			add_state_claim = 799
+			set_country_flag = { flag = BYZ_hatay_demand_pending days = 30 }
+			custom_effect_tooltip = BYZ_demand_alexandretta_tt
+			799 = { owner = { save_event_target_as = BYZ_hatay_owner } }
+			hidden_effect = {
+				event_target:BYZ_hatay_owner = { country_event = { id = byz_reborn.259 days = 1 } }
+			}
+		}
+
+		ai_will_do = {
+			factor = 30
 		}
 	}
 

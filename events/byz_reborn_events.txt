@@ -1267,7 +1267,7 @@ country_event = {
 			ITA = {
 				set_autonomy = {
 					target = ROOT
-					autonomy_state = autonomy_dominion
+					autonomous_state = autonomy_dominion
 				}
 			}
 			set_cosmetic_tag = BYZ_DOMINION
@@ -1289,7 +1289,7 @@ country_event = {
 			ENG = {
 				set_autonomy = {
 					target = ROOT
-					autonomy_state = autonomy_dominion
+					autonomous_state = autonomy_dominion
 				}
 			}
 			set_cosmetic_tag = BYZ_DOMINION
@@ -1412,10 +1412,10 @@ country_event = {
 					GER = { has_government = fascism }
 				}
 				set_politics = { ruling_party = fascism elections_allowed = no }
-				GER = { set_autonomy = { target = ROOT autonomy_state = autonomy_reichskommissariat } }
+				GER = { set_autonomy = { target = ROOT autonomous_state = autonomy_reichskommissariat } }
 			}
 			else = {
-				GER = { set_autonomy = { target = ROOT autonomy_state = autonomy_puppet } }
+				GER = { set_autonomy = { target = ROOT autonomous_state = autonomy_puppet } }
 			}
 			set_cosmetic_tag = BYZ_GER_RK
 			add_ideas = BYZ_german_rk_administration
@@ -1429,7 +1429,7 @@ country_event = {
 				limit = { is_in_faction = yes NOT = { is_in_faction_with = ITA } }
 				leave_faction = yes
 			}
-			ITA = { set_autonomy = { target = ROOT autonomy_state = autonomy_puppet } }
+			ITA = { set_autonomy = { target = ROOT autonomous_state = autonomy_puppet } }
 			set_cosmetic_tag = BYZ_ITA_COLONY
 			add_ideas = BYZ_italian_colonial_administration
 		}
@@ -1448,10 +1448,10 @@ country_event = {
 					GER = { has_government = fascism }
 				}
 				set_politics = { ruling_party = fascism elections_allowed = no }
-				GER = { set_autonomy = { target = ROOT autonomy_state = autonomy_reichskommissariat } }
+				GER = { set_autonomy = { target = ROOT autonomous_state = autonomy_reichskommissariat } }
 			}
 			else = {
-				GER = { set_autonomy = { target = ROOT autonomy_state = autonomy_puppet } }
+				GER = { set_autonomy = { target = ROOT autonomous_state = autonomy_puppet } }
 			}
 			set_cosmetic_tag = BYZ_GER_RK
 			add_ideas = BYZ_german_rk_administration
@@ -1464,7 +1464,7 @@ country_event = {
 				limit = { is_in_faction = yes NOT = { is_in_faction_with = ITA } }
 				leave_faction = yes
 			}
-			ITA = { set_autonomy = { target = ROOT autonomy_state = autonomy_puppet } }
+			ITA = { set_autonomy = { target = ROOT autonomous_state = autonomy_puppet } }
 			set_cosmetic_tag = BYZ_ITA_COLONY
 			add_ideas = BYZ_italian_colonial_administration
 		}
@@ -1547,7 +1547,7 @@ country_event = {
 			SOV = {
 				set_autonomy = {
 					target = ROOT
-					autonomy_state = autonomy_puppet
+					autonomous_state = autonomy_puppet
 				}
 			}
 			set_cosmetic_tag = BYZ_SOV_DEPENDENCY
@@ -3445,5 +3445,94 @@ country_event = {
 
 	option = {
 		name = byz_reborn.258.a
+	}
+}
+
+#########################################################
+#### ALEXANDRETTA & ANTIOCH #############################
+#########################################################
+
+# Byzantium Demands Alexandretta and Antioch (owner of Hatay receives)
+country_event = {
+	id = byz_reborn.259
+	title = byz_reborn.259.t
+	desc = byz_reborn.259.d
+	picture = GFX_report_event_second_vienna_award_pact
+
+	is_triggered_only = yes
+
+	# Refuse
+	option = {
+		name = byz_reborn.259.a
+		ai_chance = {
+			factor = 70
+			modifier = { factor = 2 is_major = yes }
+			modifier = { factor = 0.5 strength_ratio = { tag = FROM ratio < 0.5 } }
+			modifier = { factor = 0.3 has_war = yes }
+		}
+		effect_tooltip = {
+			FROM = {
+				create_wargoal = { type = take_claimed_state target = ROOT }
+			}
+		}
+		hidden_effect = {
+			FROM = { country_event = { id = byz_reborn.260 days = 1 } }
+		}
+	}
+
+	# Cede the sanjak
+	option = {
+		name = byz_reborn.259.b
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 0 has_war_with = FROM }
+			modifier = { factor = 2 strength_ratio = { tag = FROM ratio < 0.5 } }
+			modifier = { factor = 3 has_war = yes }
+		}
+		if = {
+			limit = { owns_state = 799 }
+			FROM = { transfer_state = 799 }
+		}
+		hidden_effect = {
+			FROM = { country_event = { id = byz_reborn.261 days = 1 } }
+		}
+	}
+}
+
+# Alexandretta Refused (Byzantium receives a wargoal)
+country_event = {
+	id = byz_reborn.260
+	title = byz_reborn.260.t
+	desc = byz_reborn.260.d
+	picture = GFX_report_event_polish_tanks_01
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.260.a
+		clr_country_flag = BYZ_hatay_demand_pending
+		if = {
+			limit = { FROM = { owns_state = 799 } }
+			create_wargoal = {
+				type = take_claimed_state
+				target = FROM
+			}
+		}
+	}
+}
+
+# Alexandretta Ceded
+country_event = {
+	id = byz_reborn.261
+	title = byz_reborn.261.t
+	desc = byz_reborn.261.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.261.a
+		clr_country_flag = BYZ_hatay_demand_pending
+		custom_effect_tooltip = BYZ_hatay_coring_tt
 	}
 }
