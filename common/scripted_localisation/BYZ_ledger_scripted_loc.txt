@@ -100,3 +100,98 @@ defined_text = {
 		localization_key = TUR_COLLAPSE_RISK_ELEVATED
 	}
 }
+
+defined_text = {
+	name = BYZ_GetBackedBloc
+	text = {
+		trigger = { has_country_flag = BYZ_backing_royalists }
+		localization_key = BYZ_BACKED_ROYALISTS
+	}
+	text = {
+		trigger = { has_country_flag = BYZ_backing_democrats }
+		localization_key = BYZ_BACKED_DEMOCRATS
+	}
+	text = {
+		localization_key = BYZ_BACKED_NONE
+	}
+}
+
+defined_text = {
+	name = BYZ_GetElectionLeader
+	text = {
+		trigger = { check_variable = { var = BYZ_vote_royalist value = 52 compare = greater_than_or_equals } }
+		localization_key = BYZ_POLL_ROYALISTS_LEAD
+	}
+	text = {
+		trigger = { check_variable = { var = BYZ_vote_royalist value = 48 compare = less_than_or_equals } }
+		localization_key = BYZ_POLL_DEMOCRATS_LEAD
+	}
+	text = {
+		localization_key = BYZ_POLL_TOO_CLOSE
+	}
+}
+
+defined_text = {
+	name = BYZ_GetGovernmentName
+	text = {
+		trigger = { has_country_flag = BYZ_branch_socialist }
+		localization_key = BYZ_GOV_SOCIALIST
+	}
+	text = {
+		trigger = { has_country_flag = BYZ_branch_metaxas }
+		localization_key = BYZ_GOV_METAXAS
+	}
+	text = {
+		trigger = { has_country_flag = BYZ_branch_military_republic }
+		localization_key = BYZ_GOV_MILREP
+	}
+	text = {
+		trigger = { has_country_flag = BYZ_branch_socdem }
+		localization_key = BYZ_GOV_COALITION
+	}
+	text = {
+		trigger = { has_country_flag = BYZ_branch_democratic }
+		localization_key = BYZ_GOV_LIBERAL
+	}
+	text = {
+		trigger = { has_country_flag = BYZ_branch_monarchy }
+		localization_key = BYZ_GOV_ROYALIST
+	}
+	text = {
+		localization_key = BYZ_GOV_NONE
+	}
+}
+
+defined_text = {
+	name = BYZ_GetDiscontentStatus
+	text = {
+		trigger = { has_country_flag = BYZ_election_campaign_active }
+		localization_key = BYZ_DISCONTENT_CAMPAIGN
+	}
+	text = {
+		trigger = { check_variable = { var = BYZ_metaxas_discontent value = 75 compare = greater_than_or_equals } }
+		localization_key = BYZ_DISCONTENT_COUP
+	}
+	text = {
+		trigger = { check_variable = { var = BYZ_metaxas_discontent value = 50 compare = greater_than_or_equals } }
+		localization_key = BYZ_DISCONTENT_RESTLESS
+	}
+	text = {
+		localization_key = BYZ_DISCONTENT_CALM
+	}
+}
+
+defined_text = {
+	name = BYZ_GetVenizelistStatus
+	text = {
+		trigger = { check_variable = { var = BYZ_venizelist_anger value = 75 compare = greater_than_or_equals } }
+		localization_key = BYZ_DISCONTENT_COUP
+	}
+	text = {
+		trigger = { check_variable = { var = BYZ_venizelist_anger value = 50 compare = greater_than_or_equals } }
+		localization_key = BYZ_DISCONTENT_RESTLESS
+	}
+	text = {
+		localization_key = BYZ_DISCONTENT_CALM
+	}
+}

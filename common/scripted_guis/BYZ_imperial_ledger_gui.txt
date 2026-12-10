@@ -66,28 +66,35 @@ scripted_gui = {
 		}
 
 		triggers = {
-			BYZ_debt_seg_1_visible = { check_variable = { BYZ_debt_balance > 0 } }
-			BYZ_debt_seg_2_visible = { check_variable = { var = BYZ_debt_balance value = 20 compare = greater_than_or_equals } }
-			BYZ_debt_seg_3_visible = { check_variable = { var = BYZ_debt_balance value = 40 compare = greater_than_or_equals } }
-			BYZ_debt_seg_4_visible = { check_variable = { var = BYZ_debt_balance value = 60 compare = greater_than_or_equals } }
-			BYZ_debt_seg_5_visible = { check_variable = { var = BYZ_debt_balance value = 80 compare = greater_than_or_equals } }
-			BYZ_debt_seg_cleared_visible = { check_variable = { var = BYZ_debt_balance value = 0 compare = less_than_or_equals } }
-
-			BYZ_row_factions_text_visible = {
-				OR = {
-					NOT = { has_country_flag = BYZ_1936_crisis_resolved }
-					has_country_flag = BYZ_route_metaxas
-				}
-			}
-			BYZ_row_parliament_text_visible = {
+			BYZ_row_election_text_visible = { has_country_flag = BYZ_election_campaign_active }
+			BYZ_row_government_text_visible = {
+				NOT = { has_country_flag = BYZ_election_campaign_active }
 				has_country_flag = BYZ_1936_crisis_resolved
-				has_country_flag = BYZ_route_monarchy
-				NOT = { has_country_flag = BYZ_route_metaxas }
 			}
-			BYZ_row_agrarian_text_visible = {
-				has_country_flag = BYZ_agrarian_crisis_active
-				NOT = { has_country_flag = BYZ_agrarian_crisis_resolved }
-			}
+
+			BYZ_row_debt_header_visible = { has_country_flag = BYZ_debt_initialized }
+			BYZ_debt_seg_1_visible = { has_country_flag = BYZ_debt_initialized check_variable = { BYZ_debt_balance > 0 } }
+			BYZ_debt_seg_2_visible = { has_country_flag = BYZ_debt_initialized check_variable = { var = BYZ_debt_balance value = 20 compare = greater_than_or_equals } }
+			BYZ_debt_seg_3_visible = { has_country_flag = BYZ_debt_initialized check_variable = { var = BYZ_debt_balance value = 40 compare = greater_than_or_equals } }
+			BYZ_debt_seg_4_visible = { has_country_flag = BYZ_debt_initialized check_variable = { var = BYZ_debt_balance value = 60 compare = greater_than_or_equals } }
+			BYZ_debt_seg_5_visible = { has_country_flag = BYZ_debt_initialized check_variable = { var = BYZ_debt_balance value = 80 compare = greater_than_or_equals } }
+			BYZ_debt_seg_cleared_visible = { has_country_flag = BYZ_debt_initialized check_variable = { var = BYZ_debt_balance value = 0 compare = less_than_or_equals } }
+
+			BYZ_row_discontent_text_visible = { BYZ_discontent_moves = yes }
+			BYZ_disc_seg_1_visible = { BYZ_discontent_moves = yes check_variable = { BYZ_metaxas_discontent > 0 } }
+			BYZ_disc_seg_2_visible = { BYZ_discontent_moves = yes check_variable = { var = BYZ_metaxas_discontent value = 20 compare = greater_than_or_equals } }
+			BYZ_disc_seg_3_visible = { BYZ_discontent_moves = yes check_variable = { var = BYZ_metaxas_discontent value = 40 compare = greater_than_or_equals } }
+			BYZ_disc_seg_4_visible = { BYZ_discontent_moves = yes check_variable = { var = BYZ_metaxas_discontent value = 60 compare = greater_than_or_equals } }
+			BYZ_disc_seg_5_visible = { BYZ_discontent_moves = yes check_variable = { var = BYZ_metaxas_discontent value = 80 compare = greater_than_or_equals } }
+
+			BYZ_row_venizelist_text_visible = { BYZ_venizelist_anger_tracked = yes }
+			BYZ_ven_seg_1_visible = { BYZ_venizelist_anger_tracked = yes check_variable = { BYZ_venizelist_anger > 0 } }
+			BYZ_ven_seg_2_visible = { BYZ_venizelist_anger_tracked = yes check_variable = { var = BYZ_venizelist_anger value = 20 compare = greater_than_or_equals } }
+			BYZ_ven_seg_3_visible = { BYZ_venizelist_anger_tracked = yes check_variable = { var = BYZ_venizelist_anger value = 40 compare = greater_than_or_equals } }
+			BYZ_ven_seg_4_visible = { BYZ_venizelist_anger_tracked = yes check_variable = { var = BYZ_venizelist_anger value = 60 compare = greater_than_or_equals } }
+			BYZ_ven_seg_5_visible = { BYZ_venizelist_anger_tracked = yes check_variable = { var = BYZ_venizelist_anger value = 80 compare = greater_than_or_equals } }
+
+			BYZ_row_agrarian_text_visible = { has_country_flag = BYZ_politics_initialized }
 			BYZ_row_soviet_text_visible = {
 				has_country_flag = BYZ_branch_socialist
 			}

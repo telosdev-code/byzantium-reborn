@@ -17,17 +17,87 @@ focus_tree = {
 	############ POLITIK ############
 	#################################
 
-	### DYNAMIC POLITICAL BRANCH 1: MONARCHY & UNIFIED DEBT (DEFAULT START) ###
+	### THE 1936 SNAP ELECTION (shown only while the campaign runs) ###
+
+	focus = {
+		id = BYZ_elec_dissolve_chamber
+		icon = GFX_goal_generic_political_pressure
+		allow_branch = {
+			has_country_flag = BYZ_election_campaign_active
+		}
+		x = 7
+		y = 0
+		cost = 1
+		available = { has_country_flag = BYZ_election_campaign_active }
+		ai_will_do = { factor = 100 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 40
+			set_temp_variable = { BYZ_pol_delta = 1 }
+			BYZ_campaign_push_backed_effect = yes
+		}
+	}
+
+	focus = {
+		id = BYZ_elec_party_manifesto
+		icon = GFX_goal_generic_propaganda
+		prerequisite = { focus = BYZ_elec_dissolve_chamber }
+		x = 6
+		y = 1
+		cost = 2
+		available = { has_country_flag = BYZ_election_campaign_active }
+		ai_will_do = { factor = 100 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			set_temp_variable = { BYZ_pol_delta = 2 }
+			BYZ_campaign_push_backed_effect = yes
+		}
+	}
+
+	focus = {
+		id = BYZ_elec_provincial_committees
+		icon = GFX_focus_generic_treaty
+		prerequisite = { focus = BYZ_elec_dissolve_chamber }
+		x = 8
+		y = 1
+		cost = 2
+		available = { has_country_flag = BYZ_election_campaign_active }
+		ai_will_do = { factor = 100 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			set_temp_variable = { BYZ_pol_delta = 2 }
+			BYZ_campaign_push_backed_effect = yes
+		}
+	}
+
+	focus = {
+		id = BYZ_elec_final_push
+		icon = GFX_goal_generic_propaganda
+		prerequisite = { focus = BYZ_elec_party_manifesto }
+		prerequisite = { focus = BYZ_elec_provincial_committees }
+		x = 7
+		y = 2
+		cost = 3
+		available = { has_country_flag = BYZ_election_campaign_active }
+		ai_will_do = { factor = 100 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			set_temp_variable = { BYZ_pol_delta = 3 }
+			BYZ_campaign_push_backed_effect = yes
+		}
+	}
+
+	### DYNAMIC POLITICAL BRANCH 1: MONARCHY (ROYALIST ELECTION VICTORY) ###
 
 	focus = {
 		id = BYZ_political_effort
 		icon = GFX_goal_generic_propaganda
 		allow_branch = {
-			NOT = { has_country_flag = BYZ_branch_democratic }
-			NOT = { has_country_flag = BYZ_branch_socialist }
-			NOT = { has_country_flag = BYZ_branch_metaxas }
-			NOT = { has_country_flag = BYZ_branch_socdem }
-			NOT = { has_country_flag = BYZ_branch_military_republic }
+			has_country_flag = BYZ_branch_monarchy
 		}
 		x = 7
 		y = 0
@@ -891,6 +961,8 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
+			set_temp_variable = { BYZ_pol_delta = 10 }
+			BYZ_shift_discontent_effect = yes
 			custom_effect_tooltip = BYZ_dem_core_limit_tt
 			set_country_flag = BYZ_route_democracy
 			set_country_flag = BYZ_route_dem_republic
@@ -1610,8 +1682,6 @@ focus_tree = {
 		completion_reward = {
 			set_country_flag = BYZ_route_metaxas
 			add_political_power = 50
-			set_temp_variable = { BYZ_fac_delta = 10 }
-			BYZ_fac_shift_officers_effect = yes
 			promote_character = {
 				character = GRE_ioannis_metaxas
 				ideology = despotism
@@ -1662,8 +1732,8 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-			set_temp_variable = { BYZ_fac_delta = -15 }
-			BYZ_fac_shift_communists_effect = yes
+			set_temp_variable = { BYZ_pol_delta = -15 }
+			BYZ_shift_communists_effect = yes
 			add_stability = 0.04
 			if = {
 				limit = { has_dlc = "La Resistance" }
@@ -1685,8 +1755,8 @@ focus_tree = {
 
 		completion_reward = {
 			add_stability = 0.05
-			set_temp_variable = { BYZ_fac_delta = 6 }
-			BYZ_fac_shift_royalists_effect = yes
+			set_temp_variable = { BYZ_pol_delta = 6 }
+			BYZ_shift_royalists_effect = yes
 			add_political_power = 25
 		}
 	}
@@ -1726,8 +1796,8 @@ focus_tree = {
 				subtract_from_variable = { BYZ_debt_balance = 5 }
 				BYZ_update_credit_modifier_effect = yes
 			}
-			set_temp_variable = { BYZ_fac_delta = -5 }
-			BYZ_fac_shift_agrarians_effect = yes
+			set_temp_variable = { BYZ_pol_delta = -5 }
+			BYZ_shift_agrarian_effect = yes
 			random_owned_controlled_state = {
 				limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
 				add_extra_state_shared_building_slots = 1
@@ -1922,8 +1992,8 @@ focus_tree = {
 		completion_reward = {
 			add_manpower = 25000
 			add_war_support = 0.10
-			set_temp_variable = { BYZ_fac_delta = -10 }
-			BYZ_fac_shift_communists_effect = yes
+			set_temp_variable = { BYZ_pol_delta = -10 }
+			BYZ_shift_communists_effect = yes
 		}
 	}
 
@@ -1986,6 +2056,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
+			set_country_flag = BYZ_metaxas_axis
 			GER = { add_to_faction = ROOT }
 			add_mastery_bonus = {
 				name = BYZ_met_axis_accord
@@ -2101,8 +2172,10 @@ focus_tree = {
 
 		completion_reward = {
 			add_ideas = BYZ_social_labour_code_idea
-			set_temp_variable = { BYZ_fac_delta = -6 }
-			BYZ_fac_shift_communists_effect = yes
+			set_temp_variable = { BYZ_pol_delta = -6 }
+			BYZ_shift_communists_effect = yes
+			set_temp_variable = { BYZ_pol_delta = 4 }
+			BYZ_shift_discontent_effect = yes
 		}
 	}
 
@@ -2123,8 +2196,8 @@ focus_tree = {
 				subtract_from_variable = { BYZ_debt_balance = 5 }
 				BYZ_update_credit_modifier_effect = yes
 			}
-			set_temp_variable = { BYZ_fac_delta = 8 }
-			BYZ_fac_shift_agrarians_effect = yes
+			set_temp_variable = { BYZ_pol_delta = 8 }
+			BYZ_shift_agrarian_effect = yes
 			BYZ_resolve_agrarian_crisis_effect = yes
 		}
 	}
@@ -2460,8 +2533,8 @@ focus_tree = {
 				ruling_party = neutrality
 				elections_allowed = no
 			}
-			set_temp_variable = { BYZ_fac_delta = -15 }
-			BYZ_fac_shift_royalists_effect = yes
+			set_temp_variable = { BYZ_pol_delta = -15 }
+			BYZ_shift_royalists_effect = yes
 			BYZ_sync_officer_corps_effect = yes
 		}
 	}
@@ -4727,8 +4800,8 @@ focus_tree = {
 
 		completion_reward = {
 			add_stability = -0.03
-			set_temp_variable = { BYZ_fac_delta = -10 }
-			BYZ_fac_shift_royalists_effect = yes
+			set_temp_variable = { BYZ_pol_delta = -10 }
+			BYZ_shift_royalists_effect = yes
 			BYZ_sync_officer_corps_effect = yes
 			custom_effect_tooltip = BYZ_imperial_army_dm_tt
 			add_to_variable = {

@@ -1,201 +1,521 @@
 #########################################
-#### ATHENS IN CRISIS: FACTION STRUGGLE #
+#### THE 1936 SNAP ELECTION CAMPAIGN ####
 #########################################
+# Every lever pushes the bloc the country backed (BYZ_backing_royalists / BYZ_backing_democrats).
+# Values: rallies +1 to +2 per use, platforms +3, endorsements +4/+5, dirty tricks +6 with a 35% scandal risk.
 
-BYZ_athens_crisis_category = {
+BYZ_election_category = {
 
-	BYZ_crisis_court_royalists = {
-		icon = generic_monarchism
+	BYZ_campaign_rally_old_greece = {
+		icon = generic_political_discourse
 		allowed = { original_tag = GRE }
-		visible = {
-			has_country_flag = BYZ_factions_initialized
-			NOT = { has_country_flag = BYZ_1936_crisis_resolved }
-		}
-		cost = 35
-		days_re_enable = 60
+		visible = { has_country_flag = BYZ_election_campaign_active }
+		cost = 25
+		days_re_enable = 45
 		complete_effect = {
-			set_temp_variable = { BYZ_fac_delta = 10 }
-			BYZ_fac_shift_royalists_effect = yes
-			set_temp_variable = { BYZ_fac_delta = -4 }
-			BYZ_fac_shift_liberals_effect = yes
+			if = {
+				limit = { has_country_flag = BYZ_backing_royalists }
+				set_temp_variable = { BYZ_pol_delta = 2 }
+			}
+			else = {
+				set_temp_variable = { BYZ_pol_delta = 1 }
+			}
+			BYZ_campaign_push_backed_effect = yes
 		}
-		ai_will_do = {
-			factor = 8
-			modifier = { factor = 10 BYZ_ai_wants_crown = yes }
-			modifier = { factor = 0.2 BYZ_ai_wants_metaxas = yes }
-		}
+		ai_will_do = { factor = 10 modifier = { factor = 2 has_country_flag = BYZ_backing_royalists } }
 	}
 
-	BYZ_crisis_court_liberals = {
+	BYZ_campaign_rally_macedonia_thrace = {
+		icon = generic_political_discourse
+		allowed = { original_tag = GRE }
+		visible = { has_country_flag = BYZ_election_campaign_active }
+		cost = 25
+		days_re_enable = 45
+		complete_effect = {
+			if = {
+				limit = { has_country_flag = BYZ_backing_democrats }
+				set_temp_variable = { BYZ_pol_delta = 2 }
+			}
+			else = {
+				set_temp_variable = { BYZ_pol_delta = 1 }
+			}
+			BYZ_campaign_push_backed_effect = yes
+		}
+		ai_will_do = { factor = 10 modifier = { factor = 2 has_country_flag = BYZ_backing_democrats } }
+	}
+
+	BYZ_campaign_rally_constantinople = {
+		icon = generic_political_discourse
+		allowed = { original_tag = GRE }
+		visible = { has_country_flag = BYZ_election_campaign_active }
+		cost = 30
+		days_re_enable = 45
+		complete_effect = {
+			set_temp_variable = { BYZ_pol_delta = 2 }
+			BYZ_campaign_push_backed_effect = yes
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	BYZ_campaign_rally_anatolia = {
+		icon = generic_political_discourse
+		allowed = { original_tag = GRE }
+		visible = { has_country_flag = BYZ_election_campaign_active }
+		cost = 25
+		days_re_enable = 45
+		complete_effect = {
+			if = {
+				limit = { has_country_flag = BYZ_backing_democrats }
+				set_temp_variable = { BYZ_pol_delta = 2 }
+			}
+			else = {
+				set_temp_variable = { BYZ_pol_delta = 1 }
+			}
+			BYZ_campaign_push_backed_effect = yes
+		}
+		ai_will_do = { factor = 8 modifier = { factor = 2 has_country_flag = BYZ_backing_democrats } }
+	}
+
+	BYZ_campaign_rally_islands = {
+		icon = generic_political_discourse
+		allowed = { original_tag = GRE }
+		visible = { has_country_flag = BYZ_election_campaign_active }
+		cost = 20
+		days_re_enable = 45
+		complete_effect = {
+			if = {
+				limit = { has_country_flag = BYZ_backing_democrats }
+				set_temp_variable = { BYZ_pol_delta = 2 }
+			}
+			else = {
+				set_temp_variable = { BYZ_pol_delta = 1 }
+			}
+			BYZ_campaign_push_backed_effect = yes
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	BYZ_campaign_press = {
+		icon = generic_political_discourse
+		allowed = { original_tag = GRE }
+		visible = { has_country_flag = BYZ_election_campaign_active }
+		cost = 40
+		days_remove = 42
+		days_re_enable = 60
+		complete_effect = {
+			set_country_flag = BYZ_press_campaign_active
+			custom_effect_tooltip = BYZ_campaign_press_tt
+		}
+		remove_effect = {
+			clr_country_flag = BYZ_press_campaign_active
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	# --- Debt platform (one per bloc) ---
+	BYZ_campaign_debt_honour = {
+		icon = generic_economy
+		allowed = { original_tag = GRE }
+		visible = {
+			has_country_flag = BYZ_election_campaign_active
+			has_country_flag = BYZ_backing_royalists
+		}
+		cost = 30
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = BYZ_pledge_honour_debt
+			set_temp_variable = { BYZ_pol_delta = 3 }
+			BYZ_campaign_push_backed_effect = yes
+			custom_effect_tooltip = BYZ_pledge_honour_debt_tt
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	BYZ_campaign_debt_renegotiate = {
+		icon = generic_economy
+		allowed = { original_tag = GRE }
+		visible = {
+			has_country_flag = BYZ_election_campaign_active
+			has_country_flag = BYZ_backing_democrats
+		}
+		cost = 30
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = BYZ_pledge_renegotiate_debt
+			set_temp_variable = { BYZ_pol_delta = 3 }
+			BYZ_campaign_push_backed_effect = yes
+			custom_effect_tooltip = BYZ_pledge_renegotiate_debt_tt
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	# --- The nationalities question (choose one) ---
+	BYZ_campaign_minorities_charter = {
 		icon = generic_political_discourse
 		allowed = { original_tag = GRE }
 		visible = {
-			has_country_flag = BYZ_factions_initialized
-			NOT = { has_country_flag = BYZ_1936_crisis_resolved }
+			has_country_flag = BYZ_election_campaign_active
+			NOT = { has_country_flag = BYZ_pledge_hellenisation }
 		}
-		cost = 35
-		days_re_enable = 60
+		cost = 30
+		fire_only_once = yes
 		complete_effect = {
-			set_temp_variable = { BYZ_fac_delta = 10 }
-			BYZ_fac_shift_liberals_effect = yes
-			set_temp_variable = { BYZ_fac_delta = -4 }
-			BYZ_fac_shift_royalists_effect = yes
+			set_country_flag = BYZ_pledge_minorities
+			if = {
+				limit = { has_country_flag = BYZ_backing_democrats }
+				set_temp_variable = { BYZ_pol_delta = 3 }
+			}
+			else = {
+				set_temp_variable = { BYZ_pol_delta = 2 }
+			}
+			BYZ_campaign_push_backed_effect = yes
+			add_stability = 0.02
+			set_temp_variable = { BYZ_pol_delta = 4 }
+			BYZ_shift_discontent_effect = yes
 		}
-		ai_will_do = {
-			factor = 8
-			modifier = { factor = 10 OR = { BYZ_ai_wants_democracy = yes BYZ_ai_wants_milrep = yes } }
-			modifier = { factor = 0.2 BYZ_ai_wants_metaxas = yes }
-		}
+		ai_will_do = { factor = 10 modifier = { factor = 2 has_country_flag = BYZ_backing_democrats } }
 	}
 
-	BYZ_crisis_empower_officers = {
-		icon = generic_army_support
+	BYZ_campaign_hellenisation = {
+		icon = generic_nationalism
 		allowed = { original_tag = GRE }
 		visible = {
-			has_country_flag = BYZ_factions_initialized
-			NOT = { has_country_flag = BYZ_1936_crisis_resolved }
+			has_country_flag = BYZ_election_campaign_active
+			NOT = { has_country_flag = BYZ_pledge_minorities }
 		}
-		cost = 35
-		days_re_enable = 60
+		cost = 30
+		fire_only_once = yes
 		complete_effect = {
-			set_temp_variable = { BYZ_fac_delta = 10 }
-			BYZ_fac_shift_officers_effect = yes
-			set_temp_variable = { BYZ_fac_delta = -5 }
-			BYZ_fac_shift_communists_effect = yes
-			set_temp_variable = { BYZ_fac_delta = -3 }
-			BYZ_fac_shift_liberals_effect = yes
+			set_country_flag = BYZ_pledge_hellenisation
+			set_temp_variable = { BYZ_pol_delta = 3 }
+			BYZ_campaign_push_backed_effect = yes
+			add_stability = -0.02
+			set_temp_variable = { BYZ_pol_delta = -3 }
+			BYZ_shift_discontent_effect = yes
 		}
-		ai_will_do = {
-			factor = 10
-			modifier = { factor = 10 OR = { BYZ_ai_wants_metaxas = yes BYZ_ai_wants_milrep = yes } }
-		}
+		ai_will_do = { factor = 10 modifier = { factor = 2 has_country_flag = BYZ_backing_royalists } }
 	}
 
-	BYZ_crisis_court_socdems = {
-		icon = generic_democracy
-		allowed = { original_tag = GRE }
-		visible = {
-			has_country_flag = BYZ_factions_initialized
-			NOT = { has_country_flag = BYZ_1936_crisis_resolved }
-		}
-		cost = 35
-		days_re_enable = 60
-		complete_effect = {
-			set_temp_variable = { BYZ_fac_delta = 10 }
-			BYZ_fac_shift_socdems_effect = yes
-			set_temp_variable = { BYZ_fac_delta = 4 }
-			BYZ_fac_shift_agrarians_effect = yes
-			set_temp_variable = { BYZ_fac_delta = -4 }
-			BYZ_fac_shift_royalists_effect = yes
-		}
-		ai_will_do = {
-			factor = 6
-			modifier = { factor = 10 BYZ_ai_wants_socdem = yes }
-			modifier = { factor = 0.2 BYZ_ai_wants_metaxas = yes }
-		}
-	}
-
-	BYZ_crisis_empower_agrarians = {
+	# --- Agrarian promises (one per bloc) ---
+	BYZ_campaign_land_to_the_tiller = {
 		icon = generic_industry
 		allowed = { original_tag = GRE }
 		visible = {
-			has_country_flag = BYZ_factions_initialized
-			NOT = { has_country_flag = BYZ_1936_crisis_resolved }
+			has_country_flag = BYZ_election_campaign_active
+			has_country_flag = BYZ_backing_democrats
 		}
-		cost = 35
-		days_re_enable = 60
+		cost = 30
+		fire_only_once = yes
 		complete_effect = {
-			set_temp_variable = { BYZ_fac_delta = 10 }
-			BYZ_fac_shift_agrarians_effect = yes
-			set_temp_variable = { BYZ_fac_delta = 4 }
-			BYZ_fac_shift_socdems_effect = yes
-			set_temp_variable = { BYZ_fac_delta = -5 }
-			BYZ_fac_shift_royalists_effect = yes
+			set_country_flag = BYZ_pledge_land_reform
+			set_temp_variable = { BYZ_pol_delta = 3 }
+			BYZ_campaign_push_backed_effect = yes
+			set_temp_variable = { BYZ_pol_delta = 8 }
+			BYZ_shift_agrarian_effect = yes
+			set_temp_variable = { BYZ_pol_delta = -3 }
+			BYZ_shift_communists_effect = yes
+			set_temp_variable = { BYZ_pol_delta = 3 }
+			BYZ_shift_discontent_effect = yes
+			custom_effect_tooltip = BYZ_pledge_land_reform_tt
 		}
-		ai_will_do = {
-			factor = 6
-			modifier = {
-				factor = 0.2
-				is_historical_focus_on = yes
-			}
-		}
+		ai_will_do = { factor = 15 modifier = { factor = 3 BYZ_ai_wants_socdem = yes } }
 	}
 
-	BYZ_crisis_legalize_kke_unions = {
-		icon = generic_communism
+	BYZ_campaign_order_and_grain = {
+		icon = generic_industry
 		allowed = { original_tag = GRE }
 		visible = {
-			has_country_flag = BYZ_factions_initialized
-			NOT = { has_country_flag = BYZ_1936_crisis_resolved }
+			has_country_flag = BYZ_election_campaign_active
+			has_country_flag = BYZ_backing_royalists
+		}
+		cost = 30
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = BYZ_pledge_grain_prices
+			set_temp_variable = { BYZ_pol_delta = 3 }
+			BYZ_campaign_push_backed_effect = yes
+			set_temp_variable = { BYZ_pol_delta = 4 }
+			BYZ_shift_agrarian_effect = yes
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	# --- Endorsements ---
+	BYZ_campaign_patriarch_blessing = {
+		icon = generic_monarchism
+		allowed = { original_tag = GRE }
+		visible = {
+			has_country_flag = BYZ_election_campaign_active
+			has_country_flag = BYZ_backing_royalists
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_temp_variable = { BYZ_pol_delta = 4 }
+			BYZ_campaign_push_backed_effect = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	BYZ_campaign_venizelos_testament = {
+		icon = generic_democracy
+		allowed = { original_tag = GRE }
+		visible = {
+			has_country_flag = BYZ_election_campaign_active
+			has_country_flag = BYZ_backing_democrats
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_temp_variable = { BYZ_pol_delta = 4 }
+			BYZ_campaign_push_backed_effect = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	BYZ_campaign_crown_campaigns = {
+		icon = generic_monarchism
+		allowed = { original_tag = GRE }
+		visible = {
+			has_country_flag = BYZ_election_campaign_active
+			has_country_flag = BYZ_backing_royalists
 		}
 		cost = 40
-		days_re_enable = 75
+		fire_only_once = yes
 		complete_effect = {
-			set_temp_variable = { BYZ_fac_delta = 10 }
-			BYZ_fac_shift_communists_effect = yes
-			set_temp_variable = { BYZ_fac_delta = 5 }
-			BYZ_fac_shift_agrarians_effect = yes
-			set_temp_variable = { BYZ_fac_delta = -6 }
-			BYZ_fac_shift_officers_effect = yes
+			set_country_flag = BYZ_crown_campaigned
+			set_temp_variable = { BYZ_pol_delta = 5 }
+			BYZ_campaign_push_backed_effect = yes
+			add_stability = -0.03
+			custom_effect_tooltip = BYZ_crown_campaigned_tt
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	BYZ_campaign_republican_veterans = {
+		icon = generic_army_support
+		allowed = { original_tag = GRE }
+		visible = {
+			has_country_flag = BYZ_election_campaign_active
+			has_country_flag = BYZ_backing_democrats
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			set_temp_variable = { BYZ_pol_delta = 5 }
+			BYZ_campaign_push_backed_effect = yes
+			set_temp_variable = { BYZ_pol_delta = 5 }
+			BYZ_shift_discontent_effect = yes
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	# --- High-risk ---
+	BYZ_campaign_dirty_tricks = {
+		icon = generic_operation
+		allowed = { original_tag = GRE }
+		visible = { has_country_flag = BYZ_election_campaign_active }
+		available = {
+			check_variable = { var = BYZ_election_days_left value = 35 compare = less_than_or_equals }
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = BYZ_used_dirty_tricks
+			set_temp_variable = { BYZ_pol_delta = 6 }
+			BYZ_campaign_push_backed_effect = yes
+			custom_effect_tooltip = BYZ_dirty_tricks_risk_tt
+			hidden_effect = {
+				random_list = {
+					35 = { country_event = { id = byz_reborn.242 days = 10 } }
+					65 = { }
+				}
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+}
+
+#########################################
+#### THE BARRACKS (DEMOCRATIC GOVERNMENTS)
+#########################################
+
+BYZ_officer_corps_category = {
+
+	BYZ_officers_army_estimates = {
+		icon = generic_army_support
+		allowed = { original_tag = GRE }
+		visible = { BYZ_discontent_tracked = yes }
+		cost = 40
+		days_re_enable = 90
+		complete_effect = {
+			set_temp_variable = { BYZ_pol_delta = -10 }
+			BYZ_shift_discontent_effect = yes
+			set_temp_variable = { BYZ_pol_delta = -3 }
+			BYZ_shift_backing_effect = yes
 		}
 		ai_will_do = {
-			factor = 4
-			modifier = { factor = 15 BYZ_ai_wants_socialism = yes }
+			factor = 5
+			modifier = { factor = 4 check_variable = { var = BYZ_metaxas_discontent value = 50 compare = greater_than_or_equals } }
 			modifier = { factor = 0 BYZ_ai_wants_metaxas = yes }
 		}
 	}
 
-	BYZ_crisis_ban_extremist_press = {
-		icon = generic_operation
+	BYZ_officers_promote_loyalists = {
+		icon = generic_army_support
 		allowed = { original_tag = GRE }
-		visible = {
-			has_country_flag = BYZ_factions_initialized
-			NOT = { has_country_flag = BYZ_1936_crisis_resolved }
-		}
-		cost = 35
-		days_re_enable = 60
+		visible = { BYZ_discontent_tracked = yes }
+		available = { command_power > 24 }
+		cost = 15
+		days_re_enable = 120
 		complete_effect = {
-			add_stability = -0.02
-			set_temp_variable = { BYZ_fac_delta = -10 }
-			BYZ_fac_shift_communists_effect = yes
-			set_temp_variable = { BYZ_fac_delta = 6 }
-			BYZ_fac_shift_officers_effect = yes
+			add_command_power = -25
+			set_temp_variable = { BYZ_pol_delta = -8 }
+			BYZ_shift_discontent_effect = yes
 		}
 		ai_will_do = {
-			factor = 10
-			modifier = {
-				factor = 3
-				is_historical_focus_on = yes
-			}
+			factor = 5
+			modifier = { factor = 3 check_variable = { var = BYZ_metaxas_discontent value = 50 compare = greater_than_or_equals } }
+			modifier = { factor = 0 BYZ_ai_wants_metaxas = yes }
 		}
 	}
 
-	BYZ_crisis_purge_political_officers = {
-		icon = generic_political_discourse
+	BYZ_officers_anticommunist_law = {
+		icon = generic_operation
 		allowed = { original_tag = GRE }
-		visible = {
-			has_country_flag = BYZ_factions_initialized
-			NOT = { has_country_flag = BYZ_1936_crisis_resolved }
-		}
-		cost = 40
-		days_re_enable = 75
+		visible = { BYZ_discontent_tracked = yes }
+		cost = 35
+		days_re_enable = 120
 		complete_effect = {
-			add_war_support = -0.03
-			set_temp_variable = { BYZ_fac_delta = -10 }
-			BYZ_fac_shift_officers_effect = yes
-			set_temp_variable = { BYZ_fac_delta = 5 }
-			BYZ_fac_shift_liberals_effect = yes
-			set_temp_variable = { BYZ_fac_delta = 3 }
-			BYZ_fac_shift_socdems_effect = yes
+			set_temp_variable = { BYZ_pol_delta = -8 }
+			BYZ_shift_discontent_effect = yes
+			set_temp_variable = { BYZ_pol_delta = -8 }
+			BYZ_shift_communists_effect = yes
+			set_temp_variable = { BYZ_pol_delta = -5 }
+			BYZ_shift_agrarian_effect = yes
+			add_stability = -0.02
+			if = {
+				limit = { has_country_flag = BYZ_branch_socdem }
+				set_temp_variable = { BYZ_pol_delta = -8 }
+			}
+			else = {
+				set_temp_variable = { BYZ_pol_delta = -4 }
+			}
+			BYZ_shift_backing_effect = yes
 		}
 		ai_will_do = {
-			factor = 6
-			modifier = {
-				factor = 0
-				is_historical_focus_on = yes
-			}
+			factor = 3
+			modifier = { factor = 3 check_variable = { var = BYZ_communist_strength value = 30 compare = greater_than_or_equals } }
+			modifier = { factor = 0 OR = { BYZ_ai_wants_metaxas = yes BYZ_ai_wants_socialism = yes } }
 		}
 	}
+
+	BYZ_officers_offer_ministry = {
+		icon = generic_political_discourse
+		allowed = { original_tag = GRE }
+		visible = { BYZ_discontent_tracked = yes }
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = BYZ_metaxas_in_cabinet
+			set_temp_variable = { BYZ_pol_delta = -30 }
+			BYZ_shift_discontent_effect = yes
+			custom_effect_tooltip = BYZ_metaxas_in_cabinet_tt
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 10 check_variable = { var = BYZ_metaxas_discontent value = 65 compare = greater_than_or_equals } }
+			modifier = { factor = 0 BYZ_ai_wants_metaxas = yes }
+		}
+	}
+
+	BYZ_officers_retire_generals = {
+		icon = generic_operation
+		allowed = { original_tag = GRE }
+		visible = { BYZ_discontent_tracked = yes }
+		cost = 50
+		days_re_enable = 180
+		complete_effect = {
+			set_temp_variable = { BYZ_pol_delta = -12 }
+			BYZ_shift_discontent_effect = yes
+			add_war_support = -0.03
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = { factor = 0 BYZ_ai_wants_metaxas = yes }
+		}
+	}
+}
+
+#########################################
+#### THE VENIZELIST OFFICERS (CROWN) ####
+#########################################
+
+BYZ_venizelist_category = {
+
+	BYZ_venizelist_amnesty = {
+		icon = generic_political_discourse
+		allowed = { original_tag = GRE }
+		visible = { BYZ_venizelist_anger_tracked = yes }
+		cost = 35
+		days_re_enable = 180
+		complete_effect = {
+			set_temp_variable = { BYZ_pol_delta = -12 }
+			BYZ_shift_venizelists_effect = yes
+			set_temp_variable = { BYZ_pol_delta = -3 }
+			BYZ_shift_royalists_effect = yes
+		}
+		ai_will_do = {
+			factor = 5
+			modifier = { factor = 4 check_variable = { var = BYZ_venizelist_anger value = 50 compare = greater_than_or_equals } }
+			modifier = { factor = 0 BYZ_ai_wants_milrep = yes }
+		}
+	}
+
+	BYZ_venizelist_pensions = {
+		icon = generic_economy
+		allowed = { original_tag = GRE }
+		visible = { BYZ_venizelist_anger_tracked = yes }
+		available = { command_power > 9 }
+		cost = 25
+		days_re_enable = 120
+		complete_effect = {
+			add_command_power = -10
+			set_temp_variable = { BYZ_pol_delta = -8 }
+			BYZ_shift_venizelists_effect = yes
+		}
+		ai_will_do = {
+			factor = 5
+			modifier = { factor = 0 BYZ_ai_wants_milrep = yes }
+		}
+	}
+
+	BYZ_venizelist_arrest_plotters = {
+		icon = generic_operation
+		allowed = { original_tag = GRE }
+		visible = { BYZ_venizelist_anger_tracked = yes }
+		cost = 40
+		days_re_enable = 180
+		complete_effect = {
+			set_temp_variable = { BYZ_pol_delta = -15 }
+			BYZ_shift_venizelists_effect = yes
+			add_stability = -0.03
+			set_country_flag = BYZ_venizelist_arrests
+			custom_effect_tooltip = BYZ_venizelist_arrests_tt
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = { factor = 4 check_variable = { var = BYZ_venizelist_anger value = 65 compare = greater_than_or_equals } }
+			modifier = { factor = 0 BYZ_ai_wants_milrep = yes }
+		}
+	}
+}
+
+#########################################
+#### THE 4TH OF AUGUST REGIME ###########
+#########################################
+
+BYZ_athens_crisis_category = {
 
 	BYZ_met_suppress_kke_cells = {
 		icon = generic_operation
@@ -206,13 +526,13 @@ BYZ_athens_crisis_category = {
 			BYZ_is_fail_state = no
 		}
 		available = {
-			check_variable = { BYZ_fac_communists > 0 }
+			check_variable = { BYZ_communist_strength > 0 }
 		}
 		cost = 35
 		days_re_enable = 90
 		complete_effect = {
-			set_temp_variable = { BYZ_fac_delta = -12 }
-			BYZ_fac_shift_communists_effect = yes
+			set_temp_variable = { BYZ_pol_delta = -12 }
+			BYZ_shift_communists_effect = yes
 			add_stability = 0.02
 		}
 		ai_will_do = { factor = 25 }
@@ -228,16 +548,14 @@ BYZ_athens_crisis_category = {
 		cost = 35
 		days_re_enable = 90
 		complete_effect = {
-			set_temp_variable = { BYZ_fac_delta = -8 }
-			BYZ_fac_shift_royalists_effect = yes
-			set_temp_variable = { BYZ_fac_delta = 5 }
-			BYZ_fac_shift_officers_effect = yes
+			set_temp_variable = { BYZ_pol_delta = -8 }
+			BYZ_shift_royalists_effect = yes
 		}
 		ai_will_do = {
 			factor = 20
 			modifier = {
 				factor = 5
-				check_variable = { var = BYZ_fac_royalists value = 30 compare = greater_than_or_equals }
+				check_variable = { var = BYZ_royalist_strength value = 50 compare = greater_than_or_equals }
 			}
 		}
 	}
@@ -256,7 +574,7 @@ BYZ_civil_war_crisis_category = {
 		available = {
 			OR = {
 				NOT = { has_country_flag = BYZ_cw_metaxas_active }
-				check_variable = { BYZ_fac_officers < 24 }
+				check_variable = { BYZ_metaxas_discontent < 50 }
 			}
 		}
 		visible = {
@@ -291,13 +609,11 @@ BYZ_civil_war_crisis_category = {
 		cost = 50
 		fire_only_once = yes
 		complete_effect = {
-			set_temp_variable = { BYZ_fac_delta = -15 }
-			BYZ_fac_shift_officers_effect = yes
+			set_temp_variable = { BYZ_pol_delta = -25 }
+			BYZ_shift_discontent_effect = yes
 			add_war_support = -0.05
-			clr_country_flag = BYZ_cw_metaxas_active
-			remove_mission = BYZ_cw_metaxas_warning_mission
 		}
-		ai_will_do = { factor = 25 }
+		ai_will_do = { factor = 25 modifier = { factor = 0 BYZ_ai_wants_metaxas = yes } }
 	}
 
 	BYZ_cw_defuse_metaxas_concessions = {
@@ -310,11 +626,11 @@ BYZ_civil_war_crisis_category = {
 		cost = 40
 		fire_only_once = yes
 		complete_effect = {
+			set_temp_variable = { BYZ_pol_delta = -15 }
+			BYZ_shift_discontent_effect = yes
 			add_stability = -0.05
-			clr_country_flag = BYZ_cw_metaxas_active
-			remove_mission = BYZ_cw_metaxas_warning_mission
 		}
-		ai_will_do = { factor = 15 }
+		ai_will_do = { factor = 15 modifier = { factor = 0 BYZ_ai_wants_metaxas = yes } }
 	}
 
 	BYZ_cw_royalist_warning_mission = {
@@ -324,7 +640,7 @@ BYZ_civil_war_crisis_category = {
 		available = {
 			OR = {
 				NOT = { has_government = communism }
-				check_variable = { BYZ_fac_royalists < 18 }
+				check_variable = { BYZ_royalist_strength < 30 }
 			}
 		}
 		visible = {
@@ -360,10 +676,8 @@ BYZ_civil_war_crisis_category = {
 		cost = 40
 		fire_only_once = yes
 		complete_effect = {
-			set_temp_variable = { BYZ_fac_delta = -15 }
-			BYZ_fac_shift_royalists_effect = yes
-			clr_country_flag = BYZ_cw_royalist_active
-			remove_mission = BYZ_cw_royalist_warning_mission
+			set_temp_variable = { BYZ_pol_delta = -15 }
+			BYZ_shift_royalists_effect = yes
 		}
 		ai_will_do = { factor = 30 }
 	}
@@ -382,10 +696,8 @@ BYZ_civil_war_crisis_category = {
 		fire_only_once = yes
 		complete_effect = {
 			add_command_power = -25
-			set_temp_variable = { BYZ_fac_delta = -12 }
-			BYZ_fac_shift_royalists_effect = yes
-			clr_country_flag = BYZ_cw_royalist_active
-			remove_mission = BYZ_cw_royalist_warning_mission
+			set_temp_variable = { BYZ_pol_delta = -12 }
+			BYZ_shift_royalists_effect = yes
 		}
 		ai_will_do = { factor = 25 }
 	}

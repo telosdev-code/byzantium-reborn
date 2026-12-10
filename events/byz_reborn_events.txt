@@ -1650,47 +1650,6 @@ country_event = {
 	}
 }
 
-# The Question of the Crown (Early Startup Popup)
-country_event = {
-	id = byz_reborn.150
-	title = byz_reborn.150.t
-	desc = byz_reborn.150.d
-	picture = GFX_report_event_generic_parliament
-
-	is_triggered_only = yes
-
-	option = {
-		name = byz_reborn.150.a
-		ai_chance = { factor = 65 }
-		set_country_flag = BYZ_monarchy_question_answered
-		set_country_flag = BYZ_branch_monarchy
-		add_political_power = 25
-		BYZ_init_agrarian_crisis_effect = yes
-	}
-
-	option = {
-		name = byz_reborn.150.b
-		ai_chance = {
-			factor = 35
-			modifier = {
-				factor = 0.25
-				is_historical_focus_on = yes
-			}
-		}
-		set_country_flag = BYZ_monarchy_question_answered
-		set_country_flag = BYZ_branch_democratic
-		if = { limit = { has_country_flag = BYZ_provisional_liberal_center } add_political_power = 15 }
-		add_popularity = {
-			ideology = democratic
-			popularity = 0.10
-		}
-		add_stability = -0.03
-		BYZ_init_agrarian_crisis_effect = yes
-		mark_focus_tree_layout_dirty = yes
-		custom_effect_tooltip = BYZ_switch_to_democratic_tree_tt
-	}
-}
-
 # Agrarian Collapse & Automatic Socialist Coup
 country_event = {
 	id = byz_reborn.155
@@ -1707,6 +1666,10 @@ country_event = {
 				NOT = { has_country_flag = BYZ_branch_socialist }
 				NOT = { has_country_flag = BYZ_agrarian_crisis_succeeded }
 				NOT = { has_country_flag = BYZ_subordinated_regime }
+			}
+			if = {
+				limit = { has_country_flag = BYZ_election_campaign_active }
+				BYZ_cancel_snap_election_effect = yes
 			}
 			BYZ_clear_branch_flags_effect = yes
 			set_country_flag = BYZ_1936_crisis_resolved
@@ -2447,161 +2410,7 @@ country_event = {
 #### 1936 POLITICAL STRUGGLE, NEW PATHS & CIVIL WARS ####
 #########################################################
 
-# Spring 1936: Parliamentary Deadlock in Athens
-country_event = {
-	id = byz_reborn.200
-	title = byz_reborn.200.t
-	desc = byz_reborn.200.d
-	picture = GFX_report_event_generic_parliament
-
-	is_triggered_only = yes
-
-	immediate = {
-		country_event = { id = byz_reborn.201 days = 120 }
-	}
-
-	option = {
-		name = byz_reborn.200.a
-		ai_chance = {
-			base = 35
-			modifier = {
-				factor = 8
-				OR = { BYZ_ai_wants_metaxas = yes BYZ_ai_wants_crown = yes }
-			}
-			modifier = {
-				factor = 0
-				OR = { BYZ_ai_wants_democracy = yes BYZ_ai_wants_socdem = yes BYZ_ai_wants_socialism = yes }
-			}
-		}
-		set_country_flag = BYZ_provisional_palace_officers
-		set_temp_variable = { BYZ_fac_delta = 8 }
-		BYZ_fac_shift_officers_effect = yes
-		set_temp_variable = { BYZ_fac_delta = 6 }
-		BYZ_fac_shift_royalists_effect = yes
-		set_temp_variable = { BYZ_fac_delta = -4 }
-		BYZ_fac_shift_communists_effect = yes
-	}
-
-	option = {
-		name = byz_reborn.200.b
-		ai_chance = {
-			base = 35
-			modifier = {
-				factor = 8
-				OR = { BYZ_ai_wants_democracy = yes BYZ_ai_wants_socdem = yes BYZ_ai_wants_milrep = yes }
-			}
-			modifier = {
-				factor = 0.05
-				OR = { BYZ_ai_wants_metaxas = yes BYZ_ai_wants_crown = yes BYZ_ai_wants_socialism = yes }
-			}
-		}
-		set_country_flag = BYZ_provisional_liberal_center
-		set_temp_variable = { BYZ_fac_delta = 8 }
-		BYZ_fac_shift_liberals_effect = yes
-		set_temp_variable = { BYZ_fac_delta = 6 }
-		BYZ_fac_shift_socdems_effect = yes
-		set_temp_variable = { BYZ_fac_delta = -5 }
-		BYZ_fac_shift_royalists_effect = yes
-	}
-
-	option = {
-		name = byz_reborn.200.c
-		ai_chance = {
-			base = 20
-			modifier = {
-				factor = 10
-				OR = { BYZ_ai_wants_socialism = yes BYZ_ai_wants_socdem = yes }
-			}
-			modifier = {
-				factor = 0
-				OR = { BYZ_ai_wants_metaxas = yes BYZ_ai_wants_crown = yes }
-			}
-		}
-		set_country_flag = BYZ_provisional_popular_front
-		set_temp_variable = { BYZ_fac_delta = 8 }
-		BYZ_fac_shift_communists_effect = yes
-		set_temp_variable = { BYZ_fac_delta = 8 }
-		BYZ_fac_shift_agrarians_effect = yes
-		set_temp_variable = { BYZ_fac_delta = 4 }
-		BYZ_fac_shift_socdems_effect = yes
-		set_temp_variable = { BYZ_fac_delta = -6 }
-		BYZ_fac_shift_officers_effect = yes
-	}
-}
-
-# Summer 1936: Crisis Climax Router (Hidden)
-country_event = {
-	id = byz_reborn.201
-	hidden = yes
-	is_triggered_only = yes
-
-	immediate = {
-		if = {
-			limit = {
-				NOT = { has_country_flag = BYZ_1936_crisis_resolved }
-				NOT = { has_country_flag = BYZ_subordinated_regime }
-			}
-			if = {
-				limit = {
-					is_ai = yes
-					OR = {
-						BYZ_ai_wants_metaxas = yes
-						BYZ_ai_wants_milrep = yes
-						BYZ_ai_wants_socialism = yes
-						BYZ_ai_wants_socdem = yes
-						BYZ_ai_wants_democracy = yes
-						BYZ_ai_wants_crown = yes
-					}
-				}
-				if = { limit = { BYZ_ai_wants_metaxas = yes } country_event = { id = byz_reborn.202 days = 1 } }
-				else_if = { limit = { BYZ_ai_wants_milrep = yes } country_event = { id = byz_reborn.203 days = 1 } }
-				else_if = { limit = { BYZ_ai_wants_socialism = yes } country_event = { id = byz_reborn.204 days = 1 } }
-				else_if = { limit = { BYZ_ai_wants_socdem = yes } country_event = { id = byz_reborn.205 days = 1 } }
-				else_if = { limit = { BYZ_ai_wants_democracy = yes } country_event = { id = byz_reborn.206 days = 1 } }
-				else = { country_event = { id = byz_reborn.207 days = 1 } }
-			}
-			else_if = {
-				limit = {
-					OR = {
-						BYZ_fac_officers_can_coup = yes
-						AND = {
-							is_historical_focus_on = yes
-							is_ai = yes
-							has_country_flag = BYZ_provisional_palace_officers
-						}
-					}
-				}
-				country_event = { id = byz_reborn.202 days = 1 }
-			}
-			else_if = {
-				limit = { BYZ_fac_venizelist_coup_ready = yes }
-				country_event = { id = byz_reborn.203 days = 1 }
-			}
-			else_if = {
-				limit = { BYZ_fac_socialist_uprising_ready = yes }
-				country_event = { id = byz_reborn.204 days = 1 }
-			}
-			else_if = {
-				limit = { BYZ_fac_socdems_is_dominant = yes }
-				country_event = { id = byz_reborn.205 days = 1 }
-			}
-			else_if = {
-				limit = { BYZ_fac_liberals_is_dominant = yes }
-				country_event = { id = byz_reborn.206 days = 1 }
-			}
-			else_if = {
-				limit = { BYZ_fac_royalists_is_dominant = yes }
-				country_event = { id = byz_reborn.207 days = 1 }
-			}
-			else = {
-				# Defer to strongest bloc if still balanced, guaranteeing BYZ_1936_crisis_resolved isn't left empty
-				country_event = { id = byz_reborn.208 days = 1 }
-			}
-		}
-	}
-}
-
-# Summer 1936: The 4th of August
+# Metaxas Moves: The Fourth of August (democratic government, discontent 75+)
 country_event = {
 	id = byz_reborn.202
 	title = byz_reborn.202.t
@@ -2610,97 +2419,45 @@ country_event = {
 
 	is_triggered_only = yes
 
+	# Yield: Metaxas takes power
 	option = {
 		name = byz_reborn.202.a
 		ai_chance = {
-			base = 50
-			modifier = {
-				factor = 5
-				is_historical_focus_on = yes
-			}
+			base = 10
+			modifier = { factor = 50 BYZ_ai_wants_metaxas = yes }
 		}
-		BYZ_clear_branch_flags_effect = yes
-		set_country_flag = BYZ_1936_crisis_resolved
-		set_country_flag = BYZ_branch_metaxas
-		mark_focus_tree_layout_dirty = yes
-		custom_effect_tooltip = BYZ_switch_to_metaxas_tree_tt
+		BYZ_metaxas_takes_power_effect = yes
 	}
 
+	# Defy him: the outcome depends on discontent against government strength
 	option = {
 		name = byz_reborn.202.b
 		ai_chance = {
-			base = 25
-			modifier = {
-				factor = 0
-				is_historical_focus_on = yes
-			}
+			base = 60
+			modifier = { factor = 0 BYZ_ai_wants_metaxas = yes }
 		}
-		if = {
-			limit = {
-				NOT = { has_country_flag = BYZ_cw_metaxas_triggered }
-				check_variable = { var = BYZ_fac_officers value = 28 compare = greater_than_or_equals }
-			}
-			set_country_flag = BYZ_cw_metaxas_triggered
-			set_country_flag = BYZ_cw_metaxas_active
-			activate_mission = BYZ_cw_metaxas_warning_mission
-			country_event = { id = byz_reborn.210 days = 1 }
-		}
-		else = {
-			set_temp_variable = { BYZ_fac_delta = -15 }
-			BYZ_fac_shift_officers_effect = yes
-			BYZ_clear_branch_flags_effect = yes
-			set_country_flag = BYZ_1936_crisis_resolved
-			if = {
-				limit = { check_variable = { var = BYZ_fac_liberals value = BYZ_fac_royalists compare = greater_than } }
-				set_country_flag = BYZ_branch_democratic
-		if = { limit = { has_country_flag = BYZ_provisional_liberal_center } add_political_power = 15 }
-			}
-			else = {
-				set_country_flag = BYZ_branch_monarchy
-			}
-			mark_focus_tree_layout_dirty = yes
-		}
+		custom_effect_tooltip = BYZ_metaxas_resist_formula_tt
+		BYZ_resist_metaxas_effect = yes
 	}
 
+	# Bring Metaxas into the cabinet (once)
 	option = {
 		name = byz_reborn.202.c
+		trigger = { NOT = { has_country_flag = BYZ_metaxas_in_cabinet } }
 		ai_chance = {
-			base = 25
-			modifier = {
-				factor = 0
-				is_historical_focus_on = yes
-			}
+			base = 30
+			modifier = { factor = 0 BYZ_ai_wants_metaxas = yes }
 		}
-		if = {
-			limit = { check_variable = { var = BYZ_fac_officers value = 38 compare = greater_than_or_equals } }
-			BYZ_clear_branch_flags_effect = yes
-			set_country_flag = BYZ_1936_crisis_resolved
-			set_country_flag = BYZ_branch_metaxas
-			mark_focus_tree_layout_dirty = yes
-		}
-		else_if = {
-			limit = {
-				NOT = { has_country_flag = BYZ_cw_metaxas_triggered }
-				check_variable = { var = BYZ_fac_officers value = 28 compare = greater_than_or_equals }
-			}
-			set_country_flag = BYZ_cw_metaxas_triggered
-			set_country_flag = BYZ_cw_metaxas_active
-			activate_mission = BYZ_cw_metaxas_warning_mission
-			country_event = { id = byz_reborn.210 days = 1 }
-		}
-		else = {
-			set_temp_variable = { BYZ_fac_delta = -15 }
-			BYZ_fac_shift_officers_effect = yes
-			BYZ_clear_branch_flags_effect = yes
-			set_country_flag = BYZ_1936_crisis_resolved
-			set_country_flag = BYZ_branch_democratic
-		if = { limit = { has_country_flag = BYZ_provisional_liberal_center } add_political_power = 15 }
-			mark_focus_tree_layout_dirty = yes
-		}
+		set_country_flag = BYZ_metaxas_in_cabinet
+		set_temp_variable = { BYZ_pol_delta = -30 }
+		BYZ_shift_discontent_effect = yes
+		set_temp_variable = { BYZ_pol_delta = -8 }
+		BYZ_shift_backing_effect = yes
+		custom_effect_tooltip = BYZ_metaxas_in_cabinet_tt
 	}
 }
 
-# Summer 1936: Plastiras Moves on the Palace (Venizelist Military Republic)
+# Plastiras Moves on the Palace (royalist government, Venizelist anger 75+)
 country_event = {
 	id = byz_reborn.203
 	title = byz_reborn.203.t
@@ -2709,247 +2466,40 @@ country_event = {
 
 	is_triggered_only = yes
 
+	# Yield: the Venizelist Military Republic
 	option = {
 		name = byz_reborn.203.a
-		ai_chance = { factor = 75 }
-		BYZ_clear_branch_flags_effect = yes
-		set_country_flag = BYZ_1936_crisis_resolved
-		set_country_flag = BYZ_branch_military_republic
-		mark_focus_tree_layout_dirty = yes
-		custom_effect_tooltip = BYZ_switch_to_milrep_tree_tt
+		ai_chance = {
+			base = 10
+			modifier = { factor = 50 BYZ_ai_wants_milrep = yes }
+		}
+		BYZ_plastiras_takes_power_effect = yes
 	}
 
+	# Defy him
 	option = {
 		name = byz_reborn.203.b
-		ai_chance = { factor = 25 }
-		BYZ_clear_branch_flags_effect = yes
-		set_country_flag = BYZ_1936_crisis_resolved
-		if = {
-			limit = { check_variable = { var = BYZ_fac_liberals value = BYZ_fac_royalists compare = greater_than_or_equals } }
-			set_country_flag = BYZ_branch_democratic
-		if = { limit = { has_country_flag = BYZ_provisional_liberal_center } add_political_power = 15 }
-		}
-		else = {
-			set_country_flag = BYZ_branch_monarchy
-		}
-		mark_focus_tree_layout_dirty = yes
-	}
-}
-
-# Summer 1936: Deliberate Socialist Uprising
-country_event = {
-	id = byz_reborn.204
-	title = byz_reborn.204.t
-	desc = byz_reborn.204.d
-	picture = GFX_report_event_worker_protests
-
-	is_triggered_only = yes
-
-	option = {
-		name = byz_reborn.204.a
 		ai_chance = {
-			base = 75
-			modifier = {
-				factor = 10
-				BYZ_ai_wants_socialism = yes
-			}
+			base = 60
+			modifier = { factor = 0 BYZ_ai_wants_milrep = yes }
 		}
-		BYZ_clear_branch_flags_effect = yes
-		set_country_flag = BYZ_1936_crisis_resolved
-		set_country_flag = BYZ_agrarian_crisis_resolved
-		clr_country_flag = BYZ_agrarian_crisis_active
-		if = { limit = { has_active_mission = BYZ_agrarian_unrest_mission } remove_mission = BYZ_agrarian_unrest_mission }
-		set_country_flag = BYZ_branch_socialist
-		set_politics = {
-			ruling_party = communism
-			elections_allowed = no
-		}
-		add_popularity = { ideology = communism popularity = 0.30 }
-		if = {
-			limit = { has_dlc = "Battle for the Bosporus" }
-			promote_character = GRE_nikos_zachariadis
-		}
-		else = {
-			promote_character = GRE_markos_vafiadis
-		}
-		add_ideas = BYZ_church_oppose
-		add_ideas = BYZ_deliberate_revolution_idea
-		if = { limit = { has_country_flag = BYZ_provisional_popular_front } add_political_power = 15 }
-		BYZ_repudiate_or_default_debt_effect = yes
-		set_country_flag = BYZ_debt_repudiated
-		set_country_flag = BYZ_consolidation_active
-		set_country_flag = BYZ_garrisons_secured
-		set_variable = { BYZ_consolidation_done = 1 }
-		if = {
-			limit = { NOT = { has_active_mission = BYZ_socialist_consolidation_mission } }
-			activate_mission = BYZ_socialist_consolidation_mission
-		}
-		mark_focus_tree_layout_dirty = yes
-		unlock_national_focus = BYZ_support_socialism
-		BYZ_sync_officer_corps_effect = yes
+		custom_effect_tooltip = BYZ_plastiras_resist_formula_tt
+		BYZ_resist_plastiras_effect = yes
 	}
 
+	# Amnesty and ministries for the Venizelist officers (once)
 	option = {
-		name = byz_reborn.204.b
+		name = byz_reborn.203.c
+		trigger = { NOT = { has_country_flag = BYZ_venizelists_in_cabinet } }
 		ai_chance = {
-			base = 25
-			modifier = {
-				factor = 0
-				BYZ_ai_wants_socialism = yes
-			}
-			modifier = {
-				factor = 0
-				check_variable = { var = BYZ_fac_communists value = 40 compare = greater_than_or_equals }
-			}
+			base = 30
+			modifier = { factor = 0 BYZ_ai_wants_milrep = yes }
 		}
-		add_stability = -0.05
-		set_temp_variable = { BYZ_fac_delta = -12 }
-		BYZ_fac_shift_communists_effect = yes
-		set_temp_variable = { BYZ_fac_delta = 6 }
-		BYZ_fac_shift_officers_effect = yes
-		BYZ_clear_branch_flags_effect = yes
-		set_country_flag = BYZ_1936_crisis_resolved
-		if = {
-			limit = {
-				check_variable = { var = BYZ_fac_royalists value = BYZ_fac_liberals compare = greater_than_or_equals }
-				check_variable = { var = BYZ_fac_royalists value = BYZ_fac_socdems compare = greater_than_or_equals }
-			}
-			set_country_flag = BYZ_branch_monarchy
-		}
-		else_if = {
-			limit = {
-				check_variable = { var = BYZ_fac_socdems value = BYZ_fac_liberals compare = greater_than }
-				check_variable = { var = BYZ_fac_socdems value = BYZ_fac_royalists compare = greater_than }
-			}
-			set_country_flag = BYZ_branch_socdem
-		}
-		else = {
-			set_country_flag = BYZ_branch_democratic
-		}
-		mark_focus_tree_layout_dirty = yes
-	}
-}
-
-# Summer 1936: Reformist Mandate (Social-Democratic & Agrarian Left)
-country_event = {
-	id = byz_reborn.205
-	title = byz_reborn.205.t
-	desc = byz_reborn.205.d
-	picture = GFX_report_event_generic_parliament
-
-	is_triggered_only = yes
-
-	option = {
-		name = byz_reborn.205.a
-		BYZ_clear_branch_flags_effect = yes
-		set_country_flag = BYZ_1936_crisis_resolved
-		set_country_flag = BYZ_branch_socdem
-		if = { limit = { has_country_flag = BYZ_provisional_popular_front } add_political_power = 15 }
-		if = { limit = { has_country_flag = BYZ_provisional_liberal_center } add_stability = 0.02 }
-		mark_focus_tree_layout_dirty = yes
-		custom_effect_tooltip = BYZ_switch_to_socdem_tree_tt
-	}
-}
-
-# Summer 1936: Venizelist Electoral Victory (Parliamentary Democracy)
-country_event = {
-	id = byz_reborn.206
-	title = byz_reborn.206.t
-	desc = byz_reborn.206.d
-	picture = GFX_report_event_generic_parliament
-
-	is_triggered_only = yes
-
-	option = {
-		name = byz_reborn.206.a
-		BYZ_clear_branch_flags_effect = yes
-		set_country_flag = BYZ_1936_crisis_resolved
-		set_country_flag = BYZ_branch_democratic
-		if = { limit = { has_country_flag = BYZ_provisional_liberal_center } add_political_power = 15 }
-		add_popularity = { ideology = democratic popularity = 0.10 }
-		mark_focus_tree_layout_dirty = yes
-		custom_effect_tooltip = BYZ_switch_to_democratic_tree_tt
-	}
-}
-
-# Summer 1936: Triumph of the Crown (Royalist Monarchy)
-country_event = {
-	id = byz_reborn.207
-	title = byz_reborn.207.t
-	desc = byz_reborn.207.d
-	picture = GFX_report_event_royal_parade
-
-	is_triggered_only = yes
-
-	option = {
-		name = byz_reborn.207.a
-		BYZ_clear_branch_flags_effect = yes
-		set_country_flag = BYZ_1936_crisis_resolved
-		set_country_flag = BYZ_branch_monarchy
-		add_political_power = 25
-		mark_focus_tree_layout_dirty = yes
-	}
-}
-
-# Late 1936: Hard Backstop Router by Strongest Faction (Hidden)
-country_event = {
-	id = byz_reborn.208
-	hidden = yes
-	is_triggered_only = yes
-
-	immediate = {
-		if = {
-			limit = {
-				NOT = { has_country_flag = BYZ_1936_crisis_resolved }
-				NOT = { has_country_flag = BYZ_subordinated_regime }
-			}
-			if = {
-				limit = {
-					is_ai = yes
-					BYZ_ai_wants_metaxas = yes
-				}
-				country_event = { id = byz_reborn.202 days = 1 }
-			}
-			else_if = { limit = { is_ai = yes BYZ_ai_wants_milrep = yes } country_event = { id = byz_reborn.203 days = 1 } }
-			else_if = { limit = { is_ai = yes BYZ_ai_wants_socialism = yes } country_event = { id = byz_reborn.204 days = 1 } }
-			else_if = { limit = { is_ai = yes BYZ_ai_wants_socdem = yes } country_event = { id = byz_reborn.205 days = 1 } }
-			else_if = { limit = { is_ai = yes BYZ_ai_wants_democracy = yes } country_event = { id = byz_reborn.206 days = 1 } }
-			else_if = { limit = { is_ai = yes BYZ_ai_wants_crown = yes } country_event = { id = byz_reborn.207 days = 1 } }
-			else_if = {
-				limit = {
-					check_variable = { var = BYZ_fac_officers value = BYZ_fac_royalists compare = greater_than_or_equals }
-					check_variable = { var = BYZ_fac_officers value = BYZ_fac_liberals compare = greater_than_or_equals }
-					check_variable = { var = BYZ_fac_officers value = BYZ_fac_communists compare = greater_than_or_equals }
-					check_variable = { var = BYZ_fac_officers value = BYZ_fac_socdems compare = greater_than_or_equals }
-				}
-				country_event = { id = byz_reborn.202 days = 1 }
-			}
-			else_if = {
-				limit = {
-					check_variable = { var = BYZ_fac_communists value = BYZ_fac_royalists compare = greater_than_or_equals }
-					check_variable = { var = BYZ_fac_communists value = BYZ_fac_liberals compare = greater_than_or_equals }
-					check_variable = { var = BYZ_fac_communists value = BYZ_fac_socdems compare = greater_than_or_equals }
-				}
-				country_event = { id = byz_reborn.204 days = 1 }
-			}
-			else_if = {
-				limit = {
-					OR = {
-						check_variable = { var = BYZ_fac_socdems value = BYZ_fac_liberals compare = greater_than_or_equals }
-						check_variable = { var = BYZ_fac_agrarians value = 28 compare = greater_than_or_equals }
-					}
-					check_variable = { var = BYZ_fac_socdems value = BYZ_fac_royalists compare = greater_than_or_equals }
-				}
-				country_event = { id = byz_reborn.205 days = 1 }
-			}
-			else_if = {
-				limit = { check_variable = { var = BYZ_fac_liberals value = BYZ_fac_royalists compare = greater_than } }
-				country_event = { id = byz_reborn.206 days = 1 }
-			}
-			else = {
-				country_event = { id = byz_reborn.207 days = 1 }
-			}
-		}
+		set_country_flag = BYZ_venizelists_in_cabinet
+		set_temp_variable = { BYZ_pol_delta = -25 }
+		BYZ_shift_venizelists_effect = yes
+		set_temp_variable = { BYZ_pol_delta = -5 }
+		BYZ_shift_royalists_effect = yes
 	}
 }
 
@@ -2979,18 +2529,7 @@ country_event = {
 	immediate = {
 		hidden_effect = {
 			set_country_flag = BYZ_loyalist_cw_anchor
-			BYZ_clear_branch_flags_effect = yes
 			set_country_flag = BYZ_1936_crisis_resolved
-			if = {
-				limit = { check_variable = { var = BYZ_fac_liberals value = BYZ_fac_royalists compare = greater_than_or_equals } }
-				set_country_flag = BYZ_branch_democratic
-		if = { limit = { has_country_flag = BYZ_provisional_liberal_center } add_political_power = 15 }
-				set_politics = { ruling_party = democratic elections_allowed = yes }
-			}
-			else = {
-				set_country_flag = BYZ_branch_monarchy
-			}
-			mark_focus_tree_layout_dirty = yes
 			start_civil_war = {
 				ideology = fascism
 				size = 0.40
@@ -3010,6 +2549,7 @@ country_event = {
 				}
 				set_country_flag = BYZ_cw_metaxas_side
 				set_country_flag = BYZ_cw_metaxas_active
+				BYZ_clear_branch_flags_effect = yes
 				set_country_flag = BYZ_branch_metaxas
 				set_country_flag = BYZ_route_metaxas
 				set_country_flag = BYZ_1936_crisis_resolved
@@ -3305,5 +2845,605 @@ country_event = {
 		set_cosmetic_tag = BYZ_GER_RK
 		add_ideas = BYZ_german_rk_administration
 		BYZ_sync_officer_corps_effect = yes
+	}
+}
+
+#########################################################
+#### THE 1936 SNAP ELECTION #############################
+#########################################################
+
+# Parliament Dissolved: Snap Elections Called (day 1)
+country_event = {
+	id = byz_reborn.240
+	title = byz_reborn.240.t
+	desc = byz_reborn.240.d
+	picture = GFX_report_event_generic_parliament
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			BYZ_start_snap_election_effect = yes
+			country_event = { id = byz_reborn.245 days = 100 }
+			country_event = { id = byz_reborn.243 days = 18 }
+			country_event = { id = byz_reborn.243 days = 36 }
+			country_event = { id = byz_reborn.243 days = 54 }
+			country_event = { id = byz_reborn.243 days = 72 }
+			country_event = { id = byz_reborn.243 days = 88 }
+			country_event = { id = byz_reborn.257 days = 76 }
+		}
+	}
+
+	option = {
+		name = byz_reborn.240.a
+		ai_chance = {
+			base = 55
+			modifier = { factor = 100 BYZ_ai_backs_royalists = yes }
+			modifier = { factor = 0 BYZ_ai_backs_democrats = yes }
+		}
+		set_country_flag = BYZ_backing_royalists
+		custom_effect_tooltip = BYZ_backing_royalists_tt
+		custom_effect_tooltip = BYZ_election_called_tt
+	}
+
+	option = {
+		name = byz_reborn.240.b
+		ai_chance = {
+			base = 45
+			modifier = { factor = 100 BYZ_ai_backs_democrats = yes }
+			modifier = { factor = 0 BYZ_ai_backs_royalists = yes }
+		}
+		set_country_flag = BYZ_backing_democrats
+		custom_effect_tooltip = BYZ_backing_democrats_tt
+		custom_effect_tooltip = BYZ_election_called_tt
+	}
+}
+
+# Grumbling in the Barracks (Metaxas discontent reaches 50)
+country_event = {
+	id = byz_reborn.241
+	title = byz_reborn.241.t
+	desc = byz_reborn.241.d
+	picture = GFX_report_event_generic_military_parade
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.241.a
+		trigger = { has_political_power > 24 }
+		ai_chance = {
+			base = 70
+			modifier = { factor = 0 BYZ_ai_wants_metaxas = yes }
+		}
+		add_political_power = -25
+		set_temp_variable = { BYZ_pol_delta = -8 }
+		BYZ_shift_discontent_effect = yes
+	}
+
+	option = {
+		name = byz_reborn.241.b
+		ai_chance = { base = 30 }
+		custom_effect_tooltip = BYZ_discontent_ignored_tt
+	}
+}
+
+# The Rigged Count Is Exposed (35% chance after dirty tricks)
+country_event = {
+	id = byz_reborn.242
+	title = byz_reborn.242.t
+	desc = byz_reborn.242.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	trigger = { has_country_flag = BYZ_election_campaign_active }
+
+	option = {
+		name = byz_reborn.242.a
+		ai_chance = { base = 50 }
+		set_temp_variable = { BYZ_pol_delta = -5 }
+		BYZ_campaign_push_backed_effect = yes
+		add_stability = -0.05
+	}
+
+	option = {
+		name = byz_reborn.242.b
+		trigger = { has_political_power > 39 }
+		ai_chance = { base = 50 }
+		add_political_power = -40
+		set_temp_variable = { BYZ_pol_delta = -3 }
+		BYZ_campaign_push_backed_effect = yes
+	}
+}
+
+# Campaign Event Dispatcher (hidden)
+country_event = {
+	id = byz_reborn.243
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_country_flag = BYZ_election_campaign_active }
+
+	immediate = {
+		random_list = {
+			10 = { modifier = { factor = 0 has_country_flag = BYZ_cev_250 } set_country_flag = BYZ_cev_250 country_event = { id = byz_reborn.250 } }
+			10 = { modifier = { factor = 0 has_country_flag = BYZ_cev_251 } set_country_flag = BYZ_cev_251 country_event = { id = byz_reborn.251 } }
+			10 = { modifier = { factor = 0 has_country_flag = BYZ_cev_252 } set_country_flag = BYZ_cev_252 country_event = { id = byz_reborn.252 } }
+			10 = { modifier = { factor = 0 has_country_flag = BYZ_cev_253 } set_country_flag = BYZ_cev_253 country_event = { id = byz_reborn.253 } }
+			10 = { modifier = { factor = 0 has_country_flag = BYZ_cev_254 } set_country_flag = BYZ_cev_254 country_event = { id = byz_reborn.254 } }
+			10 = { modifier = { factor = 0 has_country_flag = BYZ_cev_255 } set_country_flag = BYZ_cev_255 country_event = { id = byz_reborn.255 } }
+			10 = { modifier = { factor = 0 has_country_flag = BYZ_cev_256 } set_country_flag = BYZ_cev_256 country_event = { id = byz_reborn.256 } }
+		}
+	}
+}
+
+# The Venizelist Officers Grow Restless (anger reaches 50)
+country_event = {
+	id = byz_reborn.244
+	title = byz_reborn.244.t
+	desc = byz_reborn.244.d
+	picture = GFX_report_event_generic_military_parade
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.244.a
+		trigger = { has_political_power > 24 }
+		ai_chance = {
+			base = 70
+			modifier = { factor = 0 BYZ_ai_wants_milrep = yes }
+		}
+		add_political_power = -25
+		set_temp_variable = { BYZ_pol_delta = -8 }
+		BYZ_shift_venizelists_effect = yes
+	}
+
+	option = {
+		name = byz_reborn.244.b
+		ai_chance = { base = 30 }
+		custom_effect_tooltip = BYZ_venizelists_ignored_tt
+	}
+}
+
+# Election Day Router (hidden)
+country_event = {
+	id = byz_reborn.245
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_country_flag = BYZ_election_campaign_active }
+
+	immediate = {
+		if = {
+			limit = { is_ai = yes BYZ_ai_backs_royalists = yes }
+			if = {
+				limit = { check_variable = { BYZ_vote_royalist < 53 } }
+				set_variable = { BYZ_vote_royalist = 53 }
+				BYZ_sync_vote_effect = yes
+			}
+			country_event = { id = byz_reborn.246 }
+		}
+		else_if = {
+			limit = { is_ai = yes BYZ_ai_backs_democrats = yes }
+			if = {
+				limit = { check_variable = { BYZ_vote_royalist > 47 } }
+				set_variable = { BYZ_vote_royalist = 47 }
+				BYZ_sync_vote_effect = yes
+			}
+			country_event = { id = byz_reborn.247 }
+		}
+		else_if = {
+			limit = { check_variable = { var = BYZ_vote_royalist value = 52 compare = greater_than_or_equals } }
+			country_event = { id = byz_reborn.246 }
+		}
+		else_if = {
+			limit = { check_variable = { var = BYZ_vote_royalist value = 48 compare = less_than_or_equals } }
+			country_event = { id = byz_reborn.247 }
+		}
+		else = {
+			country_event = { id = byz_reborn.248 }
+		}
+	}
+}
+
+# Election Result: Royalist Victory
+country_event = {
+	id = byz_reborn.246
+	title = byz_reborn.246.t
+	desc = {
+		text = byz_reborn.246.d_won
+		trigger = { has_country_flag = BYZ_backing_royalists }
+	}
+	desc = {
+		text = byz_reborn.246.d_lost
+		trigger = { NOT = { has_country_flag = BYZ_backing_royalists } }
+	}
+	picture = GFX_report_event_royal_parade
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.246.a
+		trigger = { has_country_flag = BYZ_backing_royalists }
+		BYZ_form_royalist_government_effect = yes
+		custom_effect_tooltip = BYZ_switch_to_crown_tree_tt
+	}
+
+	option = {
+		name = byz_reborn.246.b
+		trigger = { NOT = { has_country_flag = BYZ_backing_royalists } }
+		add_political_power = 50
+		add_stability = 0.02
+		BYZ_form_royalist_government_effect = yes
+		custom_effect_tooltip = BYZ_switch_to_crown_tree_tt
+	}
+}
+
+# Election Result: Democratic Victory and Government Formation
+country_event = {
+	id = byz_reborn.247
+	title = byz_reborn.247.t
+	desc = {
+		text = byz_reborn.247.d_won
+		trigger = { has_country_flag = BYZ_backing_democrats }
+	}
+	desc = {
+		text = byz_reborn.247.d_lost
+		trigger = { NOT = { has_country_flag = BYZ_backing_democrats } }
+	}
+	picture = GFX_report_event_generic_parliament
+
+	is_triggered_only = yes
+
+	# Liberal cabinet
+	option = {
+		name = byz_reborn.247.a
+		ai_chance = {
+			base = 70
+			modifier = { factor = 0 BYZ_ai_wants_socdem = yes }
+		}
+		if = {
+			limit = { has_country_flag = BYZ_backing_royalists }
+			add_political_power = 50
+		}
+		set_temp_variable = { BYZ_form_coalition = 0 }
+		BYZ_form_democratic_government_effect = yes
+		if = {
+			limit = { check_variable = { BYZ_vote_royalist > 47 } }
+			set_temp_variable = { BYZ_pol_delta = -5 }
+			BYZ_shift_backing_effect = yes
+			custom_effect_tooltip = BYZ_thin_majority_tt
+		}
+		custom_effect_tooltip = BYZ_switch_to_democratic_tree_tt
+	}
+
+	# Liberal-Socialist & Agrarian coalition
+	option = {
+		name = byz_reborn.247.b
+		ai_chance = {
+			base = 30
+			modifier = { factor = 100 BYZ_ai_wants_socdem = yes }
+		}
+		if = {
+			limit = { has_country_flag = BYZ_backing_royalists }
+			add_political_power = 50
+		}
+		set_temp_variable = { BYZ_form_coalition = 1 }
+		BYZ_form_democratic_government_effect = yes
+		if = {
+			limit = { has_country_flag = BYZ_pledge_land_reform }
+			set_temp_variable = { BYZ_pol_delta = 10 }
+			BYZ_shift_backing_effect = yes
+			set_temp_variable = { BYZ_pol_delta = 5 }
+			BYZ_shift_agrarian_effect = yes
+		}
+		custom_effect_tooltip = BYZ_switch_to_socdem_tree_tt
+	}
+}
+
+# Too Close to Call
+country_event = {
+	id = byz_reborn.248
+	title = byz_reborn.248.t
+	desc = byz_reborn.248.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	# Accept the count
+	option = {
+		name = byz_reborn.248.a
+		ai_chance = { base = 70 }
+		BYZ_route_counted_result_effect = yes
+	}
+
+	# Court challenge
+	option = {
+		name = byz_reborn.248.b
+		trigger = { has_political_power > 24 }
+		ai_chance = { base = 30 }
+		add_political_power = -25
+		random_list = {
+			50 = {
+				set_temp_variable = { BYZ_pol_delta = 2 }
+				BYZ_campaign_push_backed_effect = yes
+			}
+			50 = {
+				set_temp_variable = { BYZ_pol_delta = 2 }
+				BYZ_campaign_push_opponent_effect = yes
+			}
+		}
+		BYZ_route_counted_result_effect = yes
+	}
+
+	# Take to the streets
+	option = {
+		name = byz_reborn.248.c
+		ai_chance = { base = 0 }
+		set_country_flag = BYZ_took_to_streets
+		if = {
+			limit = { has_country_flag = BYZ_backing_royalists }
+			set_variable = { BYZ_vote_royalist = 50.5 }
+			BYZ_sync_vote_effect = yes
+		}
+		else = {
+			set_variable = { BYZ_vote_royalist = 49.5 }
+			BYZ_sync_vote_effect = yes
+		}
+		add_stability = -0.08
+		set_temp_variable = { BYZ_pol_delta = 5 }
+		BYZ_shift_communists_effect = yes
+		custom_effect_tooltip = BYZ_took_to_streets_tt
+		BYZ_route_counted_result_effect = yes
+	}
+}
+
+# The Fourth of August Collapses
+country_event = {
+	id = byz_reborn.249
+	title = byz_reborn.249.t
+	desc = byz_reborn.249.d
+	picture = GFX_report_event_generic_parliament
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.249.a
+	}
+}
+
+# Campaign: Debate at the Zappeion
+country_event = {
+	id = byz_reborn.250
+	title = byz_reborn.250.t
+	desc = byz_reborn.250.d
+	picture = GFX_report_event_generic_conference
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.250.a
+		trigger = { has_political_power > 9 }
+		ai_chance = { base = 50 }
+		add_political_power = -10
+		set_temp_variable = { BYZ_pol_delta = 2 }
+		BYZ_campaign_push_backed_effect = yes
+	}
+
+	option = {
+		name = byz_reborn.250.b
+		ai_chance = { base = 30 }
+		set_temp_variable = { BYZ_pol_delta = 2 }
+		BYZ_campaign_push_backed_effect = yes
+		add_stability = -0.01
+	}
+
+	option = {
+		name = byz_reborn.250.c
+		ai_chance = { base = 20 }
+		set_temp_variable = { BYZ_pol_delta = 1 }
+		BYZ_campaign_push_opponent_effect = yes
+	}
+}
+
+# Campaign: The Opposition's Scandal
+country_event = {
+	id = byz_reborn.251
+	title = byz_reborn.251.t
+	desc = byz_reborn.251.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.251.a
+		trigger = { has_political_power > 19 }
+		ai_chance = { base = 60 }
+		add_political_power = -20
+		set_temp_variable = { BYZ_pol_delta = 3 }
+		BYZ_campaign_push_backed_effect = yes
+	}
+
+	option = {
+		name = byz_reborn.251.b
+		ai_chance = { base = 40 }
+		set_temp_variable = { BYZ_pol_delta = 1 }
+		BYZ_campaign_push_backed_effect = yes
+	}
+}
+
+# Campaign: Our Candidate's Scandal
+country_event = {
+	id = byz_reborn.252
+	title = byz_reborn.252.t
+	desc = byz_reborn.252.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.252.a
+		trigger = { has_political_power > 24 }
+		ai_chance = { base = 60 }
+		add_political_power = -25
+		set_temp_variable = { BYZ_pol_delta = 1 }
+		BYZ_campaign_push_opponent_effect = yes
+	}
+
+	option = {
+		name = byz_reborn.252.b
+		ai_chance = { base = 40 }
+		set_temp_variable = { BYZ_pol_delta = 3 }
+		BYZ_campaign_push_opponent_effect = yes
+	}
+}
+
+# Campaign: Piraeus Dockworkers Strike
+country_event = {
+	id = byz_reborn.253
+	title = byz_reborn.253.t
+	desc = byz_reborn.253.d
+	picture = GFX_report_event_worker_protests
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_temp_variable = { BYZ_pol_delta = 4 }
+		BYZ_shift_communists_effect = yes
+	}
+
+	option = {
+		name = byz_reborn.253.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = BYZ_backing_democrats } }
+		set_temp_variable = { BYZ_pol_delta = 1 }
+		BYZ_shift_democrats_effect = yes
+		set_temp_variable = { BYZ_pol_delta = 2 }
+		BYZ_shift_discontent_effect = yes
+	}
+
+	option = {
+		name = byz_reborn.253.b
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = BYZ_backing_royalists } }
+		set_temp_variable = { BYZ_pol_delta = 1 }
+		BYZ_shift_royalists_effect = yes
+		set_temp_variable = { BYZ_pol_delta = 2 }
+		BYZ_shift_communists_effect = yes
+		set_temp_variable = { BYZ_pol_delta = -2 }
+		BYZ_shift_discontent_effect = yes
+	}
+}
+
+# Campaign: Shots on the Anatolian Frontier
+country_event = {
+	id = byz_reborn.254
+	title = byz_reborn.254.t
+	desc = byz_reborn.254.d
+	picture = GFX_report_event_tur_turkish_soldiers
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.254.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = BYZ_backing_royalists } }
+		set_temp_variable = { BYZ_pol_delta = 2 }
+		BYZ_shift_royalists_effect = yes
+		set_temp_variable = { BYZ_pol_delta = 2 }
+		BYZ_shift_discontent_effect = yes
+	}
+
+	option = {
+		name = byz_reborn.254.b
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = BYZ_backing_democrats } }
+		set_temp_variable = { BYZ_pol_delta = 1 }
+		BYZ_shift_democrats_effect = yes
+	}
+}
+
+# Campaign: The Creditors' Ultimatum
+country_event = {
+	id = byz_reborn.255
+	title = byz_reborn.255.t
+	desc = byz_reborn.255.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.255.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = BYZ_backing_royalists } }
+		set_temp_variable = { BYZ_pol_delta = 2 }
+		BYZ_shift_royalists_effect = yes
+		set_temp_variable = { BYZ_pol_delta = -3 }
+		BYZ_shift_agrarian_effect = yes
+	}
+
+	option = {
+		name = byz_reborn.255.b
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = BYZ_backing_democrats } }
+		set_temp_variable = { BYZ_pol_delta = 2 }
+		BYZ_shift_democrats_effect = yes
+	}
+}
+
+# Campaign: The Refugee Committees Declare
+country_event = {
+	id = byz_reborn.256
+	title = byz_reborn.256.t
+	desc = byz_reborn.256.d
+	picture = GFX_report_event_generic_rally
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_temp_variable = { BYZ_pol_delta = 2 }
+		BYZ_shift_democrats_effect = yes
+	}
+
+	option = {
+		name = byz_reborn.256.a
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = byz_reborn.256.b
+		trigger = {
+			has_country_flag = BYZ_backing_royalists
+			has_political_power > 19
+		}
+		ai_chance = { base = 50 }
+		add_political_power = -20
+		set_temp_variable = { BYZ_pol_delta = 2 }
+		BYZ_shift_royalists_effect = yes
+	}
+}
+
+# Campaign: Venizelos Dies in Paris (18 March 1936)
+country_event = {
+	id = byz_reborn.257
+	title = byz_reborn.257.t
+	desc = byz_reborn.257.d
+	picture = GFX_report_event_generic_funeral
+
+	is_triggered_only = yes
+	trigger = { has_country_flag = BYZ_election_campaign_active }
+
+	immediate = {
+		set_temp_variable = { BYZ_pol_delta = 3 }
+		BYZ_shift_democrats_effect = yes
+	}
+
+	option = {
+		name = byz_reborn.257.a
+	}
+}
+
+# Plastiras's Coup Is Crushed
+country_event = {
+	id = byz_reborn.258
+	title = byz_reborn.258.t
+	desc = byz_reborn.258.d
+	picture = GFX_report_event_royal_parade
+
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.258.a
 	}
 }

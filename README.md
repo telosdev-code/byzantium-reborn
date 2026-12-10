@@ -7,6 +7,11 @@ A Hearts of Iron IV **1.20.1** (`supported_version="1.20.*"`) overhaul and alter
   - Restored Byzantine state centered on **Constantinople (`797`)**, owning Eastern Thrace (`341`), Izmit (`347`), Bursa (`340`), and Izmir/Smyrna (`339`) alongside mainland Greece.
   - Rebalanced 1936 OOBs and updated Greece–Thrace–Western Anatolia railway connections.
   - Vanilla Battle for the Bosporus Greek parliamentary loyalty/debt/election decision chains and hidden modifiers disabled cleanly, with political-alignment advisor/company/MIO checks.
+- **The 1936 Snap Election:**
+  - Parliament has failed to settle the reconstruction debt and the nationalities question, so a snap election is called on day 1. Back the **Royalist bloc** (Tsaldaris and the Crown) or the **Democratic bloc** (Sofoulis's Liberals), then campaign for 100 days with rallies, a press campaign, debt and nationalities platforms, agrarian pledges, endorsements and a risky rigged count, while the opposition campaigns back and random campaign events intervene.
+  - The **winning bloc decides the political tree**, whichever side you backed. A democratic win offers a Liberal cabinet or a Liberal–Socialist & Agrarian coalition (the Social-Democratic tree). The reconstruction debt repayments begin only when the new government takes office.
+  - **In the background:** the Metaxas faction and the communists are not on the ballot. **Officers' discontent** is tracked in the Imperial Treasury & Senate panel; under a democratic government it drifts every week and, at 75, Metaxas launches the **Fourth of August** (yield, defy, or bring him into the cabinet; defiance can end in a standoff or civil war). Under the Crown, **Venizelist anger** can bring **Plastiras** and the Military Republic instead.
+  - The **agrarian crisis** runs separately from day 1. If it fails, the communists seize power in a coup, cancelling the election if it has not yet been held.
 - **Modernized 1.20.1 National Focus Tree:**
   - **Pacing:** 35-day political opener, 56-day standard focuses, and 70-day research-slot capstones.
   - **3-Way Constitutional Split:**

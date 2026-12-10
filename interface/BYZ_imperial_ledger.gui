@@ -35,7 +35,7 @@ guiTypes = {
 	containerWindowType = {
 		name = "BYZ_imperial_ledger_window"
 		position = { x = 560 y = 110 }
-		size = { width = 500 height = 430 }
+		size = { width = 500 height = 465 }
 		moveable = yes
 
 		background = {
@@ -60,11 +60,35 @@ guiTypes = {
 			clicksound = click_close
 		}
 
-		# 1. Reconstruction Debt & Credit Standing
+		# 1. Snap election (campaign) or the sitting government (after the vote)
+		instantTextBoxType = {
+			name = "BYZ_row_election_text"
+			position = { x = 20 y = 55 }
+			font = "hoi_16mbs"
+			text = "BYZ_LEDGER_ELECTION_TEXT"
+			format = left
+			maxWidth = 460
+			maxHeight = 45
+			pdx_tooltip = "BYZ_LEDGER_ELECTION_TT"
+			pdx_tooltip_delayed = "BYZ_LEDGER_ELECTION_TT_DELAYED"
+		}
+		instantTextBoxType = {
+			name = "BYZ_row_government_text"
+			position = { x = 20 y = 55 }
+			font = "hoi_16mbs"
+			text = "BYZ_LEDGER_GOVERNMENT_TEXT"
+			format = left
+			maxWidth = 460
+			maxHeight = 45
+			pdx_tooltip = "BYZ_LEDGER_GOVERNMENT_TT"
+			pdx_tooltip_delayed = "BYZ_LEDGER_GOVERNMENT_TT_DELAYED"
+		}
+
+		# 2. Reconstruction Debt & Credit Standing (from the first post-election government)
 		instantTextBoxType = {
 			name = "BYZ_row_debt_header"
-			position = { x = 20 y = 55 }
-			font = "hoi_18mbs"
+			position = { x = 20 y = 105 }
+			font = "hoi_16mbs"
 			text = "BYZ_LEDGER_DEBT_ROW_TEXT"
 			format = left
 			maxWidth = 460
@@ -72,73 +96,131 @@ guiTypes = {
 			pdx_tooltip = "BYZ_LEDGER_DEBT_TT"
 			pdx_tooltip_delayed = "BYZ_LEDGER_DEBT_TT_DELAYED"
 		}
-
 		iconType = {
 			name = "BYZ_debt_seg_cleared"
 			spriteType = "GFX_BYZ_bar_green"
-			position = { x = 20 y = 104 }
+			position = { x = 20 y = 150 }
 			pdx_tooltip = "BYZ_LEDGER_DEBT_TT"
 		}
 		iconType = {
 			name = "BYZ_debt_seg_1"
 			spriteType = "GFX_BYZ_bar_red"
-			position = { x = 20 y = 104 }
+			position = { x = 20 y = 150 }
 			pdx_tooltip = "BYZ_LEDGER_DEBT_TT"
 		}
 		iconType = {
 			name = "BYZ_debt_seg_2"
 			spriteType = "GFX_BYZ_bar_red"
-			position = { x = 94 y = 104 }
+			position = { x = 94 y = 150 }
 			pdx_tooltip = "BYZ_LEDGER_DEBT_TT"
 		}
 		iconType = {
 			name = "BYZ_debt_seg_3"
 			spriteType = "GFX_BYZ_bar_red"
-			position = { x = 168 y = 104 }
+			position = { x = 168 y = 150 }
 			pdx_tooltip = "BYZ_LEDGER_DEBT_TT"
 		}
 		iconType = {
 			name = "BYZ_debt_seg_4"
 			spriteType = "GFX_BYZ_bar_red"
-			position = { x = 242 y = 104 }
+			position = { x = 242 y = 150 }
 			pdx_tooltip = "BYZ_LEDGER_DEBT_TT"
 		}
 		iconType = {
 			name = "BYZ_debt_seg_5"
 			spriteType = "GFX_BYZ_bar_red"
-			position = { x = 316 y = 104 }
+			position = { x = 316 y = 150 }
 			pdx_tooltip = "BYZ_LEDGER_DEBT_TT"
 		}
 
-		# 2. Political Blocs / Parliamentary Backing
+		# 3. Metaxas discontent (campaign & democratic governments) or Venizelist anger (Crown)
 		instantTextBoxType = {
-			name = "BYZ_row_factions_text"
-			position = { x = 20 y = 132 }
+			name = "BYZ_row_discontent_text"
+			position = { x = 20 y = 180 }
 			font = "hoi_16mbs"
-			text = "BYZ_LEDGER_FACTIONS_TEXT"
-			format = left
-			maxWidth = 460
-			maxHeight = 65
-			pdx_tooltip = "BYZ_LEDGER_FACTIONS_TT"
-			pdx_tooltip_delayed = "BYZ_LEDGER_FACTIONS_TT_DELAYED"
-		}
-
-		instantTextBoxType = {
-			name = "BYZ_row_parliament_text"
-			position = { x = 20 y = 132 }
-			font = "hoi_16mbs"
-			text = "BYZ_LEDGER_PARLIAMENT_TEXT"
+			text = "BYZ_LEDGER_DISCONTENT_TEXT"
 			format = left
 			maxWidth = 460
 			maxHeight = 45
-			pdx_tooltip = "BYZ_LEDGER_PARLIAMENT_TT"
-			pdx_tooltip_delayed = "BYZ_LEDGER_PARLIAMENT_TT_DELAYED"
+			pdx_tooltip = "BYZ_LEDGER_DISCONTENT_TT"
+			pdx_tooltip_delayed = "BYZ_LEDGER_DISCONTENT_TT_DELAYED"
+		}
+		iconType = {
+			name = "BYZ_disc_seg_1"
+			spriteType = "GFX_BYZ_bar_red"
+			position = { x = 20 y = 225 }
+			pdx_tooltip = "BYZ_LEDGER_DISCONTENT_TT"
+		}
+		iconType = {
+			name = "BYZ_disc_seg_2"
+			spriteType = "GFX_BYZ_bar_red"
+			position = { x = 94 y = 225 }
+			pdx_tooltip = "BYZ_LEDGER_DISCONTENT_TT"
+		}
+		iconType = {
+			name = "BYZ_disc_seg_3"
+			spriteType = "GFX_BYZ_bar_red"
+			position = { x = 168 y = 225 }
+			pdx_tooltip = "BYZ_LEDGER_DISCONTENT_TT"
+		}
+		iconType = {
+			name = "BYZ_disc_seg_4"
+			spriteType = "GFX_BYZ_bar_red"
+			position = { x = 242 y = 225 }
+			pdx_tooltip = "BYZ_LEDGER_DISCONTENT_TT"
+		}
+		iconType = {
+			name = "BYZ_disc_seg_5"
+			spriteType = "GFX_BYZ_bar_red"
+			position = { x = 316 y = 225 }
+			pdx_tooltip = "BYZ_LEDGER_DISCONTENT_TT"
+		}
+		instantTextBoxType = {
+			name = "BYZ_row_venizelist_text"
+			position = { x = 20 y = 180 }
+			font = "hoi_16mbs"
+			text = "BYZ_LEDGER_VENIZELIST_TEXT"
+			format = left
+			maxWidth = 460
+			maxHeight = 45
+			pdx_tooltip = "BYZ_LEDGER_VENIZELIST_TT"
+			pdx_tooltip_delayed = "BYZ_LEDGER_VENIZELIST_TT_DELAYED"
+		}
+		iconType = {
+			name = "BYZ_ven_seg_1"
+			spriteType = "GFX_BYZ_bar_red"
+			position = { x = 20 y = 225 }
+			pdx_tooltip = "BYZ_LEDGER_VENIZELIST_TT"
+		}
+		iconType = {
+			name = "BYZ_ven_seg_2"
+			spriteType = "GFX_BYZ_bar_red"
+			position = { x = 94 y = 225 }
+			pdx_tooltip = "BYZ_LEDGER_VENIZELIST_TT"
+		}
+		iconType = {
+			name = "BYZ_ven_seg_3"
+			spriteType = "GFX_BYZ_bar_red"
+			position = { x = 168 y = 225 }
+			pdx_tooltip = "BYZ_LEDGER_VENIZELIST_TT"
+		}
+		iconType = {
+			name = "BYZ_ven_seg_4"
+			spriteType = "GFX_BYZ_bar_red"
+			position = { x = 242 y = 225 }
+			pdx_tooltip = "BYZ_LEDGER_VENIZELIST_TT"
+		}
+		iconType = {
+			name = "BYZ_ven_seg_5"
+			spriteType = "GFX_BYZ_bar_red"
+			position = { x = 316 y = 225 }
+			pdx_tooltip = "BYZ_LEDGER_VENIZELIST_TT"
 		}
 
-		# 3. Agrarian Support
+		# 4. Agrarian support & communist strength
 		instantTextBoxType = {
 			name = "BYZ_row_agrarian_text"
-			position = { x = 20 y = 205 }
+			position = { x = 20 y = 255 }
 			font = "hoi_16mbs"
 			text = "BYZ_LEDGER_AGRARIAN_TEXT"
 			format = left
@@ -148,10 +230,10 @@ guiTypes = {
 			pdx_tooltip_delayed = "BYZ_LEDGER_AGRARIAN_TT_DELAYED"
 		}
 
-		# 4. Ethnic Tension & Imperial Burden
+		# 5. Ethnic Tension & Imperial Burden
 		instantTextBoxType = {
 			name = "BYZ_row_tension_text"
-			position = { x = 20 y = 258 }
+			position = { x = 20 y = 305 }
 			font = "hoi_16mbs"
 			text = "BYZ_LEDGER_TENSION_TEXT"
 			format = left
@@ -161,10 +243,10 @@ guiTypes = {
 			pdx_tooltip_delayed = "BYZ_LEDGER_TENSION_TT_DELAYED"
 		}
 
-		# 5. Soviet Leverage (Socialist only)
+		# 6. Soviet Leverage (Socialist only)
 		instantTextBoxType = {
 			name = "BYZ_row_soviet_text"
-			position = { x = 20 y = 315 }
+			position = { x = 20 y = 360 }
 			font = "hoi_16mbs"
 			text = "BYZ_LEDGER_SOVIET_TEXT"
 			format = left
@@ -174,10 +256,10 @@ guiTypes = {
 			pdx_tooltip_delayed = "BYZ_LEDGER_SOVIET_TT_DELAYED"
 		}
 
-		# 6. Regional Order Bloc
+		# 7. Regional Order Bloc
 		instantTextBoxType = {
 			name = "BYZ_row_regional_text"
-			position = { x = 20 y = 365 }
+			position = { x = 20 y = 405 }
 			font = "hoi_16mbs"
 			text = "BYZ_LEDGER_REGIONAL_TEXT"
 			format = left

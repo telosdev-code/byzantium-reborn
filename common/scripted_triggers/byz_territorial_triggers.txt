@@ -337,99 +337,74 @@ BYZ_is_socialist_invite_tag = {
 }
 
 #############################################
-#### 1936 POLITICAL FACTION TRIGGERS ########
+#### 1936 SNAP ELECTION & BACKGROUND PRESSURES
 #############################################
 
-BYZ_fac_royalists_is_dominant = {
-	check_variable = { var = BYZ_fac_royalists value = 32 compare = greater_than_or_equals }
-	check_variable = { var = BYZ_fac_royalists value = BYZ_fac_liberals compare = greater_than_or_equals }
-	check_variable = { var = BYZ_fac_royalists value = BYZ_fac_socdems compare = greater_than_or_equals }
-	check_variable = { var = BYZ_fac_royalists value = BYZ_fac_communists compare = greater_than_or_equals }
+# A government formed by the royalist bloc after the snap election (Crown branch)
+BYZ_has_royalist_government = {
+	has_country_flag = BYZ_election_won_royalists
+	has_country_flag = BYZ_branch_monarchy
+	NOT = { has_country_flag = BYZ_subordinated_regime }
 }
 
-BYZ_fac_liberals_is_dominant = {
-	check_variable = { var = BYZ_fac_liberals value = 32 compare = greater_than_or_equals }
-	check_variable = { var = BYZ_fac_liberals value = BYZ_fac_royalists compare = greater_than_or_equals }
-	check_variable = { var = BYZ_fac_liberals value = BYZ_fac_socdems compare = greater_than_or_equals }
-	check_variable = { var = BYZ_fac_liberals value = BYZ_fac_communists compare = greater_than_or_equals }
-}
-
-BYZ_fac_officers_is_dominant = {
-	check_variable = { var = BYZ_fac_officers value = 30 compare = greater_than_or_equals }
-	check_variable = { var = BYZ_fac_officers value = BYZ_fac_liberals compare = greater_than_or_equals }
-}
-
-BYZ_fac_communists_is_dominant = {
-	check_variable = { var = BYZ_fac_communists value = 28 compare = greater_than_or_equals }
-	check_variable = { var = BYZ_fac_communists value = BYZ_fac_royalists compare = greater_than_or_equals }
-	check_variable = { var = BYZ_fac_communists value = BYZ_fac_liberals compare = greater_than_or_equals }
-}
-
-BYZ_fac_agrarians_is_dominant = {
-	check_variable = { var = BYZ_fac_agrarians value = 30 compare = greater_than_or_equals }
-	check_variable = { var = BYZ_fac_agrarians value = BYZ_fac_royalists compare = greater_than_or_equals }
-}
-
-BYZ_fac_socdems_is_dominant = {
+# A government formed by the democratic bloc (Liberal cabinet or Liberal-Socialist coalition)
+BYZ_has_democratic_government = {
 	OR = {
-		AND = {
-			check_variable = { var = BYZ_fac_socdems value = 28 compare = greater_than_or_equals }
-			check_variable = { var = BYZ_fac_socdems value = BYZ_fac_royalists compare = greater_than_or_equals }
-		}
-		AND = {
-			check_variable = { var = BYZ_fac_socdems value = 18 compare = greater_than_or_equals }
-			check_variable = { var = BYZ_fac_agrarians value = 30 compare = greater_than_or_equals }
-			check_variable = { BYZ_fac_communists < 25 }
-		}
+		has_country_flag = BYZ_branch_democratic
+		has_country_flag = BYZ_branch_socdem
+	}
+	NOT = { has_country_flag = BYZ_subordinated_regime }
+}
+
+# Metaxas discontent changes during the campaign and under democratic governments; frozen otherwise
+BYZ_discontent_moves = {
+	OR = {
+		has_country_flag = BYZ_election_campaign_active
+		BYZ_discontent_tracked = yes
 	}
 }
 
-BYZ_fac_royalists_can_coup = {
-	has_government = communism
-	check_variable = { var = BYZ_fac_royalists value = 25 compare = greater_than_or_equals }
+# Discontent drifts weekly and can trigger the 4th of August only under a democratic government
+BYZ_discontent_tracked = {
+	BYZ_has_democratic_government = yes
+	NOT = { has_country_flag = BYZ_route_metaxas }
+	NOT = { has_government = communism }
 }
 
-BYZ_fac_liberals_can_coup = {
-	check_variable = { var = BYZ_fac_liberals value = 26 compare = greater_than_or_equals }
-	check_variable = { var = BYZ_fac_officers value = 26 compare = greater_than_or_equals }
-	check_variable = { var = BYZ_fac_royalists value = 20 compare = less_than_or_equals }
+BYZ_venizelist_anger_tracked = {
+	BYZ_has_royalist_government = yes
+	NOT = { has_country_flag = BYZ_venizelist_settled }
+	NOT = { has_government = communism }
 }
 
-BYZ_fac_officers_can_coup = {
-	check_variable = { var = BYZ_fac_officers value = 30 compare = greater_than_or_equals }
+# Turkey is at war with Byzantium and holds part of western Anatolia
+BYZ_losing_anatolia_to_turkey = {
+	TUR = {
+		exists = yes
+		has_war_with = ROOT
+	}
 	OR = {
-		check_variable = { var = BYZ_fac_royalists value = 26 compare = less_than_or_equals }
-		has_country_flag = BYZ_provisional_palace_officers
+		339 = { controller = { tag = TUR } }
+		340 = { controller = { tag = TUR } }
+		347 = { controller = { tag = TUR } }
 	}
 }
 
-BYZ_fac_communists_can_coup = {
+# AI Byzantium with a defined political path rule decides its election outcome
+BYZ_ai_backs_royalists = {
 	OR = {
-		check_variable = { var = BYZ_fac_communists value = 36 compare = greater_than_or_equals }
-		AND = {
-			NOT = { has_country_flag = BYZ_agrarian_crisis_succeeded }
-			check_variable = { var = BYZ_fac_communists value = 26 compare = greater_than_or_equals }
-			set_temp_variable = { BYZ_red_front = BYZ_fac_communists }
-			add_to_temp_variable = { BYZ_red_front = BYZ_fac_agrarians }
-			check_variable = { var = BYZ_red_front value = 52 compare = greater_than_or_equals }
-		}
+		BYZ_ai_wants_crown = yes
+		BYZ_ai_wants_milrep = yes
 	}
 }
 
-BYZ_fac_agrarians_can_coup = {
-	BYZ_fac_communists_can_coup = yes
-}
-
-BYZ_fac_socdems_can_coup = {
-	check_variable = { var = BYZ_fac_socdems value = 35 compare = greater_than_or_equals }
-}
-
-BYZ_fac_venizelist_coup_ready = {
-	BYZ_fac_liberals_can_coup = yes
-}
-
-BYZ_fac_socialist_uprising_ready = {
-	BYZ_fac_communists_can_coup = yes
+BYZ_ai_backs_democrats = {
+	OR = {
+		BYZ_ai_wants_democracy = yes
+		BYZ_ai_wants_socdem = yes
+		BYZ_ai_wants_metaxas = yes
+		BYZ_ai_wants_socialism = yes
+	}
 }
 
 # Civil war state split helpers (state scope)
@@ -440,7 +415,7 @@ BYZ_is_metaxas_cw_state = {
 		state = 341
 		AND = {
 			state = 185
-			GRE = { check_variable = { var = BYZ_fac_officers value = 40 compare = greater_than_or_equals } }
+			GRE = { check_variable = { var = BYZ_metaxas_discontent value = 85 compare = greater_than_or_equals } }
 		}
 	}
 }
@@ -453,7 +428,7 @@ BYZ_is_royalist_cw_state = {
 		state = 187
 		AND = {
 			state = 47
-			GRE = { check_variable = { var = BYZ_fac_royalists value = 35 compare = greater_than_or_equals } }
+			GRE = { check_variable = { var = BYZ_royalist_strength value = 55 compare = greater_than_or_equals } }
 		}
 	}
 }

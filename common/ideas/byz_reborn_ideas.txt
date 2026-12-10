@@ -1016,17 +1016,6 @@ ideas = {
 			}
 		}
 
-		BYZ_deliberate_revolution_idea = {
-			picture = generic_communist_army
-			allowed = { always = no }
-			allowed_civil_war = { has_government = communism }
-			removal_cost = -1
-			modifier = {
-				war_support_factor = 0.05
-				political_power_factor = 0.10
-			}
-		}
-
 		BYZ_agrarian_collapse_regime_idea = {
 			picture = generic_goods_red_bonus
 			allowed = { always = no }

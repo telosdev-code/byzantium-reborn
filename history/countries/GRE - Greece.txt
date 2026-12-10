@@ -109,7 +109,6 @@ if = {
 			target = HUN
 			modifier = BFTB_balkan_pact_enemy
 		}
-		set_country_flag = GRE_1936_election
 	}
 }
 
@@ -151,19 +150,25 @@ set_convoys = 80
 	set_country_flag = BYZ_debt_initialized
 	set_country_flag = BYZ_debt_resolved
 	set_country_flag = BYZ_debt_category_closed
-	set_country_flag = BYZ_monarchy_question_answered
 	set_country_flag = BYZ_branch_monarchy
 	set_country_flag = BYZ_agrarian_crisis_resolved
 	set_country_flag = BYZ_route_monarchy
 	set_country_flag = BYZ_route_const_george
-	set_country_flag = BYZ_factions_initialized
+	set_country_flag = BYZ_politics_initialized
+	set_country_flag = BYZ_election_called
+	set_country_flag = BYZ_election_held
+	set_country_flag = BYZ_election_won_royalists
+	set_country_flag = BYZ_venizelist_settled
 	set_country_flag = BYZ_1936_crisis_resolved
-	set_variable = { BYZ_fac_royalists = 55 }
-	set_variable = { BYZ_fac_liberals = 35 }
-	set_variable = { BYZ_fac_officers = 25 }
-	set_variable = { BYZ_fac_communists = 10 }
-	set_variable = { BYZ_fac_agrarians = 20 }
-	set_variable = { BYZ_fac_socdems = 15 }
+	set_variable = { BYZ_vote_royalist = 55 }
+	set_variable = { BYZ_vote_democrat = 45 }
+	set_variable = { BYZ_royalist_strength = 55 }
+	set_variable = { BYZ_metaxas_discontent = 20 }
+	set_variable = { BYZ_communist_strength = 10 }
+	set_variable = { BYZ_venizelist_anger = 0 }
+	set_variable = { BYZ_discontent_weekly = 0 }
+	set_variable = { BYZ_venizelist_weekly = 0 }
+	set_variable = { BYZ_election_days_left = 0 }
 	set_variable = { BYZ_debt_balance = 0 }
 	set_variable = { BYZ_credit_score = 75 }
 	set_variable = { BYZ_debt_missed_payments = 0 }

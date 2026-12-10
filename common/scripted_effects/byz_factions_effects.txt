@@ -1,301 +1,508 @@
-# Centralized political faction variables, shifts, parliamentary mapping, and civil war cleanup
-# NEVER edit BYZ_fac_* directly outside this file! Always pass temp variable BYZ_fac_delta to the shift effects.
+# Political core: the 1936 snap election, background pressures, and civil war cleanup.
+#
+# Variables (country scope, GRE):
+#   BYZ_vote_royalist        0-100  Royalist bloc share of the two-party vote. Democratic share = 100 - this.
+#                                   Only moves while BYZ_election_campaign_active is set.
+#   BYZ_vote_democrat        mirror of 100 - BYZ_vote_royalist, kept for localisation (BYZ_sync_vote_effect).
+#   BYZ_royalist_strength    0-100  Crown and royalist strength in the country after the election
+#                                   (seeded from the final vote). Drives the royalist civil war and
+#                                   the Crown-dictator rupture under Metaxas.
+#   BYZ_parliament_backing   0-100  The governing bloc's majority after the election.
+#   BYZ_metaxas_discontent   0-100  The officer faction's dissatisfaction. Moves during the campaign
+#                                   and under democratic governments; frozen otherwise.
+#   BYZ_communist_strength   0-100  Background KKE organisation. Never on the ballot.
+#   BYZ_venizelist_anger     0-100  Venizelist officers' anger under a royalist government.
+#
+# NEVER edit these variables directly outside this file. Set temp variable BYZ_pol_delta and call
+# the matching BYZ_shift_*_effect, so every change is clamped and shown in tooltips.
 
-BYZ_init_factions_effect = {
+BYZ_init_politics_effect = {
 	if = {
-		limit = { NOT = { has_country_flag = BYZ_factions_initialized } }
-		set_country_flag = BYZ_factions_initialized
-		set_variable = { BYZ_fac_royalists = 25 }
-		set_variable = { BYZ_fac_liberals = 24 }
-		set_variable = { BYZ_fac_officers = 14 }
-		set_variable = { BYZ_fac_communists = 11 }
-		set_variable = { BYZ_fac_agrarians = 16 }
-		set_variable = { BYZ_fac_socdems = 10 }
-		BYZ_sync_parliament_from_factions_effect = yes
+		limit = { NOT = { has_country_flag = BYZ_politics_initialized } }
+		set_country_flag = BYZ_politics_initialized
+		set_variable = { BYZ_vote_royalist = 51 }
+		BYZ_sync_vote_effect = yes
+		set_variable = { BYZ_royalist_strength = 50 }
+		set_variable = { BYZ_parliament_backing = 50 }
+		set_variable = { BYZ_metaxas_discontent = 20 }
+		set_variable = { BYZ_communist_strength = 15 }
+		set_variable = { BYZ_venizelist_anger = 0 }
+		set_variable = { BYZ_discontent_weekly = 0 }
+		set_variable = { BYZ_venizelist_weekly = 0 }
+		set_variable = { BYZ_election_days_left = 0 }
 	}
 }
 
-BYZ_sync_parliament_from_factions_effect = {
-	if = {
-		limit = { NOT = { has_country_flag = BYZ_1936_crisis_resolved } }
-		set_variable = { BYZ_parliament_backing = BYZ_fac_royalists }
-		add_to_variable = { BYZ_parliament_backing = BYZ_fac_liberals }
-		clamp_variable = { var = BYZ_parliament_backing min = 0 max = 100 }
-	}
+###########################
+#### SHIFT EFFECTS ########
+###########################
+
+BYZ_sync_vote_effect = {
+	set_variable = { BYZ_vote_democrat = 100 }
+	subtract_from_variable = { BYZ_vote_democrat = BYZ_vote_royalist }
 }
 
-BYZ_recalc_fac_rem_effect = {
-	set_temp_variable = { BYZ_fac_rem = 100 }
-	subtract_from_temp_variable = { BYZ_fac_rem = BYZ_fac_royalists }
-	subtract_from_temp_variable = { BYZ_fac_rem = BYZ_fac_liberals }
-	subtract_from_temp_variable = { BYZ_fac_rem = BYZ_fac_officers }
-	subtract_from_temp_variable = { BYZ_fac_rem = BYZ_fac_communists }
-	subtract_from_temp_variable = { BYZ_fac_rem = BYZ_fac_agrarians }
-	subtract_from_temp_variable = { BYZ_fac_rem = BYZ_fac_socdems }
-}
-
-# Expects temp variable BYZ_fac_keep: 1=royalists, 2=liberals, 3=officers, 4=communists, 5=agrarians, 6=socdems, 0=rescale all 6
-BYZ_normalize_factions_effect = {
-	clamp_variable = { var = BYZ_fac_royalists min = 0 max = 100 }
-	clamp_variable = { var = BYZ_fac_liberals min = 0 max = 100 }
-	clamp_variable = { var = BYZ_fac_officers min = 0 max = 100 }
-	clamp_variable = { var = BYZ_fac_communists min = 0 max = 100 }
-	clamp_variable = { var = BYZ_fac_agrarians min = 0 max = 100 }
-	clamp_variable = { var = BYZ_fac_socdems min = 0 max = 100 }
-
-	set_temp_variable = { BYZ_fac_kept_val = 0 }
+BYZ_shift_royalists_effect = {
 	if = {
-		limit = { check_variable = { BYZ_fac_keep = 1 } }
-		round_variable = BYZ_fac_royalists
-		clamp_variable = { var = BYZ_fac_royalists min = 0 max = 100 }
-		set_temp_variable = { BYZ_fac_kept_val = BYZ_fac_royalists }
-	}
-	else_if = {
-		limit = { check_variable = { BYZ_fac_keep = 2 } }
-		round_variable = BYZ_fac_liberals
-		clamp_variable = { var = BYZ_fac_liberals min = 0 max = 100 }
-		set_temp_variable = { BYZ_fac_kept_val = BYZ_fac_liberals }
-	}
-	else_if = {
-		limit = { check_variable = { BYZ_fac_keep = 3 } }
-		round_variable = BYZ_fac_officers
-		clamp_variable = { var = BYZ_fac_officers min = 0 max = 100 }
-		set_temp_variable = { BYZ_fac_kept_val = BYZ_fac_officers }
-	}
-	else_if = {
-		limit = { check_variable = { BYZ_fac_keep = 4 } }
-		round_variable = BYZ_fac_communists
-		clamp_variable = { var = BYZ_fac_communists min = 0 max = 100 }
-		set_temp_variable = { BYZ_fac_kept_val = BYZ_fac_communists }
-	}
-	else_if = {
-		limit = { check_variable = { BYZ_fac_keep = 5 } }
-		round_variable = BYZ_fac_agrarians
-		clamp_variable = { var = BYZ_fac_agrarians min = 0 max = 100 }
-		set_temp_variable = { BYZ_fac_kept_val = BYZ_fac_agrarians }
-	}
-	else_if = {
-		limit = { check_variable = { BYZ_fac_keep = 6 } }
-		round_variable = BYZ_fac_socdems
-		clamp_variable = { var = BYZ_fac_socdems min = 0 max = 100 }
-		set_temp_variable = { BYZ_fac_kept_val = BYZ_fac_socdems }
-	}
-
-	set_temp_variable = { BYZ_fac_total = BYZ_fac_royalists }
-	add_to_temp_variable = { BYZ_fac_total = BYZ_fac_liberals }
-	add_to_temp_variable = { BYZ_fac_total = BYZ_fac_officers }
-	add_to_temp_variable = { BYZ_fac_total = BYZ_fac_communists }
-	add_to_temp_variable = { BYZ_fac_total = BYZ_fac_agrarians }
-	add_to_temp_variable = { BYZ_fac_total = BYZ_fac_socdems }
-
-	if = {
-		limit = { check_variable = { BYZ_fac_keep > 0 } }
-		set_temp_variable = { BYZ_fac_other_sum = BYZ_fac_total }
-		subtract_from_temp_variable = { BYZ_fac_other_sum = BYZ_fac_kept_val }
-		set_temp_variable = { BYZ_fac_other_target = 100 }
-		subtract_from_temp_variable = { BYZ_fac_other_target = BYZ_fac_kept_val }
-
-		if = {
-			limit = { check_variable = { BYZ_fac_other_sum > 0 } }
-			set_temp_variable = { BYZ_fac_scale = BYZ_fac_other_target }
-			divide_temp_variable = { BYZ_fac_scale = BYZ_fac_other_sum }
-			if = { limit = { NOT = { check_variable = { BYZ_fac_keep = 1 } } } multiply_variable = { BYZ_fac_royalists = BYZ_fac_scale } }
-			if = { limit = { NOT = { check_variable = { BYZ_fac_keep = 2 } } } multiply_variable = { BYZ_fac_liberals = BYZ_fac_scale } }
-			if = { limit = { NOT = { check_variable = { BYZ_fac_keep = 3 } } } multiply_variable = { BYZ_fac_officers = BYZ_fac_scale } }
-			if = { limit = { NOT = { check_variable = { BYZ_fac_keep = 4 } } } multiply_variable = { BYZ_fac_communists = BYZ_fac_scale } }
-			if = { limit = { NOT = { check_variable = { BYZ_fac_keep = 5 } } } multiply_variable = { BYZ_fac_agrarians = BYZ_fac_scale } }
-			if = { limit = { NOT = { check_variable = { BYZ_fac_keep = 6 } } } multiply_variable = { BYZ_fac_socdems = BYZ_fac_scale } }
-		}
-		else_if = {
-			limit = { check_variable = { BYZ_fac_other_target > 0 } }
-			set_temp_variable = { BYZ_fac_even = BYZ_fac_other_target }
-			divide_temp_variable = { BYZ_fac_even = 5 }
-			if = { limit = { NOT = { check_variable = { BYZ_fac_keep = 1 } } } set_variable = { BYZ_fac_royalists = BYZ_fac_even } }
-			if = { limit = { NOT = { check_variable = { BYZ_fac_keep = 2 } } } set_variable = { BYZ_fac_liberals = BYZ_fac_even } }
-			if = { limit = { NOT = { check_variable = { BYZ_fac_keep = 3 } } } set_variable = { BYZ_fac_officers = BYZ_fac_even } }
-			if = { limit = { NOT = { check_variable = { BYZ_fac_keep = 4 } } } set_variable = { BYZ_fac_communists = BYZ_fac_even } }
-			if = { limit = { NOT = { check_variable = { BYZ_fac_keep = 5 } } } set_variable = { BYZ_fac_agrarians = BYZ_fac_even } }
-			if = { limit = { NOT = { check_variable = { BYZ_fac_keep = 6 } } } set_variable = { BYZ_fac_socdems = BYZ_fac_even } }
-		}
+		limit = { has_country_flag = BYZ_election_campaign_active }
+		add_to_variable = { BYZ_vote_royalist = BYZ_pol_delta }
+		clamp_variable = { var = BYZ_vote_royalist min = 5 max = 95 }
+		BYZ_sync_vote_effect = yes
+		custom_effect_tooltip = BYZ_shift_vote_royalist_tt
 	}
 	else = {
+		add_to_variable = { BYZ_royalist_strength = BYZ_pol_delta }
+		clamp_variable = { var = BYZ_royalist_strength min = 0 max = 100 }
+		custom_effect_tooltip = BYZ_shift_royalist_strength_tt
 		if = {
-			limit = { check_variable = { BYZ_fac_total > 0 } }
-			set_temp_variable = { BYZ_fac_scale = 100 }
-			divide_temp_variable = { BYZ_fac_scale = BYZ_fac_total }
-			multiply_variable = { BYZ_fac_royalists = BYZ_fac_scale }
-			multiply_variable = { BYZ_fac_liberals = BYZ_fac_scale }
-			multiply_variable = { BYZ_fac_officers = BYZ_fac_scale }
-			multiply_variable = { BYZ_fac_communists = BYZ_fac_scale }
-			multiply_variable = { BYZ_fac_agrarians = BYZ_fac_scale }
-			multiply_variable = { BYZ_fac_socdems = BYZ_fac_scale }
-		}
-		else = {
-			set_variable = { BYZ_fac_royalists = 25 }
-			set_variable = { BYZ_fac_liberals = 24 }
-			set_variable = { BYZ_fac_officers = 14 }
-			set_variable = { BYZ_fac_communists = 11 }
-			set_variable = { BYZ_fac_agrarians = 16 }
-			set_variable = { BYZ_fac_socdems = 10 }
+			limit = { BYZ_has_royalist_government = yes }
+			add_to_variable = { BYZ_parliament_backing = BYZ_pol_delta }
+			clamp_variable = { var = BYZ_parliament_backing min = 0 max = 100 }
 		}
 	}
+}
 
-	round_variable = BYZ_fac_royalists
-	round_variable = BYZ_fac_liberals
-	round_variable = BYZ_fac_officers
-	round_variable = BYZ_fac_communists
-	round_variable = BYZ_fac_agrarians
-	round_variable = BYZ_fac_socdems
-	clamp_variable = { var = BYZ_fac_royalists min = 0 max = 100 }
-	clamp_variable = { var = BYZ_fac_liberals min = 0 max = 100 }
-	clamp_variable = { var = BYZ_fac_officers min = 0 max = 100 }
-	clamp_variable = { var = BYZ_fac_communists min = 0 max = 100 }
-	clamp_variable = { var = BYZ_fac_agrarians min = 0 max = 100 }
-	clamp_variable = { var = BYZ_fac_socdems min = 0 max = 100 }
-
-	BYZ_recalc_fac_rem_effect = yes
-
-	# Absorb integer rounding residual into the largest non-kept bloc
+BYZ_shift_democrats_effect = {
 	if = {
-		limit = { NOT = { check_variable = { BYZ_fac_rem = 0 } } }
-		if = {
-			limit = {
-				NOT = { check_variable = { BYZ_fac_keep = 1 } }
-				OR = { check_variable = { BYZ_fac_keep = 2 } check_variable = { var = BYZ_fac_royalists value = BYZ_fac_liberals compare = greater_than_or_equals } }
-				OR = { check_variable = { BYZ_fac_keep = 3 } check_variable = { var = BYZ_fac_royalists value = BYZ_fac_officers compare = greater_than_or_equals } }
-				OR = { check_variable = { BYZ_fac_keep = 4 } check_variable = { var = BYZ_fac_royalists value = BYZ_fac_communists compare = greater_than_or_equals } }
-				OR = { check_variable = { BYZ_fac_keep = 5 } check_variable = { var = BYZ_fac_royalists value = BYZ_fac_agrarians compare = greater_than_or_equals } }
-				OR = { check_variable = { BYZ_fac_keep = 6 } check_variable = { var = BYZ_fac_royalists value = BYZ_fac_socdems compare = greater_than_or_equals } }
-			}
-			add_to_variable = { BYZ_fac_royalists = BYZ_fac_rem }
-			clamp_variable = { var = BYZ_fac_royalists min = 0 max = 100 }
-		}
-		else_if = {
-			limit = {
-				NOT = { check_variable = { BYZ_fac_keep = 2 } }
-				OR = { check_variable = { BYZ_fac_keep = 1 } check_variable = { var = BYZ_fac_liberals value = BYZ_fac_royalists compare = greater_than_or_equals } }
-				OR = { check_variable = { BYZ_fac_keep = 3 } check_variable = { var = BYZ_fac_liberals value = BYZ_fac_officers compare = greater_than_or_equals } }
-				OR = { check_variable = { BYZ_fac_keep = 4 } check_variable = { var = BYZ_fac_liberals value = BYZ_fac_communists compare = greater_than_or_equals } }
-				OR = { check_variable = { BYZ_fac_keep = 5 } check_variable = { var = BYZ_fac_liberals value = BYZ_fac_agrarians compare = greater_than_or_equals } }
-				OR = { check_variable = { BYZ_fac_keep = 6 } check_variable = { var = BYZ_fac_liberals value = BYZ_fac_socdems compare = greater_than_or_equals } }
-			}
-			add_to_variable = { BYZ_fac_liberals = BYZ_fac_rem }
-			clamp_variable = { var = BYZ_fac_liberals min = 0 max = 100 }
-		}
-		else_if = {
-			limit = {
-				NOT = { check_variable = { BYZ_fac_keep = 3 } }
-				OR = { check_variable = { BYZ_fac_keep = 1 } check_variable = { var = BYZ_fac_officers value = BYZ_fac_royalists compare = greater_than_or_equals } }
-				OR = { check_variable = { BYZ_fac_keep = 2 } check_variable = { var = BYZ_fac_officers value = BYZ_fac_liberals compare = greater_than_or_equals } }
-				OR = { check_variable = { BYZ_fac_keep = 4 } check_variable = { var = BYZ_fac_officers value = BYZ_fac_communists compare = greater_than_or_equals } }
-				OR = { check_variable = { BYZ_fac_keep = 5 } check_variable = { var = BYZ_fac_officers value = BYZ_fac_agrarians compare = greater_than_or_equals } }
-				OR = { check_variable = { BYZ_fac_keep = 6 } check_variable = { var = BYZ_fac_officers value = BYZ_fac_socdems compare = greater_than_or_equals } }
-			}
-			add_to_variable = { BYZ_fac_officers = BYZ_fac_rem }
-			clamp_variable = { var = BYZ_fac_officers min = 0 max = 100 }
-		}
-		else_if = {
-			limit = {
-				NOT = { check_variable = { BYZ_fac_keep = 4 } }
-				OR = { check_variable = { BYZ_fac_keep = 1 } check_variable = { var = BYZ_fac_communists value = BYZ_fac_royalists compare = greater_than_or_equals } }
-				OR = { check_variable = { BYZ_fac_keep = 2 } check_variable = { var = BYZ_fac_communists value = BYZ_fac_liberals compare = greater_than_or_equals } }
-				OR = { check_variable = { BYZ_fac_keep = 3 } check_variable = { var = BYZ_fac_communists value = BYZ_fac_officers compare = greater_than_or_equals } }
-				OR = { check_variable = { BYZ_fac_keep = 5 } check_variable = { var = BYZ_fac_communists value = BYZ_fac_agrarians compare = greater_than_or_equals } }
-				OR = { check_variable = { BYZ_fac_keep = 6 } check_variable = { var = BYZ_fac_communists value = BYZ_fac_socdems compare = greater_than_or_equals } }
-			}
-			add_to_variable = { BYZ_fac_communists = BYZ_fac_rem }
-			clamp_variable = { var = BYZ_fac_communists min = 0 max = 100 }
-		}
-		else_if = {
-			limit = {
-				NOT = { check_variable = { BYZ_fac_keep = 5 } }
-				OR = { check_variable = { BYZ_fac_keep = 1 } check_variable = { var = BYZ_fac_agrarians value = BYZ_fac_royalists compare = greater_than_or_equals } }
-				OR = { check_variable = { BYZ_fac_keep = 2 } check_variable = { var = BYZ_fac_agrarians value = BYZ_fac_liberals compare = greater_than_or_equals } }
-				OR = { check_variable = { BYZ_fac_keep = 3 } check_variable = { var = BYZ_fac_agrarians value = BYZ_fac_officers compare = greater_than_or_equals } }
-				OR = { check_variable = { BYZ_fac_keep = 4 } check_variable = { var = BYZ_fac_agrarians value = BYZ_fac_communists compare = greater_than_or_equals } }
-				OR = { check_variable = { BYZ_fac_keep = 6 } check_variable = { var = BYZ_fac_agrarians value = BYZ_fac_socdems compare = greater_than_or_equals } }
-			}
-			add_to_variable = { BYZ_fac_agrarians = BYZ_fac_rem }
-			clamp_variable = { var = BYZ_fac_agrarians min = 0 max = 100 }
-		}
-		else_if = {
-			limit = { NOT = { check_variable = { BYZ_fac_keep = 6 } } }
-			add_to_variable = { BYZ_fac_socdems = BYZ_fac_rem }
-			clamp_variable = { var = BYZ_fac_socdems min = 0 max = 100 }
-		}
+		limit = { has_country_flag = BYZ_election_campaign_active }
+		subtract_from_variable = { BYZ_vote_royalist = BYZ_pol_delta }
+		clamp_variable = { var = BYZ_vote_royalist min = 5 max = 95 }
+		BYZ_sync_vote_effect = yes
+		custom_effect_tooltip = BYZ_shift_vote_democrat_tt
+	}
+	else_if = {
+		limit = { BYZ_has_democratic_government = yes }
+		add_to_variable = { BYZ_parliament_backing = BYZ_pol_delta }
+		clamp_variable = { var = BYZ_parliament_backing min = 0 max = 100 }
+		custom_effect_tooltip = BYZ_shift_backing_tt
+	}
+}
 
-		# Fallback 1-step spread across non-kept blocs if clamping left residual != 0 (e.g. kept >= 97)
-		BYZ_recalc_fac_rem_effect = yes
-		if = {
-			limit = { check_variable = { BYZ_fac_rem < 0 } }
-			if = { limit = { check_variable = { BYZ_fac_rem < 0 } NOT = { check_variable = { BYZ_fac_keep = 1 } } check_variable = { BYZ_fac_royalists > 0 } } subtract_from_variable = { BYZ_fac_royalists = 1 } add_to_temp_variable = { BYZ_fac_rem = 1 } }
-			if = { limit = { check_variable = { BYZ_fac_rem < 0 } NOT = { check_variable = { BYZ_fac_keep = 2 } } check_variable = { BYZ_fac_liberals > 0 } } subtract_from_variable = { BYZ_fac_liberals = 1 } add_to_temp_variable = { BYZ_fac_rem = 1 } }
-			if = { limit = { check_variable = { BYZ_fac_rem < 0 } NOT = { check_variable = { BYZ_fac_keep = 3 } } check_variable = { BYZ_fac_officers > 0 } } subtract_from_variable = { BYZ_fac_officers = 1 } add_to_temp_variable = { BYZ_fac_rem = 1 } }
-			if = { limit = { check_variable = { BYZ_fac_rem < 0 } NOT = { check_variable = { BYZ_fac_keep = 4 } } check_variable = { BYZ_fac_communists > 0 } } subtract_from_variable = { BYZ_fac_communists = 1 } add_to_temp_variable = { BYZ_fac_rem = 1 } }
-			if = { limit = { check_variable = { BYZ_fac_rem < 0 } NOT = { check_variable = { BYZ_fac_keep = 5 } } check_variable = { BYZ_fac_agrarians > 0 } } subtract_from_variable = { BYZ_fac_agrarians = 1 } add_to_temp_variable = { BYZ_fac_rem = 1 } }
-			if = { limit = { check_variable = { BYZ_fac_rem < 0 } NOT = { check_variable = { BYZ_fac_keep = 6 } } check_variable = { BYZ_fac_socdems > 0 } } subtract_from_variable = { BYZ_fac_socdems = 1 } add_to_temp_variable = { BYZ_fac_rem = 1 } }
+# Pushes whichever bloc the player (or AI) backed in the snap election.
+BYZ_campaign_push_backed_effect = {
+	if = {
+		limit = { has_country_flag = BYZ_backing_royalists }
+		BYZ_shift_royalists_effect = yes
+	}
+	else = {
+		BYZ_shift_democrats_effect = yes
+	}
+}
+
+# Pushes the bloc the player did NOT back.
+BYZ_campaign_push_opponent_effect = {
+	if = {
+		limit = { has_country_flag = BYZ_backing_royalists }
+		BYZ_shift_democrats_effect = yes
+	}
+	else = {
+		BYZ_shift_royalists_effect = yes
+	}
+}
+
+BYZ_shift_backing_effect = {
+	add_to_variable = { BYZ_parliament_backing = BYZ_pol_delta }
+	clamp_variable = { var = BYZ_parliament_backing min = 0 max = 100 }
+	custom_effect_tooltip = BYZ_shift_backing_tt
+}
+
+BYZ_shift_discontent_effect = {
+	if = {
+		limit = { BYZ_discontent_moves = yes }
+		add_to_variable = { BYZ_metaxas_discontent = BYZ_pol_delta }
+		clamp_variable = { var = BYZ_metaxas_discontent min = 0 max = 100 }
+		custom_effect_tooltip = BYZ_shift_discontent_tt
+	}
+}
+
+BYZ_shift_communists_effect = {
+	if = {
+		limit = { NOT = { has_government = communism } }
+		add_to_variable = { BYZ_communist_strength = BYZ_pol_delta }
+		clamp_variable = { var = BYZ_communist_strength min = 0 max = 100 }
+		custom_effect_tooltip = BYZ_shift_communists_tt
+	}
+}
+
+BYZ_shift_venizelists_effect = {
+	if = {
+		limit = { BYZ_venizelist_anger_tracked = yes }
+		add_to_variable = { BYZ_venizelist_anger = BYZ_pol_delta }
+		clamp_variable = { var = BYZ_venizelist_anger min = 0 max = 100 }
+		custom_effect_tooltip = BYZ_shift_venizelists_tt
+	}
+}
+
+BYZ_shift_agrarian_effect = {
+	if = {
+		limit = {
+			has_country_flag = BYZ_agrarian_crisis_active
+			NOT = { has_country_flag = BYZ_agrarian_crisis_resolved }
 		}
-		else_if = {
-			limit = { check_variable = { BYZ_fac_rem > 0 } }
-			if = { limit = { check_variable = { BYZ_fac_rem > 0 } NOT = { check_variable = { BYZ_fac_keep = 1 } } check_variable = { BYZ_fac_royalists < 100 } } add_to_variable = { BYZ_fac_royalists = 1 } subtract_from_temp_variable = { BYZ_fac_rem = 1 } }
-			if = { limit = { check_variable = { BYZ_fac_rem > 0 } NOT = { check_variable = { BYZ_fac_keep = 2 } } check_variable = { BYZ_fac_liberals < 100 } } add_to_variable = { BYZ_fac_liberals = 1 } subtract_from_temp_variable = { BYZ_fac_rem = 1 } }
-			if = { limit = { check_variable = { BYZ_fac_rem > 0 } NOT = { check_variable = { BYZ_fac_keep = 3 } } check_variable = { BYZ_fac_officers < 100 } } add_to_variable = { BYZ_fac_officers = 1 } subtract_from_temp_variable = { BYZ_fac_rem = 1 } }
-			if = { limit = { check_variable = { BYZ_fac_rem > 0 } NOT = { check_variable = { BYZ_fac_keep = 4 } } check_variable = { BYZ_fac_communists < 100 } } add_to_variable = { BYZ_fac_communists = 1 } subtract_from_temp_variable = { BYZ_fac_rem = 1 } }
-			if = { limit = { check_variable = { BYZ_fac_rem > 0 } NOT = { check_variable = { BYZ_fac_keep = 5 } } check_variable = { BYZ_fac_agrarians < 100 } } add_to_variable = { BYZ_fac_agrarians = 1 } subtract_from_temp_variable = { BYZ_fac_rem = 1 } }
-			if = { limit = { check_variable = { BYZ_fac_rem > 0 } NOT = { check_variable = { BYZ_fac_keep = 6 } } check_variable = { BYZ_fac_socdems < 100 } } add_to_variable = { BYZ_fac_socdems = 1 } subtract_from_temp_variable = { BYZ_fac_rem = 1 } }
+		add_to_variable = { BYZ_agrarian_support = BYZ_pol_delta }
+		custom_effect_tooltip = BYZ_shift_agrarian_tt
+		BYZ_check_agrarian_crisis_effect = yes
+	}
+}
+
+###########################
+#### THE SNAP ELECTION ####
+###########################
+
+BYZ_start_snap_election_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = BYZ_election_called } }
+		set_country_flag = BYZ_election_called
+		set_country_flag = BYZ_election_campaign_active
+		set_variable = { BYZ_election_days_left = 100 }
+		mark_focus_tree_layout_dirty = yes
+	}
+}
+
+# Ends the campaign without an election (agrarian collapse, foreign takeover).
+BYZ_cancel_snap_election_effect = {
+	clr_country_flag = BYZ_election_campaign_active
+	clr_country_flag = BYZ_press_campaign_active
+	set_country_flag = BYZ_election_cancelled
+	set_variable = { BYZ_election_days_left = 0 }
+	set_variable = { BYZ_royalist_strength = BYZ_vote_royalist }
+}
+
+# Closes the campaign and records the result. Expects BYZ_election_winner_royalists flag set or not.
+BYZ_close_campaign_effect = {
+	clr_country_flag = BYZ_election_campaign_active
+	clr_country_flag = BYZ_press_campaign_active
+	set_country_flag = BYZ_election_held
+	set_country_flag = BYZ_1936_crisis_resolved
+	set_variable = { BYZ_election_days_left = 0 }
+	set_variable = { BYZ_royalist_strength = BYZ_vote_royalist }
+	BYZ_clear_branch_flags_effect = yes
+}
+
+# After a contested count: whoever holds 50% or more of the two-party vote forms the government.
+BYZ_route_counted_result_effect = {
+	if = {
+		limit = { check_variable = { var = BYZ_vote_royalist value = 50 compare = greater_than_or_equals } }
+		custom_effect_tooltip = BYZ_count_favours_royalists_tt
+		hidden_effect = { country_event = { id = byz_reborn.246 } }
+	}
+	else = {
+		custom_effect_tooltip = BYZ_count_favours_democrats_tt
+		hidden_effect = { country_event = { id = byz_reborn.247 } }
+	}
+}
+
+BYZ_form_royalist_government_effect = {
+	BYZ_close_campaign_effect = yes
+	set_country_flag = BYZ_election_won_royalists
+	set_country_flag = BYZ_branch_monarchy
+	# Majority = royalist share + 10
+	set_variable = { BYZ_parliament_backing = BYZ_vote_royalist }
+	add_to_variable = { BYZ_parliament_backing = 10 }
+	clamp_variable = { var = BYZ_parliament_backing min = 30 max = 90 }
+	# Venizelist officers resent a royalist win; worse if the Crown campaigned or the count was rigged.
+	set_variable = { BYZ_venizelist_anger = 20 }
+	if = { limit = { has_country_flag = BYZ_used_dirty_tricks } add_to_variable = { BYZ_venizelist_anger = 10 } }
+	if = { limit = { has_country_flag = BYZ_crown_campaigned } add_to_variable = { BYZ_venizelist_anger = 10 } }
+	if = { limit = { has_country_flag = BYZ_took_to_streets } add_to_variable = { BYZ_venizelist_anger = 15 } }
+	if = {
+		limit = { has_character = BYZ_konstantinos_tsaldaris }
+		promote_character = BYZ_konstantinos_tsaldaris
+	}
+	set_politics = {
+		ruling_party = neutrality
+		elections_allowed = yes
+	}
+	add_popularity = { ideology = neutrality popularity = 0.08 }
+	if = {
+		limit = { has_country_flag = BYZ_pledge_grain_prices }
+		set_temp_variable = { BYZ_pol_delta = 5 }
+		BYZ_shift_agrarian_effect = yes
+	}
+	BYZ_start_government_debt_effect = yes
+	mark_focus_tree_layout_dirty = yes
+}
+
+# Expects temp variable BYZ_form_coalition = 1 for the Liberal-Socialist & Agrarian coalition.
+BYZ_form_democratic_government_effect = {
+	BYZ_close_campaign_effect = yes
+	set_country_flag = BYZ_election_won_democrats
+	if = {
+		limit = { check_variable = { BYZ_form_coalition = 1 } }
+		set_country_flag = BYZ_branch_socdem
+	}
+	else = {
+		set_country_flag = BYZ_branch_democratic
+	}
+	# Majority = democratic share + 10
+	set_variable = { BYZ_parliament_backing = 110 }
+	subtract_from_variable = { BYZ_parliament_backing = BYZ_vote_royalist }
+	clamp_variable = { var = BYZ_parliament_backing min = 30 max = 90 }
+	# The officer corps distrusts a Venizelist government from day one.
+	if = { limit = { has_country_flag = BYZ_used_dirty_tricks } add_to_variable = { BYZ_metaxas_discontent = 10 } }
+	if = { limit = { has_country_flag = BYZ_took_to_streets } add_to_variable = { BYZ_metaxas_discontent = 15 } }
+	clamp_variable = { var = BYZ_metaxas_discontent min = 0 max = 100 }
+	if = {
+		limit = { has_character = BYZ_themistoklis_sofoulis }
+		promote_character = BYZ_themistoklis_sofoulis
+	}
+	set_politics = {
+		ruling_party = democratic
+		elections_allowed = yes
+	}
+	add_popularity = { ideology = democratic popularity = 0.10 }
+	BYZ_start_government_debt_effect = yes
+	mark_focus_tree_layout_dirty = yes
+}
+
+# Starts the reconstruction debt loop once a government takes office, shaped by the campaign pledge.
+BYZ_start_government_debt_effect = {
+	BYZ_init_debt_system_effect = yes
+	if = {
+		limit = { has_country_flag = BYZ_pledge_honour_debt }
+		add_to_variable = { BYZ_credit_score = 10 }
+	}
+	if = {
+		limit = { has_country_flag = BYZ_pledge_renegotiate_debt }
+		add_to_variable = { BYZ_credit_score = -10 }
+		add_to_variable = { BYZ_debt_balance = -10 }
+		clamp_variable = { var = BYZ_debt_balance min = 0 max = 100 }
+	}
+	clamp_variable = { var = BYZ_credit_score min = 0 max = 100 }
+	BYZ_update_credit_modifier_effect = yes
+}
+
+#####################################
+#### WEEKLY BACKGROUND PRESSURES ####
+#####################################
+
+BYZ_weekly_politics_effect = {
+	# 1. Campaign: countdown, opposition counter-campaign, press drift
+	if = {
+		limit = { has_country_flag = BYZ_election_campaign_active }
+		subtract_from_variable = { BYZ_election_days_left = 7 }
+		clamp_variable = { var = BYZ_election_days_left min = 0 max = 100 }
+		hidden_effect = {
+			set_temp_variable = { BYZ_pol_delta = 0.3 }
+			BYZ_campaign_push_opponent_effect = yes
+			if = {
+				limit = { has_country_flag = BYZ_press_campaign_active }
+				set_temp_variable = { BYZ_pol_delta = 0.6 }
+				BYZ_campaign_push_backed_effect = yes
+			}
 		}
 	}
 
-	BYZ_sync_parliament_from_factions_effect = yes
+	# 2. Communist strength grows while the countryside suffers
+	if = {
+		limit = { NOT = { has_government = communism } }
+		set_temp_variable = { BYZ_comm_weekly = 0 }
+		if = {
+			limit = {
+				has_country_flag = BYZ_agrarian_crisis_active
+				NOT = { has_country_flag = BYZ_agrarian_crisis_resolved }
+			}
+			if = {
+				limit = { check_variable = { BYZ_agrarian_support < 50 } }
+				add_to_temp_variable = { BYZ_comm_weekly = 1 }
+			}
+			else_if = {
+				limit = { check_variable = { BYZ_agrarian_support < 65 } }
+				add_to_temp_variable = { BYZ_comm_weekly = 0.5 }
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = BYZ_agrarian_crisis_succeeded
+				check_variable = { BYZ_communist_strength > 5 }
+			}
+			add_to_temp_variable = { BYZ_comm_weekly = -0.5 }
+		}
+		add_to_variable = { BYZ_communist_strength = BYZ_comm_weekly }
+		clamp_variable = { var = BYZ_communist_strength min = 0 max = 100 }
+	}
+
+	# 3. Metaxas discontent under a democratic government
+	set_variable = { BYZ_discontent_weekly = 0 }
+	if = {
+		limit = { BYZ_discontent_tracked = yes }
+		set_variable = { BYZ_discontent_weekly = -0.25 }
+		if = { limit = { check_variable = { BYZ_communist_strength > 29 } } add_to_variable = { BYZ_discontent_weekly = 0.5 } }
+		if = { limit = { check_variable = { BYZ_communist_strength > 44 } } add_to_variable = { BYZ_discontent_weekly = 0.5 } }
+		if = { limit = { has_country_flag = BYZ_branch_socdem } add_to_variable = { BYZ_discontent_weekly = 0.5 } }
+		if = { limit = { has_stability < 0.40 } add_to_variable = { BYZ_discontent_weekly = 0.5 } }
+		if = { limit = { check_variable = { var = BYZ_ethnic_tension_score value = 4 compare = greater_than_or_equals } } add_to_variable = { BYZ_discontent_weekly = 0.5 } }
+		if = { limit = { check_variable = { var = BYZ_debt_missed_payments value = 2 compare = greater_than_or_equals } } add_to_variable = { BYZ_discontent_weekly = 0.5 } }
+		if = { limit = { BYZ_losing_anatolia_to_turkey = yes } add_to_variable = { BYZ_discontent_weekly = 0.5 } }
+		if = { limit = { has_country_flag = BYZ_metaxas_in_cabinet } add_to_variable = { BYZ_discontent_weekly = 0.5 } }
+		if = { limit = { is_ai = yes BYZ_ai_wants_metaxas = yes } add_to_variable = { BYZ_discontent_weekly = 3 } }
+		add_to_variable = { BYZ_metaxas_discontent = BYZ_discontent_weekly }
+		clamp_variable = { var = BYZ_metaxas_discontent min = 0 max = 100 }
+
+		if = {
+			limit = { check_variable = { BYZ_metaxas_discontent < 35 } }
+			clr_country_flag = BYZ_barracks_warning_fired
+		}
+		if = {
+			limit = {
+				check_variable = { var = BYZ_metaxas_discontent value = 50 compare = greater_than_or_equals }
+				NOT = { has_country_flag = BYZ_barracks_warning_fired }
+			}
+			set_country_flag = BYZ_barracks_warning_fired
+			country_event = { id = byz_reborn.241 days = 1 }
+		}
+		if = {
+			limit = {
+				check_variable = { var = BYZ_metaxas_discontent value = 75 compare = greater_than_or_equals }
+				NOT = { has_country_flag = BYZ_metaxas_move_cooldown }
+				NOT = { has_active_mission = BYZ_cw_metaxas_warning_mission }
+				NOT = { any_other_country = { original_tag = GRE has_war_with = ROOT } }
+			}
+			set_country_flag = { flag = BYZ_metaxas_move_cooldown days = 365 }
+			country_event = { id = byz_reborn.202 days = 1 }
+		}
+	}
+
+	# 4. Venizelist anger under a royalist government
+	set_variable = { BYZ_venizelist_weekly = 0 }
+	if = {
+		limit = { BYZ_venizelist_anger_tracked = yes }
+		set_variable = { BYZ_venizelist_weekly = -0.25 }
+		if = { limit = { has_country_flag = BYZ_route_auth_george } add_to_variable = { BYZ_venizelist_weekly = 0.5 } }
+		if = { limit = { has_stability < 0.40 } add_to_variable = { BYZ_venizelist_weekly = 0.5 } }
+		if = { limit = { check_variable = { BYZ_royalist_strength < 45 } } add_to_variable = { BYZ_venizelist_weekly = 0.5 } }
+		if = { limit = { BYZ_losing_anatolia_to_turkey = yes } add_to_variable = { BYZ_venizelist_weekly = 0.5 } }
+		if = { limit = { has_country_flag = BYZ_venizelist_arrests } add_to_variable = { BYZ_venizelist_weekly = 0.25 } }
+		if = { limit = { is_ai = yes BYZ_ai_wants_milrep = yes } add_to_variable = { BYZ_venizelist_weekly = 3 } }
+		add_to_variable = { BYZ_venizelist_anger = BYZ_venizelist_weekly }
+		clamp_variable = { var = BYZ_venizelist_anger min = 0 max = 100 }
+
+		if = {
+			limit = { check_variable = { BYZ_venizelist_anger < 35 } }
+			clr_country_flag = BYZ_venizelist_warning_fired
+		}
+		if = {
+			limit = {
+				check_variable = { var = BYZ_venizelist_anger value = 50 compare = greater_than_or_equals }
+				NOT = { has_country_flag = BYZ_venizelist_warning_fired }
+			}
+			set_country_flag = BYZ_venizelist_warning_fired
+			country_event = { id = byz_reborn.244 days = 1 }
+		}
+		if = {
+			limit = {
+				check_variable = { var = BYZ_venizelist_anger value = 75 compare = greater_than_or_equals }
+				NOT = { has_country_flag = BYZ_plastiras_move_cooldown }
+				NOT = { any_other_country = { original_tag = GRE has_war_with = ROOT } }
+			}
+			set_country_flag = { flag = BYZ_plastiras_move_cooldown days = 365 }
+			country_event = { id = byz_reborn.203 days = 1 }
+		}
+	}
 }
 
-BYZ_fac_shift_royalists_effect = {
-	add_to_variable = { BYZ_fac_royalists = BYZ_fac_delta }
-	clamp_variable = { var = BYZ_fac_royalists min = 0 max = 100 }
-	round_variable = BYZ_fac_royalists
-	set_temp_variable = { BYZ_fac_keep = 1 }
-	BYZ_normalize_factions_effect = yes
+#####################################
+#### COUP RESOLUTION ################
+#####################################
+
+# Government strength = stability x 50 + parliamentary backing x 0.5 (0-100 scale)
+BYZ_calc_government_strength_effect = {
+	set_temp_variable = { BYZ_gov_strength = stability }
+	multiply_temp_variable = { BYZ_gov_strength = 50 }
+	set_temp_variable = { BYZ_tmp_backing = BYZ_parliament_backing }
+	multiply_temp_variable = { BYZ_tmp_backing = 0.5 }
+	add_to_temp_variable = { BYZ_gov_strength = BYZ_tmp_backing }
 }
 
-BYZ_fac_shift_liberals_effect = {
-	add_to_variable = { BYZ_fac_liberals = BYZ_fac_delta }
-	clamp_variable = { var = BYZ_fac_liberals min = 0 max = 100 }
-	round_variable = BYZ_fac_liberals
-	set_temp_variable = { BYZ_fac_keep = 2 }
-	BYZ_normalize_factions_effect = yes
+# The democratic government refuses Metaxas's ultimatum.
+BYZ_resist_metaxas_effect = {
+	BYZ_calc_government_strength_effect = yes
+	set_temp_variable = { BYZ_coup_margin = BYZ_metaxas_discontent }
+	subtract_from_temp_variable = { BYZ_coup_margin = BYZ_gov_strength }
+	if = {
+		limit = { check_variable = { var = BYZ_coup_margin value = 25 compare = greater_than_or_equals } }
+		custom_effect_tooltip = BYZ_metaxas_resist_civil_war_tt
+		hidden_effect = { country_event = { id = byz_reborn.211 days = 1 } }
+	}
+	else_if = {
+		limit = { check_variable = { var = BYZ_coup_margin value = 0 compare = greater_than_or_equals } }
+		custom_effect_tooltip = BYZ_metaxas_resist_standoff_tt
+		set_country_flag = BYZ_cw_metaxas_active
+		activate_mission = BYZ_cw_metaxas_warning_mission
+		hidden_effect = { country_event = { id = byz_reborn.210 days = 1 } }
+	}
+	else = {
+		custom_effect_tooltip = BYZ_metaxas_resist_collapse_tt
+		set_temp_variable = { BYZ_pol_delta = -40 }
+		BYZ_shift_discontent_effect = yes
+		add_stability = -0.03
+		hidden_effect = { country_event = { id = byz_reborn.249 days = 1 } }
+	}
 }
 
-BYZ_fac_shift_officers_effect = {
-	add_to_variable = { BYZ_fac_officers = BYZ_fac_delta }
-	clamp_variable = { var = BYZ_fac_officers min = 0 max = 100 }
-	round_variable = BYZ_fac_officers
-	set_temp_variable = { BYZ_fac_keep = 3 }
-	BYZ_normalize_factions_effect = yes
+# Metaxas takes power from a democratic government.
+BYZ_metaxas_takes_power_effect = {
+	BYZ_clear_branch_flags_effect = yes
+	set_country_flag = BYZ_branch_metaxas
+	clr_country_flag = BYZ_route_democracy
+	clr_country_flag = BYZ_route_dem_alexander
+	clr_country_flag = BYZ_route_dem_republic
+	clr_country_flag = BYZ_route_socdem
+	clr_country_flag = BYZ_barracks_warning_fired
+	if = { limit = { has_active_mission = BYZ_cw_metaxas_warning_mission } remove_mission = BYZ_cw_metaxas_warning_mission }
+	clr_country_flag = BYZ_cw_metaxas_active
+	mark_focus_tree_layout_dirty = yes
+	custom_effect_tooltip = BYZ_switch_to_metaxas_tree_tt
 }
 
-BYZ_fac_shift_communists_effect = {
-	add_to_variable = { BYZ_fac_communists = BYZ_fac_delta }
-	clamp_variable = { var = BYZ_fac_communists min = 0 max = 100 }
-	round_variable = BYZ_fac_communists
-	set_temp_variable = { BYZ_fac_keep = 4 }
-	BYZ_normalize_factions_effect = yes
+# The royalist government refuses Plastiras's ultimatum.
+BYZ_resist_plastiras_effect = {
+	set_temp_variable = { BYZ_gov_strength = stability }
+	multiply_temp_variable = { BYZ_gov_strength = 50 }
+	set_temp_variable = { BYZ_tmp_backing = BYZ_royalist_strength }
+	multiply_temp_variable = { BYZ_tmp_backing = 0.5 }
+	add_to_temp_variable = { BYZ_gov_strength = BYZ_tmp_backing }
+	set_temp_variable = { BYZ_coup_margin = BYZ_venizelist_anger }
+	subtract_from_temp_variable = { BYZ_coup_margin = BYZ_gov_strength }
+	if = {
+		limit = { check_variable = { var = BYZ_coup_margin value = 25 compare = greater_than_or_equals } }
+		custom_effect_tooltip = BYZ_plastiras_resist_fails_tt
+		BYZ_plastiras_takes_power_effect = yes
+	}
+	else_if = {
+		limit = { check_variable = { var = BYZ_coup_margin value = 0 compare = greater_than_or_equals } }
+		custom_effect_tooltip = BYZ_plastiras_resist_costly_tt
+		add_stability = -0.08
+		set_temp_variable = { BYZ_pol_delta = -30 }
+		BYZ_shift_venizelists_effect = yes
+		set_temp_variable = { BYZ_pol_delta = -5 }
+		BYZ_shift_royalists_effect = yes
+		hidden_effect = { country_event = { id = byz_reborn.258 days = 1 } }
+	}
+	else = {
+		custom_effect_tooltip = BYZ_plastiras_resist_clean_tt
+		add_stability = -0.02
+		set_temp_variable = { BYZ_pol_delta = -40 }
+		BYZ_shift_venizelists_effect = yes
+		hidden_effect = { country_event = { id = byz_reborn.258 days = 1 } }
+	}
 }
 
-BYZ_fac_shift_agrarians_effect = {
-	add_to_variable = { BYZ_fac_agrarians = BYZ_fac_delta }
-	clamp_variable = { var = BYZ_fac_agrarians min = 0 max = 100 }
-	round_variable = BYZ_fac_agrarians
-	set_temp_variable = { BYZ_fac_keep = 5 }
-	BYZ_normalize_factions_effect = yes
+BYZ_plastiras_takes_power_effect = {
+	BYZ_clear_branch_flags_effect = yes
+	set_country_flag = BYZ_branch_military_republic
+	clr_country_flag = BYZ_route_monarchy
+	clr_country_flag = BYZ_route_const_george
+	clr_country_flag = BYZ_route_auth_george
+	clr_country_flag = BYZ_venizelist_warning_fired
+	set_country_flag = BYZ_venizelist_settled
+	mark_focus_tree_layout_dirty = yes
+	custom_effect_tooltip = BYZ_switch_to_milrep_tree_tt
 }
 
-BYZ_fac_shift_socdems_effect = {
-	add_to_variable = { BYZ_fac_socdems = BYZ_fac_delta }
-	clamp_variable = { var = BYZ_fac_socdems min = 0 max = 100 }
-	round_variable = BYZ_fac_socdems
-	set_temp_variable = { BYZ_fac_keep = 6 }
-	BYZ_normalize_factions_effect = yes
-}
+#####################################
+#### BRANCH & CIVIL WAR HOUSEKEEPING
+#####################################
 
 BYZ_clear_branch_flags_effect = {
 	clr_country_flag = BYZ_branch_monarchy
