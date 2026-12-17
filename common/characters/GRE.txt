@@ -1907,7 +1907,7 @@ characters={
 				small="GFX_idea_generic_political_advisor_south_america_3"
 			}
 			civilian={
-				large="GFX_Portrait_Europe_Generic_land_3"
+				large="GFX_Portrait_BYZ_Maniadakis"
 			}
 		}
 		advisor={

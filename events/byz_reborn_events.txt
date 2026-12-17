@@ -1170,6 +1170,7 @@ country_event = {
 		custom_effect_tooltip = BYZ_anatolia_reconcile_tt
 		BYZ_apply_anatolian_reconciliation_effect = yes
 		add_ideas = BYZ_imperial_charter
+		BYZ_enact_settlement = yes
 		add_stability = 0.05
 	}
 
@@ -1179,7 +1180,15 @@ country_event = {
 		custom_effect_tooltip = BYZ_anatolia_pacify_tt
 		BYZ_apply_anatolian_pacification_effect = yes
 		add_ideas = BYZ_royal_police
+		BYZ_enact_settlement = yes
 		add_political_power = 50
+	}
+	option = {
+		name = byz_reborn.112.c
+		ai_chance = { base = 15 modifier = { factor = 6 has_country_flag = BYZ_mandate_schools } }
+		BYZ_apply_anatolian_pacification_effect = yes
+		add_ideas = BYZ_hellenic_schools
+		BYZ_enact_settlement = yes
 	}
 }
 
@@ -1532,6 +1541,7 @@ country_event = {
 				}
 			}
 			BYZ_clear_independent_regime_effect = yes
+			clr_country_flag = BYZ_route_soc_autonomous
 			set_country_flag = BYZ_route_soc_soviet
 			if = {
 				limit = { is_in_faction = yes NOT = { is_in_faction_with = SOV } }
@@ -2794,26 +2804,51 @@ country_event = {
 	}
 }
 
-# Metaxas Death & Succession to Konstantinos Maniadakis (Fascist Fork)
+# The succession settles only after the regime has chosen its political direction.
 country_event = {
 	id = byz_reborn.235
 	title = byz_reborn.235.t
 	desc = byz_reborn.235.d
 	picture = GFX_report_event_generic_funeral
-
 	is_triggered_only = yes
+	trigger = {
+		has_country_flag = BYZ_route_metaxas
+		NOT = { has_country_flag = GRE_metaxas_is_dead_crab_rave_flag }
+	}
+	immediate = { set_country_flag = GRE_metaxas_is_dead_crab_rave_flag }
 
 	option = {
 		name = byz_reborn.235.a
-		if = {
-			limit = { has_government = fascism }
-			set_country_flag = GRE_metaxas_is_dead_crab_rave_flag
-			promote_character = {
-				character = GRE_konstantinos_maniadakis
-				ideology = fascism_ideology
-			}
-			add_stability = -0.05
+		ai_chance = { base = 15 modifier = { factor = 8 has_government = fascism } }
+		promote_character = { character = GRE_konstantinos_maniadakis ideology = fascism_ideology }
+		set_politics = { ruling_party = fascism elections_allowed = no }
+		add_stability = -0.06
+		add_war_support = 0.08
+		BYZ_sync_officer_corps_effect = yes
+	}
+	option = {
+		name = byz_reborn.235.b
+		ai_chance = { base = 60 modifier = { factor = 0.1 has_government = fascism } }
+		promote_character = BYZ_konstantinos_tsaldaris
+		set_politics = { ruling_party = neutrality elections_allowed = no }
+		set_temp_variable = { BYZ_pol_delta = 10 }
+		BYZ_shift_royalists_effect = yes
+		add_stability = 0.04
+		BYZ_sync_officer_corps_effect = yes
+	}
+	option = {
+		name = byz_reborn.235.c
+		trigger = { has_character = GRE_alexandros_papagos }
+		ai_chance = { base = 30 modifier = { factor = 0.2 has_government = fascism } }
+		add_country_leader_role = {
+			character = GRE_alexandros_papagos
+			promote_leader = yes
+			country_leader = { ideology = despotism expire = "1965.1.1.1" }
 		}
+		set_politics = { ruling_party = neutrality elections_allowed = no }
+		add_command_power = 25
+		add_political_power = -40
+		BYZ_sync_officer_corps_effect = yes
 	}
 }
 

@@ -310,7 +310,7 @@ country_event = {
 		trigger = { GRE = { has_government = democratic } }
 		ai_chance = { base = 85 }
 		set_country_flag = ENG_backs_byzantine_democracy
-		give_guarantee = GRE
+		add_opinion_modifier = { target = GRE modifier = BYZ_diplomatic_mission }
 		GRE = { country_event = { id = byz_nbr.31 days = 1 } }
 	}
 
@@ -350,7 +350,7 @@ country_event = {
 		name = byz_nbr.32.a
 		trigger = { GRE = { has_government = democratic } }
 		ai_chance = { base = 80 }
-		give_guarantee = GRE
+		add_opinion_modifier = { target = GRE modifier = BYZ_diplomatic_mission }
 	}
 
 	option = {

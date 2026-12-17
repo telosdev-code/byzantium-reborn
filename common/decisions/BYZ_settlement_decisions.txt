@@ -1,0 +1,472 @@
+BYZ_provinces = {
+	BYZ_hear_petitions = {
+		icon = generic_political_discourse
+		allowed = { tag = GRE }
+		visible = {
+			check_variable = { BYZ_provincial_trust < 80 }
+		}
+		available = {
+			controls_state = 797
+		}
+		cost = 40
+		days_re_enable = 180
+		complete_effect = {
+			add_to_variable = { BYZ_provincial_trust = 8 tooltip = BYZ_trust_tt }
+			clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+			set_temp_variable = { BYZ_pol_delta = 4 }
+			BYZ_shift_discontent_effect = yes
+		}
+		ai_will_do = { factor = 8 modifier = { factor = 0 check_variable = { BYZ_provincial_trust > 55 } } }
+	}
+
+	BYZ_call_registers = {
+		icon = generic_operation
+		allowed = { tag = GRE }
+		visible = {
+			has_war = yes
+		}
+		available = {
+			check_variable = { BYZ_provincial_trust > 34 }
+		}
+		cost = 20
+		days_re_enable = 365
+		complete_effect = {
+			add_to_variable = { BYZ_provincial_trust = -12 tooltip = BYZ_trust_tt }
+			clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+			add_manpower = 12000
+			set_temp_variable = { BYZ_pol_delta = -4 }
+			BYZ_shift_discontent_effect = yes
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	BYZ_housing = {
+		icon = generic_political_discourse
+		allowed = { tag = GRE }
+		visible = {
+			has_idea = BYZ_exodus
+		}
+		available = {
+			has_capitulated = no
+		}
+		cost = 55
+		fire_only_once = yes
+		complete_effect = {
+			remove_ideas = BYZ_exodus
+			add_to_variable = { BYZ_provincial_trust = 10 tooltip = BYZ_trust_tt }
+			clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+			set_temp_variable = { BYZ_pol_delta = 6 }
+			BYZ_shift_backing_effect = yes
+		}
+		ai_will_do = { factor = 35 }
+	}
+
+	BYZ_recover_coast = {
+		icon = generic_operation
+		allowed = { tag = GRE }
+		visible = {
+			has_country_flag = BYZ_return_committee
+			TUR = { exists = yes OR = { owns_state = 339 owns_state = 340 owns_state = 347 } }
+		}
+		available = {
+			has_war = no
+			is_subject = no
+			NOT = { is_in_faction_with = TUR }
+			NOT = { has_government = democratic }
+		}
+		cost = 90
+		fire_only_once = yes
+		complete_effect = {
+			create_wargoal = { type = take_state_focus target = TUR generator = { 339 340 347 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}
+
+BYZ_archive = {
+	BYZ_volume_10 = {
+		icon = generic_political_discourse
+		allowed = { tag = GRE }
+		visible = {
+			is_ai = no
+		}
+		available = {
+			always = yes
+		}
+		cost = 0
+		days_re_enable = 1
+		complete_effect = {
+			country_event = { id = byz_settlement.10 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	BYZ_volume_11 = {
+		icon = generic_political_discourse
+		allowed = { tag = GRE }
+		visible = {
+			is_ai = no
+		}
+		available = {
+			always = yes
+		}
+		cost = 0
+		days_re_enable = 1
+		complete_effect = {
+			country_event = { id = byz_settlement.11 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	BYZ_volume_12 = {
+		icon = generic_political_discourse
+		allowed = { tag = GRE }
+		visible = {
+			is_ai = no
+		}
+		available = {
+			always = yes
+		}
+		cost = 0
+		days_re_enable = 1
+		complete_effect = {
+			country_event = { id = byz_settlement.12 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	BYZ_volume_13 = {
+		icon = generic_political_discourse
+		allowed = { tag = GRE }
+		visible = {
+			is_ai = no
+		}
+		available = {
+			always = yes
+		}
+		cost = 0
+		days_re_enable = 1
+		complete_effect = {
+			country_event = { id = byz_settlement.13 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	BYZ_volume_14 = {
+		icon = generic_political_discourse
+		allowed = { tag = GRE }
+		visible = {
+			is_ai = no
+		}
+		available = {
+			always = yes
+		}
+		cost = 0
+		days_re_enable = 1
+		complete_effect = {
+			country_event = { id = byz_settlement.14 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}
+
+BYZ_charters = {
+	BYZ_charter_anatolian = {
+		icon = generic_political_discourse
+		allowed = { tag = GRE }
+		visible = {
+			NOT = { has_country_flag = BYZ_chartered_anatolian }
+			any_controlled_state = {
+				BYZ_charter_region_anatolian = yes
+				is_fully_controlled_by = ROOT
+				is_claimed_by = ROOT
+				NOT = { is_core_of = ROOT }
+				BYZ_state_eligible_for_core = yes
+			}
+		}
+		available = {
+			has_capitulated = no
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = byz_settlement.50 }
+		}
+		ai_will_do = { factor = 28 }
+	}
+
+	BYZ_charter_balkan = {
+		icon = generic_political_discourse
+		allowed = { tag = GRE }
+		visible = {
+			NOT = { has_country_flag = BYZ_chartered_balkan }
+			any_controlled_state = {
+				BYZ_charter_region_balkan = yes
+				is_fully_controlled_by = ROOT
+				is_claimed_by = ROOT
+				NOT = { is_core_of = ROOT }
+				BYZ_state_eligible_for_core = yes
+			}
+		}
+		available = {
+			has_capitulated = no
+		}
+		cost = 45
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = byz_settlement.51 }
+		}
+		ai_will_do = { factor = 28 }
+	}
+
+	BYZ_charter_levant = {
+		icon = generic_political_discourse
+		allowed = { tag = GRE }
+		visible = {
+			NOT = { has_country_flag = BYZ_chartered_levant }
+			any_controlled_state = {
+				BYZ_charter_region_levant = yes
+				is_fully_controlled_by = ROOT
+				is_claimed_by = ROOT
+				NOT = { is_core_of = ROOT }
+				BYZ_state_eligible_for_core = yes
+			}
+		}
+		available = {
+			has_capitulated = no
+		}
+		cost = 60
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = byz_settlement.52 }
+		}
+		ai_will_do = { factor = 28 }
+	}
+
+	BYZ_charter_nile = {
+		icon = generic_political_discourse
+		allowed = { tag = GRE }
+		visible = {
+			NOT = { has_country_flag = BYZ_chartered_nile }
+			any_controlled_state = {
+				BYZ_charter_region_nile = yes
+				is_fully_controlled_by = ROOT
+				is_claimed_by = ROOT
+				NOT = { is_core_of = ROOT }
+				BYZ_state_eligible_for_core = yes
+			}
+		}
+		available = {
+			has_capitulated = no
+		}
+		cost = 70
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = byz_settlement.53 }
+		}
+		ai_will_do = { factor = 28 }
+	}
+
+	BYZ_charter_italy = {
+		icon = generic_political_discourse
+		allowed = { tag = GRE }
+		visible = {
+			NOT = { has_country_flag = BYZ_chartered_italy }
+			any_controlled_state = {
+				BYZ_charter_region_italy = yes
+				is_fully_controlled_by = ROOT
+				is_claimed_by = ROOT
+				NOT = { is_core_of = ROOT }
+				BYZ_state_eligible_for_core = yes
+			}
+		}
+		available = {
+			has_capitulated = no
+		}
+		cost = 80
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = byz_settlement.54 }
+		}
+		ai_will_do = { factor = 28 }
+	}
+
+	BYZ_charter_west = {
+		icon = generic_political_discourse
+		allowed = { tag = GRE }
+		visible = {
+			NOT = { has_country_flag = BYZ_chartered_west }
+			any_controlled_state = {
+				BYZ_charter_region_west = yes
+				is_fully_controlled_by = ROOT
+				is_claimed_by = ROOT
+				NOT = { is_core_of = ROOT }
+				BYZ_state_eligible_for_core = yes
+			}
+		}
+		available = {
+			has_capitulated = no
+		}
+		cost = 120
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = byz_settlement.55 }
+		}
+		ai_will_do = { factor = 28 }
+	}
+}
+
+BYZ_emto_category = {
+	BYZ_emto_watch = {
+		icon = generic_political_discourse
+		allowed = { tag = GRE }
+		visible = {
+			BYZ_emto_live = yes
+			has_completed_focus = BYZ_emto_joint_readiness
+			NOT = { has_country_flag = BYZ_stage_watch }
+		}
+		available = {
+			check_variable = { BYZ_emto_member_count > 0 }
+		}
+		cost = 30
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = BYZ_stage_watch
+			navy_experience = 15
+			army_experience = 10
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	BYZ_emto_market = {
+		icon = generic_political_discourse
+		allowed = { tag = GRE }
+		visible = {
+			BYZ_emto_live = yes
+			has_country_flag = BYZ_stage_watch
+			NOT = { has_country_flag = BYZ_stage_market }
+		}
+		available = {
+			check_variable = { BYZ_emto_member_count > 1 }
+		}
+		cost = 55
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = BYZ_stage_market
+			add_ideas = BYZ_market
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	BYZ_emto_command = {
+		icon = generic_political_discourse
+		allowed = { tag = GRE }
+		visible = {
+			BYZ_emto_live = yes
+			has_country_flag = BYZ_stage_market
+			NOT = { has_country_flag = BYZ_stage_command }
+		}
+		available = {
+			check_variable = { BYZ_emto_member_count > 2 }
+		}
+		cost = 65
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = BYZ_stage_command
+			add_ideas = BYZ_staff
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	BYZ_emto_vote = {
+		icon = generic_political_discourse
+		allowed = { tag = GRE }
+		visible = {
+			BYZ_emto_live = yes
+			has_country_flag = BYZ_stage_command
+			NOT = { has_country_flag = BYZ_stage_vote }
+		}
+		available = {
+			check_variable = { BYZ_emto_member_count > 2 }
+			any_other_country = { BYZ_eligible_voter = yes }
+		}
+		cost = 80
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = BYZ_stage_vote
+			every_other_country = {
+				limit = { BYZ_eligible_voter = yes }
+				country_event = { id = byz_settlement.60 }
+			}
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	BYZ_emto_revote = {
+		icon = generic_political_discourse
+		allowed = { tag = GRE }
+		visible = {
+			BYZ_emto_live = yes
+			has_country_flag = BYZ_stage_vote
+		}
+		available = {
+			any_other_country = { BYZ_eligible_voter = yes }
+		}
+		cost = 35
+		days_re_enable = 180
+		complete_effect = {
+			every_other_country = {
+				limit = { BYZ_eligible_voter = yes }
+				country_event = { id = byz_settlement.60 }
+			}
+		}
+		ai_will_do = { factor = 14 }
+	}
+
+	BYZ_emto_relief = {
+		icon = generic_political_discourse
+		allowed = { tag = GRE }
+		visible = {
+			BYZ_emto_live = yes
+			has_country_flag = BYZ_aid_request
+		}
+		available = {
+			any_other_country = { has_country_flag = BYZ_aid_applicant has_country_flag = BYZ_emto_member }
+		}
+		cost = 45
+		fire_only_once = no
+		complete_effect = {
+			clr_country_flag = BYZ_aid_request
+			every_other_country = {
+				limit = { has_country_flag = BYZ_aid_applicant has_country_flag = BYZ_emto_member }
+				clr_country_flag = BYZ_aid_applicant
+				add_stability = 0.05
+				add_opinion_modifier = { target = GRE modifier = BYZ_diplomatic_mission }
+			}
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 90 }
+	}
+
+	BYZ_emto_guarantees = {
+		icon = generic_political_discourse
+		allowed = { tag = GRE }
+		visible = {
+			BYZ_emto_live = yes
+			has_completed_focus = BYZ_emto_balkan_anatolian_charter
+		}
+		available = {
+			has_war = no
+			any_other_country = { has_country_flag = BYZ_emto_member has_war = no is_subject = no }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			every_other_country = {
+				limit = { has_country_flag = BYZ_emto_member has_war = no is_subject = no }
+				country_event = { id = byz_settlement.64 }
+			}
+		}
+		ai_will_do = { factor = 5 modifier = { factor = 0 date < 1939.1.1 } }
+	}
+}

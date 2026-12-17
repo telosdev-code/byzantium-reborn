@@ -431,7 +431,15 @@ focus_tree = {
 		y = 8
 		cost = 8
 		available = {
-			has_country_flag = TUR_anatolian_offensive_succeeded
+			OR = {
+				has_country_flag = TUR_anatolian_offensive_succeeded
+				AND = {
+					OR = { has_country_flag = TUR_partial_offensive has_country_flag = TUR_front_stalled }
+					controls_state = 339
+					controls_state = 340
+					controls_state = 347
+				}
+			}
 			has_government = fascism
 			NOT = { has_country_flag = TUR_islamist_collapse }
 		}

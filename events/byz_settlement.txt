@@ -1,0 +1,1267 @@
+add_namespace = byz_settlement
+
+# Citizenship
+country_event = {
+	id = byz_settlement.1
+	title = byz_settlement.1.t
+	desc = byz_settlement.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.1.a
+		ai_chance = { base = 50 }
+		add_to_variable = { BYZ_provincial_trust = 6 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		add_political_power = -35
+	}
+
+	option = {
+		name = byz_settlement.1.b
+		ai_chance = { base = 50 }
+		set_temp_variable = { BYZ_pol_delta = -5 }
+		BYZ_shift_discontent_effect = yes
+		add_stability = -0.03
+	}
+}
+
+country_event = {
+	id = byz_settlement.4
+	title = byz_settlement.4.t
+	desc = byz_settlement.4.d
+	picture = GFX_report_event_fascist_militia
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.4.a
+		ai_chance = { base = 50 }
+		BYZ_apply_anatolian_pacification_effect = yes
+		add_ideas = BYZ_royal_police
+		BYZ_enact_settlement = yes
+	}
+
+	option = {
+		name = byz_settlement.4.b
+		ai_chance = { base = 35 modifier = { factor = 4 has_country_flag = BYZ_mandate_schools } }
+		BYZ_apply_anatolian_pacification_effect = yes
+		add_ideas = BYZ_hellenic_schools
+		BYZ_enact_settlement = yes
+	}
+}
+
+country_event = {
+	id = byz_settlement.18
+	title = byz_settlement.18.t
+	desc = byz_settlement.18.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.18.a
+		ai_chance = { base = 50 }
+		add_to_variable = { BYZ_provincial_trust = 12 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		add_political_power = -30
+	}
+
+	option = {
+		name = byz_settlement.18.b
+		ai_chance = { base = 50 }
+		add_to_variable = { BYZ_provincial_trust = -8 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		add_manpower = 8000
+	}
+
+	option = {
+		name = byz_settlement.18.c
+		trigger = { has_idea = BYZ_imperial_charter }
+		ai_chance = { base = 70 }
+		add_to_variable = { BYZ_provincial_trust = 8 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		set_temp_variable = { BYZ_pol_delta = -4 }
+		BYZ_shift_backing_effect = yes
+	}
+}
+
+country_event = {
+	id = byz_settlement.5
+	title = byz_settlement.5.t
+	desc = byz_settlement.5.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.5.a
+		ai_chance = { base = 65 }
+		BYZ_apply_anatolian_reconciliation_effect = yes
+		add_ideas = BYZ_anatolian_reconciliation
+		BYZ_enact_settlement = yes
+	}
+
+	option = {
+		name = byz_settlement.5.b
+		ai_chance = { base = 35 }
+		BYZ_apply_anatolian_pacification_effect = yes
+		add_ideas = BYZ_hellenic_schools
+		BYZ_enact_settlement = yes
+	}
+}
+
+# Anatolia
+country_event = {
+	id = byz_settlement.30
+	title = byz_settlement.30.t
+	desc = byz_settlement.30.d
+	picture = GFX_report_event_tur_turkish_soldiers
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.30.a
+		ai_chance = { base = 50 }
+		add_command_power = 15
+	}
+
+	option = {
+		name = byz_settlement.30.b
+		ai_chance = { base = 50 }
+		add_political_power = -30
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = TUR }
+	}
+}
+
+country_event = {
+	id = byz_settlement.31
+	title = byz_settlement.31.t
+	desc = byz_settlement.31.d
+	picture = GFX_report_event_tur_turkish_soldiers
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.31.a
+		trigger = { BYZ_can_partition = yes }
+		ai_chance = { base = 65 }
+		GRE = { country_event = { id = byz_settlement.32 } }
+	}
+
+	option = {
+		name = byz_settlement.31.b
+		ai_chance = { base = 35 }
+		add_command_power = -20
+		add_war_support = 0.04
+	}
+}
+
+country_event = {
+	id = byz_settlement.32
+	title = byz_settlement.32.t
+	desc = byz_settlement.32.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.32.a
+		trigger = { BYZ_can_partition = yes }
+		ai_chance = { base = 40 }
+		if = {
+			limit = { BYZ_can_partition = yes }
+			if = { limit = { TUR = { controls_state = 339 } } set_country_flag = BYZ_cede_339 }
+			if = { limit = { TUR = { controls_state = 340 } } set_country_flag = BYZ_cede_340 }
+			if = { limit = { TUR = { controls_state = 347 } } set_country_flag = BYZ_cede_347 }
+			white_peace = TUR
+			if = { limit = { has_country_flag = BYZ_cede_339 } TUR = { transfer_state = 339 } clr_country_flag = BYZ_cede_339 }
+			if = { limit = { has_country_flag = BYZ_cede_340 } TUR = { transfer_state = 340 } clr_country_flag = BYZ_cede_340 }
+			if = { limit = { has_country_flag = BYZ_cede_347 } TUR = { transfer_state = 347 } clr_country_flag = BYZ_cede_347 }
+			TUR = { set_country_flag = TUR_anatolian_settlement_signed add_stability = 0.08 }
+			BYZ_defeat_in_anatolia = yes
+		}
+	}
+
+	option = {
+		name = byz_settlement.32.b
+		ai_chance = { base = 60 }
+		add_war_support = 0.05
+		TUR = { add_stability = -0.03 }
+	}
+}
+
+country_event = {
+	id = byz_settlement.33
+	title = byz_settlement.33.t
+	desc = byz_settlement.33.d
+	picture = GFX_report_event_tur_turkish_soldiers
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.33.a
+		trigger = { BYZ_local_war = yes }
+		ai_chance = { base = 60 }
+		GRE = { country_event = { id = byz_settlement.34 } }
+	}
+
+	option = {
+		name = byz_settlement.33.b
+		ai_chance = { base = 40 }
+		add_manpower = 18000
+		add_stability = -0.05
+	}
+}
+
+country_event = {
+	id = byz_settlement.34
+	title = byz_settlement.34.t
+	desc = byz_settlement.34.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.34.a
+		trigger = { BYZ_local_war = yes }
+		ai_chance = { base = 65 }
+		if = { limit = { BYZ_local_war = yes } white_peace = TUR
+			add_stability = 0.04
+			TUR = { set_country_flag = TUR_anatolian_settlement_signed add_stability = 0.04 } }
+	}
+
+	option = {
+		name = byz_settlement.34.b
+		ai_chance = { base = 35 }
+		add_war_support = 0.03
+	}
+}
+
+country_event = {
+	id = byz_settlement.35
+	title = byz_settlement.35.t
+	desc = byz_settlement.35.d
+	picture = GFX_report_event_worker_protests
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.35.a
+		ai_chance = { base = 50 }
+		country_event = { id = byz_settlement.37 days = 2 }
+		set_temp_variable = { BYZ_pol_delta = 12 }
+		BYZ_shift_backing_effect = yes
+		set_temp_variable = { BYZ_pol_delta = 10 }
+		BYZ_shift_discontent_effect = yes
+		add_command_power = -25
+	}
+
+	option = {
+		name = byz_settlement.35.b
+		ai_chance = { base = 50 }
+		country_event = { id = byz_settlement.37 days = 2 }
+		set_temp_variable = { BYZ_pol_delta = -6 }
+		BYZ_shift_backing_effect = yes
+		set_temp_variable = { BYZ_pol_delta = -12 }
+		BYZ_shift_discontent_effect = yes
+		add_to_variable = { BYZ_provincial_trust = 10 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+	}
+
+	option = {
+		name = byz_settlement.35.c
+		ai_chance = { base = 50 }
+		country_event = { id = byz_settlement.37 days = 2 }
+		set_country_flag = BYZ_return_committee
+		add_war_support = 0.10
+		add_stability = -0.04
+	}
+}
+
+country_event = {
+	id = byz_settlement.36
+	title = byz_settlement.36.t
+	desc = byz_settlement.36.d
+	picture = GFX_report_event_generic_navy
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.36.a
+		ai_chance = { base = 50 }
+		if = { limit = { has_idea = BYZ_exodus } remove_ideas = BYZ_exodus }
+		add_stability = 0.05
+		add_to_variable = { BYZ_provincial_trust = 5 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = byz_settlement.37
+	title = byz_settlement.37.t
+	desc = byz_settlement.37.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.37.a
+		trigger = { check_variable = { BYZ_parliament_backing > 49 } NOT = { has_stability < 0.40 } }
+		ai_chance = { base = 90 }
+		set_temp_variable = { BYZ_pol_delta = 5 }
+		BYZ_shift_backing_effect = yes
+		add_stability = 0.03
+	}
+
+	option = {
+		name = byz_settlement.37.b
+		ai_chance = { base = 40 }
+		set_temp_variable = { BYZ_pol_delta = 15 }
+		BYZ_shift_backing_effect = yes
+		add_political_power = -65
+		set_temp_variable = { BYZ_pol_delta = -6 }
+		BYZ_shift_discontent_effect = yes
+	}
+
+	option = {
+		name = byz_settlement.37.c
+		trigger = { OR = { check_variable = { BYZ_parliament_backing < 50 } has_stability < 0.40 } }
+		ai_chance = { base = 25 }
+		set_temp_variable = { BYZ_pol_delta = -10 }
+		BYZ_shift_backing_effect = yes
+		set_temp_variable = { BYZ_pol_delta = 15 }
+		BYZ_shift_discontent_effect = yes
+		set_temp_variable = { BYZ_pol_delta = 15 }
+		BYZ_shift_venizelists_effect = yes
+		add_timed_idea = { idea = BYZ_emergency_budget days = 540 }
+		add_to_variable = { BYZ_provincial_trust = -6 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+	}
+}
+
+# Archive
+country_event = {
+	id = byz_settlement.10
+	title = byz_settlement.10.t
+	desc = byz_settlement.10.d
+	picture = GFX_report_event_george_ii_leaves
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.10.a
+		ai_chance = { base = 50 }
+
+	}
+}
+
+country_event = {
+	id = byz_settlement.11
+	title = byz_settlement.11.t
+	desc = byz_settlement.11.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.11.a
+		ai_chance = { base = 50 }
+
+	}
+}
+
+country_event = {
+	id = byz_settlement.12
+	title = byz_settlement.12.t
+	desc = byz_settlement.12.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.12.a
+		ai_chance = { base = 50 }
+
+	}
+}
+
+country_event = {
+	id = byz_settlement.13
+	title = byz_settlement.13.t
+	desc = byz_settlement.13.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.13.a
+		ai_chance = { base = 50 }
+
+	}
+}
+
+country_event = {
+	id = byz_settlement.14
+	title = byz_settlement.14.t
+	desc = byz_settlement.14.d
+	picture = GFX_report_event_george_ii_returns
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.14.a
+		ai_chance = { base = 50 }
+
+	}
+}
+
+country_event = {
+	id = byz_settlement.15
+	title = byz_settlement.15.t
+	desc = byz_settlement.15.d
+	picture = GFX_report_event_generic_navy
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.15.a
+		ai_chance = { base = 50 }
+
+	}
+}
+
+country_event = {
+	id = byz_settlement.16
+	title = byz_settlement.16.t
+	desc = byz_settlement.16.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.16.a
+		ai_chance = { base = 50 }
+
+	}
+}
+
+country_event = {
+	id = byz_settlement.17
+	title = byz_settlement.17.t
+	desc = byz_settlement.17.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.17.a
+		ai_chance = { base = 50 }
+
+	}
+}
+
+# Straits
+country_event = {
+	id = byz_settlement.21
+	title = byz_settlement.21.t
+	desc = byz_settlement.21.d
+	picture = GFX_report_event_generic_navy
+	is_triggered_only = yes
+	trigger = { GRE = { has_country_flag = BYZ_conference_open } }
+
+	option = {
+		name = byz_settlement.21.a
+		ai_chance = { base = 80 }
+		GRE = { set_country_flag = BYZ_offer_ENG }
+	}
+
+	option = {
+		name = byz_settlement.21.b
+		ai_chance = { base = 20 }
+		add_political_power = 10
+	}
+}
+
+country_event = {
+	id = byz_settlement.22
+	title = byz_settlement.22.t
+	desc = byz_settlement.22.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	trigger = { GRE = { has_country_flag = BYZ_conference_open } }
+
+	option = {
+		name = byz_settlement.22.a
+		ai_chance = { base = 80 }
+		GRE = { set_country_flag = BYZ_offer_FRA }
+	}
+
+	option = {
+		name = byz_settlement.22.b
+		ai_chance = { base = 20 }
+		add_political_power = 10
+	}
+}
+
+country_event = {
+	id = byz_settlement.23
+	title = byz_settlement.23.t
+	desc = byz_settlement.23.d
+	picture = GFX_report_event_soviet_soldiers
+	is_triggered_only = yes
+	trigger = { GRE = { has_country_flag = BYZ_conference_open } }
+
+	option = {
+		name = byz_settlement.23.a
+		ai_chance = { base = 80 }
+		GRE = { set_country_flag = BYZ_offer_SOV }
+	}
+
+	option = {
+		name = byz_settlement.23.b
+		ai_chance = { base = 20 }
+		add_political_power = 10
+	}
+}
+
+country_event = {
+	id = byz_settlement.24
+	title = byz_settlement.24.t
+	desc = byz_settlement.24.d
+	picture = GFX_report_event_generic_navy
+	is_triggered_only = yes
+	trigger = { GRE = { has_country_flag = BYZ_conference_open } }
+
+	option = {
+		name = byz_settlement.24.a
+		ai_chance = { base = 80 }
+		GRE = { set_country_flag = BYZ_offer_ITA }
+	}
+
+	option = {
+		name = byz_settlement.24.b
+		ai_chance = { base = 20 }
+		add_political_power = 10
+	}
+}
+
+country_event = {
+	id = byz_settlement.25
+	title = byz_settlement.25.t
+	desc = byz_settlement.25.d
+	picture = GFX_report_event_tur_turkish_soldiers
+	is_triggered_only = yes
+	trigger = { GRE = { has_country_flag = BYZ_conference_open } }
+
+	option = {
+		name = byz_settlement.25.a
+		ai_chance = { base = 80 }
+		GRE = { set_country_flag = BYZ_offer_TUR }
+	}
+
+	option = {
+		name = byz_settlement.25.b
+		ai_chance = { base = 20 }
+		add_political_power = 10
+	}
+}
+
+country_event = {
+	id = byz_settlement.20
+	title = byz_settlement.20.t
+	desc = byz_settlement.20.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.20.a
+		ai_chance = { base = 50 }
+		set_country_flag = BYZ_conference_open
+		if = {
+			limit = { ENG = { exists = yes has_capitulated = no NOT = { has_war_with = GRE } } }
+			ENG = { country_event = { id = byz_settlement.21 } }
+		}
+		if = {
+			limit = { FRA = { exists = yes has_capitulated = no NOT = { has_war_with = GRE } } }
+			FRA = { country_event = { id = byz_settlement.22 } }
+		}
+		if = {
+			limit = { SOV = { exists = yes has_capitulated = no NOT = { has_war_with = GRE } } }
+			SOV = { country_event = { id = byz_settlement.23 } }
+		}
+		if = {
+			limit = { ITA = { exists = yes has_capitulated = no NOT = { has_war_with = GRE } } }
+			ITA = { country_event = { id = byz_settlement.24 } }
+		}
+		if = {
+			limit = { TUR = { exists = yes has_capitulated = no NOT = { has_war_with = GRE } } }
+			TUR = { country_event = { id = byz_settlement.25 } }
+		}
+		country_event = { id = byz_settlement.26 days = 30 }
+	}
+}
+
+country_event = {
+	id = byz_settlement.26
+	title = byz_settlement.26.t
+	desc = byz_settlement.26.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	immediate = { clr_country_flag = BYZ_conference_open }
+	trigger = { controls_state = 797 is_subject = no }
+
+	option = {
+		name = byz_settlement.26.a
+		trigger = { has_country_flag = BYZ_offer_FRA FRA = { exists = yes has_capitulated = no NOT = { has_war_with = GRE } } OR = { AND = { has_country_flag = BYZ_offer_ITA ITA = { exists = yes has_capitulated = no NOT = { has_war_with = GRE } } } AND = { has_country_flag = BYZ_offer_TUR TUR = { exists = yes has_capitulated = no NOT = { has_war_with = GRE } } } } }
+		ai_chance = { base = 70 }
+		add_ideas = BYZ_neutral_straits
+		add_stability = 0.04
+		if = {
+			limit = { has_country_flag = BYZ_offer_FRA FRA = { exists = yes has_capitulated = no NOT = { has_war_with = GRE } } }
+			if = {
+				limit = { has_country_flag = BYZ_debt_initialized check_variable = { BYZ_debt_balance > 0 } }
+				subtract_from_variable = { BYZ_debt_balance = 5 }
+				BYZ_update_credit_modifier_effect = yes
+			}
+			else = { add_political_power = 25 }
+		}
+		if = { limit = { has_country_flag = BYZ_offer_FRA FRA = { exists = yes has_capitulated = no NOT = { has_war_with = GRE } } } FRA = { add_opinion_modifier = { target = GRE modifier = BYZ_diplomatic_mission } } }
+		if = { limit = { has_country_flag = BYZ_offer_TUR TUR = { exists = yes has_capitulated = no NOT = { has_war_with = GRE } } } TUR = { add_opinion_modifier = { target = GRE modifier = BYZ_diplomatic_mission } } }
+		if = { limit = { has_country_flag = BYZ_offer_ITA ITA = { exists = yes has_capitulated = no NOT = { has_war_with = GRE } } } ITA = { add_opinion_modifier = { target = GRE modifier = BYZ_diplomatic_mission } } }
+	}
+
+	option = {
+		name = byz_settlement.26.b
+		trigger = { has_country_flag = BYZ_offer_ENG ENG = { exists = yes has_capitulated = no NOT = { has_war_with = GRE } } }
+		ai_chance = { base = 35 modifier = { factor = 3 has_government = democratic } }
+		diplomatic_relation = { country = ENG relation = offer_docking_rights active = yes }
+		ENG = { add_opinion_modifier = { target = GRE modifier = BYZ_diplomatic_mission } }
+		if = {
+			limit = { has_country_flag = BYZ_debt_initialized check_variable = { BYZ_debt_balance > 0 } }
+			subtract_from_variable = { BYZ_debt_balance = 10 }
+			BYZ_update_credit_modifier_effect = yes
+		}
+		else = { add_political_power = 25 }
+		set_country_flag = BYZ_british_ports
+	}
+
+	option = {
+		name = byz_settlement.26.c
+		trigger = { has_country_flag = BYZ_offer_SOV SOV = { exists = yes has_capitulated = no NOT = { has_war_with = GRE } } }
+		ai_chance = { base = 10 modifier = { factor = 8 has_government = communism } }
+		diplomatic_relation = { country = SOV relation = offer_docking_rights active = yes }
+		SOV = { add_opinion_modifier = { target = GRE modifier = BYZ_diplomatic_mission } }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 2500 producer = SOV }
+		add_to_variable = { BYZ_soviet_leverage = 1 }
+		if = { limit = { has_country_flag = BYZ_consolidation_active } BYZ_check_consolidation_progress_effect = yes }
+	}
+
+	option = {
+		name = byz_settlement.26.e
+		ai_chance = { base = 45 }
+		add_ideas = BYZ_national_straits
+		navy_experience = 20
+	}
+
+	option = {
+		name = byz_settlement.26.f
+		trigger = { controls_state = 341 }
+		ai_chance = { base = 25 }
+		add_ideas = BYZ_battery_zone
+		add_stability = -0.04
+		every_owned_state = {
+			limit = { is_controlled_by = ROOT OR = { state = 797 state = 341 } }
+			add_building_construction = { type = coastal_bunker level = 2 instant_build = yes }
+		}
+	}
+}
+
+# Cabinet
+country_event = {
+	id = byz_settlement.40
+	title = byz_settlement.40.t
+	desc = byz_settlement.40.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.40.a
+		ai_chance = { base = 50 }
+		add_timed_idea = { idea = BYZ_concessions days = 540 }
+		add_to_variable = { BYZ_provincial_trust = 8 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		set_temp_variable = { BYZ_pol_delta = 15 }
+		BYZ_shift_backing_effect = yes
+		set_temp_variable = { BYZ_pol_delta = -8 }
+		BYZ_shift_royalists_effect = yes
+	}
+
+	option = {
+		name = byz_settlement.40.b
+		ai_chance = { base = 50 }
+		add_timed_idea = { idea = BYZ_emergency_budget days = 540 }
+		add_to_variable = { BYZ_provincial_trust = -6 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		set_temp_variable = { BYZ_pol_delta = 18 }
+		BYZ_shift_venizelists_effect = yes
+		set_temp_variable = { BYZ_pol_delta = -15 }
+		BYZ_shift_backing_effect = yes
+	}
+}
+
+country_event = {
+	id = byz_settlement.41
+	title = byz_settlement.41.t
+	desc = byz_settlement.41.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.41.a
+		ai_chance = { base = 50 }
+		add_timed_idea = { idea = BYZ_concessions days = 540 }
+		add_to_variable = { BYZ_provincial_trust = 8 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		add_manpower = -8000
+	}
+
+	option = {
+		name = byz_settlement.41.b
+		ai_chance = { base = 50 }
+		add_timed_idea = { idea = BYZ_emergency_budget days = 540 }
+		add_to_variable = { BYZ_provincial_trust = -6 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		add_manpower = 20000
+		set_temp_variable = { BYZ_pol_delta = 12 }
+		BYZ_shift_venizelists_effect = yes
+	}
+}
+
+country_event = {
+	id = byz_settlement.42
+	title = byz_settlement.42.t
+	desc = byz_settlement.42.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.42.a
+		ai_chance = { base = 50 }
+		set_temp_variable = { BYZ_pol_delta = 12 }
+		BYZ_shift_discontent_effect = yes
+		set_temp_variable = { BYZ_pol_delta = 10 }
+		BYZ_shift_backing_effect = yes
+		add_stability = 0.03
+	}
+
+	option = {
+		name = byz_settlement.42.b
+		ai_chance = { base = 50 }
+		set_temp_variable = { BYZ_pol_delta = -12 }
+		BYZ_shift_discontent_effect = yes
+		set_temp_variable = { BYZ_pol_delta = -10 }
+		BYZ_shift_backing_effect = yes
+	}
+}
+
+country_event = {
+	id = byz_settlement.43
+	title = byz_settlement.43.t
+	desc = byz_settlement.43.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.43.a
+		ai_chance = { base = 50 }
+		add_to_variable = { BYZ_provincial_trust = 10 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		set_temp_variable = { BYZ_pol_delta = 15 }
+		BYZ_shift_discontent_effect = yes
+		set_temp_variable = { BYZ_pol_delta = 6 }
+		BYZ_shift_backing_effect = yes
+	}
+
+	option = {
+		name = byz_settlement.43.b
+		ai_chance = { base = 50 }
+		add_to_variable = { BYZ_provincial_trust = -8 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		set_temp_variable = { BYZ_pol_delta = -12 }
+		BYZ_shift_discontent_effect = yes
+	}
+}
+
+country_event = {
+	id = byz_settlement.44
+	title = byz_settlement.44.t
+	desc = byz_settlement.44.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.44.a
+		ai_chance = { base = 50 }
+		add_timed_idea = { idea = BYZ_concessions days = 540 }
+		add_to_variable = { BYZ_provincial_trust = 8 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		set_temp_variable = { BYZ_pol_delta = -10 }
+		BYZ_shift_communists_effect = yes
+		set_temp_variable = { BYZ_pol_delta = 8 }
+		BYZ_shift_discontent_effect = yes
+	}
+
+	option = {
+		name = byz_settlement.44.b
+		ai_chance = { base = 50 }
+		add_timed_idea = { idea = BYZ_emergency_budget days = 540 }
+		add_to_variable = { BYZ_provincial_trust = -6 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		navy_experience = 20
+		set_temp_variable = { BYZ_pol_delta = 12 }
+		BYZ_shift_communists_effect = yes
+	}
+}
+
+country_event = {
+	id = byz_settlement.45
+	title = byz_settlement.45.t
+	desc = byz_settlement.45.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.45.a
+		ai_chance = { base = 50 }
+		add_timed_idea = { idea = BYZ_concessions days = 540 }
+		add_to_variable = { BYZ_provincial_trust = 8 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		add_political_power = -35
+	}
+
+	option = {
+		name = byz_settlement.45.b
+		ai_chance = { base = 50 }
+		add_timed_idea = { idea = BYZ_emergency_budget days = 540 }
+		add_to_variable = { BYZ_provincial_trust = -6 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		set_temp_variable = { BYZ_pol_delta = -14 }
+		BYZ_shift_backing_effect = yes
+		set_temp_variable = { BYZ_pol_delta = 10 }
+		BYZ_shift_communists_effect = yes
+	}
+}
+
+country_event = {
+	id = byz_settlement.46
+	title = byz_settlement.46.t
+	desc = byz_settlement.46.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.46.a
+		ai_chance = { base = 50 }
+		add_timed_idea = { idea = BYZ_concessions days = 540 }
+		add_to_variable = { BYZ_provincial_trust = 8 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		add_political_power = -50
+		set_temp_variable = { BYZ_pol_delta = 10 }
+		BYZ_shift_backing_effect = yes
+	}
+
+	option = {
+		name = byz_settlement.46.b
+		ai_chance = { base = 50 }
+		add_timed_idea = { idea = BYZ_emergency_budget days = 540 }
+		add_to_variable = { BYZ_provincial_trust = -6 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		add_command_power = -20
+		add_stability = -0.03
+	}
+}
+
+country_event = {
+	id = byz_settlement.47
+	title = byz_settlement.47.t
+	desc = byz_settlement.47.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.47.a
+		ai_chance = { base = 50 }
+		add_to_variable = { BYZ_provincial_trust = -8 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		add_command_power = 25
+		add_stability = 0.03
+	}
+
+	option = {
+		name = byz_settlement.47.b
+		ai_chance = { base = 50 }
+		add_to_variable = { BYZ_provincial_trust = 10 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		add_command_power = -20
+		add_political_power = 35
+	}
+}
+
+country_event = {
+	id = byz_settlement.48
+	title = byz_settlement.48.t
+	desc = byz_settlement.48.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.48.a
+		ai_chance = { base = 50 }
+		add_to_variable = { BYZ_provincial_trust = 10 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		SOV = { add_opinion_modifier = { target = GRE modifier = BYZ_roman_rivalry } }
+		add_political_power = -40
+	}
+
+	option = {
+		name = byz_settlement.48.b
+		ai_chance = { base = 50 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 2500 producer = SOV }
+		add_to_variable = { BYZ_soviet_leverage = 1 }
+		add_to_variable = { BYZ_provincial_trust = -12 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		if = { limit = { check_variable = { BYZ_soviet_leverage > 2 } } country_event = { id = byz_reborn.141 days = 2 } }
+	}
+}
+
+country_event = {
+	id = byz_settlement.49
+	title = byz_settlement.49.t
+	desc = byz_settlement.49.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.49.a
+		ai_chance = { base = 50 }
+		add_timed_idea = { idea = BYZ_autonomy_campaign days = 730 }
+		add_political_power = -40
+	}
+
+	option = {
+		name = byz_settlement.49.b
+		ai_chance = { base = 50 }
+		add_offsite_building = { type = arms_factory level = 1 }
+		add_to_variable = { BYZ_provincial_trust = -10 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+	}
+}
+
+# Charters
+country_event = {
+	id = byz_settlement.50
+	title = byz_settlement.50.t
+	desc = byz_settlement.50.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.50.a
+		ai_chance = { base = 50 }
+		set_country_flag = BYZ_chartered_anatolian
+		set_country_flag = BYZ_devolved_anatolian
+		add_timed_idea = { idea = BYZ_concessions days = 540 }
+		add_to_variable = { BYZ_provincial_trust = 8 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		set_temp_variable = { BYZ_pol_delta = 5 }
+		BYZ_shift_backing_effect = yes
+	}
+
+	option = {
+		name = byz_settlement.50.b
+		ai_chance = { base = 50 }
+		set_country_flag = BYZ_chartered_anatolian
+		add_to_variable = { BYZ_prefectures = 1 tooltip = BYZ_prefectures_tt }
+		add_timed_idea = { idea = BYZ_emergency_budget days = 540 }
+		add_to_variable = { BYZ_provincial_trust = -6 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		add_command_power = 15
+	}
+}
+
+country_event = {
+	id = byz_settlement.51
+	title = byz_settlement.51.t
+	desc = byz_settlement.51.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.51.a
+		ai_chance = { base = 50 }
+		set_country_flag = BYZ_chartered_balkan
+		set_country_flag = BYZ_devolved_balkan
+		add_timed_idea = { idea = BYZ_concessions days = 540 }
+		add_to_variable = { BYZ_provincial_trust = 8 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		set_temp_variable = { BYZ_pol_delta = 5 }
+		BYZ_shift_backing_effect = yes
+	}
+
+	option = {
+		name = byz_settlement.51.b
+		ai_chance = { base = 50 }
+		set_country_flag = BYZ_chartered_balkan
+		add_to_variable = { BYZ_prefectures = 1 tooltip = BYZ_prefectures_tt }
+		add_timed_idea = { idea = BYZ_emergency_budget days = 540 }
+		add_to_variable = { BYZ_provincial_trust = -6 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		add_command_power = 15
+	}
+}
+
+country_event = {
+	id = byz_settlement.52
+	title = byz_settlement.52.t
+	desc = byz_settlement.52.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.52.a
+		ai_chance = { base = 50 }
+		set_country_flag = BYZ_chartered_levant
+		set_country_flag = BYZ_devolved_levant
+		add_timed_idea = { idea = BYZ_concessions days = 540 }
+		add_to_variable = { BYZ_provincial_trust = 8 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		set_temp_variable = { BYZ_pol_delta = 5 }
+		BYZ_shift_backing_effect = yes
+	}
+
+	option = {
+		name = byz_settlement.52.b
+		ai_chance = { base = 50 }
+		set_country_flag = BYZ_chartered_levant
+		add_to_variable = { BYZ_prefectures = 1 tooltip = BYZ_prefectures_tt }
+		add_timed_idea = { idea = BYZ_emergency_budget days = 540 }
+		add_to_variable = { BYZ_provincial_trust = -6 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		add_command_power = 15
+	}
+}
+
+country_event = {
+	id = byz_settlement.53
+	title = byz_settlement.53.t
+	desc = byz_settlement.53.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.53.a
+		ai_chance = { base = 50 }
+		set_country_flag = BYZ_chartered_nile
+		set_country_flag = BYZ_devolved_nile
+		add_timed_idea = { idea = BYZ_concessions days = 540 }
+		add_to_variable = { BYZ_provincial_trust = 8 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		set_temp_variable = { BYZ_pol_delta = 5 }
+		BYZ_shift_backing_effect = yes
+	}
+
+	option = {
+		name = byz_settlement.53.b
+		ai_chance = { base = 50 }
+		set_country_flag = BYZ_chartered_nile
+		add_to_variable = { BYZ_prefectures = 1 tooltip = BYZ_prefectures_tt }
+		add_timed_idea = { idea = BYZ_emergency_budget days = 540 }
+		add_to_variable = { BYZ_provincial_trust = -6 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		add_command_power = 15
+	}
+}
+
+country_event = {
+	id = byz_settlement.54
+	title = byz_settlement.54.t
+	desc = byz_settlement.54.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.54.a
+		ai_chance = { base = 50 }
+		set_country_flag = BYZ_chartered_italy
+		set_country_flag = BYZ_devolved_italy
+		add_timed_idea = { idea = BYZ_concessions days = 540 }
+		add_to_variable = { BYZ_provincial_trust = 8 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		set_temp_variable = { BYZ_pol_delta = 5 }
+		BYZ_shift_backing_effect = yes
+	}
+
+	option = {
+		name = byz_settlement.54.b
+		ai_chance = { base = 50 }
+		set_country_flag = BYZ_chartered_italy
+		add_to_variable = { BYZ_prefectures = 1 tooltip = BYZ_prefectures_tt }
+		add_timed_idea = { idea = BYZ_emergency_budget days = 540 }
+		add_to_variable = { BYZ_provincial_trust = -6 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		add_command_power = 15
+	}
+}
+
+country_event = {
+	id = byz_settlement.55
+	title = byz_settlement.55.t
+	desc = byz_settlement.55.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.55.a
+		ai_chance = { base = 50 }
+		set_country_flag = BYZ_chartered_west
+		set_country_flag = BYZ_devolved_west
+		add_timed_idea = { idea = BYZ_concessions days = 540 }
+		add_to_variable = { BYZ_provincial_trust = 8 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		set_temp_variable = { BYZ_pol_delta = 5 }
+		BYZ_shift_backing_effect = yes
+	}
+
+	option = {
+		name = byz_settlement.55.b
+		ai_chance = { base = 50 }
+		set_country_flag = BYZ_chartered_west
+		add_to_variable = { BYZ_prefectures = 1 tooltip = BYZ_prefectures_tt }
+		add_timed_idea = { idea = BYZ_emergency_budget days = 540 }
+		add_to_variable = { BYZ_provincial_trust = -6 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		add_command_power = 15
+	}
+}
+
+country_event = {
+	id = byz_settlement.56
+	title = byz_settlement.56.t
+	desc = byz_settlement.56.d
+	picture = GFX_report_event_royal_parade
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.56.a
+		ai_chance = { base = 50 }
+		add_political_power = 60
+		add_to_variable = { BYZ_provincial_trust = -5 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+	}
+
+	option = {
+		name = byz_settlement.56.b
+		ai_chance = { base = 50 }
+		add_to_variable = { BYZ_provincial_trust = 12 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		add_political_power = -45
+		set_country_flag = BYZ_two_senates
+	}
+
+	option = {
+		name = byz_settlement.56.c
+		trigger = { owns_state = 2
+			2 = { is_core_of = GRE } }
+		ai_chance = { base = 5 }
+		set_capital = { state = 2 }
+		add_stability = -0.05
+		add_war_support = 0.08
+	}
+}
+
+# Emto
+country_event = {
+	id = byz_settlement.60
+	title = byz_settlement.60.t
+	desc = byz_settlement.60.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	trigger = { BYZ_eligible_voter = yes GRE = { BYZ_emto_live = yes } }
+
+	option = {
+		name = byz_settlement.60.a
+		ai_chance = { base = 45 modifier = { factor = 3 has_government = democratic } modifier = { factor = 2 has_opinion = { target = GRE value > 25 } } }
+		set_country_flag = BYZ_ratified
+	}
+
+	option = {
+		name = byz_settlement.60.b
+		ai_chance = { base = 35 }
+		set_country_flag = { flag = BYZ_vote_cooldown days = 365 }
+	}
+}
+
+country_event = {
+	id = byz_settlement.61
+	title = byz_settlement.61.t
+	desc = byz_settlement.61.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.61.a
+		ai_chance = { base = 50 }
+		set_country_flag = { flag = BYZ_aid_request days = 60 }
+	}
+}
+
+country_event = {
+	id = byz_settlement.62
+	title = byz_settlement.62.t
+	desc = byz_settlement.62.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_country_flag = BYZ_emto_member has_country_flag = BYZ_aid_applicant }
+
+	option = {
+		name = byz_settlement.62.a
+		ai_chance = { base = 60 }
+		BYZ_leave_emto = yes
+		set_country_flag = { flag = BYZ_emto_refused days = 365 }
+		add_political_power = 25
+	}
+
+	option = {
+		name = byz_settlement.62.b
+		ai_chance = { base = 40 }
+		clr_country_flag = BYZ_aid_applicant
+		add_stability = -0.03
+	}
+}
+
+country_event = {
+	id = byz_settlement.63
+	title = byz_settlement.63.t
+	desc = byz_settlement.63.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = byz_settlement.63.a
+		ai_chance = { base = 50 }
+		add_political_power = 75
+		add_stability = 0.05
+	}
+}
+
+country_event = {
+	id = byz_settlement.64
+	title = byz_settlement.64.t
+	desc = byz_settlement.64.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	trigger = { has_country_flag = BYZ_emto_member }
+
+	option = {
+		name = byz_settlement.64.a
+		trigger = { has_country_flag = BYZ_emto_member has_war = no is_subject = no GRE = { BYZ_emto_live = yes has_war = no } }
+		ai_chance = { base = 45 }
+		if = {
+			limit = { NOT = { has_guaranteed = GRE } }
+			give_guarantee = GRE
+		}
+		GRE = {
+			if = {
+				limit = { NOT = { has_guaranteed = ROOT } }
+				give_guarantee = ROOT
+			}
+		}
+	}
+
+	option = {
+		name = byz_settlement.64.b
+		ai_chance = { base = 55 }
+		add_political_power = 10
+	}
+}

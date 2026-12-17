@@ -14,7 +14,7 @@ characters = {
 		name = BYZ_king_alexander
 		portraits = {
 			civilian = {
-				large = "GFX_portrait_GRE_adolfos_i"
+				large = "GFX_Portrait_BYZ_Alexander"
 				small = "GFX_idea_GRE_adolfos_i"
 			}
 		}

@@ -1,0 +1,38 @@
+defined_text = {
+	name = BYZ_GetSettlement
+	text = {
+		trigger = { has_idea = BYZ_imperial_charter }
+		localization_key = BYZ_imperial_charter
+	}
+	text = {
+		trigger = { has_idea = BYZ_anatolian_reconciliation }
+		localization_key = BYZ_anatolian_reconciliation
+	}
+	text = {
+		trigger = { has_idea = BYZ_workers_councils }
+		localization_key = BYZ_workers_councils
+	}
+	text = {
+		trigger = { has_idea = BYZ_royal_police }
+		localization_key = BYZ_royal_police
+	}
+	text = {
+		trigger = { has_idea = BYZ_hellenic_schools }
+		localization_key = BYZ_hellenic_schools
+	}
+	text = { trigger = { has_idea = BYZ_peoples_commissariat } localization_key = BYZ_peoples_commissariat }
+	text = { localization_key = BYZ_law_pending }
+}
+
+defined_text = {
+	name = BYZ_GetMandate
+	text = {
+		trigger = { has_country_flag = BYZ_mandate_charter }
+		localization_key = BYZ_mandate_charter
+	}
+	text = {
+		trigger = { has_country_flag = BYZ_mandate_schools }
+		localization_key = BYZ_mandate_schools
+	}
+	text = { localization_key = BYZ_no_mandate }
+}

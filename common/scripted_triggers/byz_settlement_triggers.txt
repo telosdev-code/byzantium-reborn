@@ -1,0 +1,210 @@
+BYZ_local_war = {
+	GRE = {
+		has_war_with = TUR
+		has_capitulated = no
+		is_subject = no
+		NOT = { any_enemy_country = { NOT = { tag = TUR } } }
+	}
+	TUR = {
+		is_subject = no
+		has_capitulated = no
+		# The separatist war is independent of the Byzantine armistice.
+		NOT = {
+			any_enemy_country = {
+				NOT = {
+					OR = {
+						tag = GRE
+						AND = { tag = KUR TUR = { has_country_flag = TUR_islamist_collapse } }
+					}
+				}
+			}
+		}
+	}
+}
+
+BYZ_can_partition = {
+	BYZ_local_war = yes
+	GRE = { owns_state = 339 owns_state = 340 owns_state = 347 }
+	OR = {
+		TUR = { controls_state = 339 controls_state = 340 NOT = { controls_state = 347 } }
+		TUR = { controls_state = 339 controls_state = 347 NOT = { controls_state = 340 } }
+		TUR = { controls_state = 340 controls_state = 347 NOT = { controls_state = 339 } }
+	}
+}
+
+BYZ_charter_region_anatolian = {
+	OR = {
+		state = 49
+		state = 342
+		state = 343
+		state = 344
+		state = 345
+		state = 346
+		state = 348
+		state = 349
+		state = 350
+		state = 352
+		state = 353
+		state = 354
+		state = 355
+		state = 356
+		state = 798
+		state = 800
+	}
+}
+
+BYZ_charter_region_balkan = {
+	OR = {
+		state = 44
+		state = 48
+		state = 77
+		state = 105
+		state = 106
+		state = 108
+		state = 211
+		state = 212
+		state = 801
+		state = 802
+		state = 803
+		state = 934
+		state = 970
+		state = 971
+		state = 45
+		state = 102
+		state = 103
+		state = 104
+		state = 107
+		state = 109
+		state = 163
+		state = 764
+		state = 804
+		state = 853
+	}
+}
+
+BYZ_charter_region_levant = {
+	BYZ_is_levant_core_state = yes
+	NOT = { state = 799 }
+}
+
+BYZ_charter_region_nile = {
+	BYZ_is_egypt_libya_core_state = yes
+}
+
+BYZ_charter_region_italy = {
+	OR = {
+		state = 2
+		state = 39
+		state = 157
+		state = 158
+		state = 159
+		state = 160
+		state = 161
+		state = 162
+		state = 736
+		state = 849
+		state = 850
+		state = 852
+		state = 114
+		state = 115
+		state = 116
+		state = 117
+		state = 156
+	}
+}
+
+BYZ_charter_region_west = {
+	OR = {
+		state = 1
+		state = 19
+		state = 20
+		state = 21
+		state = 22
+		state = 25
+		state = 26
+		state = 31
+		state = 32
+		state = 735
+		state = 851
+		state = 14
+		state = 15
+		state = 16
+		state = 17
+		state = 18
+		state = 23
+		state = 24
+		state = 27
+		state = 28
+		state = 29
+		state = 30
+		state = 33
+		state = 6
+		state = 7
+		state = 8
+		state = 34
+		state = 35
+		state = 36
+		state = 122
+		state = 123
+		state = 125
+		state = 126
+		state = 127
+		state = 128
+		state = 129
+		state = 130
+		state = 131
+		state = 132
+		state = 338
+		state = 41
+		state = 112
+		state = 118
+		state = 165
+		state = 166
+		state = 167
+		state = 168
+		state = 169
+		state = 170
+		state = 171
+		state = 172
+		state = 173
+		state = 174
+		state = 175
+		state = 176
+		state = 177
+		state = 179
+		state = 180
+		state = 181
+		state = 698
+		state = 788
+		state = 789
+		state = 790
+		state = 791
+		state = 792
+		state = 793
+		state = 794
+		state = 795
+	}
+}
+
+BYZ_charters_ready = {
+	OR = { NOT = { BYZ_charter_region_anatolian = yes } GRE = { has_country_flag = BYZ_chartered_anatolian } }
+	OR = { NOT = { BYZ_charter_region_balkan = yes } GRE = { has_country_flag = BYZ_chartered_balkan } }
+	OR = { NOT = { BYZ_charter_region_levant = yes } GRE = { has_country_flag = BYZ_chartered_levant } }
+	OR = { NOT = { BYZ_charter_region_nile = yes } GRE = { has_country_flag = BYZ_chartered_nile } }
+	OR = { NOT = { BYZ_charter_region_italy = yes } GRE = { has_country_flag = BYZ_chartered_italy } }
+	OR = { NOT = { BYZ_charter_region_west = yes } GRE = { has_country_flag = BYZ_chartered_west } }
+}
+
+BYZ_emto_live = {
+	has_country_flag = BYZ_emto_established
+	has_government = democratic
+	is_subject = no
+}
+
+BYZ_eligible_voter = {
+	has_country_flag = BYZ_emto_member
+	is_subject = no
+	NOT = { has_country_flag = BYZ_ratified }
+	NOT = { has_country_flag = BYZ_vote_cooldown }
+	NOT = { has_war_with = GRE }
+}

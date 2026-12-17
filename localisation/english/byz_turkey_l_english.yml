@@ -93,9 +93,9 @@
  BYZ_TUR_mobilize_the_border:0 "General Border Mobilization"
  BYZ_TUR_mobilize_the_border_desc:0 "Place the entire country on a war footing and reassert formal claims over Smyrna, Bursa, Izmit, Eastern Thrace, and Constantinople."
  BYZ_TUR_reclaim_anatolia:0 "Strike Byzantium!"
- BYZ_TUR_reclaim_anatolia_desc:0 "Launch the decisive campaign to reclaim Western Anatolia before 1939. We must seize Smyrna, Bursa, and Izmit within 120 days—or the Directorate will collapse into Kurdish revolt and Islamist restoration!"
+ BYZ_TUR_reclaim_anatolia_desc:0 "Take Smyrna, Bursa and Izmit within 120 days. Three objectives or Byzantine capitulation secure victory. Two allow a partition offer, one a withdrawal offer and none bring down the Directorate. Losing Ankara to Byzantium during the offensive triggers immediate collapse. Peace offers require a bilateral war."
  BYZ_TUR_triumph_of_the_directorate:0 "Triumph of the Directorate"
- BYZ_TUR_triumph_of_the_directorate_desc:0 "With Western Anatolia firmly back in Turkish hands within 120 days, the Nationalist Directorate silences all domestic opposition."
+ BYZ_TUR_triumph_of_the_directorate_desc:0 "A decisive victory, even after a bloody stalemate, will allow the Directorate to silence its opponents."
  BYZ_TUR_german_military_advisors:0 "German Staff Consultations"
  BYZ_TUR_german_military_advisors_desc:0 "Dispatch staff officers to study German breakthrough tactics."
  BYZ_TUR_mountain_assault_corps:0 "Taurus Mountain Assault Corps"
@@ -116,9 +116,9 @@
  #### DECISIONS ####
  ###################
  TUR_anatolian_crusade_category:0 "The Western Reconquest"
- TUR_anatolian_crusade_category_desc:0 "Recep Peker's Directorate lives and dies by the reconquest of Western Anatolia. Once war begins, we have §R120 days§! to capture §YSmyrna (339)§!, §YBursa (340)§!, and §YIzmit (347)§!—or the Eastern Inspectorate will rebel and the regime will collapse into an Islamist Regency.\n\n120-Day War Clock: §R[?TUR_anatolian_days_remaining|0]§! Days Remaining | Anatolia Controlled: §Y[?TUR_anatolia_states_held|0]/3§!"
+ TUR_anatolian_crusade_category_desc:0 "Three objectives or Byzantine capitulation secure victory. Two allow a partition offer, one a withdrawal offer and none bring down the Directorate. Losing Ankara to Byzantium during the offensive triggers immediate collapse. Peace offers require a bilateral war.\n\n§Y[?TUR_anatolian_days_remaining|0]§! days remaining • §Y[?TUR_anatolia_states_held|0]/3§! western provinces held."
  TUR_seize_western_anatolia_mission:0 "Seize Western Anatolia"
- TUR_seize_western_anatolia_mission_desc:0 "Occupy Smyrna, Bursa, and Izmit (or force Byzantine capitulation) before the 120-day deadline expires, or the Directorate will collapse and Kurdistan will rise in revolt."
+ TUR_seize_western_anatolia_mission_desc:0 "Three objectives or Byzantine capitulation secure victory. Two allow a partition offer, one a withdrawal offer and none bring down the Directorate. Losing Ankara to Byzantium during the offensive triggers immediate collapse. Peace offers require a bilateral war."
  TUR_requisition_anatolian_transport:0 "Requisition Anatolian Trucks"
  TUR_requisition_anatolian_transport_desc:0 "Commandeer civilian motor transport across central Anatolia for military supply columns."
  TUR_emergency_conscription_drive:0 "Directorate Call-Up"
@@ -138,7 +138,7 @@
  BYZ_turkish_war_warning_mission:0 "Imminent Turkish Invasion"
  BYZ_turkish_war_warning_mission_desc:0 "Ankara has begun final preparations to declare war on Byzantium! Rush divisions to Smyrna, Bursa, and Izmit before their focus completes."
  BYZ_hold_anatolia_mission:0 "Hold Western Anatolia (120 Days)"
- BYZ_hold_anatolia_mission_desc:0 "Keep Turkey from occupying all three of Smyrna (339), Bursa (340), and Izmit (347) for §G120 days§! If their Directorate fails to take them in time, their regime will collapse and Kurdistan will revolt!"
+ BYZ_hold_anatolia_mission_desc:0 "Deny Turkey all three of Smyrna, Bursa and Izmit for 120 days. Losing two risks partition. Holding all three or occupying Ankara breaks the Directorate."
 
  ################
  #### EVENTS ####
@@ -152,16 +152,16 @@
  byz_tur.12.a:0 "The shame of Lausanne is avenged!"
 
  byz_tur.15.t:0 "Collapse of the Ankara Directorate!"
- byz_tur.15.d:0 "Having failed to capture Western Anatolia within 120 days, Recep Peker's fractured regime has imploded! Conservative clerics and generals rally behind Caliph Abdülmecid II and Said Nursi in Ankara—while across the east, Kurdish fighters rise in open rebellion against Turkish rule."
+ byz_tur.15.d:0 "The Directorate has fallen. In the provincial mosques the proclamation of a regency under Abdülmecid II is read aloud. Army units in the east await orders from a government that no longer exists."
  byz_tur.15.a:0 "The Directorate is finished!"
 
  byz_tur.20.t:0 "Ankara in Chaos: Regency Sues for Armistice"
- byz_tur.20.d:0 "With their 120-day Anatolian offensive broken and Kurdistan in open revolt behind them, the newly installed Traditionalist Islamist Regency in Ankara is offering an immediate ceasefire and war indemnities on pre-war borders. Shall we accept peace, or press our advantage against a collapsing Turkey?"
+ byz_tur.20.d:0 "The new Regency offers indemnities and a return to pre-war borders if the war is still local. Our generals are pressing for a march into the interior."
  byz_tur.20.a:0 "Accept the Anatolian Armistice and collect indemnities."
  byz_tur.20.b:0 "No truce—press the offensive across Anatolia!"
 
- byz_tur.25.t:0 "Turkish Directorate Collapses Amid Kurdish Revolt"
- byz_tur.25.d:0 "Following the failure of Ankara's high-stakes 120-day offensive against Byzantium, Turkey's fascist Nationalist Directorate has been swept from power by a Traditionalist Islamist Regency under Caliph Abdülmecid II, even as the Eastern Inspectorate breaks away in a full Kurdish uprising."
+ byz_tur.25.t:0 "The Directorate Falls"
+ byz_tur.25.d:0 "The offensive has broken the Turkish Directorate. Abdülmecid II heads a regency that faces mutinous troops and bitter divisions over the future of the eastern provinces."
  byz_tur.25.a:0 "Constantinople endures!"
  byz_tur.25.b:0 "Ankara's gamble ends in chaos."
 
@@ -342,7 +342,7 @@
  TUR_STATUS_HEADER_TEXT:0 "Regime: [TUR_GetRegimeLabel]   |   Collapse Risk: [TUR_GetCollapseRisk]"
  TUR_STATUS_DETAILS_TEXT:0 "120-Day War Clock: §R[?TUR_anatolian_days_remaining|0]§! Days Remaining   |   Western Anatolia Held: §Y[?TUR_anatolia_states_held|0]/3§!"
  TUR_STATUS_TT:0 "§YAnatolian Front & Coalition Monitor§!"
- TUR_STATUS_TT_DELAYED:0 "Capture Smyrna (339), Bursa (340), and Izmit (347) within 120 days of declaring war—or the Directorate collapses into an Islamist Regency and Kurdish Rebellion."
+ TUR_STATUS_TT_DELAYED:0 "Three objectives or Byzantine capitulation secure victory. Two allow a partition offer, one a withdrawal offer and none bring down the Directorate. Losing Ankara to Byzantium during the offensive triggers immediate collapse. Peace offers require a bilateral war."
  TUR_REGIME_LABEL_KEMALIST:0 "§GKemalist Republic§!"
  TUR_REGIME_LABEL_DIRECTORATE:0 "§RRevanchist Directorate§!"
  TUR_COLLAPSE_RISK_CLEARED:0 "§GStable§!"

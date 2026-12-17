@@ -4,6 +4,8 @@ on_actions = {
 			797 = { set_state_name = "Constantinople" }
 			set_province_name = { id = 9833 name = "Constantinople" }
 			GRE = {
+				set_variable = { BYZ_prefectures = 0 }
+				set_variable = { BYZ_ratifiers = 0 }
 				clr_country_flag = GRE_factions_unlocked
 				clear_variable = GRE_monarchist_loyalty
 				clear_variable = GRE_republican_loyalty
@@ -231,6 +233,13 @@ on_actions = {
 			BYZ_update_ethnic_tension_effect = yes
 			BYZ_sync_regional_order_effect = yes
 			if = {
+				limit = {
+					has_country_flag = BYZ_1936_crisis_resolved
+					NOT = { any_other_country = { original_tag = GRE has_war_with = GRE } }
+				}
+				BYZ_settlement_weekly = yes
+			}
+			if = {
 				limit = { has_country_flag = BYZ_politics_initialized }
 				BYZ_weekly_politics_effect = yes
 			}
@@ -368,18 +377,10 @@ on_actions = {
 					limit = { check_variable = { TUR_anatolian_days_remaining > 0 } }
 					subtract_from_variable = { TUR_anatolian_days_remaining = 1 }
 				}
-				set_variable = { TUR_anatolia_states_held = 0 }
+				BYZ_TUR_count_objectives = yes
 				if = {
-					limit = { 339 = { controller = { OR = { tag = TUR is_in_faction_with = TUR is_subject_of = TUR } } } }
-					add_to_variable = { TUR_anatolia_states_held = 1 }
-				}
-				if = {
-					limit = { 340 = { controller = { OR = { tag = TUR is_in_faction_with = TUR is_subject_of = TUR } } } }
-					add_to_variable = { TUR_anatolia_states_held = 1 }
-				}
-				if = {
-					limit = { 347 = { controller = { OR = { tag = TUR is_in_faction_with = TUR is_subject_of = TUR } } } }
-					add_to_variable = { TUR_anatolia_states_held = 1 }
+					limit = { GRE = { controls_state = 49 has_war_with = TUR } }
+					BYZ_TUR_ankara_lost = yes
 				}
 			}
 		}

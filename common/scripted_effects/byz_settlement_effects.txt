@@ -1,0 +1,470 @@
+# Citizenship
+BYZ_record_mandate = {
+	if = {
+		limit = {
+			OR = {
+				AND = { has_country_flag = BYZ_election_won_royalists has_country_flag = BYZ_backing_royalists }
+				AND = { has_country_flag = BYZ_election_won_democrats has_country_flag = BYZ_backing_democrats }
+			}
+		}
+		if = {
+			limit = { has_country_flag = BYZ_pledge_minorities }
+			set_country_flag = BYZ_mandate_charter
+		}
+		else_if = {
+			limit = { has_country_flag = BYZ_pledge_hellenisation }
+			set_country_flag = BYZ_mandate_schools
+		}
+	}
+}
+
+BYZ_retire_settlement = {
+	if = { limit = { has_idea = BYZ_peoples_commissariat } remove_ideas = BYZ_peoples_commissariat }
+	if = { limit = { has_idea = BYZ_imperial_charter } remove_ideas = BYZ_imperial_charter }
+	if = { limit = { has_idea = BYZ_anatolian_reconciliation } remove_ideas = BYZ_anatolian_reconciliation }
+	if = { limit = { has_idea = BYZ_workers_councils } remove_ideas = BYZ_workers_councils }
+	if = { limit = { has_idea = BYZ_royal_police } remove_ideas = BYZ_royal_police }
+	if = { limit = { has_idea = BYZ_hellenic_schools } remove_ideas = BYZ_hellenic_schools }
+}
+
+BYZ_enact_settlement = {
+	if = {
+		limit = { OR = { has_idea = BYZ_peoples_commissariat has_idea = BYZ_royal_police has_idea = BYZ_hellenic_schools } }
+		add_to_variable = { BYZ_provincial_trust = -10 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		set_temp_variable = { BYZ_pol_delta = -5 }
+		BYZ_shift_discontent_effect = yes
+	}
+	else = {
+		add_to_variable = { BYZ_provincial_trust = 10 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		set_temp_variable = { BYZ_pol_delta = 5 }
+		BYZ_shift_discontent_effect = yes
+	}
+	if = {
+		limit = {
+			OR = {
+				AND = { has_country_flag = BYZ_mandate_charter OR = { has_idea = BYZ_peoples_commissariat has_idea = BYZ_royal_police has_idea = BYZ_hellenic_schools } }
+				AND = { has_country_flag = BYZ_mandate_schools NOT = { has_idea = BYZ_hellenic_schools } }
+			}
+			NOT = { has_country_flag = BYZ_mandate_broken }
+		}
+		set_country_flag = BYZ_mandate_broken
+		add_to_variable = { BYZ_provincial_trust = -15 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		set_temp_variable = { BYZ_pol_delta = -12 }
+		BYZ_shift_backing_effect = yes
+		add_timed_idea = { idea = BYZ_broken_word days = 730 }
+		country_event = { id = byz_settlement.1 }
+	}
+	else_if = {
+		limit = {
+			OR = { has_country_flag = BYZ_mandate_schools has_country_flag = BYZ_mandate_charter }
+			NOT = { has_country_flag = BYZ_mandate_broken }
+			NOT = { has_country_flag = BYZ_mandate_honoured }
+		}
+		set_country_flag = BYZ_mandate_honoured
+		set_temp_variable = { BYZ_pol_delta = 8 }
+		BYZ_shift_backing_effect = yes
+		add_political_power = 30
+	}
+}
+
+# Anatolia
+BYZ_TUR_victory = {
+	set_country_flag = TUR_anatolian_offensive_succeeded
+	if = { limit = { has_idea = TUR_fragile_fascist_coalition } remove_ideas = TUR_fragile_fascist_coalition }
+	add_stability = 0.10
+	add_war_support = 0.10
+	add_political_power = 75
+	every_country = {
+		limit = { original_tag = GRE }
+		if = {
+			limit = { has_active_mission = BYZ_hold_anatolia_mission }
+			remove_mission = BYZ_hold_anatolia_mission
+		}
+	}
+	country_event = { id = byz_tur.12 days = 1 }
+	GRE = { BYZ_defeat_in_anatolia = yes }
+}
+
+BYZ_TUR_count_objectives = {
+	set_variable = { TUR_anatolia_states_held = 0 }
+	if = {
+		limit = { 339 = { controller = { OR = { tag = TUR is_in_faction_with = TUR is_subject_of = TUR } } } }
+		add_to_variable = { TUR_anatolia_states_held = 1 }
+	}
+	if = {
+		limit = { 340 = { controller = { OR = { tag = TUR is_in_faction_with = TUR is_subject_of = TUR } } } }
+		add_to_variable = { TUR_anatolia_states_held = 1 }
+	}
+	if = {
+		limit = { 347 = { controller = { OR = { tag = TUR is_in_faction_with = TUR is_subject_of = TUR } } } }
+		add_to_variable = { TUR_anatolia_states_held = 1 }
+	}
+}
+
+BYZ_TUR_ankara_lost = {
+	if = {
+		limit = { NOT = { has_country_flag = TUR_islamist_collapse } }
+		set_country_flag = TUR_capital_lost
+		add_stability = -0.08
+		add_manpower = -10000
+		BYZ_TUR_trigger_collapse_and_kurdish_revolt_effect = yes
+		country_event = { id = byz_settlement.30 }
+	}
+}
+
+BYZ_TUR_resolve_deadline = {
+	BYZ_TUR_count_objectives = yes
+	set_variable = { TUR_anatolian_days_remaining = 0 }
+	if = {
+		limit = { GRE = { controls_state = 49 } }
+		BYZ_TUR_ankara_lost = yes
+	}
+	else_if = {
+		limit = { OR = { check_variable = { TUR_anatolia_states_held = 3 } GRE = { has_capitulated = yes } } }
+		BYZ_TUR_victory = yes
+	}
+	else_if = {
+		limit = { check_variable = { TUR_anatolia_states_held = 2 } }
+		set_country_flag = TUR_partial_offensive
+		add_stability = -0.05
+		country_event = { id = byz_settlement.31 }
+	}
+	else_if = {
+		limit = { check_variable = { TUR_anatolia_states_held = 1 } }
+		set_country_flag = TUR_front_stalled
+		add_stability = -0.10
+		add_war_support = -0.08
+		country_event = { id = byz_settlement.33 }
+	}
+	else = {
+		BYZ_TUR_trigger_collapse_and_kurdish_revolt_effect = yes
+		country_event = { id = byz_tur.15 }
+	}
+}
+
+BYZ_defeat_in_anatolia = {
+	if = {
+		limit = { NOT = { has_country_flag = BYZ_anatolian_defeat } }
+		set_country_flag = BYZ_anatolian_defeat
+		add_stability = -0.08
+		set_temp_variable = { BYZ_pol_delta = -12 }
+		BYZ_shift_backing_effect = yes
+		set_temp_variable = { BYZ_pol_delta = 12 }
+		BYZ_shift_venizelists_effect = yes
+		set_temp_variable = { BYZ_pol_delta = 12 }
+		BYZ_shift_discontent_effect = yes
+		add_to_variable = { BYZ_provincial_trust = -10 tooltip = BYZ_trust_tt }
+		clamp_variable = { var = BYZ_provincial_trust min = 0 max = 100 }
+		add_timed_idea = { idea = BYZ_exodus days = 540 }
+		country_event = { id = byz_settlement.35 }
+	}
+}
+
+# EMTO
+BYZ_leave_emto = {
+	clr_country_flag = BYZ_emto_member
+	clr_country_flag = BYZ_ratified
+	clr_country_flag = BYZ_aid_applicant
+	if = { limit = { has_idea = BYZ_emto_member_idea } remove_ideas = BYZ_emto_member_idea }
+	if = { limit = { has_idea = BYZ_market } remove_ideas = BYZ_market }
+	if = { limit = { has_idea = BYZ_staff } remove_ideas = BYZ_staff }
+	if = { limit = { has_idea = BYZ_federal } remove_ideas = BYZ_federal }
+}
+
+BYZ_sync_treaty = {
+	set_variable = { BYZ_ratifiers = 0 }
+	every_other_country = {
+		limit = { has_country_flag = BYZ_emto_member has_country_flag = BYZ_ratified is_subject = no }
+		GRE = { add_to_variable = { BYZ_ratifiers = 1 } }
+	}
+	if = {
+		limit = { BYZ_emto_live = yes has_country_flag = BYZ_stage_market check_variable = { BYZ_emto_member_count > 1 } }
+		if = { limit = { NOT = { has_idea = BYZ_market } } add_ideas = BYZ_market }
+	}
+	else_if = { limit = { has_idea = BYZ_market } remove_ideas = BYZ_market }
+	if = {
+		limit = { BYZ_emto_live = yes has_country_flag = BYZ_stage_command check_variable = { BYZ_emto_member_count > 2 } }
+		if = { limit = { NOT = { has_idea = BYZ_staff } } add_ideas = BYZ_staff }
+	}
+	else_if = { limit = { has_idea = BYZ_staff } remove_ideas = BYZ_staff }
+	if = {
+		limit = { BYZ_emto_live = yes has_country_flag = BYZ_stage_vote check_variable = { BYZ_ratifiers > 2 } }
+		if = { limit = { NOT = { has_idea = BYZ_federal } } add_ideas = BYZ_federal }
+	}
+	else_if = { limit = { has_idea = BYZ_federal } remove_ideas = BYZ_federal }
+	every_other_country = {
+		limit = { has_country_flag = BYZ_emto_member }
+		if = {
+			limit = { GRE = { has_idea = BYZ_market } }
+			if = { limit = { NOT = { has_idea = BYZ_market } } add_ideas = BYZ_market }
+		}
+		else_if = { limit = { has_idea = BYZ_market } remove_ideas = BYZ_market }
+		if = {
+			limit = { GRE = { has_idea = BYZ_staff } }
+			if = { limit = { NOT = { has_idea = BYZ_staff } } add_ideas = BYZ_staff }
+		}
+		else_if = { limit = { has_idea = BYZ_staff } remove_ideas = BYZ_staff }
+		if = {
+			limit = { GRE = { has_idea = BYZ_federal } has_country_flag = BYZ_ratified is_subject = no }
+			if = { limit = { NOT = { has_idea = BYZ_federal } } add_ideas = BYZ_federal }
+		}
+		else_if = { limit = { has_idea = BYZ_federal } remove_ideas = BYZ_federal }
+	}
+}
+
+# Calendar
+BYZ_settlement_weekly = {
+	if = {
+		limit = { check_variable = { BYZ_provincial_trust < 35 } }
+		if = { limit = { NOT = { has_idea = BYZ_unregistered } } add_ideas = BYZ_unregistered }
+	}
+	else_if = { limit = { has_idea = BYZ_unregistered } remove_ideas = BYZ_unregistered }
+	if = {
+		limit = { check_variable = { BYZ_provincial_trust > 64 } }
+		if = { limit = { NOT = { has_idea = BYZ_local_compact } } add_ideas = BYZ_local_compact }
+	}
+	else_if = { limit = { has_idea = BYZ_local_compact } remove_ideas = BYZ_local_compact }
+
+	if = {
+		limit = {
+			NOT = { has_country_flag = BYZ_homecoming }
+			has_country_flag = BYZ_anatolian_defeat
+			owns_state = 339 owns_state = 340 owns_state = 347
+			controls_state = 339 controls_state = 340 controls_state = 347
+		}
+		set_country_flag = BYZ_homecoming
+		country_event = { id = byz_settlement.36 }
+	}
+
+	if = {
+		limit = {
+			NOT = { has_country_flag = BYZ_scene_15 }
+			is_ai = no
+			has_start_date < 1939.1.1
+			date > 1937.2.1
+			controls_state = 797
+		}
+		set_country_flag = BYZ_scene_15
+		country_event = { id = byz_settlement.15 }
+	}
+
+	if = {
+		limit = {
+			NOT = { has_country_flag = BYZ_scene_16 }
+			is_ai = no
+			has_start_date < 1939.1.1
+			date > 1938.8.29
+			controls_state = 339
+		}
+		set_country_flag = BYZ_scene_16
+		country_event = { id = byz_settlement.16 }
+	}
+
+	if = {
+		limit = {
+			NOT = { has_country_flag = BYZ_scene_17 }
+			is_ai = no
+			date > 1940.3.10
+			controls_state = 797
+		}
+		set_country_flag = BYZ_scene_17
+		country_event = { id = byz_settlement.17 }
+	}
+
+	if = {
+		limit = {
+			NOT = { has_country_flag = BYZ_census }
+			has_start_date < 1939.1.1
+			date > 1937.5.1
+			controls_state = 797
+		}
+		set_country_flag = BYZ_census
+		country_event = { id = byz_settlement.18 }
+	}
+
+	if = {
+		limit = {
+			NOT = { has_country_flag = BYZ_straits_invited }
+			has_start_date < 1939.1.1
+			date > 1936.6.30
+			controls_state = 797
+			is_subject = no
+			BYZ_has_settled_politics = yes
+		}
+		set_country_flag = BYZ_straits_invited
+		country_event = { id = byz_settlement.20 }
+	}
+
+	if = {
+		limit = {
+			NOT = { has_country_flag = BYZ_succession_called }
+			date > 1941.1.28
+			has_country_flag = BYZ_route_metaxas
+			BYZ_is_fail_state = no
+			OR = { has_completed_focus = BYZ_met_third_hellenic_civ has_completed_focus = BYZ_met_national_radicalisation }
+			NOT = { has_country_flag = GRE_metaxas_is_dead_crab_rave_flag }
+		}
+		set_country_flag = BYZ_succession_called
+		country_event = { id = byz_reborn.235 }
+	}
+
+	if = {
+		limit = {
+			NOT = { has_country_flag = BYZ_cabinet_40 }
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+			date > 1939.3.1
+			has_country_flag = BYZ_route_const_george
+			OR = { has_country_flag = BYZ_anatolian_defeat has_stability < 0.55 has_war = yes }
+		}
+		set_country_flag = BYZ_cabinet_40
+		country_event = { id = byz_settlement.40 }
+	}
+
+	if = {
+		limit = {
+			NOT = { has_country_flag = BYZ_cabinet_41 }
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+			date > 1938.3.1
+			has_country_flag = BYZ_route_auth_george
+		}
+		set_country_flag = BYZ_cabinet_41
+		country_event = { id = byz_settlement.41 }
+	}
+
+	if = {
+		limit = {
+			NOT = { has_country_flag = BYZ_cabinet_42 }
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+			date > 1938.3.1
+			has_country_flag = BYZ_route_dem_alexander
+		}
+		set_country_flag = BYZ_cabinet_42
+		country_event = { id = byz_settlement.42 }
+	}
+
+	if = {
+		limit = {
+			NOT = { has_country_flag = BYZ_cabinet_43 }
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+			date > 1939.3.1
+			has_country_flag = BYZ_route_dem_republic
+			NOT = { has_country_flag = BYZ_branch_military_republic }
+		}
+		set_country_flag = BYZ_cabinet_43
+		country_event = { id = byz_settlement.43 }
+	}
+
+	if = {
+		limit = {
+			NOT = { has_country_flag = BYZ_cabinet_44 }
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+			date > 1939.3.1
+			has_country_flag = BYZ_route_socdem
+			has_completed_focus = BYZ_sd_papandreou_centre
+		}
+		set_country_flag = BYZ_cabinet_44
+		country_event = { id = byz_settlement.44 }
+	}
+
+	if = {
+		limit = {
+			NOT = { has_country_flag = BYZ_cabinet_45 }
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+			date > 1938.3.1
+			has_country_flag = BYZ_route_socdem
+			has_completed_focus = BYZ_sd_agrarian_coalition
+		}
+		set_country_flag = BYZ_cabinet_45
+		country_event = { id = byz_settlement.45 }
+	}
+
+	if = {
+		limit = {
+			NOT = { has_country_flag = BYZ_cabinet_46 }
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+			date > 1939.3.1
+			has_country_flag = BYZ_branch_military_republic
+			has_completed_focus = BYZ_mil_indefinite_junta
+		}
+		set_country_flag = BYZ_cabinet_46
+		country_event = { id = byz_settlement.46 }
+	}
+
+	if = {
+		limit = {
+			NOT = { has_country_flag = BYZ_cabinet_47 }
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+			date > 1939.3.1
+			has_country_flag = BYZ_branch_military_republic
+			has_completed_focus = BYZ_mil_return_to_civilians
+		}
+		set_country_flag = BYZ_cabinet_47
+		country_event = { id = byz_settlement.47 }
+	}
+
+	if = {
+		limit = {
+			NOT = { has_country_flag = BYZ_cabinet_48 }
+			NOT = { has_country_flag = BYZ_subordinated_regime }
+			date > 1940.3.1
+			has_country_flag = BYZ_route_soc_autonomous
+			SOV = { exists = yes has_government = communism NOT = { has_war_with = GRE } }
+		}
+		set_country_flag = BYZ_cabinet_48
+		country_event = { id = byz_settlement.48 }
+	}
+
+	if = {
+		limit = {
+			NOT = { has_country_flag = BYZ_cabinet_49 }
+			date > 1940.3.1
+			has_country_flag = BYZ_route_soc_soviet
+			is_subject_of = SOV
+		}
+		set_country_flag = BYZ_cabinet_49
+		country_event = { id = byz_settlement.49 }
+	}
+
+	if = {
+		limit = {
+			NOT = { has_country_flag = BYZ_rome_debate }
+			owns_state = 2 controls_state = 2
+			is_subject = no
+			2 = { is_core_of = GRE }
+			has_completed_focus = BYZ_justinians_dream
+			has_country_flag = BYZ_route_auth_george
+		}
+		set_country_flag = BYZ_rome_debate
+		country_event = { id = byz_settlement.56 }
+	}
+
+	if = { limit = { has_country_flag = BYZ_emto_established } BYZ_sync_treaty = yes }
+
+	if = {
+		limit = {
+			NOT = { has_country_flag = BYZ_first_session }
+			has_idea = BYZ_federal
+		}
+		set_country_flag = BYZ_first_session
+		country_event = { id = byz_settlement.63 }
+	}
+
+	if = {
+		limit = {
+			BYZ_emto_live = yes
+			has_idea = BYZ_market
+			NOT = { has_country_flag = BYZ_aid_cooldown }
+		}
+		set_country_flag = { flag = BYZ_aid_cooldown days = 540 }
+		random_other_country = {
+			limit = { has_country_flag = BYZ_emto_member is_subject = no }
+			save_event_target_as = byz_port_delegate
+			set_country_flag = BYZ_aid_applicant
+			GRE = { country_event = { id = byz_settlement.61 } }
+			country_event = { id = byz_settlement.62 days = 60 }
+		}
+	}
+}

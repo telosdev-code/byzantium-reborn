@@ -160,6 +160,7 @@ set_convoys = 80
 	set_country_flag = BYZ_election_won_royalists
 	set_country_flag = BYZ_venizelist_settled
 	set_country_flag = BYZ_1936_crisis_resolved
+	set_variable = { BYZ_provincial_trust = 60 }
 	set_variable = { BYZ_vote_royalist = 55 }
 	set_variable = { BYZ_vote_democrat = 45 }
 	set_variable = { BYZ_royalist_strength = 55 }

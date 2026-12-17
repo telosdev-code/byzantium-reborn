@@ -42,7 +42,7 @@ country_event = {
 
 	option = {
 		name = byz_tur.15.a
-		BYZ_TUR_trigger_collapse_and_kurdish_revolt_effect = yes
+		add_political_power = -25
 	}
 }
 
@@ -57,16 +57,14 @@ country_event = {
 
 	option = {
 		name = byz_tur.20.a
+		trigger = { BYZ_local_war = yes }
 		ai_chance = { factor = 65 }
 		if = {
-			limit = { has_war_with = TUR }
+			limit = { BYZ_local_war = yes }
 			white_peace = TUR
-		}
-		add_stability = 0.05
-		add_political_power = 100
-		add_timed_idea = {
-			idea = BYZ_turkish_war_reparations
-			days = 180
+			add_stability = 0.05
+			add_political_power = 100
+			add_timed_idea = { idea = BYZ_turkish_war_reparations days = 180 }
 		}
 	}
 

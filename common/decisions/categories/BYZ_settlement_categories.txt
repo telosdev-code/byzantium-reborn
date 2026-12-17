@@ -1,0 +1,21 @@
+BYZ_provinces = {
+	icon = generic_political_actions
+	priority = 94
+	allowed = { tag = GRE }
+	visible = { has_country_flag = BYZ_1936_crisis_resolved }
+}
+
+BYZ_archive = {
+	icon = generic_political_actions
+	priority = 5
+	allowed = { tag = GRE }
+	visible = { is_ai = no }
+}
+
+BYZ_charters = {
+	icon = generic_political_actions
+	priority = 89
+	allowed = { tag = GRE }
+	visible = { BYZ_has_settled_politics = yes
+		BYZ_is_fail_state = no }
+}

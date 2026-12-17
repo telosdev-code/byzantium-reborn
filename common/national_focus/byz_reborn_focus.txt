@@ -21,7 +21,7 @@ focus_tree = {
 
 	focus = {
 		id = BYZ_elec_dissolve_chamber
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_goal_byz_ballot
 		allow_branch = {
 			has_country_flag = BYZ_election_campaign_active
 		}
@@ -424,7 +424,7 @@ focus_tree = {
 
 	focus = {
 		id = BYZ_crown_anatolia_settlement
-		icon = GFX_goal_support_patriarch
+		icon = GFX_goal_byz_charter
 		prerequisite = { focus = BYZ_constitutional_george focus = BYZ_authoritarian_george }
 		x = 7
 		y = 5
@@ -987,7 +987,7 @@ focus_tree = {
 
 	focus = {
 		id = BYZ_dem_general_elections
-		icon = GFX_focus_generic_diplomatic_treaty
+		icon = GFX_goal_byz_ballot
 		prerequisite = { focus = BYZ_crown_alexander focus = BYZ_proclaim_republic }
 		x = 7
 		y = 4
@@ -1008,7 +1008,7 @@ focus_tree = {
 
 	focus = {
 		id = BYZ_dem_reconciliation
-		icon = GFX_focus_generic_concessions
+		icon = GFX_goal_byz_charter
 		prerequisite = { focus = BYZ_dem_general_elections }
 		x = 4
 		y = 5
@@ -1018,8 +1018,15 @@ focus_tree = {
 
 		completion_reward = {
 			add_stability = 0.05
-			BYZ_apply_anatolian_reconciliation_effect = yes
-			add_ideas = BYZ_anatolian_reconciliation
+			if = {
+				limit = { has_country_flag = BYZ_mandate_schools }
+				country_event = { id = byz_settlement.5 }
+			}
+			else = {
+				BYZ_apply_anatolian_reconciliation_effect = yes
+				add_ideas = BYZ_anatolian_reconciliation
+				BYZ_enact_settlement = yes
+			}
 		}
 	}
 
@@ -1315,6 +1322,7 @@ focus_tree = {
 			}
 			BYZ_apply_anatolian_reconciliation_effect = yes
 			add_ideas = BYZ_workers_councils
+			BYZ_enact_settlement = yes
 			add_ideas = BYZ_red_spread
 			custom_effect_tooltip = BYZ_debt_stabilization_tt
 		}
@@ -1634,6 +1642,7 @@ focus_tree = {
 		completion_reward = {
 			BYZ_apply_anatolian_pacification_effect = yes
 			add_ideas = BYZ_peoples_commissariat
+			BYZ_enact_settlement = yes
 		}
 	}
 
@@ -1818,8 +1827,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
 
 		completion_reward = {
-			BYZ_apply_anatolian_pacification_effect = yes
-			add_ideas = BYZ_royal_police
+			country_event = { id = byz_settlement.4 }
 			army_experience = 15
 		}
 	}
@@ -1975,7 +1983,6 @@ focus_tree = {
 			add_popularity = { ideology = fascism popularity = 0.25 }
 			BYZ_repudiate_or_default_debt_effect = yes
 			custom_effect_tooltip = BYZ_debt_stabilization_tt
-			country_event = { id = byz_reborn.235 days = 720 }
 		}
 	}
 
@@ -2198,13 +2205,13 @@ focus_tree = {
 			}
 			set_temp_variable = { BYZ_pol_delta = 8 }
 			BYZ_shift_agrarian_effect = yes
-			BYZ_resolve_agrarian_crisis_effect = yes
+			custom_effect_tooltip = BYZ_moratorium_tt
 		}
 	}
 
 	focus = {
 		id = BYZ_sd_democratic_elections
-		icon = GFX_focus_generic_diplomatic_treaty
+		icon = GFX_goal_byz_ballot
 		prerequisite = { focus = BYZ_sd_progressive_taxation }
 		prerequisite = { focus = BYZ_sd_labour_bill }
 		prerequisite = { focus = BYZ_sd_rural_debt_moratorium }
@@ -2224,7 +2231,7 @@ focus_tree = {
 
 	focus = {
 		id = BYZ_sd_anatolian_brotherhood
-		icon = GFX_focus_generic_concessions
+		icon = GFX_goal_byz_charter
 		prerequisite = { focus = BYZ_sd_democratic_elections }
 		x = 7
 		y = 3
@@ -2233,8 +2240,15 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
-			BYZ_apply_anatolian_reconciliation_effect = yes
-			add_ideas = BYZ_anatolian_reconciliation
+			if = {
+				limit = { has_country_flag = BYZ_mandate_schools }
+				country_event = { id = byz_settlement.5 }
+			}
+			else = {
+				BYZ_apply_anatolian_reconciliation_effect = yes
+				add_ideas = BYZ_anatolian_reconciliation
+				BYZ_enact_settlement = yes
+			}
 			add_stability = 0.05
 			random_owned_controlled_state = {
 				limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
@@ -2608,7 +2622,7 @@ focus_tree = {
 
 	focus = {
 		id = BYZ_mil_anatolian_defense_plan
-		icon = GFX_goal_support_patriarch
+		icon = GFX_goal_byz_charter
 		prerequisite = { focus = BYZ_mil_republican_guard }
 		x = 9
 		y = 2
@@ -8959,7 +8973,7 @@ focus_tree = {
 
 	focus = {
 		id = BYZ_found_emto
-		icon = GFX_goal_support_democracy
+		icon = GFX_goal_byz_emto
 		prerequisite = { focus = BYZ_regional_order_root }
 		x = 63
 		y = 1
@@ -9010,7 +9024,7 @@ focus_tree = {
 
 	focus = {
 		id = BYZ_emto_joint_readiness
-		icon = GFX_goal_generic_allies_build_infantry
+		icon = GFX_goal_byz_emto
 		prerequisite = { focus = BYZ_emto_balkan_anatolian_charter }
 		x = 62
 		y = 3

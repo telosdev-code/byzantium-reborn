@@ -5,6 +5,7 @@ TUR_anatolian_crusade_category = {
 		allowed = { original_tag = TUR }
 		activation = { always = no }
 		available = {
+			NOT = { GRE = { controls_state = 49 } }
 			OR = {
 				NOT = {
 					any_country = {
@@ -57,30 +58,17 @@ TUR_anatolian_crusade_category = {
 		is_good = no
 		days_mission_timeout = 120
 
-		complete_effect = {
-			set_country_flag = TUR_anatolian_offensive_succeeded
-			if = { limit = { has_idea = TUR_fragile_fascist_coalition } remove_ideas = TUR_fragile_fascist_coalition }
-			add_stability = 0.10
-			add_war_support = 0.10
-			add_political_power = 75
-			every_country = {
-				limit = { original_tag = GRE }
-				if = {
-					limit = { has_active_mission = BYZ_hold_anatolia_mission }
-					remove_mission = BYZ_hold_anatolia_mission
-				}
-			}
-			country_event = { id = byz_tur.12 days = 1 }
-		}
+		complete_effect = { BYZ_TUR_victory = yes }
 
 		timeout_effect = {
 			if = {
 				limit = {
 					has_government = fascism
+					has_war_with = GRE
 					NOT = { has_country_flag = TUR_anatolian_offensive_succeeded }
 					NOT = { has_country_flag = TUR_islamist_collapse }
 				}
-				country_event = { id = byz_tur.15 days = 1 }
+				BYZ_TUR_resolve_deadline = yes
 			}
 		}
 	}

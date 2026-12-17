@@ -24,6 +24,7 @@ BYZ_init_politics_effect = {
 		BYZ_sync_vote_effect = yes
 		set_variable = { BYZ_royalist_strength = 50 }
 		set_variable = { BYZ_parliament_backing = 50 }
+		set_variable = { BYZ_provincial_trust = 50 }
 		set_variable = { BYZ_metaxas_discontent = 20 }
 		set_variable = { BYZ_communist_strength = 15 }
 		set_variable = { BYZ_venizelist_anger = 0 }
@@ -257,13 +258,14 @@ BYZ_form_democratic_government_effect = {
 
 # Starts the reconstruction debt loop once a government takes office, shaped by the campaign pledge.
 BYZ_start_government_debt_effect = {
+	BYZ_record_mandate = yes
 	BYZ_init_debt_system_effect = yes
 	if = {
-		limit = { has_country_flag = BYZ_pledge_honour_debt }
+		limit = { has_country_flag = BYZ_pledge_honour_debt has_country_flag = BYZ_election_won_royalists }
 		add_to_variable = { BYZ_credit_score = 10 }
 	}
 	if = {
-		limit = { has_country_flag = BYZ_pledge_renegotiate_debt }
+		limit = { has_country_flag = BYZ_pledge_renegotiate_debt has_country_flag = BYZ_election_won_democrats }
 		add_to_variable = { BYZ_credit_score = -10 }
 		add_to_variable = { BYZ_debt_balance = -10 }
 		clamp_variable = { var = BYZ_debt_balance min = 0 max = 100 }

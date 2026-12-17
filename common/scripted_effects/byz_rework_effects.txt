@@ -143,6 +143,7 @@ BYZ_resolve_debt_crisis_effect = {
 }
 
 BYZ_apply_anatolian_reconciliation_effect = {
+	BYZ_retire_settlement = yes
 	if = { limit = { has_idea = BYZ_turk_opposition } remove_ideas = BYZ_turk_opposition }
 	if = { limit = { has_idea = BYZ_turk_discontent } remove_ideas = BYZ_turk_discontent }
 	every_owned_state = {
@@ -159,6 +160,7 @@ BYZ_apply_anatolian_reconciliation_effect = {
 }
 
 BYZ_apply_anatolian_pacification_effect = {
+	BYZ_retire_settlement = yes
 	if = { limit = { has_idea = BYZ_turk_opposition } remove_ideas = BYZ_turk_opposition }
 	if = { limit = { has_idea = BYZ_turk_discontent } remove_ideas = BYZ_turk_discontent }
 	every_owned_state = {
@@ -218,6 +220,7 @@ BYZ_auto_core_compliant_states_effect = {
 				is_claimed_by = ROOT
 				BYZ_state_eligible_for_core = yes
 				BYZ_state_meets_integration_compliance = yes
+				BYZ_charters_ready = yes
 			}
 			add_core_of = ROOT
 			set_temp_variable = { BYZ_newly_cored_any = 1 }
@@ -414,11 +417,7 @@ BYZ_sync_regional_order_effect = {
 	every_other_country = {
 		limit = { has_country_flag = BYZ_emto_expel_pending }
 		clr_country_flag = BYZ_emto_expel_pending
-		clr_country_flag = BYZ_emto_member
-		if = {
-			limit = { has_idea = BYZ_emto_member_idea }
-			remove_ideas = BYZ_emto_member_idea
-		}
+		BYZ_leave_emto = yes
 	}
 
 	set_variable = { BYZ_emto_member_count = 0 }
@@ -846,6 +845,19 @@ BYZ_update_ethnic_tension_effect = {
 				NOT = { has_country_flag = BYZ_route_soc_autonomous }
 			}
 			multiply_variable = { BYZ_ethnic_tension_score = 1.5 }
+		}
+		if = {
+			limit = { check_variable = { BYZ_provincial_trust > 64 } }
+			multiply_variable = { BYZ_ethnic_tension_score = 0.8 }
+		}
+		else_if = {
+			limit = { check_variable = { BYZ_provincial_trust < 35 } }
+			multiply_variable = { BYZ_ethnic_tension_score = 1.2 }
+		}
+		# Directly governed provinces tie up officers whenever new land is administered.
+		if = {
+			limit = { check_variable = { BYZ_prefectures > 0 } }
+			add_to_variable = { BYZ_ethnic_tension_score = BYZ_prefectures }
 		}
 		set_variable = { BYZ_ethnic_resistance_target = BYZ_ethnic_tension_score }
 		multiply_variable = { BYZ_ethnic_resistance_target = 0.025 }
