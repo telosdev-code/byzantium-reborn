@@ -53,10 +53,12 @@ country_event = {
 	picture = GFX_report_event_generic_sign_treaty1
 
 	is_triggered_only = yes
+	trigger = { tag = GRE has_war_with = TUR TUR = { has_country_flag = TUR_islamist_collapse } }
 
 	option = {
 		name = byz_tur.20.a
-		ai_chance = { factor = 65 }
+		ai_chance = { factor = 55 }
+		set_country_flag = BYZ_nr_peace
 		if = {
 			limit = { has_war_with = TUR }
 			white_peace = TUR
@@ -72,10 +74,25 @@ country_event = {
 
 	option = {
 		name = byz_tur.20.b
-		ai_chance = { factor = 35 }
+		ai_chance = { factor = 20 }
+		set_country_flag = BYZ_nr_advance
 		add_war_support = 0.05
 		add_political_power = 50
 		BYZ_end_anatolian_protocol = yes
+	}
+
+	option = {
+		name = byz_tur.20.c
+		ai_chance = { factor = 25 }
+		set_country_flag = BYZ_nr_frontier
+		white_peace = TUR
+		BYZ_end_anatolian_protocol = yes
+		if = {
+			limit = { TUR = { exists = yes NOT = { has_war_with = GRE } } }
+			diplomatic_relation = { country = TUR relation = non_aggression_pact active = yes }
+		}
+		add_political_power = 50
+		army_experience = 15
 	}
 }
 

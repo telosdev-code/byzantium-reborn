@@ -1,0 +1,317 @@
+add_namespace = byz_nation
+
+country_event = {
+	id = byz_nation.1
+	title = byz_nation.1.t
+	desc = byz_nation.1.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = byz_nation.1.a
+		ai_chance = { factor = 55 }
+		BYZ_nr_gain_identity = { POINTS = 15 }
+		set_country_flag = BYZ_nr_local_language
+		add_political_power = -20
+		if = {
+			limit = { BYZ_nr_winning_platform = yes has_country_flag = BYZ_pledge_minorities }
+			add_political_power = 30
+			add_stability = 0.02
+		}
+	}
+
+	option = {
+		name = byz_nation.1.b
+		ai_chance = { factor = 45 }
+		BYZ_nr_gain_identity = { POINTS = 10 }
+		set_country_flag = BYZ_nr_registrars
+		add_political_power = 15
+		if = {
+			limit = { BYZ_nr_winning_platform = yes has_country_flag = BYZ_pledge_hellenisation }
+			add_political_power = 30
+			add_stability = 0.02
+		}
+	}
+}
+
+country_event = {
+	id = byz_nation.2
+	title = byz_nation.2.t
+	desc = byz_nation.2.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = byz_nation.2.a
+		ai_chance = { factor = 55 }
+		BYZ_nr_gain_identity = { POINTS = 10 }
+		add_stability = 0.02
+		if = { limit = { has_country_flag = BYZ_nr_local_language } add_political_power = 15 }
+	}
+
+	option = {
+		name = byz_nation.2.b
+		ai_chance = { factor = 45 }
+		army_experience = 15
+		add_war_support = 0.04
+		if = { limit = { has_country_flag = BYZ_nr_registrars } BYZ_nr_gain_identity = { POINTS = 5 } }
+	}
+}
+
+country_event = {
+	id = byz_nation.3
+	title = byz_nation.3.t
+	desc = byz_nation.3.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = byz_nation.3.a
+		ai_chance = { factor = 100 }
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = byz_nation.4
+	title = byz_nation.4.t
+	desc = byz_nation.4.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = byz_nation.4.a
+		ai_chance = { factor = 50 }
+		set_country_flag = BYZ_nr_homesteads
+		add_stability = 0.04
+		BYZ_nr_gain_identity = { POINTS = 5 }
+		custom_effect_tooltip = BYZ_nr_families_tt
+	}
+
+	option = {
+		name = byz_nation.4.b
+		ai_chance = { factor = 50 }
+		set_country_flag = BYZ_nr_societies
+		BYZ_nr_grant_funds = { AMOUNT = 1 }
+		custom_effect_tooltip = BYZ_nr_pool_tt
+	}
+}
+
+country_event = {
+	id = byz_nation.5
+	title = byz_nation.5.t
+	desc = byz_nation.5.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = byz_nation.5.a
+		ai_chance = { factor = 50 }
+		BYZ_nr_grant_funds = { AMOUNT = 2 }
+	}
+
+	option = {
+		name = byz_nation.5.b
+		ai_chance = { factor = 50 }
+		BYZ_build_home_industry = { STATE = 731 SLOTS = 2 TYPE = arms_factory LEVEL = 1 }
+		BYZ_nr_gain_identity = { POINTS = 5 }
+	}
+}
+
+country_event = {
+	id = byz_nation.10
+	hidden = yes
+	is_triggered_only = yes
+	trigger = {
+		tag = GRE
+		has_completed_focus = BYZ_nr_return
+		check_variable = { BYZ_nr_wave < 4 }
+	}
+	immediate = {
+		if = {
+			limit = {
+				BYZ_nr_governing = yes
+				any_owned_state = { is_controlled_by = ROOT is_core_of = ROOT }
+			}
+			add_to_variable = { BYZ_nr_wave = 1 }
+			BYZ_nr_settle = { SIZE = 40000 }
+			if = { limit = { has_stability > 0.59 } BYZ_nr_settle = { SIZE = 10000 } }
+			if = { limit = { has_country_flag = BYZ_nr_homesteads } BYZ_nr_settle = { SIZE = 10000 } }
+			if = { limit = { has_completed_focus = BYZ_nr_maturity } BYZ_nr_settle = { SIZE = 10000 } }
+			if = { limit = { has_country_flag = BYZ_nr_victory } BYZ_nr_settle = { SIZE = 10000 } }
+			country_event = { id = byz_nation.11 }
+			if = {
+				limit = { check_variable = { BYZ_nr_wave < 4 } }
+				country_event = { id = byz_nation.10 days = 180 }
+			}
+		}
+		else = { country_event = { id = byz_nation.10 days = 60 } }
+	}
+}
+
+country_event = {
+	id = byz_nation.11
+	title = byz_nation.11.t
+	desc = byz_nation.11.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = byz_nation.11.a
+		trigger = { NOT = { has_country_flag = BYZ_nr_crew } }
+		ai_chance = { factor = 22 }
+		set_country_flag = BYZ_nr_crew
+		BYZ_build_home_industry = { STATE = 47 SLOTS = 2 TYPE = industrial_complex LEVEL = 1 }
+	}
+
+	option = {
+		name = byz_nation.11.b
+		ai_chance = { factor = 20 }
+		add_tech_bonus = { name = BYZ_nr_return bonus = 1.0 uses = 1 category = industry }
+		BYZ_nr_gain_identity = { POINTS = 5 }
+	}
+
+	option = {
+		name = byz_nation.11.c
+		ai_chance = { factor = 20 }
+		BYZ_nr_settle = { SIZE = 15000 }
+		add_stability = 0.01
+	}
+
+	option = {
+		name = byz_nation.11.e
+		ai_chance = { factor = 23 }
+		add_manpower = 7500
+		army_experience = 8
+	}
+
+	option = {
+		name = byz_nation.11.f
+		ai_chance = { factor = 15 }
+		BYZ_nr_grant_funds = { AMOUNT = 1 }
+		add_political_power = 15
+	}
+}
+
+country_event = {
+	id = byz_nation.20
+	title = byz_nation.20.t
+	desc = byz_nation.20.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { tag = GRE has_capitulated = no }
+
+	option = {
+		name = byz_nation.20.a
+		ai_chance = { factor = 50 }
+		add_manpower = 8000
+		army_experience = 10
+	}
+
+	option = {
+		name = byz_nation.20.b
+		ai_chance = { factor = 50 }
+		BYZ_build_home_industry = { STATE = 47 SLOTS = 2 TYPE = industrial_complex LEVEL = 1 }
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = byz_nation.21
+	title = byz_nation.21.t
+	desc = byz_nation.21.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = byz_nation.21.a
+		ai_chance = { factor = 55 }
+		add_stability = 0.03
+		BYZ_nr_gain_identity = { POINTS = 10 }
+		BYZ_nr_grant_funds = { AMOUNT = 1 }
+	}
+
+	option = {
+		name = byz_nation.21.b
+		ai_chance = { factor = 45 }
+		BYZ_build_home_industry = { STATE = 341 SLOTS = 2 TYPE = industrial_complex LEVEL = 1 }
+		add_equipment_to_stockpile = { type = train_equipment_1 amount = 12 producer = GRE }
+	}
+}
+
+country_event = {
+	id = byz_nation.30
+	title = byz_nation.30.t
+	desc = byz_nation.30.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = byz_nation.30.a
+		ai_chance = { factor = 55 }
+		add_tech_bonus = { name = BYZ_nr_table bonus = 1.0 uses = 1 category = electronics }
+		BYZ_nr_grant_funds = { AMOUNT = 2 }
+	}
+
+	option = {
+		name = byz_nation.30.b
+		ai_chance = { factor = 45 }
+		add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 450 producer = GRE }
+		add_manpower = 15000
+	}
+}
+
+country_event = {
+	id = byz_nation.31
+	title = byz_nation.31.t
+	desc = byz_nation.31.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	trigger = { BYZ_nr_can_exchange = yes }
+
+	option = {
+		name = byz_nation.31.a
+		trigger = { BYZ_nr_can_exchange = yes }
+		ai_chance = { factor = 60 }
+		if = {
+			limit = { BYZ_nr_can_exchange = yes }
+			give_guarantee = GRE
+			GRE = {
+				give_guarantee = ROOT
+				country_event = { id = byz_nation.32 days = 1 }
+			}
+		}
+	}
+
+	option = {
+		name = byz_nation.31.b
+		ai_chance = { factor = 40 }
+		GRE = { country_event = { id = byz_nation.33 days = 1 } }
+	}
+}
+
+country_event = {
+	id = byz_nation.32
+	title = byz_nation.32.t
+	desc = byz_nation.32.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = byz_nation.32.a
+		ai_chance = { factor = 100 }
+	}
+}
+
+country_event = {
+	id = byz_nation.33
+	title = byz_nation.33.t
+	desc = byz_nation.33.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = byz_nation.33.a
+		ai_chance = { factor = 100 }
+	}
+}

@@ -1,0 +1,173 @@
+# Only called for GRE. Keep programme finance separate from the election debt.
+BYZ_nr_initialize = {
+	if = {
+		limit = { NOT = { has_country_flag = BYZ_nr_initialized } }
+		set_country_flag = BYZ_nr_initialized
+		set_variable = { BYZ_nr_identity = 0 }
+		set_variable = { BYZ_nr_farms = 0 }
+		set_variable = { BYZ_nr_works = 0 }
+		set_variable = { BYZ_nr_sectors = 0 }
+		set_variable = { BYZ_nr_funds = 0 }
+		set_variable = { BYZ_nr_liability = 0 }
+		set_variable = { BYZ_nr_arrivals = 0 }
+		set_variable = { BYZ_nr_partners = 0 }
+		if = {
+			limit = { has_start_date < 1939.1.1 date < 1936.1.8 has_idea = BYZ_turk_opposition }
+			add_ideas = BYZ_nr_unfinished
+		}
+		else_if = {
+			limit = { NOT = { has_start_date < 1939.1.1 } }
+			set_variable = { BYZ_nr_identity = 30 }
+		}
+	}
+}
+
+BYZ_nr_gain_identity = {
+	add_to_variable = { BYZ_nr_identity = $POINTS$ tooltip = BYZ_nr_identity_tt }
+	clamp_variable = { var = BYZ_nr_identity min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { BYZ_nr_identity > 39 } has_idea = BYZ_nr_unfinished }
+		remove_ideas = BYZ_nr_unfinished
+	}
+}
+
+BYZ_nr_grant_funds = {
+	add_to_variable = { BYZ_nr_funds = $AMOUNT$ tooltip = BYZ_nr_funds_tt }
+}
+
+BYZ_nr_clear_laws = {
+	if = { limit = { has_idea = BYZ_nr_law_metaxas } remove_ideas = BYZ_nr_law_metaxas }
+	if = { limit = { has_idea = BYZ_nr_law_workers } remove_ideas = BYZ_nr_law_workers }
+	if = { limit = { has_idea = BYZ_nr_law_coalition } remove_ideas = BYZ_nr_law_coalition }
+	if = { limit = { has_idea = BYZ_nr_law_civic } remove_ideas = BYZ_nr_law_civic }
+	if = { limit = { has_idea = BYZ_nr_law_republic } remove_ideas = BYZ_nr_law_republic }
+	if = { limit = { has_idea = BYZ_nr_law_imperial } remove_ideas = BYZ_nr_law_imperial }
+	if = { limit = { has_idea = BYZ_nr_law_charter } remove_ideas = BYZ_nr_law_charter }
+}
+
+BYZ_nr_update_law = {
+	if = {
+		limit = { has_country_flag = BYZ_branch_metaxas }
+		if = {
+			limit = { NOT = { has_idea = BYZ_nr_law_metaxas } }
+			BYZ_nr_clear_laws = yes
+			add_ideas = BYZ_nr_law_metaxas
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = BYZ_branch_socialist }
+		if = {
+			limit = { NOT = { has_idea = BYZ_nr_law_workers } }
+			BYZ_nr_clear_laws = yes
+			add_ideas = BYZ_nr_law_workers
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = BYZ_branch_socdem }
+		if = {
+			limit = { NOT = { has_idea = BYZ_nr_law_coalition } }
+			BYZ_nr_clear_laws = yes
+			add_ideas = BYZ_nr_law_coalition
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = BYZ_route_democracy }
+		if = {
+			limit = { NOT = { has_idea = BYZ_nr_law_civic } }
+			BYZ_nr_clear_laws = yes
+			add_ideas = BYZ_nr_law_civic
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = BYZ_branch_military_republic }
+		if = {
+			limit = { NOT = { has_idea = BYZ_nr_law_republic } }
+			BYZ_nr_clear_laws = yes
+			add_ideas = BYZ_nr_law_republic
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = BYZ_route_auth_george }
+		if = {
+			limit = { NOT = { has_idea = BYZ_nr_law_imperial } }
+			BYZ_nr_clear_laws = yes
+			add_ideas = BYZ_nr_law_imperial
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = BYZ_route_const_george }
+		if = {
+			limit = { NOT = { has_idea = BYZ_nr_law_charter } }
+			BYZ_nr_clear_laws = yes
+			add_ideas = BYZ_nr_law_charter
+		}
+	}
+	else = { BYZ_nr_clear_laws = yes }
+}
+
+# Avoid reusing the wave size variable in state scope. Each increment has
+# the same country ledger entry and state population grant.
+BYZ_nr_settle = {
+	random_owned_controlled_state = {
+		limit = { is_core_of = ROOT }
+		add_manpower = $SIZE$
+	}
+	add_to_variable = { BYZ_nr_arrivals = $SIZE$ tooltip = BYZ_nr_arrival_tt }
+}
+
+BYZ_nr_hold_the_line = {
+	if = {
+		limit = {
+			tag = GRE
+			NOT = { has_country_flag = BYZ_nr_victory }
+			NOT = { has_country_flag = BYZ_nr_breakthrough }
+		}
+		set_country_flag = BYZ_nr_victory
+		BYZ_nr_gain_identity = { POINTS = 10 }
+		add_war_support = 0.03
+	}
+}
+
+# Recount after the existing EMTO expulsion pass. Benefits follow actual
+# partners, even if they change government or become subjects.
+BYZ_nr_review_partners = {
+	if = {
+		limit = { OR = { has_country_flag = BYZ_emto_established has_country_flag = BYZ_nr_review_active } }
+		set_variable = { BYZ_nr_partners = 0 }
+		if = {
+			limit = { has_country_flag = BYZ_emto_established BYZ_nr_free_democracy = yes }
+			set_country_flag = BYZ_nr_review_active
+			every_other_country = {
+				limit = { BYZ_nr_partner = yes }
+				GRE = { add_to_variable = { BYZ_nr_partners = 1 } }
+			}
+		}
+		else = { clr_country_flag = BYZ_nr_review_active }
+		every_country = {
+			limit = {
+				OR = {
+					tag = GRE
+					has_country_flag = BYZ_emto_member
+					has_idea = BYZ_nr_procurement
+					has_idea = BYZ_nr_mandate
+				}
+			}
+			if = {
+				limit = {
+					OR = { tag = GRE BYZ_nr_partner = yes }
+					GRE = { has_completed_focus = BYZ_nr_market check_variable = { BYZ_nr_partners > 1 } }
+				}
+				if = { limit = { NOT = { has_idea = BYZ_nr_procurement } } add_ideas = BYZ_nr_procurement }
+			}
+			else_if = { limit = { has_idea = BYZ_nr_procurement } remove_ideas = BYZ_nr_procurement }
+			if = {
+				limit = {
+					OR = { tag = GRE BYZ_nr_partner = yes }
+					GRE = { has_completed_focus = BYZ_nr_council check_variable = { BYZ_nr_partners > 2 } }
+				}
+				if = { limit = { NOT = { has_idea = BYZ_nr_mandate } } add_ideas = BYZ_nr_mandate }
+			}
+			else_if = { limit = { has_idea = BYZ_nr_mandate } remove_ideas = BYZ_nr_mandate }
+		}
+	}
+}

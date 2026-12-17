@@ -1,0 +1,43 @@
+BYZ_nr_identity_office = {
+	icon = generic_political_actions
+	priority = 86
+	allowed = { original_tag = GRE }
+	visible = {
+		tag = GRE
+		has_completed_focus = BYZ_nr_citizens
+		NOT = { has_completed_focus = BYZ_nr_nation }
+	}
+}
+
+BYZ_nr_rural = {
+	icon = generic_economy
+	priority = 83
+	allowed = { original_tag = GRE }
+	visible = {
+		tag = GRE
+		has_completed_focus = BYZ_nr_survey
+		NOT = { check_variable = { BYZ_nr_farms > 5 } }
+	}
+}
+
+BYZ_nr_finance = {
+	icon = generic_economy
+	priority = 81
+	allowed = { original_tag = GRE }
+	visible = {
+		tag = GRE
+		has_completed_focus = BYZ_nr_plan
+		OR = { NOT = { check_variable = { BYZ_nr_works > 11 } } check_variable = { BYZ_nr_liability > 0 } }
+	}
+}
+
+BYZ_nr_works_office = {
+	icon = generic_economy
+	priority = 82
+	allowed = { original_tag = GRE }
+	visible = {
+		tag = GRE
+		has_completed_focus = BYZ_nr_plan
+		OR = { NOT = { check_variable = { BYZ_nr_works > 11 } } has_active_mission = BYZ_nr_deadline }
+	}
+}

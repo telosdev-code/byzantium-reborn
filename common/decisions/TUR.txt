@@ -59,6 +59,10 @@ TUR_anatolian_crusade_category = {
 
 		complete_effect = {
 			set_country_flag = TUR_anatolian_offensive_succeeded
+			GRE = {
+				set_country_flag = BYZ_nr_breakthrough
+				country_event = { id = byz_nation.20 days = 1 }
+			}
 			BYZ_end_anatolian_protocol = yes
 			if = { limit = { has_idea = TUR_fragile_fascist_coalition } remove_ideas = TUR_fragile_fascist_coalition }
 			add_stability = 0.10

@@ -179,7 +179,8 @@ BYZ_TUR_trigger_collapse_and_kurdish_revolt_effect = {
 				remove_mission = BYZ_hold_anatolia_mission
 			}
 			if = {
-				limit = { has_war_with = TUR }
+				limit = { tag = GRE has_war_with = TUR }
+				BYZ_nr_hold_the_line = yes
 				country_event = { id = byz_tur.20 days = 1 }
 			}
 		}

@@ -35,7 +35,7 @@ guiTypes = {
 	containerWindowType = {
 		name = "BYZ_imperial_ledger_window"
 		position = { x = 560 y = 110 }
-		size = { width = 500 height = 465 }
+		size = { width = 500 height = 545 }
 		moveable = yes
 
 		background = {
@@ -267,6 +267,17 @@ guiTypes = {
 			maxHeight = 45
 			pdx_tooltip = "BYZ_LEDGER_REGIONAL_TT"
 			pdx_tooltip_delayed = "BYZ_LEDGER_REGIONAL_TT_DELAYED"
+		}
+
+		instantTextBoxType = {
+			name = "BYZ_row_nation_text"
+			position = { x = 20 y = 455 }
+			font = "hoi_16mbs"
+			text = "BYZ_nr_ledger"
+			format = left
+			maxWidth = 460
+			maxHeight = 78
+			pdx_tooltip = "BYZ_nr_ledger_tt"
 		}
 	}
 }

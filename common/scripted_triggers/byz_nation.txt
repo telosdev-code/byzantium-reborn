@@ -1,0 +1,57 @@
+# Country scope. Actual tag prevents duplicate programmes in a civil war.
+BYZ_nr_governing = {
+	tag = GRE
+	has_country_flag = BYZ_1936_crisis_resolved
+	has_civil_war = no
+	has_capitulated = no
+	NOT = { has_country_flag = BYZ_subordinated_regime }
+}
+
+BYZ_nr_winning_platform = {
+	OR = {
+		AND = { has_country_flag = BYZ_backing_democrats has_country_flag = BYZ_election_won_democrats }
+		AND = { has_country_flag = BYZ_backing_royalists has_country_flag = BYZ_election_won_royalists }
+	}
+}
+
+BYZ_nr_free_democracy = {
+	has_country_flag = BYZ_route_democracy
+	has_government = democratic
+	BYZ_is_fail_state = no
+}
+
+# Evaluated on the foreign partner, including during each weekly recount.
+BYZ_nr_partner = {
+	exists = yes
+	is_subject = no
+	has_country_flag = BYZ_emto_member
+	NOT = { has_war_with = GRE }
+}
+
+BYZ_nr_has_constitution = {
+	OR = {
+		has_country_flag = BYZ_branch_metaxas
+		has_country_flag = BYZ_branch_socialist
+		has_country_flag = BYZ_branch_socdem
+		has_country_flag = BYZ_route_democracy
+		has_country_flag = BYZ_branch_military_republic
+		has_country_flag = BYZ_route_auth_george
+		has_country_flag = BYZ_route_const_george
+	}
+}
+
+BYZ_nr_can_exchange = {
+	BYZ_nr_partner = yes
+	has_war = no
+	NOT = { has_global_flag = BYZ_anatolian_protocol_active }
+	NOT = { is_in_faction_with = GRE }
+	NOT = { has_guaranteed = GRE }
+	NOT = { is_guaranteed_by = GRE }
+	GRE = {
+		exists = yes
+		has_war = no
+		BYZ_nr_free_democracy = yes
+		has_country_flag = BYZ_emto_established
+		has_completed_focus = BYZ_nr_congress
+	}
+}

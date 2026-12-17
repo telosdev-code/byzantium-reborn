@@ -9182,4 +9182,697 @@ focus_tree = {
 			BYZ_sync_regional_order_effect = yes
 		}
 	}
+
+	# A Nation of Romans | Citizenship, development, Anatolia and EMTO
+	focus = {
+		id = BYZ_nr_citizens
+		icon = GFX_focus_generic_court
+		x = 53
+		y = 7
+		cost = 5
+		available = {
+			BYZ_nr_governing = yes
+		}
+		ai_will_do = { factor = 28 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			BYZ_nr_gain_identity = { POINTS = 10 }
+			custom_effect_tooltip = BYZ_nr_districts_tt
+			country_event = { id = byz_nation.1 }
+		}
+	}
+
+	focus = {
+		id = BYZ_nr_schools
+		icon = GFX_focus_research
+		prerequisite = { focus = BYZ_nr_citizens }
+		x = 52
+		y = 8
+		cost = 5
+		available = {
+			BYZ_nr_governing = yes
+		}
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			BYZ_nr_gain_identity = { POINTS = 10 }
+			add_tech_bonus = { name = BYZ_nr_schools bonus = 1.0 uses = 1 category = electronics }
+		}
+	}
+
+	focus = {
+		id = BYZ_nr_offices
+		icon = GFX_focus_generic_workers
+		prerequisite = { focus = BYZ_nr_citizens }
+		x = 54
+		y = 8
+		cost = 5
+		available = {
+			BYZ_nr_governing = yes
+		}
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			BYZ_nr_gain_identity = { POINTS = 10 }
+			add_political_power = 40
+		}
+	}
+
+	focus = {
+		id = BYZ_nr_curriculum
+		icon = GFX_focus_generic_court
+		prerequisite = { focus = BYZ_nr_schools }
+		x = 52
+		y = 9
+		cost = 5
+		available = {
+			BYZ_nr_governing = yes
+		}
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			BYZ_nr_gain_identity = { POINTS = 10 }
+			country_event = { id = byz_nation.2 }
+		}
+	}
+
+	focus = {
+		id = BYZ_nr_oath
+		icon = GFX_focus_generic_military_academy
+		prerequisite = { focus = BYZ_nr_offices }
+		x = 54
+		y = 9
+		cost = 5
+		available = {
+			BYZ_nr_governing = yes
+		}
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			BYZ_nr_gain_identity = { POINTS = 10 }
+			add_manpower = 12000
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = BYZ_nr_nation
+		icon = GFX_focus_generic_the_giant_wakes
+		prerequisite = { focus = BYZ_nr_curriculum }
+		prerequisite = { focus = BYZ_nr_oath }
+		x = 53
+		y = 10
+		cost = 6
+		available = {
+			BYZ_nr_governing = yes
+			BYZ_nr_has_constitution = yes
+			check_variable = { BYZ_nr_identity > 74 }
+		}
+		ai_will_do = { factor = 28 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_ideas = BYZ_nr_nation_idea
+			BYZ_nr_update_law = yes
+			custom_effect_tooltip = BYZ_nr_law_tt
+			country_event = { id = byz_nation.3 }
+		}
+	}
+
+	focus = {
+		id = BYZ_nr_survey
+		icon = GFX_focus_generic_land_reclamation
+		x = 59
+		y = 7
+		cost = 5
+		available = {
+			BYZ_nr_governing = yes
+		}
+		ai_will_do = { factor = 30 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			set_temp_variable = { BYZ_pol_delta = 10 }
+			BYZ_shift_agrarian_effect = yes
+			if = {
+				limit = {
+					BYZ_nr_winning_platform = yes
+					OR = { has_country_flag = BYZ_pledge_land_reform has_country_flag = BYZ_pledge_grain_prices }
+				}
+				custom_effect_tooltip = BYZ_nr_rural_pledge_tt
+				hidden_effect = { add_political_power = 25 }
+			}
+			custom_effect_tooltip = BYZ_nr_rural_tt
+		}
+	}
+
+	focus = {
+		id = BYZ_nr_tenure
+		icon = GFX_focus_generic_court
+		prerequisite = { focus = BYZ_nr_survey }
+		x = 58
+		y = 8
+		cost = 5
+		available = {
+			BYZ_nr_governing = yes
+			has_country_flag = BYZ_agrarian_crisis_resolved
+		}
+		ai_will_do = { factor = 21 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			BYZ_nr_gain_identity = { POINTS = 5 }
+			country_event = { id = byz_nation.4 }
+		}
+	}
+
+	focus = {
+		id = BYZ_nr_tractors
+		icon = GFX_goal_generic_army_motorized
+		prerequisite = { focus = BYZ_nr_tenure }
+		x = 58
+		y = 9
+		cost = 6
+		available = {
+			BYZ_nr_governing = yes
+			check_variable = { BYZ_nr_farms > 1 }
+		}
+		ai_will_do = { factor = 20 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_manpower = 18000
+			if = { limit = { has_country_flag = BYZ_nr_societies } add_manpower = 10000 }
+			add_tech_bonus = { name = BYZ_nr_tractors bonus = 1.0 uses = 1 category = motorized_equipment }
+		}
+	}
+
+	focus = {
+		id = BYZ_nr_mills
+		icon = GFX_focus_generic_modernize_industry
+		prerequisite = { focus = BYZ_nr_tractors }
+		x = 58
+		y = 10
+		cost = 6
+		available = {
+			BYZ_nr_governing = yes
+			check_variable = { BYZ_nr_farms > 3 }
+		}
+		ai_will_do = { factor = 18 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			BYZ_build_home_industry = { STATE = 731 SLOTS = 2 TYPE = industrial_complex LEVEL = 1 }
+			add_manpower = 12000
+			add_ideas = BYZ_nr_harvest
+			BYZ_nr_grant_funds = { AMOUNT = 2 }
+		}
+	}
+
+	focus = {
+		id = BYZ_nr_clinics
+		icon = GFX_focus_generic_manpower
+		prerequisite = { focus = BYZ_nr_survey }
+		x = 60
+		y = 8
+		cost = 5
+		available = {
+			BYZ_nr_governing = yes
+		}
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_ideas = BYZ_nr_health_service
+			BYZ_nr_gain_identity = { POINTS = 5 }
+		}
+	}
+
+	focus = {
+		id = BYZ_nr_women
+		icon = GFX_focus_generic_workers
+		prerequisite = { focus = BYZ_nr_clinics }
+		x = 60
+		y = 9
+		cost = 5
+		available = {
+			BYZ_nr_governing = yes
+		}
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_ideas = BYZ_nr_labour
+			BYZ_nr_gain_identity = { POINTS = 5 }
+		}
+	}
+
+	focus = {
+		id = BYZ_nr_reserve
+		icon = GFX_focus_generic_military_academy
+		prerequisite = { focus = BYZ_nr_women }
+		x = 60
+		y = 10
+		cost = 6
+		available = {
+			BYZ_nr_governing = yes
+			OR = { date > 1938.1.1 has_war = yes }
+		}
+		ai_will_do = { factor = 16 }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_ideas = BYZ_nr_reserve_idea
+			army_experience = 12
+		}
+	}
+
+	focus = {
+		id = BYZ_nr_plan
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 65
+		y = 7
+		cost = 5
+		available = {
+			BYZ_nr_governing = yes
+		}
+		ai_will_do = { factor = 24 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			BYZ_nr_grant_funds = { AMOUNT = 2 }
+			custom_effect_tooltip = BYZ_nr_plan_tt
+			activate_mission = BYZ_nr_deadline
+		}
+	}
+
+	focus = {
+		id = BYZ_nr_bank
+		icon = GFX_focus_generic_court
+		prerequisite = { focus = BYZ_nr_plan }
+		x = 64
+		y = 8
+		cost = 5
+		available = {
+			BYZ_nr_governing = yes
+		}
+		ai_will_do = { factor = 21 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			BYZ_nr_grant_funds = { AMOUNT = 1 }
+			if = { limit = { has_completed_focus = BYZ_dem_econ_foreign_credit_hubs } BYZ_nr_grant_funds = { AMOUNT = 1 } }
+			custom_effect_tooltip = BYZ_nr_lines_tt
+		}
+	}
+
+	focus = {
+		id = BYZ_nr_board
+		icon = GFX_focus_generic_modernize_industry
+		prerequisite = { focus = BYZ_nr_plan }
+		x = 66
+		y = 8
+		cost = 5
+		available = {
+			BYZ_nr_governing = yes
+			check_variable = { BYZ_nr_sectors > 1 }
+		}
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_tech_bonus = { name = BYZ_nr_board bonus = 1.0 uses = 1 category = industry }
+			BYZ_nr_grant_funds = { AMOUNT = 1 }
+		}
+	}
+
+	focus = {
+		id = BYZ_nr_expansion
+		icon = GFX_focus_generic_industry_3
+		prerequisite = { focus = BYZ_nr_bank }
+		prerequisite = { focus = BYZ_nr_board }
+		x = 65
+		y = 9
+		cost = 6
+		available = {
+			BYZ_nr_governing = yes
+			check_variable = { BYZ_nr_sectors > 3 }
+		}
+		ai_will_do = { factor = 22 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			BYZ_nr_grant_funds = { AMOUNT = 2 }
+			country_event = { id = byz_nation.5 }
+		}
+	}
+
+	focus = {
+		id = BYZ_nr_maturity
+		icon = GFX_focus_generic_the_giant_wakes
+		prerequisite = { focus = BYZ_nr_expansion }
+		x = 65
+		y = 10
+		cost = 6
+		available = {
+			BYZ_nr_governing = yes
+			check_variable = { BYZ_nr_works > 7 }
+		}
+		ai_will_do = { factor = 20 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_ideas = BYZ_nr_industry
+			BYZ_build_home_industry = { STATE = 797 SLOTS = 3 TYPE = industrial_complex LEVEL = 2 }
+			BYZ_nr_gain_identity = { POINTS = 5 }
+		}
+	}
+
+	focus = {
+		id = BYZ_nr_return
+		icon = GFX_focus_generic_little_entente
+		prerequisite = { focus = BYZ_nr_citizens }
+		x = 50
+		y = 8
+		cost = 5
+		available = {
+			BYZ_nr_governing = yes
+		}
+		ai_will_do = { factor = 20 }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_nr_ships_tt
+			set_variable = { BYZ_nr_wave = 0 }
+			country_event = { id = byz_nation.10 days = 30 }
+		}
+	}
+
+	focus = {
+		id = BYZ_nr_miracle
+		icon = GFX_focus_generic_home_defense
+		x = 71
+		y = 7
+		cost = 5
+		available = {
+			BYZ_nr_governing = yes
+			has_country_flag = BYZ_nr_victory
+		}
+		ai_will_do = { factor = 30 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_stability = 0.04
+			add_political_power = 35
+			BYZ_nr_gain_identity = { POINTS = 5 }
+		}
+	}
+
+	focus = {
+		id = BYZ_nr_lessons
+		icon = GFX_focus_generic_military_academy
+		prerequisite = { focus = BYZ_nr_miracle }
+		x = 70
+		y = 8
+		cost = 5
+		available = {
+			BYZ_nr_governing = yes
+		}
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			army_experience = 25
+			add_tech_bonus = { name = BYZ_nr_lessons bonus = 1.0 uses = 1 category = logistics_tech }
+		}
+	}
+
+	focus = {
+		id = BYZ_nr_veterans
+		icon = GFX_focus_generic_land_reclamation
+		prerequisite = { focus = BYZ_nr_miracle }
+		x = 72
+		y = 8
+		cost = 5
+		available = {
+			BYZ_nr_governing = yes
+			NOT = { has_war_with = TUR }
+		}
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			country_event = { id = byz_nation.21 }
+		}
+	}
+
+	focus = {
+		id = BYZ_nr_settlement
+		icon = GFX_focus_generic_diplomatic_treaty
+		prerequisite = { focus = BYZ_nr_lessons }
+		x = 70
+		y = 9
+		cost = 5
+		available = {
+			BYZ_nr_governing = yes
+			NOT = { has_global_flag = BYZ_anatolian_protocol_active }
+		}
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_nr_peace_tt
+			if = {
+				limit = { has_country_flag = BYZ_nr_frontier }
+				add_ideas = BYZ_nr_frontier_service
+				if = {
+					limit = { KUR = { exists = yes is_subject = no NOT = { has_war_with = GRE } } }
+					KUR = { add_opinion_modifier = { target = GRE modifier = BYZ_diplomatic_mission } }
+				}
+			}
+			else_if = {
+				limit = { has_country_flag = BYZ_nr_advance }
+				add_timed_idea = { idea = BYZ_nr_long_march days = 365 }
+				army_experience = 20
+			}
+			else = {
+				BYZ_nr_grant_funds = { AMOUNT = 2 }
+				BYZ_build_home_industry = { STATE = 340 SLOTS = 2 TYPE = industrial_complex LEVEL = 1 }
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_nr_repair
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = BYZ_nr_veterans }
+		x = 72
+		y = 9
+		cost = 5
+		available = {
+			BYZ_nr_governing = yes
+			339 = { is_owned_and_controlled_by = ROOT is_core_of = ROOT }
+			340 = { is_owned_and_controlled_by = ROOT is_core_of = ROOT }
+			347 = { is_owned_and_controlled_by = ROOT is_core_of = ROOT }
+		}
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			BYZ_build_home_industry = { STATE = 339 SLOTS = 2 TYPE = industrial_complex LEVEL = 1 }
+			339 = {
+				if = {
+					limit = { free_building_slots = { building = infrastructure size > 0 } }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+			340 = {
+				if = {
+					limit = { free_building_slots = { building = infrastructure size > 0 } }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+			347 = {
+				if = {
+					limit = { free_building_slots = { building = infrastructure size > 0 } }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = BYZ_nr_vindicated
+		icon = GFX_focus_generic_treaty
+		prerequisite = { focus = BYZ_nr_settlement }
+		prerequisite = { focus = BYZ_nr_repair }
+		x = 71
+		y = 10
+		cost = 5
+		available = {
+			BYZ_nr_governing = yes
+			NOT = { has_war_with = TUR }
+		}
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			BYZ_nr_gain_identity = { POINTS = 10 }
+			add_stability = 0.03
+			add_manpower = 10000
+			BYZ_nr_grant_funds = { AMOUNT = 1 }
+		}
+	}
+
+	focus = {
+		id = BYZ_nr_congress
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 77
+		y = 7
+		cost = 6
+		available = {
+			BYZ_nr_governing = yes
+			BYZ_nr_free_democracy = yes
+			has_country_flag = BYZ_emto_established
+			has_completed_focus = BYZ_emto_joint_readiness
+			check_variable = { BYZ_nr_partners > 0 }
+			NOT = { has_global_flag = BYZ_anatolian_protocol_active }
+		}
+		ai_will_do = { factor = 16 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_nr_guarantee_tt
+			custom_effect_tooltip = BYZ_nr_quorum_tt
+			add_political_power = 35
+		}
+	}
+
+	focus = {
+		id = BYZ_nr_market
+		icon = GFX_focus_generic_industry_2
+		prerequisite = { focus = BYZ_nr_congress }
+		x = 76
+		y = 8
+		cost = 6
+		available = {
+			BYZ_nr_governing = yes
+			BYZ_nr_free_democracy = yes
+			has_country_flag = BYZ_emto_established
+			check_variable = { BYZ_nr_partners > 1 }
+		}
+		ai_will_do = { factor = 16 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			custom_effect_tooltip = BYZ_nr_quorum_tt
+			BYZ_nr_grant_funds = { AMOUNT = 1 }
+		}
+	}
+
+	focus = {
+		id = BYZ_nr_watch
+		icon = GFX_goal_byz_navy
+		prerequisite = { focus = BYZ_nr_congress }
+		x = 78
+		y = 8
+		cost = 6
+		available = {
+			BYZ_nr_governing = yes
+			BYZ_nr_free_democracy = yes
+			has_country_flag = BYZ_emto_established
+			187 = { is_owned_and_controlled_by = ROOT is_core_of = ROOT }
+		}
+		ai_will_do = { factor = 16 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			navy_experience = 25
+			air_experience = 15
+			187 = {
+				if = {
+					limit = { free_building_slots = { building = infrastructure size > 0 } }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+			187 = { add_extra_state_shared_building_slots = 1 }
+		}
+	}
+
+	focus = {
+		id = BYZ_nr_armaments
+		icon = GFX_goal_generic_army_artillery
+		prerequisite = { focus = BYZ_nr_market }
+		x = 76
+		y = 9
+		cost = 6
+		available = {
+			BYZ_nr_governing = yes
+			BYZ_nr_free_democracy = yes
+			has_country_flag = BYZ_emto_established
+			check_variable = { BYZ_nr_partners > 1 }
+			check_variable = { BYZ_nr_sectors > 3 }
+		}
+		ai_will_do = { factor = 16 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			BYZ_build_home_industry = { STATE = 731 SLOTS = 3 TYPE = arms_factory LEVEL = 2 }
+			add_tech_bonus = { name = BYZ_nr_armaments bonus = 1.0 uses = 1 category = artillery }
+			custom_effect_tooltip = BYZ_nr_quorum_tt
+		}
+	}
+
+	focus = {
+		id = BYZ_nr_council
+		icon = GFX_focus_generic_little_entente
+		prerequisite = { focus = BYZ_nr_watch }
+		x = 78
+		y = 9
+		cost = 6
+		available = {
+			BYZ_nr_governing = yes
+			BYZ_nr_free_democracy = yes
+			has_country_flag = BYZ_emto_established
+			check_variable = { BYZ_nr_partners > 2 }
+		}
+		ai_will_do = { factor = 16 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			army_experience = 30
+			custom_effect_tooltip = BYZ_nr_quorum_tt
+		}
+	}
+
+	focus = {
+		id = BYZ_nr_table
+		icon = GFX_focus_generic_court
+		prerequisite = { focus = BYZ_nr_armaments }
+		prerequisite = { focus = BYZ_nr_council }
+		x = 77
+		y = 10
+		cost = 6
+		available = {
+			BYZ_nr_governing = yes
+			BYZ_nr_free_democracy = yes
+			has_country_flag = BYZ_emto_established
+			check_variable = { BYZ_nr_partners > 2 }
+			has_completed_focus = BYZ_nr_nation
+			has_completed_focus = BYZ_nr_maturity
+			date > 1940.1.1
+		}
+		ai_will_do = { factor = 25 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_ideas = BYZ_nr_seat
+			country_event = { id = byz_nation.30 }
+		}
+	}
 }
