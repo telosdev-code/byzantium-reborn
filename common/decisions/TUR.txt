@@ -59,6 +59,7 @@ TUR_anatolian_crusade_category = {
 
 		complete_effect = {
 			set_country_flag = TUR_anatolian_offensive_succeeded
+			BYZ_end_anatolian_protocol = yes
 			if = { limit = { has_idea = TUR_fragile_fascist_coalition } remove_ideas = TUR_fragile_fascist_coalition }
 			add_stability = 0.10
 			add_war_support = 0.10
@@ -80,7 +81,17 @@ TUR_anatolian_crusade_category = {
 					NOT = { has_country_flag = TUR_anatolian_offensive_succeeded }
 					NOT = { has_country_flag = TUR_islamist_collapse }
 				}
+				# Resolve immediately, but keep diplomacy locked through the armistice choice.
+				BYZ_TUR_trigger_collapse_and_kurdish_revolt_effect = yes
 				country_event = { id = byz_tur.15 days = 1 }
+			}
+			else = { BYZ_end_anatolian_protocol = yes }
+		}
+
+		cancel_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = TUR_armistice_pending } }
+				BYZ_end_anatolian_protocol = yes
 			}
 		}
 	}

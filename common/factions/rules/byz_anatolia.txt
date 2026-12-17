@@ -1,0 +1,8 @@
+# Only added to an existing faction of a belligerent. The trigger is
+# evaluated on the caller, so other members retain their ordinary rights.
+BYZ_anatolian_protocol = {
+	type = call_to_war_rule
+	visible = { always = no }
+	available = { always = no }
+	trigger = { NOT = { has_idea = BYZ_anatolian_nonintervention } }
+}

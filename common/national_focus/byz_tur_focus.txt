@@ -372,6 +372,7 @@ focus_tree = {
 			NOT = { has_country_flag = TUR_islamist_collapse }
 			GRE = {
 				exists = yes
+				is_subject = no
 				NOT = { is_in_faction_with = ROOT }
 				NOT = { has_war_with = ROOT }
 			}
@@ -414,12 +415,17 @@ focus_tree = {
 
 		completion_reward = {
 			clr_country_flag = TUR_preparing_byzantine_war
+			BYZ_begin_anatolian_protocol = yes
 			declare_war_on = {
 				target = GRE
 				type = take_state_focus
 				generator = { 339 340 347 }
 			}
-			BYZ_TUR_start_anatolian_clock_effect = yes
+			if = {
+				limit = { has_war_with = GRE }
+				BYZ_TUR_start_anatolian_clock_effect = yes
+			}
+			else = { BYZ_end_anatolian_protocol = yes }
 		}
 	}
 

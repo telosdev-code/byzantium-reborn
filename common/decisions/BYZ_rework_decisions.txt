@@ -955,20 +955,7 @@ BYZ_turkish_threat_category = {
 		}
 		is_good = yes
 		days_mission_timeout = 120
-
-		timeout_effect = {
-			if = {
-				limit = {
-					TUR = {
-						exists = yes
-						has_government = fascism
-						NOT = { has_country_flag = TUR_anatolian_offensive_succeeded }
-						NOT = { has_country_flag = TUR_islamist_collapse }
-					}
-				}
-				TUR = { country_event = { id = byz_tur.15 days = 1 } }
-			}
-		}
+		# The Turkish mission resolves both outcomes.
 	}
 }
 
@@ -988,6 +975,7 @@ BYZ_democratic_diplomacy_category = {
 			BYZ_is_fail_state = no
 		}
 		available = {
+			NOT = { has_idea = BYZ_anatolian_nonintervention }
 			has_country_flag = BYZ_dem_elections_completed
 			is_subject = no
 			is_in_faction = no

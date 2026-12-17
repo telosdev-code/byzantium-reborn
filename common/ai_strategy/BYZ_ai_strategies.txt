@@ -2,6 +2,15 @@
 #### BYZANTIUM, TURKEY, KURDISTAN & BULGARIA AI ####
 ####################################################
 
+# Discourage unsolicited intervention, including by existing allies.
+BYZ_respect_anatolian_protocol = {
+	allowed = { NOT = { original_tag = GRE } NOT = { original_tag = TUR } }
+	enable = { has_global_flag = BYZ_anatolian_protocol_active }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = dont_join_wars_with id = GRE target_country = TUR value = 1000 }
+	ai_strategy = { type = dont_join_wars_with id = TUR target_country = GRE value = 1000 }
+}
+
 # 1. GRE vs TUR 120-Day War Front Readiness
 BYZ_defend_anatolia_vs_turkey = {
 	allowed = { original_tag = GRE }

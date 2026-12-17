@@ -3536,3 +3536,32 @@ country_event = {
 		custom_effect_tooltip = BYZ_hatay_coring_tt
 	}
 }
+
+# Democratic development bank. Its first borrowers shape the final dividend.
+country_event = {
+	id = byz_reborn.270
+	title = byz_reborn.270.t
+	desc = byz_reborn.270.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = byz_reborn.270.a
+		ai_chance = { factor = 55 modifier = { factor = 2 has_country_flag = BYZ_branch_socdem } }
+		set_country_flag = BYZ_bank_cooperative_loans
+		BYZ_build_home_industry = { STATE = 341 SLOTS = 2 TYPE = industrial_complex LEVEL = 1 }
+		custom_effect_tooltip = BYZ_democratic_economy_dm_tt
+		add_to_variable = { BYZ_dem_econ_weekly_manpower = 75 tooltip = BYZ_dem_econ_weekly_manpower_tt }
+		custom_effect_tooltip = BYZ_cooperative_dividend_tt
+	}
+
+	option = {
+		name = byz_reborn.270.b
+		ai_chance = { factor = 45 modifier = { factor = 3 has_war = yes } }
+		set_country_flag = BYZ_bank_arsenal_loans
+		BYZ_build_home_industry = { STATE = 47 SLOTS = 2 TYPE = arms_factory LEVEL = 1 }
+		custom_effect_tooltip = BYZ_democratic_economy_dm_tt
+		add_to_variable = { BYZ_dem_econ_factory_output = 0.04 tooltip = BYZ_dem_econ_factory_output_tt }
+		custom_effect_tooltip = BYZ_arsenal_dividend_tt
+	}
+}

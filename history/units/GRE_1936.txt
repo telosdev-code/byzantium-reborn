@@ -269,6 +269,9 @@ units = {
 
 ### Starting Production ###
 instant_effect = {
+	# Cover the initial hub network without tying up a military factory.
+	add_equipment_to_stockpile = { type = train_equipment_1 amount = 40 producer = GRE }
+
 	add_equipment_production = {
 		equipment = {
 			type = infantry_equipment_0

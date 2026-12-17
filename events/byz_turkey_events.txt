@@ -42,7 +42,6 @@ country_event = {
 
 	option = {
 		name = byz_tur.15.a
-		BYZ_TUR_trigger_collapse_and_kurdish_revolt_effect = yes
 	}
 }
 
@@ -68,6 +67,7 @@ country_event = {
 			idea = BYZ_turkish_war_reparations
 			days = 180
 		}
+		BYZ_end_anatolian_protocol = yes
 	}
 
 	option = {
@@ -75,6 +75,7 @@ country_event = {
 		ai_chance = { factor = 35 }
 		add_war_support = 0.05
 		add_political_power = 50
+		BYZ_end_anatolian_protocol = yes
 	}
 }
 

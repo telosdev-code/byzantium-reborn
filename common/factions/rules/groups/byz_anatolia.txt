@@ -1,0 +1,3 @@
+BYZ_anatolian_protocol_group = {
+	rules = { BYZ_anatolian_protocol }
+}

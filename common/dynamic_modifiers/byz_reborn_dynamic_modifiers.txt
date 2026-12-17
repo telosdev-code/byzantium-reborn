@@ -156,16 +156,19 @@ BYZ_socialist_metropole_dm = {
 }
 
 BYZ_democratic_economy_dm = {
-	icon = GFX_idea_generic_foreign_capital
+	icon = GFX_idea_generic_manpower_bonus
 	enable = { has_government = democratic }
 
-	trade_opinion_factor = BYZ_dem_econ_trade_opinion
+	conscription = BYZ_dem_econ_conscription
+	conscription_factor = BYZ_dem_econ_conscription_factor
+	weekly_manpower = BYZ_dem_econ_weekly_manpower
+	monthly_population = BYZ_dem_econ_pop_growth
+	global_building_slots_factor = BYZ_dem_econ_slots
+	production_factory_max_efficiency_factor = BYZ_dem_econ_eff_cap
 	production_speed_industrial_complex_factor = BYZ_dem_econ_civ_speed
-	production_speed_dockyard_factor = BYZ_dem_econ_dockyard_speed
 	production_speed_infrastructure_factor = BYZ_dem_econ_infra_speed
 	production_speed_buildings_factor = BYZ_dem_econ_all_build_speed
 	consumer_goods_factor = BYZ_dem_econ_cg_factor
-	industrial_capacity_dockyard = BYZ_dem_econ_dockyard_output
 	industrial_capacity_factory = BYZ_dem_econ_factory_output
 	production_factory_efficiency_gain_factor = BYZ_dem_econ_eff_gain
 	local_resources_factor = BYZ_dem_econ_resources

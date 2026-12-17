@@ -1,5 +1,16 @@
 ideas = {
 	country = {
+		BYZ_anatolian_nonintervention = {
+			picture = generic_neutrality_drift_bonus
+			allowed = { OR = { original_tag = GRE original_tag = TUR } }
+			removal_cost = -1
+			rule = {
+				can_join_factions = no
+				can_create_factions = no
+			}
+			modifier = { ai_call_ally_desire_factor = -1 }
+		}
+
 
 		TUR_discredited_kemalism = {
 			picture = generic_pp_unity_bonus

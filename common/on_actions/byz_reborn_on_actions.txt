@@ -183,6 +183,22 @@ on_actions = {
 		}
 	}
 
+	# Defer guarantees granted by a focus or diplomatic action during the war too.
+	on_guarantee = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = BYZ_anatolian_protocol_active
+					FROM = { tag = GRE }
+					has_guaranteed = GRE
+					NOT = { tag = TUR }
+				}
+				set_country_flag = BYZ_suspended_guarantee
+				diplomatic_relation = { country = GRE relation = guarantee active = no }
+			}
+		}
+	}
+
 	on_war_relation_added = {
 		effect = {
 			BYZ_handle_member_war_expulsion_effect = yes
@@ -360,8 +376,32 @@ on_actions = {
 		}
 	}
 
+	# Also cover annexation, white peace and aborted missions. Either
+	# survivor can release the protocol if the other tag disappears.
+	on_daily_GRE = {
+		effect = {
+			if = {
+				limit = { has_global_flag = BYZ_anatolian_protocol_active NOT = { has_war_with = TUR } }
+				BYZ_end_anatolian_protocol = yes
+			}
+		}
+	}
+
 	on_daily_TUR = {
 		effect = {
+			if = {
+				limit = {
+					has_global_flag = BYZ_anatolian_protocol_active
+					OR = {
+						NOT = { has_war_with = GRE }
+						AND = {
+							NOT = { has_active_mission = TUR_seize_western_anatolia_mission }
+							NOT = { has_country_flag = TUR_armistice_pending }
+						}
+					}
+				}
+				BYZ_end_anatolian_protocol = yes
+			}
 			if = {
 				limit = { has_active_mission = TUR_seize_western_anatolia_mission }
 				if = {

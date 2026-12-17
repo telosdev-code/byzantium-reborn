@@ -722,6 +722,7 @@ focus_tree = {
 		y = 9
 		cost = 5
 		available = {
+			NOT = { has_idea = BYZ_anatolian_nonintervention }
 			is_subject = no
 			is_in_faction = no
 			NOT = { has_country_flag = BYZ_subordinated_regime }
@@ -753,6 +754,7 @@ focus_tree = {
 		y = 9
 		cost = 5
 		available = {
+			NOT = { has_idea = BYZ_anatolian_nonintervention }
 			is_subject = no
 			is_in_faction = no
 			NOT = { has_country_flag = BYZ_subordinated_regime }
@@ -1527,6 +1529,7 @@ focus_tree = {
 		y = 6
 		cost = 5
 		available = {
+			NOT = { has_idea = BYZ_anatolian_nonintervention }
 			NOT = { has_idea = BYZ_debt_crisis }
 			is_subject = no
 			NOT = { has_country_flag = BYZ_subordinated_regime }
@@ -2048,6 +2051,7 @@ focus_tree = {
 		y = 9
 		cost = 5
 		available = {
+			NOT = { has_idea = BYZ_anatolian_nonintervention }
 			is_subject = no
 			is_in_faction = no
 			GER = { exists = yes is_faction_leader = yes NOT = { has_war_with = ROOT } }
@@ -2076,6 +2080,7 @@ focus_tree = {
 		y = 9
 		cost = 5
 		available = {
+			NOT = { has_idea = BYZ_anatolian_nonintervention }
 			is_subject = no
 			is_in_faction = no
 		}
@@ -2834,7 +2839,11 @@ focus_tree = {
 		x = 9
 		y = 9
 		cost = 5
-		available = { is_subject = no is_in_faction = no }
+		available = {
+			NOT = { has_idea = BYZ_anatolian_nonintervention }
+			is_subject = no
+			is_in_faction = no
+		}
 		ai_will_do = { factor = 14 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -7751,215 +7760,114 @@ focus_tree = {
 	}
 
 	################################################
-	### DYNAMIC ECONOMY 2: DEMOCRATIC COMMERCE   ###
+	### DYNAMIC ECONOMY 2: DEMOCRATIC DEVELOPMENT ###
 	################################################
 
+	# Retain the original focus IDs for saved progress and external references.
 	focus = {
 		id = BYZ_dem_econ_root
-		icon = GFX_goal_generic_positive_trade_relations
+		icon = GFX_focus_generic_industry_2
 		allow_branch = {
 			has_government = democratic
 		}
 		x = 54
 		y = 0
-		cost = 8
-		ai_will_do = { factor = 25 }
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		cost = 5
+		ai_will_do = { factor = 35 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER FOCUS_FILTER_RESEARCH }
 
 		completion_reward = {
-			set_variable = { BYZ_dem_econ_trade_opinion = 0.15 }
 			set_variable = { BYZ_dem_econ_civ_speed = 0.05 }
+			set_variable = { BYZ_dem_econ_slots = 0.05 }
 			add_dynamic_modifier = { modifier = BYZ_democratic_economy_dm }
-			add_tech_bonus = {
-				name = BYZ_dem_econ_root
-				bonus = 1.0
-				uses = 2
-				category = industry
-			}
+			add_manpower = 10000
+			add_tech_bonus = { name = BYZ_dem_econ_root bonus = 1.0 uses = 2 category = industry }
 		}
 	}
 
 	focus = {
 		id = BYZ_dem_econ_bosporus_entrepot
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_focus_generic_land_reclamation
 		prerequisite = { focus = BYZ_dem_econ_root }
 		x = 52
 		y = 1
-		cost = 8
-		ai_will_do = { factor = 22 }
-		search_filters = { FOCUS_FILTER_INDUSTRY }
+		cost = 5
+		ai_will_do = { factor = 28 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
 
 		completion_reward = {
-			if = {
-				limit = { 797 = { is_controlled_by = ROOT } }
-				797 = {
-					add_extra_state_shared_building_slots = 3
-					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-					if = {
-						limit = { free_building_slots = { building = infrastructure size > 0 } }
-						add_building_construction = { type = infrastructure level = 1 instant_build = yes }
-					}
-				}
-			}
-			else = {
-				random_owned_controlled_state = {
-					limit = {
-						is_core_of = ROOT
-						free_building_slots = { building = industrial_complex size > 1 include_locked = yes }
-					}
-					add_extra_state_shared_building_slots = 3
-					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-				}
-			}
+			set_temp_variable = { BYZ_pol_delta = 15 }
+			BYZ_shift_agrarian_effect = yes
+			BYZ_build_home_industry = { STATE = 731 SLOTS = 3 TYPE = industrial_complex LEVEL = 2 }
 			custom_effect_tooltip = BYZ_democratic_economy_dm_tt
-			add_to_variable = {
-				BYZ_dem_econ_trade_opinion = 0.15
-				tooltip = BYZ_dem_econ_trade_opinion_tt
-			}
-			add_to_variable = {
-				BYZ_dem_econ_cg_factor = -0.03
-				tooltip = BYZ_dem_econ_cg_factor_tt
-			}
+			add_to_variable = { BYZ_dem_econ_cg_factor = -0.03 tooltip = BYZ_dem_econ_cg_factor_tt }
+			add_to_variable = { BYZ_dem_econ_pop_growth = 0.1 tooltip = BYZ_dem_econ_pop_growth_tt }
 		}
 	}
 
 	focus = {
 		id = BYZ_dem_econ_aegean_shipping
-		icon = GFX_goal_generic_construct_naval_dockyard
+		icon = GFX_focus_generic_manpower
 		prerequisite = { focus = BYZ_dem_econ_root }
 		x = 54
 		y = 1
-		cost = 8
-		ai_will_do = { factor = 18 }
-		search_filters = { FOCUS_FILTER_INDUSTRY }
+		cost = 5
+		ai_will_do = { factor = 32 }
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_STABILITY }
 
 		completion_reward = {
-			add_equipment_to_stockpile = { type = convoy amount = 40 }
-			if = {
-				limit = {
-					339 = {
-						is_controlled_by = ROOT
-						is_coastal = yes
-					}
-				}
-				339 = {
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = { type = dockyard level = 1 instant_build = yes }
-				}
-			}
-			if = {
-				limit = {
-					47 = {
-						is_controlled_by = ROOT
-						is_coastal = yes
-					}
-				}
-				47 = {
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = { type = dockyard level = 1 instant_build = yes }
-				}
-			}
+			add_manpower = 15000
+			add_stability = 0.03
 			custom_effect_tooltip = BYZ_democratic_economy_dm_tt
-			add_to_variable = {
-				BYZ_dem_econ_dockyard_speed = 0.10
-				tooltip = BYZ_dem_econ_dockyard_speed_tt
-			}
-			add_to_variable = {
-				BYZ_dem_econ_dockyard_output = 0.08
-				tooltip = BYZ_dem_econ_dockyard_output_tt
-			}
+			add_to_variable = { BYZ_dem_econ_conscription = 0.005 tooltip = BYZ_dem_econ_conscription_tt }
 		}
 	}
 
 	focus = {
 		id = BYZ_dem_econ_foreign_credit_hubs
-		icon = GFX_goal_generic_trade
+		icon = GFX_goal_generic_construct_civ_factory
 		prerequisite = { focus = BYZ_dem_econ_root }
 		x = 56
 		y = 1
-		cost = 8
-		ai_will_do = { factor = 20 }
-		search_filters = { FOCUS_FILTER_INDUSTRY }
+		cost = 6
+		ai_will_do = { factor = 22 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
 
 		completion_reward = {
-			add_offsite_building = { type = industrial_complex level = 1 }
 			if = {
-				limit = {
-					797 = {
-						is_controlled_by = ROOT
-						free_building_slots = { building = infrastructure size > 0 }
-					}
-				}
-				797 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
-			}
-			if = {
-				limit = {
-					339 = {
-						is_controlled_by = ROOT
-						free_building_slots = { building = infrastructure size > 0 }
-					}
-				}
-				339 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+				limit = { has_country_flag = BYZ_debt_initialized }
+				add_to_variable = { BYZ_credit_score = 5 }
+				BYZ_update_credit_modifier_effect = yes
+				custom_effect_tooltip = BYZ_development_credit_tt
 			}
 			custom_effect_tooltip = BYZ_democratic_economy_dm_tt
-			add_to_variable = {
-				BYZ_dem_econ_civ_speed = 0.08
-				tooltip = BYZ_dem_econ_civ_speed_tt
-			}
-			add_to_variable = {
-				BYZ_dem_econ_cg_factor = -0.03
-				tooltip = BYZ_dem_econ_cg_factor_tt
-			}
+			add_to_variable = { BYZ_dem_econ_civ_speed = 0.08 tooltip = BYZ_dem_econ_civ_speed_tt }
+			country_event = { id = byz_reborn.270 }
 		}
 	}
 
 	focus = {
 		id = BYZ_dem_econ_smyrna_commercial_core
-		icon = GFX_focus_generic_industry_2
+		icon = GFX_goal_generic_construction2
 		prerequisite = { focus = BYZ_dem_econ_bosporus_entrepot }
 		x = 51
 		y = 2
 		cost = 8
 		ai_will_do = { factor = 20 }
-		search_filters = { FOCUS_FILTER_INDUSTRY }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
 
 		completion_reward = {
-			if = {
-				limit = { 339 = { is_controlled_by = ROOT } }
-				339 = {
-					add_extra_state_shared_building_slots = 3
-					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-					if = {
-						limit = { free_building_slots = { building = infrastructure size > 0 } }
-						add_building_construction = { type = infrastructure level = 1 instant_build = yes }
-					}
-				}
-			}
-			else = {
-				random_owned_controlled_state = {
-					limit = {
-						is_core_of = ROOT
-						free_building_slots = { building = industrial_complex size > 1 include_locked = yes }
-					}
-					add_extra_state_shared_building_slots = 3
-					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-				}
-			}
+			BYZ_build_home_industry = { STATE = 339 SLOTS = 3 TYPE = industrial_complex LEVEL = 2 }
+			add_manpower = 10000
 			custom_effect_tooltip = BYZ_democratic_economy_dm_tt
-			add_to_variable = {
-				BYZ_dem_econ_infra_speed = 0.10
-				tooltip = BYZ_dem_econ_infra_speed_tt
-			}
-			add_to_variable = {
-				BYZ_dem_econ_eff_gain = 0.06
-				tooltip = BYZ_dem_econ_eff_gain_tt
-			}
+			add_to_variable = { BYZ_dem_econ_eff_gain = 0.06 tooltip = BYZ_dem_econ_eff_gain_tt }
+			add_to_variable = { BYZ_dem_econ_conscription = 0.0025 tooltip = BYZ_dem_econ_conscription_tt }
 		}
 	}
 
 	focus = {
 		id = BYZ_dem_econ_athens_thessaloniki_corridor
-		icon = GFX_focus_generic_railroad
+		icon = GFX_goal_generic_construct_infrastructure
 		prerequisite = { focus = BYZ_dem_econ_bosporus_entrepot }
 		prerequisite = { focus = BYZ_dem_econ_aegean_shipping }
 		x = 53
@@ -7969,81 +7877,43 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
-			if = {
-				limit = { 47 = { is_controlled_by = ROOT } }
-				47 = {
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-				}
-			}
-			else = {
-				random_owned_controlled_state = {
-					limit = {
-						is_core_of = ROOT
-						free_building_slots = { building = industrial_complex size > 1 include_locked = yes }
-					}
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-				}
-			}
-			if = {
+			BYZ_build_home_industry = { STATE = 47 SLOTS = 3 TYPE = industrial_complex LEVEL = 2 }
+			every_owned_state = {
 				limit = {
-					47 = { is_controlled_by = ROOT }
-					186 = { is_controlled_by = ROOT }
+					OR = { state = 47 state = 731 state = 341 }
+					is_core_of = ROOT
+					is_controlled_by = ROOT
+					free_building_slots = { building = infrastructure size > 0 }
 				}
-				build_railway = {
-					level = 1
-					path = { 4109 3988 7096 4178 11965 }
-				}
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
 			}
 			custom_effect_tooltip = BYZ_democratic_economy_dm_tt
-			add_to_variable = {
-				BYZ_dem_econ_civ_speed = 0.07
-				tooltip = BYZ_dem_econ_civ_speed_tt
-			}
-			add_to_variable = {
-				BYZ_dem_econ_resources = 0.08
-				tooltip = BYZ_dem_econ_resources_tt
-			}
+			add_to_variable = { BYZ_dem_econ_civ_speed = 0.07 tooltip = BYZ_dem_econ_civ_speed_tt }
+			add_to_variable = { BYZ_dem_econ_infra_speed = 0.1 tooltip = BYZ_dem_econ_infra_speed_tt }
 		}
 	}
 
 	focus = {
 		id = BYZ_dem_econ_merchant_shipyards
-		icon = GFX_goal_generic_navy_cruiser
+		icon = GFX_focus_generic_workers
 		prerequisite = { focus = BYZ_dem_econ_aegean_shipping }
 		x = 55
 		y = 2
-		cost = 8
-		ai_will_do = { factor = 16 }
-		search_filters = { FOCUS_FILTER_INDUSTRY }
+		cost = 6
+		ai_will_do = { factor = 24 }
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
-			add_equipment_to_stockpile = { type = convoy amount = 30 }
-			random_owned_controlled_state = {
-				limit = {
-					is_core_of = ROOT
-					is_coastal = yes
-					free_building_slots = { building = dockyard size > 1 include_locked = yes }
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = dockyard level = 2 instant_build = yes }
-			}
+			BYZ_build_home_industry = { STATE = 340 SLOTS = 2 TYPE = industrial_complex LEVEL = 1 }
 			custom_effect_tooltip = BYZ_democratic_economy_dm_tt
-			add_to_variable = {
-				BYZ_dem_econ_dockyard_speed = 0.10
-				tooltip = BYZ_dem_econ_dockyard_speed_tt
-			}
-			add_to_variable = {
-				BYZ_dem_econ_dockyard_output = 0.07
-				tooltip = BYZ_dem_econ_dockyard_output_tt
-			}
+			add_to_variable = { BYZ_dem_econ_weekly_manpower = 100 tooltip = BYZ_dem_econ_weekly_manpower_tt }
+			add_to_variable = { BYZ_dem_econ_conscription_factor = 0.1 tooltip = BYZ_dem_econ_conscription_factor_tt }
 		}
 	}
 
 	focus = {
 		id = BYZ_dem_econ_precision_exports
-		icon = GFX_goal_generic_consumer_goods
+		icon = GFX_goal_generic_production2
 		prerequisite = { focus = BYZ_dem_econ_foreign_credit_hubs }
 		x = 57
 		y = 2
@@ -8052,37 +7922,12 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 
 		completion_reward = {
-			random_owned_controlled_state = {
-				limit = {
-					is_core_of = ROOT
-					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
-				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-			}
-			random_owned_controlled_state = {
-				limit = {
-					is_core_of = ROOT
-					free_building_slots = { building = arms_factory size > 0 include_locked = yes }
-				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
-			}
-			add_tech_bonus = {
-				name = BYZ_dem_econ_precision_exports
-				bonus = 1.0
-				uses = 2
-				category = electronics
-			}
+			BYZ_build_home_industry = { STATE = 797 SLOTS = 2 TYPE = industrial_complex LEVEL = 1 }
+			BYZ_build_home_industry = { STATE = 797 SLOTS = 1 TYPE = arms_factory LEVEL = 1 }
+			add_tech_bonus = { name = BYZ_dem_econ_precision_exports bonus = 1.0 uses = 2 category = electronics }
 			custom_effect_tooltip = BYZ_democratic_economy_dm_tt
-			add_to_variable = {
-				BYZ_dem_econ_research_speed = 0.05
-				tooltip = BYZ_dem_econ_research_speed_tt
-			}
-			add_to_variable = {
-				BYZ_dem_econ_trade_opinion = 0.10
-				tooltip = BYZ_dem_econ_trade_opinion_tt
-			}
+			add_to_variable = { BYZ_dem_econ_research_speed = 0.05 tooltip = BYZ_dem_econ_research_speed_tt }
+			add_to_variable = { BYZ_dem_econ_eff_cap = 0.05 tooltip = BYZ_dem_econ_eff_cap_tt }
 		}
 	}
 
@@ -8097,32 +7942,10 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
-			if = {
-				limit = { 797 = { is_controlled_by = ROOT } }
-				797 = {
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-				}
-			}
-			else = {
-				random_owned_controlled_state = {
-					limit = {
-						is_core_of = ROOT
-						free_building_slots = { building = arms_factory size > 1 include_locked = yes }
-					}
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-				}
-			}
+			BYZ_build_home_industry = { STATE = 731 SLOTS = 3 TYPE = arms_factory LEVEL = 2 }
 			custom_effect_tooltip = BYZ_democratic_economy_dm_tt
-			add_to_variable = {
-				BYZ_dem_econ_eff_gain = 0.08
-				tooltip = BYZ_dem_econ_eff_gain_tt
-			}
-			add_to_variable = {
-				BYZ_dem_econ_factory_output = 0.05
-				tooltip = BYZ_dem_econ_factory_output_tt
-			}
+			add_to_variable = { BYZ_dem_econ_eff_gain = 0.08 tooltip = BYZ_dem_econ_eff_gain_tt }
+			add_to_variable = { BYZ_dem_econ_factory_output = 0.05 tooltip = BYZ_dem_econ_factory_output_tt }
 		}
 	}
 
@@ -8138,33 +7961,17 @@ focus_tree = {
 
 		completion_reward = {
 			if = {
-				limit = { 347 = { is_controlled_by = ROOT } }
+				limit = { 347 = { is_owned_by = ROOT is_controlled_by = ROOT } }
 				add_resource = { type = steel amount = 8 state = 347 }
+				add_resource = { type = coal amount = 6 state = 347 }
 			}
 			if = {
-				limit = { 339 = { is_controlled_by = ROOT } }
-				add_resource = { type = chromium amount = 8 state = 339 }
+				limit = { 731 = { is_owned_by = ROOT is_controlled_by = ROOT } }
+				add_resource = { type = coal amount = 6 state = 731 }
 			}
-			if = {
-				limit = { 340 = { is_controlled_by = ROOT } }
-				340 = {
-					add_building_construction = {
-						type = supply_node
-						level = 1
-						instant_build = yes
-						province = 947
-					}
-				}
-			}
+			BYZ_build_home_industry = { STATE = 347 SLOTS = 2 TYPE = arms_factory LEVEL = 1 }
 			custom_effect_tooltip = BYZ_democratic_economy_dm_tt
-			add_to_variable = {
-				BYZ_dem_econ_resources = 0.10
-				tooltip = BYZ_dem_econ_resources_tt
-			}
-			add_to_variable = {
-				BYZ_dem_econ_trade_opinion = 0.10
-				tooltip = BYZ_dem_econ_trade_opinion_tt
-			}
+			add_to_variable = { BYZ_dem_econ_resources = 0.1 tooltip = BYZ_dem_econ_resources_tt }
 		}
 	}
 
@@ -8177,20 +7984,14 @@ focus_tree = {
 		y = 3
 		cost = 8
 		ai_will_do = { factor = 18 }
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH FOCUS_FILTER_MANPOWER }
 
 		completion_reward = {
-			add_offsite_building = { type = arms_factory level = 1 }
-			add_offsite_building = { type = industrial_complex level = 1 }
+			BYZ_build_home_industry = { STATE = 797 SLOTS = 3 TYPE = arms_factory LEVEL = 2 }
 			custom_effect_tooltip = BYZ_democratic_economy_dm_tt
-			add_to_variable = {
-				BYZ_dem_econ_research_speed = 0.04
-				tooltip = BYZ_dem_econ_research_speed_tt
-			}
-			add_to_variable = {
-				BYZ_dem_econ_all_build_speed = 0.05
-				tooltip = BYZ_dem_econ_all_build_speed_tt
-			}
+			add_to_variable = { BYZ_dem_econ_research_speed = 0.04 tooltip = BYZ_dem_econ_research_speed_tt }
+			add_to_variable = { BYZ_dem_econ_all_build_speed = 0.05 tooltip = BYZ_dem_econ_all_build_speed_tt }
+			add_to_variable = { BYZ_dem_econ_conscription = 0.0025 tooltip = BYZ_dem_econ_conscription_tt }
 		}
 	}
 
@@ -8214,34 +8015,27 @@ focus_tree = {
 		icon = GFX_focus_generic_the_giant_wakes
 		prerequisite = { focus = BYZ_dem_econ_focused_urban_retooling }
 		prerequisite = { focus = BYZ_dem_econ_anatolian_rail_trade }
-		x = 52
+		prerequisite = { focus = BYZ_dem_econ_allied_licences }
+		x = 53
 		y = 4
 		cost = 8
-		ai_will_do = { factor = 22 }
-		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 24 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
 
 		completion_reward = {
-			add_offsite_building = { type = industrial_complex level = 2 }
+			BYZ_build_home_industry = { STATE = 341 SLOTS = 3 TYPE = industrial_complex LEVEL = 2 }
 			if = {
-				limit = { 797 = { is_controlled_by = ROOT } }
-				797 = {
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-				}
+				limit = { has_country_flag = BYZ_bank_cooperative_loans }
+				add_manpower = 20000
+			}
+			else_if = {
+				limit = { has_country_flag = BYZ_bank_arsenal_loans }
+				BYZ_build_home_industry = { STATE = 340 SLOTS = 2 TYPE = arms_factory LEVEL = 1 }
 			}
 			custom_effect_tooltip = BYZ_democratic_economy_dm_tt
-			add_to_variable = {
-				BYZ_dem_econ_cg_factor = -0.04
-				tooltip = BYZ_dem_econ_cg_factor_tt
-			}
-			add_to_variable = {
-				BYZ_dem_econ_civ_speed = 0.10
-				tooltip = BYZ_dem_econ_civ_speed_tt
-			}
-			add_to_variable = {
-				BYZ_dem_econ_trade_opinion = 0.15
-				tooltip = BYZ_dem_econ_trade_opinion_tt
-			}
+			add_to_variable = { BYZ_dem_econ_cg_factor = -0.05 tooltip = BYZ_dem_econ_cg_factor_tt }
+			add_to_variable = { BYZ_dem_econ_slots = 0.05 tooltip = BYZ_dem_econ_slots_tt }
+			add_to_variable = { BYZ_dem_econ_factory_output = 0.05 tooltip = BYZ_dem_econ_factory_output_tt }
 		}
 	}
 
@@ -8249,7 +8043,12 @@ focus_tree = {
 		id = BYZ_dem_econ_research_slot_2
 		icon = GFX_focus_research2
 		prerequisite = { focus = BYZ_dem_econ_research_slot_1 }
-		available = { num_of_factories > 45 }
+		available = {
+			OR = {
+				num_of_factories > 45
+				has_completed_focus = BYZ_dem_econ_mediterranean_clearinghouse
+			}
+		}
 		x = 56
 		y = 4
 		cost = 10

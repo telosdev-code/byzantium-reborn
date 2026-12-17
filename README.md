@@ -7,6 +7,13 @@ A Hearts of Iron IV **1.20.1** (`supported_version="1.20.*"`) overhaul and alter
   - Restored Byzantine state centered on **Constantinople (`797`)**, owning Eastern Thrace (`341`), Izmit (`347`), Bursa (`340`), and Izmir/Smyrna (`339`) alongside mainland Greece.
   - Rebalanced 1936 OOBs and updated Greece–Thrace–Western Anatolia railway connections.
   - Vanilla Battle for the Bosporus Greek parliamentary loyalty/debt/election decision chains and hidden modifiers disabled cleanly, with political-alignment advisor/company/MIO checks.
+  - Byzantium knows how to build civilian trains and receives 40 in the 1936 stockpile. With By Blood Alone, domestic interwar fighter, close support, naval bomber and tactical bomber designs are available immediately. Legacy aircraft use the existing fighter and bomber technology.
+- **The Anatolian Protocol**
+  - Turkey's scripted offensive suspends guarantees of Byzantium before the declaration. Both sides retain existing faction membership but cannot call allies, form factions or join new ones during the challenge. The protocol ends on a Turkish breakthrough, an early peace or the Byzantine reply to the armistice. Continuing the war after that choice risks intervention.
+- **Democratic development**
+  - Either elected democratic cabinet can open **Count Every Household** and **One Register of Citizens** for 25,000 manpower and an extra 0.5 percentage points of recruitable population in 70 days. **Title to the Tiller** also helps resolve an active agrarian crisis.
+  - Take **The Commonwealth Schools** for recurring recruits. Cooperative loans at the development bank add more recruits, while arsenal loans favour military production. The first borrowers determine the extra reward from **The First Public Dividend**. Completing that focus satisfies the industrial requirement for the fifth research slot even with 45 or fewer factories.
+  - Start a fresh 1936 game for all changes. Previously completed focuses do not pay out again.
 - **The 1936 Snap Election:**
   - Parliament has failed to settle the reconstruction debt and the nationalities question, so a snap election is called on day 1. Back the **Royalist bloc** (Tsaldaris and the Crown) or the **Democratic bloc** (Sofoulis's Liberals), then campaign for 100 days with rallies, a press campaign, debt and nationalities platforms, agrarian pledges, endorsements and a risky rigged count, while the opposition campaigns back and random campaign events intervene.
   - The **winning bloc decides the political tree**, whichever side you backed. A democratic win offers a Liberal cabinet or a Liberal–Socialist & Agrarian coalition (the Social-Democratic tree). The reconstruction debt repayments begin only when the new government takes office.

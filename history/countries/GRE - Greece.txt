@@ -16,6 +16,12 @@ if = {
 		set_air_oob = "GRE_1936_air_bba"
 		set_technology = {
 			bba_early_transport_plane = 1
+			iw_small_airframe = 1
+			iw_medium_airframe = 1
+			engines_1 = 1
+			aa_lmg = 1
+			early_bombs = 1
+			air_torpedoe_1 = 1
 		}
 	else = {
 		set_air_oob = "GRE_1936_air_legacy"
@@ -42,6 +48,7 @@ set_technology = {
 	tech_engineers = 1
 	tech_recon = 1
 	tech_trucks = 1
+	basic_train = 1
 	gw_artillery = 1
 	fuel_silos = 1
 	synth_oil_experiments = 1
@@ -420,6 +427,43 @@ if = {
 }
 
 ### VARIANTS ###
+# Domestic replacements for the imported fighter and bomber wings.
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	create_equipment_variant = {
+		name = "KEA Ierax"
+		type = small_plane_airframe_0
+		modules = {
+			fixed_main_weapon_slot = light_mg_2x
+			engine_type_slot = engine_1_1x
+		}
+	}
+	create_equipment_variant = {
+		name = "KEA Astrapí"
+		type = small_plane_cas_airframe_0
+		modules = {
+			fixed_main_weapon_slot = bomb_locks
+			engine_type_slot = engine_1_1x
+		}
+	}
+	create_equipment_variant = {
+		name = "KEA Xifias"
+		type = small_plane_naval_bomber_airframe_0
+		modules = {
+			fixed_main_weapon_slot = torpedo_mounting
+			engine_type_slot = engine_1_1x
+		}
+	}
+	create_equipment_variant = {
+		name = "KEA Aetos"
+		type = medium_plane_airframe_0
+		modules = {
+			fixed_main_weapon_slot = medium_bomb_bay
+			engine_type_slot = engine_1_2x
+		}
+	}
+}
+
 if = {
 	limit = { not = { has_dlc = "Man the Guns" } }
 	create_equipment_variant = {
