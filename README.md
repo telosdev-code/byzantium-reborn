@@ -2,6 +2,14 @@
 
 A Hearts of Iron IV **1.20.1** (`supported_version="1.20.*"`) overhaul and alternate-history mod featuring a restored **Byzantium** centered on Constantinople in 1936.
 
+## Captains of Industry
+
+Start a fresh 1936 game. The crisis determines your initial firms. George’s royalists must also settle the powers of the Crown. **The National Reconstruction Programme** opens a government charter in **Decisions → Captains of Industry**.
+
+For a manpower campaign, elect the Social Democrats, appoint the Agricultural Bank, then **Federate the Workshops**. Workers’ Housing offers 160 recruits a week in place of the bank’s percentage bonus. Later, a civilian contract at Bursa releases 12,000 drivers.
+
+See the [full company and project guide](CAPTAINS.md) for the seven charters, industrialists, portraits and DLC differences.
+
 ## A Nation of Romans
 
 Start in **1936** for the full story. The new focuses sit below the economic and regional trees. After the election or change of government, open the Imperial Treasury & Senate panel to track identity, rural projects, development finance, works, arrivals and independent treaty partners.

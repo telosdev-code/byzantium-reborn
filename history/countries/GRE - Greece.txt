@@ -296,6 +296,9 @@ set_stability = 0.72
 set_war_support = 0.25
 
 # Byzantium Reborn characters
+recruit_character = BYZ_bodosakis
+recruit_character = BYZ_demirag
+recruit_character = BYZ_kanellopoulos
 recruit_character = BYZ_emperor_george_ii
 recruit_character = BYZ_king_alexander
 recruit_character = BYZ_konstantinos_tsaldaris

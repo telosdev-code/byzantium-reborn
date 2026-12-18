@@ -1,0 +1,242 @@
+BYZ_ci_office = {
+	BYZ_ci_liberals_charter = {
+		icon = generic_industry
+		allowed = { original_tag = GRE }
+		visible = { BYZ_ci_liberals = yes }
+		available = {
+			BYZ_nr_governing = yes
+			BYZ_ci_liberals = yes has_completed_focus = BYZ_nr_plan ENG = { exists = yes } NOT = { has_war_with = ENG }
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = BYZ_ci_liberals_charter
+			custom_effect_tooltip = BYZ_ci_liberals_charter_tt
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	BYZ_ci_labour_charter = {
+		icon = generic_industry
+		allowed = { original_tag = GRE }
+		visible = { BYZ_ci_labour = yes }
+		available = {
+			BYZ_nr_governing = yes
+			BYZ_ci_labour = yes has_completed_focus = BYZ_nr_plan
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = BYZ_ci_labour_charter
+			custom_effect_tooltip = BYZ_ci_labour_charter_tt
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	BYZ_ci_constitutional_charter = {
+		icon = generic_industry
+		allowed = { original_tag = GRE }
+		visible = { BYZ_ci_constitutional = yes }
+		available = {
+			BYZ_nr_governing = yes
+			BYZ_ci_constitutional = yes has_completed_focus = BYZ_nr_plan
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = BYZ_ci_constitutional_charter
+			custom_effect_tooltip = BYZ_ci_constitutional_charter_tt
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	BYZ_ci_palace_charter = {
+		icon = generic_industry
+		allowed = { original_tag = GRE }
+		visible = { BYZ_ci_palace = yes }
+		available = {
+			BYZ_nr_governing = yes
+			BYZ_ci_palace = yes has_completed_focus = BYZ_nr_plan
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = BYZ_ci_palace_charter
+			custom_effect_tooltip = BYZ_ci_palace_charter_tt
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	BYZ_ci_metaxas_charter = {
+		icon = generic_industry
+		allowed = { original_tag = GRE }
+		visible = { BYZ_ci_metaxas = yes }
+		available = {
+			BYZ_nr_governing = yes
+			BYZ_ci_metaxas = yes has_completed_focus = BYZ_nr_plan
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = BYZ_ci_metaxas_charter
+			custom_effect_tooltip = BYZ_ci_metaxas_charter_tt
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	BYZ_ci_workers_charter = {
+		icon = generic_industry
+		allowed = { original_tag = GRE }
+		visible = { BYZ_ci_workers = yes }
+		available = {
+			BYZ_nr_governing = yes
+			BYZ_ci_workers = yes has_completed_focus = BYZ_nr_plan
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = BYZ_ci_workers_charter
+			custom_effect_tooltip = BYZ_ci_workers_charter_tt
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	BYZ_ci_staff_charter = {
+		icon = generic_industry
+		allowed = { original_tag = GRE }
+		visible = { BYZ_ci_staff = yes }
+		available = {
+			BYZ_nr_governing = yes
+			BYZ_ci_staff = yes has_completed_focus = BYZ_nr_plan
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = BYZ_ci_staff_charter
+			custom_effect_tooltip = BYZ_ci_staff_charter_tt
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	BYZ_ci_civilian_contract = {
+		icon = generic_industry
+		allowed = { original_tag = GRE }
+		visible = { OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes BYZ_ci_workers = yes } custom_trigger_tooltip = { tooltip = BYZ_ci_transport2_completed_tt has_country_flag = BYZ_nr_transport2 } NOT = { has_country_flag = BYZ_ci_bursa_set } }
+		available = {
+			BYZ_nr_governing = yes
+			OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes BYZ_ci_workers = yes } custom_trigger_tooltip = { tooltip = BYZ_ci_transport2_completed_tt has_country_flag = BYZ_nr_transport2 } NOT = { has_country_flag = BYZ_ci_bursa_set }
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = BYZ_ci_bursa_set
+			set_country_flag = BYZ_ci_civilian_contract
+			add_tech_bonus = { name = BYZ_ci_bursa_civil bonus = 0.50 uses = 1 category = industry }
+			add_manpower = 12000
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	BYZ_ci_military_contract = {
+		icon = generic_industry
+		allowed = { original_tag = GRE }
+		visible = { OR = { BYZ_ci_labour = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_metaxas = yes BYZ_ci_workers = yes BYZ_ci_staff = yes } custom_trigger_tooltip = { tooltip = BYZ_ci_transport2_completed_tt has_country_flag = BYZ_nr_transport2 } NOT = { has_country_flag = BYZ_ci_bursa_set } }
+		available = {
+			BYZ_nr_governing = yes
+			OR = { BYZ_ci_labour = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_metaxas = yes BYZ_ci_workers = yes BYZ_ci_staff = yes } custom_trigger_tooltip = { tooltip = BYZ_ci_transport2_completed_tt has_country_flag = BYZ_nr_transport2 } NOT = { has_country_flag = BYZ_ci_bursa_set }
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = BYZ_ci_bursa_set
+			set_country_flag = BYZ_ci_military_contract
+			add_tech_bonus = { name = BYZ_ci_bursa bonus = 0.50 uses = 1 category = motorized_equipment }
+			army_experience = 15
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	BYZ_ci_armoured_contract = {
+		icon = generic_industry
+		allowed = { original_tag = GRE }
+		visible = { OR = { BYZ_ci_liberals = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_metaxas = yes BYZ_ci_staff = yes } custom_trigger_tooltip = { tooltip = BYZ_ci_transport2_completed_tt has_country_flag = BYZ_nr_transport2 } NOT = { has_country_flag = BYZ_ci_bursa_set } }
+		available = {
+			BYZ_nr_governing = yes
+			OR = { BYZ_ci_liberals = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_metaxas = yes BYZ_ci_staff = yes } custom_trigger_tooltip = { tooltip = BYZ_ci_transport2_completed_tt has_country_flag = BYZ_nr_transport2 } NOT = { has_country_flag = BYZ_ci_bursa_set } custom_trigger_tooltip = { tooltip = BYZ_ci_steel2_completed_tt has_country_flag = BYZ_nr_steel2 }
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = BYZ_ci_bursa_set
+			set_country_flag = BYZ_ci_armoured_contract
+			add_tech_bonus = { name = BYZ_ci_bursa_armour bonus = 0.50 uses = 1 category = armor }
+			army_experience = 15
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	BYZ_ci_hear_bodosakis = {
+		icon = generic_industry
+		allowed = { original_tag = GRE }
+		visible = { BYZ_ci_patron_bodosakis = yes has_idea = BYZ_bodosakis }
+		available = {
+			BYZ_nr_governing = yes
+			BYZ_ci_patron_bodosakis = yes has_idea = BYZ_bodosakis custom_trigger_tooltip = { tooltip = BYZ_ci_defence_completed_tt has_country_flag = BYZ_nr_defence }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = byzci.1 }
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	BYZ_ci_hear_demirag = {
+		icon = generic_industry
+		allowed = { original_tag = GRE }
+		visible = { BYZ_ci_patron_demirag = yes has_idea = BYZ_demirag }
+		available = {
+			BYZ_nr_governing = yes
+			BYZ_ci_patron_demirag = yes has_idea = BYZ_demirag custom_trigger_tooltip = { tooltip = BYZ_ci_education_completed_tt has_country_flag = BYZ_nr_education }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = byzci.2 }
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	BYZ_ci_hear_kanellopoulos = {
+		icon = generic_industry
+		allowed = { original_tag = GRE }
+		visible = { BYZ_ci_patron_kanellopoulos = yes has_idea = BYZ_kanellopoulos }
+		available = {
+			BYZ_nr_governing = yes
+			BYZ_ci_patron_kanellopoulos = yes has_idea = BYZ_kanellopoulos custom_trigger_tooltip = { tooltip = BYZ_ci_consumer_completed_tt has_country_flag = BYZ_nr_consumer }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = byzci.3 }
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	BYZ_ci_hear_onassis = {
+		icon = generic_industry
+		allowed = { original_tag = GRE }
+		visible = { BYZ_ci_patron_onassis = yes has_idea = GRE_aristotle_onassis }
+		available = {
+			BYZ_nr_governing = yes
+			BYZ_ci_patron_onassis = yes has_idea = GRE_aristotle_onassis custom_trigger_tooltip = { tooltip = BYZ_ci_transport_completed_tt has_country_flag = BYZ_nr_transport }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = byzci.4 }
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+}

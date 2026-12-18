@@ -706,7 +706,7 @@ focus_tree = {
 			GER = { add_opinion_modifier = { target = ROOT modifier = BYZ_diplomatic_mission } }
 			if = {
 				limit = { has_dlc = "Arms Against Tyranny" }
-				mio:GRE_biamax_organization = { add_mio_funds = 500 }
+				BYZ_ci_pay_berlin_mission = yes
 			}
 			hidden_effect = {
 				news_event = { id = byznews.50 days = 1 }
@@ -3580,11 +3580,7 @@ focus_tree = {
 			}
 			if = {
 				limit = { has_dlc = "Arms Against Tyranny" }
-				mio:GRE_pyrkal_organization = {
-					add_mio_size = 1
-					add_mio_funds = 500
-					add_mio_research_bonus = 0.05
-				}
+				BYZ_ci_pay_equipment_effort = yes
 			}
 			else = {
 				add_tech_bonus = {
@@ -3629,10 +3625,7 @@ focus_tree = {
 			}
 			if = {
 				limit = { has_dlc = "Arms Against Tyranny" }
-				mio:GRE_petropoulos_organization = {
-					add_mio_size = 1
-					add_mio_funds = 500
-				}
+				BYZ_ci_pay_motorization_effort = yes
 			}
 			custom_effect_tooltip = BYZ_imperial_army_dm_tt
 			add_to_variable = {
@@ -4002,9 +3995,7 @@ focus_tree = {
 			}
 			if = {
 				limit = { has_dlc = "Arms Against Tyranny" }
-				mio:GRE_pyrkal_organization = {
-					add_mio_funds = 500
-				}
+				BYZ_ci_pay_dem_allied_ordnance_standards = yes
 			}
 		}
 	}
@@ -4762,9 +4753,7 @@ focus_tree = {
 			}
 			if = {
 				limit = { has_dlc = "Arms Against Tyranny" }
-				mio:GRE_pyrkal_organization = {
-					add_mio_funds = 500
-				}
+				BYZ_ci_pay_mr_modern_field_artillery = yes
 			}
 		}
 	}
@@ -5025,10 +5014,7 @@ focus_tree = {
 			}
 			if = {
 				limit = { has_dlc = "Arms Against Tyranny" }
-				mio:GRE_gnaf_organization = {
-					add_mio_size = 1
-					add_mio_funds = 500
-				}
+				BYZ_ci_pay_british_instructors = yes
 			}
 		}
 	}
@@ -5059,10 +5045,7 @@ focus_tree = {
 			}
 			if = {
 				limit = { has_dlc = "Arms Against Tyranny" }
-				mio:GRE_phaliron_aircraft_organization = {
-					add_mio_size = 1
-					add_mio_funds = 500
-				}
+				BYZ_ci_pay_german_instructors = yes
 			}
 		}
 	}
@@ -5097,10 +5080,7 @@ focus_tree = {
 			}
 			if = {
 				limit = { has_dlc = "Arms Against Tyranny" }
-				mio:GRE_aekkea_organization = {
-					add_mio_size = 1
-					add_mio_funds = 500
-				}
+				BYZ_ci_pay_russian_instructors = yes
 			}
 		}
 	}
@@ -5634,7 +5614,7 @@ focus_tree = {
 			add_ideas = BYZ_krazy_kamperos
 			if = {
 				limit = { has_dlc = "Arms Against Tyranny" }
-				mio:GRE_aekkea_organization = { add_mio_funds = 500 }
+				BYZ_ci_pay_soc_mass_airframe_production = yes
 			}
 		}
 	}
@@ -5875,7 +5855,7 @@ focus_tree = {
 			}
 			if = {
 				limit = { has_dlc = "Arms Against Tyranny" }
-				mio:GRE_phaliron_aircraft_organization = { add_mio_funds = 500 }
+				BYZ_ci_pay_met_air_state_aircraft_works = yes
 			}
 		}
 	}
@@ -6223,10 +6203,7 @@ focus_tree = {
 			}
 			if = {
 				limit = { has_dlc = "Arms Against Tyranny" }
-				mio:GRE_basileiades_organization = {
-					add_mio_size = 1
-					add_mio_funds = 500
-				}
+				BYZ_ci_pay_german_submarines = yes
 			}
 			hidden_effect = {
 				news_event = { id = byznews.41 days = 1 }
@@ -6274,10 +6251,7 @@ focus_tree = {
 			}
 			if = {
 				limit = { has_dlc = "Arms Against Tyranny" }
-				mio:GRE_royal_hellenic_naval_shipyard_bftb_organization = {
-					add_mio_size = 1
-					add_mio_funds = 500
-				}
+				BYZ_ci_pay_russian_battleship = yes
 			}
 			hidden_effect = {
 				news_event = { id = byznews.42 days = 1 }
@@ -6332,10 +6306,7 @@ focus_tree = {
 			}
 			if = {
 				limit = { has_dlc = "Arms Against Tyranny" }
-				mio:GRE_astilleros_onassis_organization = {
-					add_mio_size = 1
-					add_mio_funds = 500
-				}
+				BYZ_ci_pay_destroyer_effort = yes
 			}
 		}
 	}

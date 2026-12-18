@@ -1937,553 +1937,760 @@ ideas = {
 	}	 													
 
 #DESIGNERS
-	tank_manufacturer = { 
-		
+	# Captains of Industry. The same trigger controls every version of a firm.
+	tank_manufacturer = {
 		designer = yes
-		
-		GRE_biamax = {
-			
-			picture = gre_biamax
 
-			allowed = {
-				original_tag = GRE
-				has_dlc = "Battle for the Bosporus"
-			}
-
-			available = {
-				NOT = { has_government = communism }
-			}
-			
-			research_bonus = {
-				armor = 0.15
-			}
-			
-			traits = { fast_tank_manufacturer }
-				
-			ai_will_do = {
-				factor = 1
-			}
-
-			modifier = { 
-				motorized_defence_factor = 0.05
-				mechanized_defence_factor = 0.05
-			}
-		}
-
-		GRE_man = {	
-
-			picture = GER_MAN
-
-			allowed = {
-				original_tag = GRE
-				has_dlc = "Battle for the Bosporus"
-			}
-
-			available = {
-				NOT = { has_war_with = GER }
-			}
-
-			cost = 120
-			
-			research_bonus = {
-				armor = 0.1
-			}
-			
-			traits = { heavy_tank_manufacturer }
-				
-			ai_will_do = {
-				factor = 1
-			}
-		}
-
-		GRE_fiat = {	
-		
-			picture = fiat
-
-			allowed = {
-				original_tag = GRE
-				has_dlc = "Battle for the Bosporus"
-			}
-
-			available = {
-				NOT = { has_war_with = ITA }
-			}
-
-			cost = 120
-			
-			research_bonus = {
-				armor = 0.1
-			}
-			
-			traits = { infantry_tank_manufacturer }
-				
-			ai_will_do = {
-				factor = 1
-			}
-		}
-
-		GRE_vickers_armstrong = {
-		
-			picture = vickers_armstrong_eng
-
-			allowed = {
-				original_tag = GRE
-				has_dlc = "Battle for the Bosporus"
-			}
-
-			available = {
-				NOT = { has_war_with = ENG }
-			}
-
-			cost = 120
-			
-			research_bonus = {
-				armor = 0.1
-			}
-			
+		BYZ_ci_plate = {
+			picture = BYZ_ci_plate
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_staff = yes } }
+			available = { BYZ_ci_allow_plate = yes }
+			cancel_if_invalid = yes
+			research_bonus = { armor = 0.15 }
 			traits = { medium_tank_manufacturer }
-				
-			ai_will_do = {
-				factor = 1
-			}
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_metal = {
+			picture = BYZ_ci_metal
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { BYZ_ci_workers = yes }
+			available = { BYZ_ci_allow_metal = yes }
+			cancel_if_invalid = yes
+			research_bonus = { armor = 0.15 }
+			traits = { heavy_tank_manufacturer }
+			modifier = { industrial_capacity_factory = 0.02 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_armour = {
+			picture = BYZ_ci_armour
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { BYZ_ci_metaxas = yes }
+			available = { BYZ_ci_allow_armour = yes }
+			cancel_if_invalid = yes
+			research_bonus = { armor = 0.15 }
+			traits = { fast_tank_manufacturer }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_vickers = {
+			picture = BYZ_ci_vickers
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { BYZ_ci_liberals = yes }
+			available = { BYZ_ci_allow_vickers = yes }
+			cancel_if_invalid = yes
+			research_bonus = { armor = 0.15 }
+			traits = { medium_tank_manufacturer }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_man = {
+			picture = BYZ_ci_man
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { BYZ_ci_metaxas = yes }
+			available = { BYZ_ci_allow_man = yes }
+			cancel_if_invalid = yes
+			research_bonus = { armor = 0.15 }
+			traits = { heavy_tank_manufacturer }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_fiat = {
+			picture = BYZ_ci_fiat
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { BYZ_ci_metaxas = yes }
+			available = { BYZ_ci_allow_fiat = yes }
+			cancel_if_invalid = yes
+			research_bonus = { armor = 0.15 }
+			traits = { infantry_tank_manufacturer }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_bursa_armour = {
+			picture = BYZ_ci_bursa_armour
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { OR = { BYZ_ci_liberals = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_metaxas = yes BYZ_ci_staff = yes } OR = { NOT = { has_country_flag = BYZ_ci_bursa_set } has_country_flag = BYZ_ci_armoured_contract } }
+			available = { BYZ_ci_allow_bursa_armour = yes }
+			cancel_if_invalid = yes
+			research_bonus = { armor = 0.15 }
+			traits = { fast_tank_manufacturer }
+			modifier = { industrial_capacity_factory = 0.02 }
+			ai_will_do = { factor = 1 }
 		}
 	}
 
-	aircraft_manufacturer = { 
-			
+	aircraft_manufacturer = {
 		designer = yes
-		
-		gnaf = {
-			
-			picture = generic_air_manufacturer_3
 
-			
-			allowed = {
-				original_tag = GRE
-			}
-			
-			research_bonus = {
-				air_equipment = 0.15
-			}
-			
+		BYZ_ci_kea = {
+			picture = BYZ_ci_kea
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_palace = yes BYZ_ci_metaxas = yes BYZ_ci_staff = yes } }
+			available = { BYZ_ci_allow_kea = yes }
+			cancel_if_invalid = yes
+			research_bonus = { air_equipment = 0.15 }
 			traits = { light_aircraft_manufacturer_2 }
-			
-			# trainers for RAF, great handling
-				
-			ai_will_do = {
-				factor = 1
-			}
+			modifier = { production_factory_efficiency_gain_factor = 0.02 }
+			ai_will_do = { factor = 1 }
 		}
 
-		GRE_aekkea = {
-			
-			picture = gre_phaliron_aekka
-
-			allowed = {
-				original_tag = GRE
-				has_dlc = "Battle for the Bosporus"
-			}
-			
-			research_bonus = {
-				air_equipment = 0.15
-			}
-			
+		BYZ_ci_raab = {
+			picture = BYZ_ci_raab
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { BYZ_ci_liberals = yes }
+			available = { BYZ_ci_allow_raab = yes }
+			cancel_if_invalid = yes
+			research_bonus = { air_equipment = 0.15 }
 			traits = { medium_aircraft_manufacturer }
-				
-			ai_will_do = {
-				factor = 1
-			}
+			ai_will_do = { factor = 1 }
 		}
 
-		GRE_phaliron_aircraft = {
-			
-			picture = gre_phaliron_aircraft
-			
-			allowed = {
-				original_tag = GRE
-				has_dlc = "Battle for the Bosporus"
-			}
-			
-			research_bonus = {
-				air_equipment = 0.15
-			}
-			
+		BYZ_ci_phaliron = {
+			picture = BYZ_ci_phaliron
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { OR = { BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_metaxas = yes } }
+			available = { BYZ_ci_allow_phaliron = yes }
+			cancel_if_invalid = yes
+			research_bonus = { air_equipment = 0.15 }
 			traits = { CAS_manufacturer }
-				
-			ai_will_do = {
-				factor = 1
-			}
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_demirag = {
+			picture = BYZ_ci_demirag
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes } }
+			available = { BYZ_ci_allow_demirag = yes }
+			cancel_if_invalid = yes
+			research_bonus = { air_equipment = 0.15 }
+			traits = { light_aircraft_manufacturer_2 }
+			modifier = { production_factory_efficiency_gain_factor = 0.02 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_anglo = {
+			picture = BYZ_ci_anglo
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { BYZ_ci_liberals = yes }
+			available = { BYZ_ci_allow_anglo = yes }
+			cancel_if_invalid = yes
+			research_bonus = { air_equipment = 0.15 }
+			traits = { medium_aircraft_manufacturer }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_royal_air = {
+			picture = BYZ_ci_royal_air
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { BYZ_ci_constitutional = yes }
+			available = { BYZ_ci_allow_royal_air = yes }
+			cancel_if_invalid = yes
+			research_bonus = { air_equipment = 0.15 }
+			traits = { light_aircraft_manufacturer_2 }
+			modifier = { production_factory_efficiency_gain_factor = 0.02 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_red_air = {
+			picture = BYZ_ci_red_air
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { BYZ_ci_workers = yes }
+			available = { BYZ_ci_allow_red_air = yes }
+			cancel_if_invalid = yes
+			research_bonus = { air_equipment = 0.15 }
+			traits = { light_aircraft_manufacturer_2 }
+			modifier = { production_factory_efficiency_gain_factor = 0.02 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_staff_air = {
+			picture = BYZ_ci_staff_air
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { BYZ_ci_staff = yes }
+			available = { BYZ_ci_allow_staff_air = yes }
+			cancel_if_invalid = yes
+			research_bonus = { air_equipment = 0.15 }
+			traits = { CAS_manufacturer }
+			modifier = { production_factory_efficiency_gain_factor = 0.02 }
+			ai_will_do = { factor = 1 }
 		}
 	}
 
-	naval_manufacturer = { 
-			
+	naval_manufacturer = {
 		designer = yes
-		
-		royal_hellenic_naval_shipyard = {
-			
-			picture = generic_naval_manufacturer_1
-			
-			allowed = {
-				original_tag = GRE
-				NOT = { has_dlc = "Battle for the Bosporus" }
-			}
-			
-			research_bonus = {
-				naval_equipment = 0.15
-			}
-			
-			traits = { naval_manufacturer }
-		}
 
-		GRE_royal_hellenic_naval_shipyard = {
-			
-			picture = gre_royal_hellenic_naval_shipyard
-			
-			allowed = {
-				original_tag = GRE
-				has_dlc = "Battle for the Bosporus"
-			}
-
-			available = {
-				NOT = { has_government = communism }
-			}
-			
-			research_bonus = {
-				naval_equipment = 0.15
-			}
-			
+		BYZ_ci_horn = {
+			picture = BYZ_ci_horn
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { OR = { BYZ_ci_constitutional = yes BYZ_ci_palace = yes } }
+			available = { BYZ_ci_allow_horn = yes }
+			cancel_if_invalid = yes
+			research_bonus = { naval_equipment = 0.15 }
 			traits = { coastal_defence_naval_manufacturer }
+			modifier = { industrial_capacity_dockyard = 0.02 }
+			ai_will_do = { factor = 1 }
 		}
 
-		GRE_basileiades = {
-			
-			picture = gre_basileiades
-			
-			allowed = {
-				original_tag = GRE
-				has_dlc = "Battle for the Bosporus"
-			}
-			
-			research_bonus = {
-				naval_equipment = 0.15
-			}
-			
-			traits = { mediterranean_naval_manufacturer }
+		BYZ_ci_royal = {
+			picture = BYZ_ci_royal
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { BYZ_ci_constitutional = yes }
+			available = { BYZ_ci_allow_royal = yes }
+			cancel_if_invalid = yes
+			research_bonus = { naval_equipment = 0.15 }
+			traits = { naval_manufacturer }
+			ai_will_do = { factor = 1 }
 		}
 
-		GRE_astilleros_onassis = {
-			
-			picture = gre_astilleros_onassis
-			
-			allowed = {
-				original_tag = GRE
-				has_dlc = "Battle for the Bosporus"
-			}
-
-			available = {
-				NOT = { has_government = communism }
-			}
-
-			cost = 75
-			
-			research_bonus = {
-				naval_equipment = 0.15
-			}
-			
+		BYZ_ci_neorion = {
+			picture = BYZ_ci_neorion
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_workers = yes BYZ_ci_staff = yes } }
+			available = { BYZ_ci_allow_neorion = yes }
+			cancel_if_invalid = yes
+			research_bonus = { naval_equipment = 0.15 }
 			traits = { convoy_escort_naval_manufacturer }
-		}
-	}
-
-	industrial_concern = {
-		
-		GRE_dep = {
-			
-			picture = gre_dep
-		
-			allowed = {
-				original_tag = GRE
-				has_dlc = "Battle for the Bosporus"
-			}
-
-			available = { 
-				NOT = { has_government = communism }
-			}			
-			
-			research_bonus = {
-				synth_resources = 0.1
-			}
-			
-			traits = { refinery_concern }
-			
-			modifier = {
-				fuel_gain_factor_from_states = 0.15
-			}
+			modifier = { industrial_capacity_dockyard = 0.02 }
+			ai_will_do = { factor = 1 }
 		}
 
-		GRE_english_electric = {
-			
-			picture = english_electric
-
-			allowed = {
-				original_tag = GRE
-				has_dlc = "Battle for the Bosporus"
-			}			
-
-			available = { 
-				NOT = { has_government = communism }
-				NOT = { has_war_with = ENG }
-			}
-
-			cost = 120
-			
-			research_bonus = {
-				industry = 0.15
-			}
-			
-			traits = { british_industrial_benefactor }
-			
+		BYZ_ci_basileiades = {
+			picture = BYZ_ci_basileiades
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { OR = { BYZ_ci_liberals = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_metaxas = yes BYZ_ci_staff = yes } }
+			available = { BYZ_ci_allow_basileiades = yes }
+			cancel_if_invalid = yes
+			research_bonus = { naval_equipment = 0.15 }
+			traits = { mediterranean_naval_manufacturer }
+			ai_will_do = { factor = 1 }
 		}
 
-		GRE_siemens = {
-			
-			picture = siemens
-
-			allowed = {
-				original_tag = GRE
-				has_dlc = "Battle for the Bosporus"
-			}
-
-			available = { 
-				NOT = { has_government = communism }
-				NOT = { has_war_with = GER }
-			}
-
-			cost = 120
-			
-			research_bonus = {
-				electronics = 0.15
-			}
-			
-			traits = { german_technological_patron }
-
-			modifier = { 
-				min_export = 0.05
-			}
-		}
-
-		GRE_pitsos = {
-			
-			picture = gre_pitsos
-		
-			allowed = {
-				original_tag = GRE
-				has_dlc = "Battle for the Bosporus"
-			}
-
-			available = { 
-				NOT = { has_government = communism }
-			}	
-			
-			research_bonus = {
-				electronics = 0.05
-			}
-			
-			traits = { electronics_developer }
-			
-			modifier = {
-				consumer_goods_factor = -0.20
-			}
-		}
-
-		GRE_aete = {
-			
-			picture = gre_aete
-
-			allowed = {
-				original_tag = GRE
-				has_dlc = "Battle for the Bosporus"
-			}
-
-			available = { 
-				NOT = { has_government = communism }
-			}
-			
-			research_bonus = {
-				electronics = 0.1
-			}
-			
-			traits = { electronics_developer }
-
-			modifier = { 
-				production_speed_radar_station_factor = 0.25
-			}
-		}
-
-		GRE_neorion = {
-			
-			picture = gre_neorion
-		
-			allowed = {
-				original_tag = GRE
-				has_dlc = "Battle for the Bosporus"
-			}
-
-			available = { 
-				NOT = { has_government = communism }
-			}		
-			
-			research_bonus = {
-				industry = 0.1
-			}
-			
-			traits = { construction_company }
-			
-			modifier = {
-				production_speed_arms_factory_factor = 0.15
-			}
+		BYZ_ci_onassis = {
+			picture = BYZ_ci_onassis
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { OR = { BYZ_ci_liberals = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes } has_dlc = "Battle for the Bosporus" }
+			available = { BYZ_ci_allow_onassis = yes }
+			cancel_if_invalid = yes
+			research_bonus = { naval_equipment = 0.15 }
+			traits = { convoy_escort_naval_manufacturer }
+			ai_will_do = { factor = 1 }
 		}
 	}
 
 	materiel_manufacturer = {
-		
 		designer = yes
-		
-		GRE_pyrkal = {
 
-			picture = gre_pyrkal
-			
-			allowed = {
-				original_tag = GRE
-				has_dlc = "Battle for the Bosporus"
-			}
-
-			available = {
-				NOT = { has_government = communism }
-			}
-			
-			research_bonus = {
-				infantry_weapons = 0.15
-			}
-			
+		BYZ_ci_pyrkal = {
+			picture = BYZ_ci_pyrkal
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_metaxas = yes BYZ_ci_staff = yes } }
+			available = { BYZ_ci_allow_pyrkal = yes }
+			cancel_if_invalid = yes
+			research_bonus = { infantry_weapons = 0.15 }
 			traits = { infantry_equipment_manufacturer }
-			
-			modifier = {
-				army_infantry_attack_factor = 0.05
-			}
-		}
-		
-		GRE_petropoulos = {
-
-			picture = gre_petropoulos
-			
-			allowed = {
-				original_tag = GRE
-				has_dlc = "Battle for the Bosporus"
-			}
-
-			available = {
-				NOT = { has_government = communism }
-			}
-			
-			research_bonus = {
-				motorized_equipment = 0.15
-			}
-			
-			traits = { motorized_equipment_manufacturer }
-
-			modifier = {
-				motorized_defence_factor = 0.1
-			}
+			modifier = { production_factory_max_efficiency_factor = 0.02 }
+			ai_will_do = { factor = 1 }
 		}
 
-		GRE_rsaf_enfield = {
-
-			picture = rsaf_enfield
-			
-			allowed = {
-				original_tag = GRE
-				has_dlc = "Battle for the Bosporus"
-			}
-
-			available = {
-				NOT = { has_war_with = ENG }
-			}
-
-			cost = 120
-			
-			research_bonus = {
-				infantry_weapons = 0.1
-			}
-			
+		BYZ_ci_public_powder = {
+			picture = BYZ_ci_public_powder
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { BYZ_ci_workers = yes }
+			available = { BYZ_ci_allow_public_powder = yes }
+			cancel_if_invalid = yes
+			research_bonus = { infantry_weapons = 0.15 }
 			traits = { infantry_equipment_manufacturer }
+			modifier = { production_factory_max_efficiency_factor = 0.02 }
+			ai_will_do = { factor = 1 }
 		}
 
-		GRE_rheinmetall = {
+		BYZ_ci_imperial_arms = {
+			picture = BYZ_ci_imperial_arms
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { BYZ_ci_palace = yes }
+			available = { BYZ_ci_allow_imperial_arms = yes }
+			cancel_if_invalid = yes
+			research_bonus = { infantry_weapons = 0.15 }
+			traits = { infantry_equipment_manufacturer }
+			ai_will_do = { factor = 1 }
+		}
 
-			picture = rheinmetall
-			
-			allowed = {
-				original_tag = GRE
-				has_dlc = "Battle for the Bosporus"
-			}
+		BYZ_ci_defence = {
+			picture = BYZ_ci_defence
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { BYZ_ci_staff = yes }
+			available = { BYZ_ci_allow_defence = yes }
+			cancel_if_invalid = yes
+			research_bonus = { infantry_weapons = 0.15 }
+			traits = { infantry_equipment_manufacturer }
+			ai_will_do = { factor = 1 }
+		}
 
-			available = {
-				NOT = { has_war_with = GER }
-			}
-
-			cost = 120
-			
-			research_bonus = {
-				artillery = 0.1
-			}
-			
+		BYZ_ci_piraeus = {
+			picture = BYZ_ci_piraeus
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { BYZ_ci_workers = yes }
+			available = { BYZ_ci_allow_piraeus = yes }
+			cancel_if_invalid = yes
+			research_bonus = { artillery = 0.15 }
 			traits = { artillery_manufacturer }
+			ai_will_do = { factor = 1 }
 		}
 
-		GRE_ford_motor_company = {
+		BYZ_ci_salonika = {
+			picture = BYZ_ci_salonika
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_metaxas = yes BYZ_ci_staff = yes } }
+			available = { BYZ_ci_allow_salonika = yes }
+			cancel_if_invalid = yes
+			research_bonus = { artillery = 0.15 }
+			traits = { artillery_manufacturer }
+			modifier = { production_factory_max_efficiency_factor = 0.02 }
+			ai_will_do = { factor = 1 }
+		}
 
-			picture = ford_motor_company
-			
-			allowed = {
-				original_tag = GRE
-				has_dlc = "Battle for the Bosporus"
-			}
-
-			available = {
-				NOT = { has_war_with = USA }
-			}
-
-			cost = 120
-
-			research_bonus = {
-				motorized_equipment = 0.1
-			}
-			
+		BYZ_ci_petro = {
+			picture = BYZ_ci_petro
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes BYZ_ci_metaxas = yes } }
+			available = { BYZ_ci_allow_petro = yes }
+			cancel_if_invalid = yes
+			research_bonus = { motorized_equipment = 0.15 }
 			traits = { motorized_equipment_manufacturer }
+			ai_will_do = { factor = 1 }
 		}
 
-		GRE_grabin_design_bureau = {
+		BYZ_ci_motor = {
+			picture = BYZ_ci_motor
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { BYZ_ci_palace = yes }
+			available = { BYZ_ci_allow_motor = yes }
+			cancel_if_invalid = yes
+			research_bonus = { motorized_equipment = 0.15 }
+			traits = { motorized_equipment_manufacturer }
+			ai_will_do = { factor = 1 }
+		}
 
-			picture = grabin_design_bureau
-			
-			allowed = {
-				original_tag = GRE
-				has_dlc = "Battle for the Bosporus"
-			}
+		BYZ_ci_army = {
+			picture = BYZ_ci_army
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { BYZ_ci_staff = yes }
+			available = { BYZ_ci_allow_army = yes }
+			cancel_if_invalid = yes
+			research_bonus = { motorized_equipment = 0.15 }
+			traits = { motorized_equipment_manufacturer }
+			ai_will_do = { factor = 1 }
+		}
 
-			available = {
-				NOT = { has_war_with = SOV }
-				has_government = communism
-			}
+		BYZ_ci_tractor = {
+			picture = BYZ_ci_tractor
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { BYZ_ci_workers = yes }
+			available = { BYZ_ci_allow_tractor = yes }
+			cancel_if_invalid = yes
+			research_bonus = { motorized_equipment = 0.15 }
+			traits = { motorized_equipment_manufacturer }
+			ai_will_do = { factor = 1 }
+		}
 
-			cost = 120
-			
-			research_bonus = {
-				artillery = 0.15
-			}
-			
-			traits = { artillery_manufacturer }
+		BYZ_ci_coop = {
+			picture = BYZ_ci_coop
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { BYZ_ci_labour = yes }
+			available = { BYZ_ci_allow_coop = yes }
+			cancel_if_invalid = yes
+			research_bonus = { motorized_equipment = 0.15 }
+			traits = { motorized_equipment_manufacturer }
+			modifier = { production_factory_max_efficiency_factor = 0.02 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_bursa = {
+			picture = BYZ_ci_bursa
+			allowed = { original_tag = GRE NOT = { has_dlc = "Arms Against Tyranny" } }
+			visible = { OR = { BYZ_ci_labour = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_metaxas = yes BYZ_ci_workers = yes BYZ_ci_staff = yes } OR = { NOT = { has_country_flag = BYZ_ci_bursa_set } has_country_flag = BYZ_ci_military_contract } }
+			available = { BYZ_ci_allow_bursa = yes }
+			cancel_if_invalid = yes
+			research_bonus = { motorized_equipment = 0.15 }
+			traits = { motorized_equipment_manufacturer }
+			modifier = { production_factory_max_efficiency_factor = 0.02 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	industrial_concern = {
+		BYZ_ci_titan = {
+			picture = BYZ_ci_titan
+			allowed = { original_tag = GRE }
+			visible = { OR = { BYZ_ci_liberals = yes BYZ_ci_constitutional = yes } }
+			available = { BYZ_ci_allow_titan = yes }
+			cancel_if_invalid = yes
+			cost = 100
+			research_bonus = { industry = 0.07 }
+			modifier = { production_speed_buildings_factor = 0.08 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_national = {
+			picture = BYZ_ci_national
+			allowed = { original_tag = GRE }
+			visible = { BYZ_ci_liberals = yes }
+			available = { BYZ_ci_allow_national = yes }
+			cancel_if_invalid = yes
+			cost = 100
+			research_bonus = { industry = 0.07 }
+			modifier = { consumer_goods_factor = -0.06 political_power_gain = 0.05 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_agrarian = {
+			picture = BYZ_ci_agrarian
+			allowed = { original_tag = GRE }
+			visible = { BYZ_ci_labour = yes }
+			available = { BYZ_ci_allow_agrarian = yes }
+			cancel_if_invalid = yes
+			cost = 100
+			research_bonus = { industry = 0.07 }
+			modifier = { conscription_factor = 0.10 stability_factor = 0.025 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_development = {
+			picture = BYZ_ci_development
+			allowed = { original_tag = GRE }
+			visible = { BYZ_ci_labour = yes }
+			available = { BYZ_ci_allow_development = yes }
+			cancel_if_invalid = yes
+			cost = 100
+			research_bonus = { industry = 0.07 }
+			modifier = { consumer_goods_factor = -0.06 political_power_gain = 0.05 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_housing = {
+			picture = BYZ_ci_housing
+			allowed = { original_tag = GRE }
+			visible = { BYZ_ci_labour = yes }
+			available = { BYZ_ci_allow_housing = yes }
+			cancel_if_invalid = yes
+			cost = 100
+			research_bonus = { industry = 0.07 }
+			modifier = { weekly_manpower = 160 stability_factor = 0.04 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_farm = {
+			picture = BYZ_ci_farm
+			allowed = { original_tag = GRE }
+			visible = { BYZ_ci_labour = yes }
+			available = { BYZ_ci_allow_farm = yes }
+			cancel_if_invalid = yes
+			cost = 100
+			research_bonus = { industry = 0.07 }
+			modifier = { conscription_factor = 0.08 production_factory_efficiency_gain_factor = 0.07 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_pitsos = {
+			picture = BYZ_ci_pitsos
+			allowed = { original_tag = GRE }
+			visible = { OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes BYZ_ci_metaxas = yes } }
+			available = { BYZ_ci_allow_pitsos = yes }
+			cancel_if_invalid = yes
+			cost = 100
+			research_bonus = { industry = 0.07 }
+			modifier = { consumer_goods_factor = -0.06 production_factory_efficiency_gain_factor = 0.04 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_phone = {
+			picture = BYZ_ci_phone
+			allowed = { original_tag = GRE }
+			visible = { OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_staff = yes } }
+			available = { BYZ_ci_allow_phone = yes }
+			cancel_if_invalid = yes
+			cost = 100
+			research_bonus = { electronics = 0.07 }
+			modifier = { production_factory_max_efficiency_factor = 0.04 research_speed_factor = 0.02 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_electric = {
+			picture = BYZ_ci_electric
+			allowed = { original_tag = GRE }
+			visible = { BYZ_ci_liberals = yes }
+			available = { BYZ_ci_allow_electric = yes }
+			cancel_if_invalid = yes
+			cost = 100
+			research_bonus = { industry = 0.07 }
+			modifier = { industrial_capacity_factory = 0.04 production_factory_efficiency_gain_factor = 0.06 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_grid = {
+			picture = BYZ_ci_grid
+			allowed = { original_tag = GRE }
+			visible = { BYZ_ci_labour = yes }
+			available = { BYZ_ci_allow_grid = yes }
+			cancel_if_invalid = yes
+			cost = 100
+			research_bonus = { industry = 0.07 }
+			modifier = { industrial_capacity_factory = 0.06 production_speed_industrial_complex_factor = 0.05 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_capital = {
+			picture = BYZ_ci_capital
+			allowed = { original_tag = GRE }
+			visible = { OR = { BYZ_ci_liberals = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes } }
+			available = { BYZ_ci_allow_capital = yes }
+			cancel_if_invalid = yes
+			cost = 100
+			research_bonus = { industry = 0.07 }
+			modifier = { production_speed_industrial_complex_factor = 0.10 production_factory_max_efficiency_factor = 0.04 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_smyrna = {
+			picture = BYZ_ci_smyrna
+			allowed = { original_tag = GRE }
+			visible = { OR = { BYZ_ci_liberals = yes BYZ_ci_constitutional = yes } }
+			available = { BYZ_ci_allow_smyrna = yes }
+			cancel_if_invalid = yes
+			cost = 100
+			research_bonus = { industry = 0.07 }
+			modifier = { consumer_goods_factor = -0.08 production_speed_industrial_complex_factor = 0.05 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_rail = {
+			picture = BYZ_ci_rail
+			allowed = { original_tag = GRE }
+			visible = { OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes } }
+			available = { BYZ_ci_allow_rail = yes }
+			cancel_if_invalid = yes
+			cost = 100
+			research_bonus = { industry = 0.07 }
+			modifier = { supply_consumption_factor = -0.06 production_speed_infrastructure_factor = 0.20 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_chem = {
+			picture = BYZ_ci_chem
+			allowed = { original_tag = GRE }
+			visible = { OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_metaxas = yes } }
+			available = { BYZ_ci_allow_chem = yes }
+			cancel_if_invalid = yes
+			cost = 100
+			research_bonus = { industry = 0.07 }
+			modifier = { production_speed_arms_factory_factor = 0.10 country_resource_aluminium = 4 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_imperial = {
+			picture = BYZ_ci_imperial
+			allowed = { original_tag = GRE }
+			visible = { BYZ_ci_constitutional = yes }
+			available = { BYZ_ci_allow_imperial = yes }
+			cancel_if_invalid = yes
+			cost = 100
+			research_bonus = { industry = 0.07 }
+			modifier = { production_speed_industrial_complex_factor = 0.12 consumer_goods_factor = -0.03 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_crown = {
+			picture = BYZ_ci_crown
+			allowed = { original_tag = GRE }
+			visible = { BYZ_ci_constitutional = yes }
+			available = { BYZ_ci_allow_crown = yes }
+			cancel_if_invalid = yes
+			cost = 100
+			research_bonus = { industry = 0.07 }
+			modifier = { supply_consumption_factor = -0.04 industry_repair_factor = 0.12 production_speed_infrastructure_factor = 0.10 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_anatolia = {
+			picture = BYZ_ci_anatolia
+			allowed = { original_tag = GRE }
+			visible = { BYZ_ci_constitutional = yes }
+			available = { BYZ_ci_allow_anatolia = yes }
+			cancel_if_invalid = yes
+			cost = 100
+			research_bonus = { industry = 0.07 }
+			modifier = { production_speed_buildings_factor = 0.05 weekly_manpower = 100 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_concession = {
+			picture = BYZ_ci_concession
+			allowed = { original_tag = GRE }
+			visible = { BYZ_ci_palace = yes }
+			available = { BYZ_ci_allow_concession = yes }
+			cancel_if_invalid = yes
+			cost = 100
+			research_bonus = { industry = 0.07 }
+			modifier = { country_resource_chromium = 8 production_speed_infrastructure_factor = 0.10 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_heavy = {
+			picture = BYZ_ci_heavy
+			allowed = { original_tag = GRE }
+			visible = { BYZ_ci_palace = yes }
+			available = { BYZ_ci_allow_heavy = yes }
+			cancel_if_invalid = yes
+			cost = 100
+			research_bonus = { industry = 0.07 }
+			modifier = { production_speed_arms_factory_factor = 0.12 industrial_capacity_factory = 0.03 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_mines = {
+			picture = BYZ_ci_mines
+			allowed = { original_tag = GRE }
+			visible = { BYZ_ci_palace = yes }
+			available = { BYZ_ci_allow_mines = yes }
+			cancel_if_invalid = yes
+			cost = 100
+			research_bonus = { industry = 0.07 }
+			modifier = { country_resource_steel = 6 industrial_capacity_factory = 0.05 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_corporation = {
+			picture = BYZ_ci_corporation
+			allowed = { original_tag = GRE }
+			visible = { BYZ_ci_metaxas = yes }
+			available = { BYZ_ci_allow_corporation = yes }
+			cancel_if_invalid = yes
+			cost = 100
+			research_bonus = { industry = 0.07 }
+			modifier = { production_speed_arms_factory_factor = 0.12 industrial_capacity_factory = 0.03 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_siemens = {
+			picture = BYZ_ci_siemens
+			allowed = { original_tag = GRE }
+			visible = { BYZ_ci_metaxas = yes }
+			available = { BYZ_ci_allow_siemens = yes }
+			cancel_if_invalid = yes
+			cost = 100
+			research_bonus = { electronics = 0.07 }
+			modifier = { research_speed_factor = 0.025 production_factory_max_efficiency_factor = 0.03 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_paper = {
+			picture = BYZ_ci_paper
+			allowed = { original_tag = GRE }
+			visible = { OR = { BYZ_ci_workers = yes BYZ_ci_metaxas = yes BYZ_ci_palace = yes } }
+			available = { BYZ_ci_allow_paper = yes }
+			cancel_if_invalid = yes
+			cost = 100
+			research_bonus = { industry = 0.07 }
+			modifier = { consumer_goods_factor = -0.04 production_speed_industrial_complex_factor = 0.09 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_merinos = {
+			picture = BYZ_ci_merinos
+			allowed = { original_tag = GRE }
+			visible = { OR = { BYZ_ci_workers = yes BYZ_ci_labour = yes BYZ_ci_metaxas = yes } }
+			available = { BYZ_ci_allow_merinos = yes }
+			cancel_if_invalid = yes
+			cost = 100
+			research_bonus = { industry = 0.07 }
+			modifier = { weekly_manpower = 100 consumer_goods_factor = -0.05 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_state = {
+			picture = BYZ_ci_state
+			allowed = { original_tag = GRE }
+			visible = { BYZ_ci_workers = yes }
+			available = { BYZ_ci_allow_state = yes }
+			cancel_if_invalid = yes
+			cost = 100
+			research_bonus = { industry = 0.07 }
+			modifier = { industrial_capacity_factory = 0.06 production_speed_industrial_complex_factor = 0.05 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_soviet = {
+			picture = BYZ_ci_soviet
+			allowed = { original_tag = GRE }
+			visible = { BYZ_ci_workers = yes }
+			available = { BYZ_ci_allow_soviet = yes }
+			cancel_if_invalid = yes
+			cost = 100
+			research_bonus = { industry = 0.07 }
+			modifier = { conscription_factor = 0.10 stability_factor = 0.025 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_bureau = {
+			picture = BYZ_ci_bureau
+			allowed = { original_tag = GRE }
+			visible = { BYZ_ci_staff = yes }
+			available = { BYZ_ci_allow_bureau = yes }
+			cancel_if_invalid = yes
+			cost = 100
+			research_bonus = { electronics = 0.07 }
+			modifier = { research_speed_factor = 0.04 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_milrail = {
+			picture = BYZ_ci_milrail
+			allowed = { original_tag = GRE }
+			visible = { BYZ_ci_staff = yes }
+			available = { BYZ_ci_allow_milrail = yes }
+			cancel_if_invalid = yes
+			cost = 100
+			research_bonus = { industry = 0.07 }
+			modifier = { supply_consumption_factor = -0.06 production_speed_infrastructure_factor = 0.20 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_polytech = {
+			picture = BYZ_ci_polytech
+			allowed = { original_tag = GRE }
+			visible = { OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes } }
+			available = { BYZ_ci_allow_polytech = yes }
+			cancel_if_invalid = yes
+			cost = 100
+			research_bonus = { electronics = 0.07 }
+			modifier = { research_speed_factor = 0.04 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_radio = {
+			picture = BYZ_ci_radio
+			allowed = { original_tag = GRE }
+			visible = { OR = { BYZ_ci_workers = yes BYZ_ci_metaxas = yes BYZ_ci_staff = yes } }
+			available = { BYZ_ci_allow_radio = yes }
+			cancel_if_invalid = yes
+			cost = 100
+			research_bonus = { electronics = 0.07 }
+			modifier = { research_speed_factor = 0.025 production_factory_max_efficiency_factor = 0.03 }
+			ai_will_do = { factor = 1 }
+		}
+
+		BYZ_ci_bursa_civil = {
+			picture = BYZ_ci_bursa_civil
+			allowed = { original_tag = GRE }
+			visible = { OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes BYZ_ci_workers = yes } OR = { NOT = { has_country_flag = BYZ_ci_bursa_set } has_country_flag = BYZ_ci_civilian_contract } }
+			available = { BYZ_ci_allow_bursa_civil = yes }
+			cancel_if_invalid = yes
+			cost = 100
+			research_bonus = { industry = 0.07 }
+			modifier = { supply_consumption_factor = -0.07 production_speed_infrastructure_factor = 0.15 consumer_goods_factor = -0.03 }
+			ai_will_do = { factor = 1 }
 		}
 	}
 

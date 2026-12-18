@@ -478,8 +478,8 @@ characters={
 			name=GRE_nikolaos_plastiras
 			portraits={
 				army={
-					small="GFX_idea_generic_army_europe_3"
-					large="GFX_Portrait_Europe_Generic_land_3"
+					small = "GFX_idea_CI_GRE_nikolaos_plastiras"
+					large = "GFX_Portrait_CI_GRE_nikolaos_plastiras"
 				}
 			}
 			advisor={
@@ -627,8 +627,8 @@ characters={
 			name=GRE_napoleon_zervas
 			portraits={
 				army={
-					small="GFX_idea_generic_army_europe_2"
-					large="GFX_Portrait_Europe_Generic_land_4"
+					small = "GFX_idea_CI_GRE_napoleon_zervas"
+					large = "GFX_Portrait_CI_GRE_napoleon_zervas"
 				}
 			}
 			advisor={
@@ -749,7 +749,8 @@ characters={
 			name=GRE_konstantinos_ventiris
 			portraits={
 				army={
-					small="GFX_idea_generic_army_europe_5"
+					large = "GFX_Portrait_CI_GRE_konstantinos_ventiris"
+					small = "GFX_idea_CI_GRE_konstantinos_ventiris"
 				}
 			}
 			advisor={
@@ -781,7 +782,7 @@ characters={
 			portraits={
 				army={
 					small="GFX_idea_gre_nikos_beloyannis"
-					large="GFX_Portrait_Europe_Generic_land_2"
+					large = "GFX_Portrait_CI_GRE_nikos_beloyannis"
 				}
 			}
 			advisor={
@@ -824,8 +825,8 @@ characters={
 			name=GRE_nikos_beloyannis
 			portraits={
 				army={
-					small="GFX_idea_generic_air_europe_2"
-					large="GFX_Portrait_Europe_Generic_land_2"
+					small = "GFX_idea_CI_GRE_nikos_beloyannis"
+					large = "GFX_Portrait_CI_GRE_nikos_beloyannis"
 				}
 			}
 			advisor={
@@ -915,8 +916,8 @@ characters={
 			name=GRE_alexandros_sakellariou
 			portraits={
 				army={
-					small="GFX_idea_generic_navy_europe_1"
-					large="GFX_Portrait_Europe_Generic_navy_1"
+					small = "GFX_idea_CI_GRE_alexandros_sakellariou"
+					large = "GFX_Portrait_CI_GRE_alexandros_sakellariou"
 				}
 			}
 			advisor={
@@ -960,7 +961,8 @@ characters={
 		name=GRE_spyridon_avgeris
 		portraits={
 			army={
-				small="GFX_idea_generic_navy_anti_submarine_eastern_european_2d"
+				large = "GFX_Portrait_CI_GRE_spyridon_avgeris"
+				small = "GFX_idea_CI_GRE_spyridon_avgeris"
 			}
 		}
 		advisor={
@@ -1013,7 +1015,8 @@ characters={
 			name=GRE_panagiotis_gazis
 			portraits={
 				army={
-					small="GFX_idea_generic_air_europe_1"
+					large = "GFX_Portrait_CI_GRE_panagiotis_gazis"
+					small = "GFX_idea_CI_GRE_panagiotis_gazis"
 				}
 			}
 			advisor={
@@ -1108,7 +1111,7 @@ characters={
 			portraits={
 				army={
 					small="GFX_idea_gre_petros_voulgaris"
-					large="GFX_Portrait_Europe_Generic_navy_2"
+					large = "GFX_Portrait_CI_GRE_petros_voulgaris"
 				}
 			}
 			advisor={
@@ -1158,8 +1161,8 @@ characters={
 			name=GRE_petros_voulgaris
 			portraits={
 				army={
-					small="GFX_idea_generic_navy_europe_1"
-					large="GFX_Portrait_Europe_Generic_navy_2"
+					small = "GFX_idea_CI_GRE_petros_voulgaris"
+					large = "GFX_Portrait_CI_GRE_petros_voulgaris"
 				}
 			}
 			advisor={
@@ -1243,8 +1246,8 @@ characters={
 		name=GRE_georgios_tsolakoglou
 		portraits={
 			army={
-				small="GFX_idea_gre_georgios_tsolakoglou"
-				large="GFX_Portrait_Europe_Generic_land_1"
+				small = "GFX_idea_CI_GRE_georgios_tsolakoglou"
+				large = "GFX_Portrait_CI_GRE_georgios_tsolakoglou"
 			}
 		}
 		advisor={
@@ -1325,7 +1328,8 @@ characters={
 			name=GRE_vasilios_tsarpalis
 			portraits={
 				army={
-					small="GFX_idea_generic_air_europe_2"
+					large = "GFX_Portrait_CI_GRE_vasilios_tsarpalis"
+					small = "GFX_idea_CI_GRE_vasilios_tsarpalis"
 				}
 			}
 			advisor={
@@ -1395,7 +1399,8 @@ characters={
 		name=GRE_marinos_mitralexis
 		portraits={
 			army={
-				small="GFX_idea_generic_air_warfare_theorist_southamerican_2d"
+				large = "GFX_Portrait_CI_GRE_marinos_mitralexis"
+				small = "GFX_idea_CI_GRE_marinos_mitralexis"
 			}
 		}
 		advisor={
@@ -1446,7 +1451,8 @@ characters={
 		name=GRE_aristeidis_moraitinis
 		portraits={
 			army={
-				small="GFX_idea_generic_air_europe_2"
+				large = "GFX_Portrait_CI_GRE_aristeidis_moraitinis"
+				small = "GFX_idea_CI_GRE_aristeidis_moraitinis"
 			}
 		}
 		advisor={
@@ -1517,8 +1523,8 @@ characters={
 			name=GRE_aris_velouchiotis
 			portraits={
 				army={
-					small="GFX_idea_generic_army_europe_1"
-					large="GFX_Portrait_Europe_Generic_land_5"
+					small = "GFX_idea_CI_GRE_aris_velouchiotis"
+					large = "GFX_Portrait_CI_GRE_aris_velouchiotis"
 				}
 			}
 			advisor={
@@ -1561,7 +1567,8 @@ characters={
 		name=GRE_aristeidis_dimitratos
 		portraits={
 			army={
-				small="GFX_idea_generic_political_advisor_south_america_1"
+				large = "GFX_Portrait_CI_GRE_aristeidis_dimitratos"
+				small = "GFX_idea_CI_GRE_aristeidis_dimitratos"
 			}
 		}
 		advisor={
@@ -1617,7 +1624,7 @@ characters={
 					small="GFX_idea_gre_george_papandreou"
 				}
 				civilian={
-					large="GFX_Portrait_Europe_Generic_2"
+					large = "GFX_Portrait_CI_GRE_georgios_papandreou"
 				}
 			}
 			advisor={
@@ -1649,10 +1656,10 @@ characters={
 			name=GRE_georgios_papandreou
 			portraits={
 				army={
-					small="GFX_idea_generic_political_advisor_europe_2"
+					small = "GFX_idea_CI_GRE_georgios_papandreou"
 				}
 				civilian={
-					large="GFX_Portrait_Europe_Generic_2"
+					large = "GFX_Portrait_CI_GRE_georgios_papandreou"
 				}
 			}
 			advisor={
@@ -1766,7 +1773,8 @@ characters={
 		name=GRE_evripidis_bakirtris
 		portraits={
 			army={
-				small="GFX_idea_generic_political_advisor_europe_3"
+				large = "GFX_Portrait_CI_GRE_evripidis_bakirtris"
+				small = "GFX_idea_CI_GRE_evripidis_bakirtris"
 			}
 		}
 		advisor={
@@ -1798,8 +1806,9 @@ characters={
 				original_tag = GRE
 				has_dlc = "Battle for the Bosporus"
 			}
+			visible = { ROOT = { BYZ_ci_patron_onassis = yes } }
 			available = {
-				NOT = { has_government = communism }
+				ROOT = { BYZ_ci_patron_onassis = yes }
 				NOT = {
 					has_country_leader = {
 						character = GRE_aristotle_onassis
@@ -1882,7 +1891,8 @@ characters={
 		name=GRE_damaskinos
 		portraits={
 			army={
-				small="GFX_idea_generic_political_advisor_europe_5"
+				large = "GFX_Portrait_CI_GRE_damaskinos"
+				small = "GFX_idea_CI_GRE_damaskinos"
 			}
 		}
 		advisor={
@@ -1904,10 +1914,10 @@ characters={
 		name=GRE_konstantinos_maniadakis
 		portraits={
 			army={
-				small="GFX_idea_generic_political_advisor_south_america_3"
+				small = "GFX_idea_CI_GRE_konstantinos_maniadakis"
 			}
 			civilian={
-				large="GFX_Portrait_Europe_Generic_land_3"
+				large = "GFX_Portrait_CI_GRE_konstantinos_maniadakis"
 			}
 		}
 		advisor={

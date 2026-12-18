@@ -14,8 +14,8 @@ characters = {
 		name = BYZ_king_alexander
 		portraits = {
 			civilian = {
-				large = "GFX_portrait_GRE_adolfos_i"
-				small = "GFX_idea_GRE_adolfos_i"
+				large = "GFX_Portrait_CI_BYZ_king_alexander"
+				small = "GFX_idea_CI_BYZ_king_alexander"
 			}
 		}
 	}
@@ -53,7 +53,8 @@ characters = {
 		name = BYZ_patriarch_benjamin
 		portraits = {
 			civilian = {
-				small = "GFX_idea_byz_orth_sup"
+				large = "GFX_Portrait_CI_BYZ_patriarch_benjamin"
+				small = "GFX_idea_CI_BYZ_patriarch_benjamin"
 			}
 		}
 		advisor = {
@@ -79,7 +80,8 @@ characters = {
 		name = BYZ_alexander_papadopoulos
 		portraits = {
 			army = {
-				small = "GFX_idea_generic_army_europe_2"
+				large = "GFX_Portrait_CI_BYZ_alexander_papadopoulos"
+				small = "GFX_idea_CI_BYZ_alexander_papadopoulos"
 			}
 		}
 		advisor = {
@@ -100,7 +102,8 @@ characters = {
 		name = BYZ_philip_georgiou
 		portraits = {
 			army = {
-				small = "GFX_idea_generic_navy_europe_1"
+				large = "GFX_Portrait_CI_BYZ_philip_georgiou"
+				small = "GFX_idea_CI_BYZ_philip_georgiou"
 			}
 		}
 		advisor = {
@@ -121,7 +124,8 @@ characters = {
 		name = BYZ_anastasios_kriezis
 		portraits = {
 			army = {
-				small = "GFX_idea_generic_army_europe_1"
+				large = "GFX_Portrait_CI_BYZ_anastasios_kriezis"
+				small = "GFX_idea_CI_BYZ_anastasios_kriezis"
 			}
 		}
 		advisor = {
@@ -142,7 +146,8 @@ characters = {
 		name = BYZ_konstantinos_gonatas
 		portraits = {
 			army = {
-				small = "GFX_idea_generic_navy_europe_1"
+				large = "GFX_Portrait_CI_BYZ_konstantinos_gonatas"
+				small = "GFX_idea_CI_BYZ_konstantinos_gonatas"
 			}
 		}
 		advisor = {
@@ -165,7 +170,8 @@ characters = {
 		name = BYZ_konstantinos_karamanlis
 		portraits = {
 			civilian = {
-				small = "GFX_idea_generic_political_advisor_europe_1"
+				large = "GFX_Portrait_CI_BYZ_konstantinos_karamanlis"
+				small = "GFX_idea_CI_BYZ_konstantinos_karamanlis"
 			}
 		}
 		advisor = {
@@ -189,7 +195,8 @@ characters = {
 		name = BYZ_ioannis_rallis
 		portraits = {
 			civilian = {
-				small = "GFX_idea_generic_political_advisor_europe_4"
+				large = "GFX_Portrait_CI_BYZ_ioannis_rallis"
+				small = "GFX_idea_CI_BYZ_ioannis_rallis"
 			}
 		}
 		advisor = {
@@ -209,8 +216,8 @@ characters = {
 		name = BYZ_alexandros_svolos
 		portraits = {
 			civilian = {
-				large = "GFX_Portrait_Europe_Generic_2"
-				small = "GFX_idea_generic_political_advisor_europe_2"
+				large = "GFX_Portrait_CI_BYZ_alexandros_svolos"
+				small = "GFX_idea_CI_BYZ_alexandros_svolos"
 			}
 		}
 		advisor = {
@@ -239,7 +246,8 @@ characters = {
 		name = BYZ_petros_kokkalis
 		portraits = {
 			civilian = {
-				small = "GFX_idea_generic_political_advisor_europe_6"
+				large = "GFX_Portrait_CI_BYZ_petros_kokkalis"
+				small = "GFX_idea_CI_BYZ_petros_kokkalis"
 			}
 		}
 		advisor = {
@@ -259,7 +267,8 @@ characters = {
 		name = BYZ_chrysostomos_smyrnis
 		portraits = {
 			civilian = {
-				small = "GFX_idea_generic_political_advisor_europe_5"
+				large = "GFX_Portrait_CI_BYZ_chrysostomos_smyrnis"
+				small = "GFX_idea_CI_BYZ_chrysostomos_smyrnis"
 			}
 		}
 		advisor = {
@@ -283,7 +292,8 @@ characters = {
 		name = BYZ_konstantinos_logothetopoulos
 		portraits = {
 			civilian = {
-				small = "GFX_idea_generic_political_advisor_europe_3"
+				large = "GFX_Portrait_CI_BYZ_konstantinos_logothetopoulos"
+				small = "GFX_idea_CI_BYZ_konstantinos_logothetopoulos"
 			}
 		}
 		advisor = {
@@ -308,8 +318,8 @@ characters = {
 		name = BYZ_ioannis_pitzikas
 		portraits = {
 			army = {
-				large = "GFX_Portrait_Europe_Generic_land_1"
-				small = "GFX_idea_generic_army_europe_4"
+				large = "GFX_Portrait_CI_BYZ_ioannis_pitzikas"
+				small = "GFX_idea_CI_BYZ_ioannis_pitzikas"
 			}
 		}
 		advisor = {
@@ -343,8 +353,8 @@ characters = {
 		name = BYZ_stefanos_sarafis
 		portraits = {
 			army = {
-				large = "GFX_Portrait_Europe_Generic_land_2"
-				small = "GFX_idea_generic_army_europe_5"
+				large = "GFX_Portrait_CI_BYZ_stefanos_sarafis"
+				small = "GFX_idea_CI_BYZ_stefanos_sarafis"
 			}
 		}
 		advisor = {
@@ -379,8 +389,8 @@ characters = {
 		name = BYZ_konstantinos_bakopoulos
 		portraits = {
 			army = {
-				large = "GFX_Portrait_Europe_Generic_land_3"
-				small = "GFX_idea_generic_army_europe_6"
+				large = "GFX_Portrait_CI_BYZ_konstantinos_bakopoulos"
+				small = "GFX_idea_CI_BYZ_konstantinos_bakopoulos"
 			}
 		}
 		advisor = {
@@ -417,8 +427,8 @@ characters = {
 		name = BYZ_konstantinos_davakis
 		portraits = {
 			army = {
-				large = "GFX_Portrait_Europe_Generic_land_4"
-				small = "GFX_idea_generic_army_europe_3"
+				large = "GFX_Portrait_CI_BYZ_konstantinos_davakis"
+				small = "GFX_idea_CI_BYZ_konstantinos_davakis"
 			}
 		}
 		advisor = {
@@ -453,8 +463,8 @@ characters = {
 		name = BYZ_georgios_bakos
 		portraits = {
 			army = {
-				large = "GFX_Portrait_Europe_Generic_land_5"
-				small = "GFX_idea_generic_army_europe_1"
+				large = "GFX_Portrait_CI_BYZ_georgios_bakos"
+				small = "GFX_idea_CI_BYZ_georgios_bakos"
 			}
 		}
 		advisor = {
@@ -489,8 +499,8 @@ characters = {
 		name = BYZ_ioannis_toumbas
 		portraits = {
 			navy = {
-				large = "GFX_Portrait_Europe_Generic_navy_1"
-				small = "GFX_idea_generic_navy_europe_2"
+				large = "GFX_Portrait_CI_BYZ_ioannis_toumbas"
+				small = "GFX_idea_CI_BYZ_ioannis_toumbas"
 			}
 		}
 		advisor = {
@@ -524,7 +534,8 @@ characters = {
 		name = BYZ_alexandros_hatzikyriakos
 		portraits = {
 			navy = {
-				small = "GFX_idea_generic_navy_europe_3"
+				large = "GFX_Portrait_CI_BYZ_alexandros_hatzikyriakos"
+				small = "GFX_idea_CI_BYZ_alexandros_hatzikyriakos"
 			}
 		}
 		advisor = {
@@ -544,7 +555,8 @@ characters = {
 		name = BYZ_constantine_vlachopoulos
 		portraits = {
 			army = {
-				small = "GFX_idea_generic_air_europe_1"
+				large = "GFX_Portrait_CI_BYZ_constantine_vlachopoulos"
+				small = "GFX_idea_CI_BYZ_constantine_vlachopoulos"
 			}
 		}
 		advisor = {
@@ -561,7 +573,8 @@ characters = {
 		name = BYZ_dimitrios_kamberos
 		portraits = {
 			army = {
-				small = "GFX_idea_generic_air_europe_3"
+				large = "GFX_Portrait_CI_BYZ_dimitrios_kamberos"
+				small = "GFX_idea_CI_BYZ_dimitrios_kamberos"
 			}
 		}
 		advisor = {
@@ -578,7 +591,8 @@ characters = {
 		name = BYZ_ioannis_kelalis
 		portraits = {
 			army = {
-				small = "GFX_idea_generic_air_europe_2"
+				large = "GFX_Portrait_CI_BYZ_ioannis_kelalis"
+				small = "GFX_idea_CI_BYZ_ioannis_kelalis"
 			}
 		}
 		advisor = {
@@ -596,7 +610,8 @@ characters = {
 		name = BYZ_nikolaos_tsipouras
 		portraits = {
 			army = {
-				small = "GFX_idea_generic_army_europe_4"
+				large = "GFX_Portrait_CI_BYZ_nikolaos_tsipouras"
+				small = "GFX_idea_CI_BYZ_nikolaos_tsipouras"
 			}
 		}
 		advisor = {
@@ -613,7 +628,8 @@ characters = {
 		name = BYZ_konstantinos_kotzias
 		portraits = {
 			civilian = {
-				small = "GFX_idea_generic_political_advisor_europe_1"
+				large = "GFX_Portrait_CI_BYZ_konstantinos_kotzias"
+				small = "GFX_idea_CI_BYZ_konstantinos_kotzias"
 			}
 		}
 		advisor = {
@@ -637,7 +653,8 @@ characters = {
 		name = BYZ_theologos_nikoloudis
 		portraits = {
 			civilian = {
-				small = "GFX_idea_generic_political_advisor_europe_3"
+				large = "GFX_Portrait_CI_BYZ_theologos_nikoloudis"
+				small = "GFX_idea_CI_BYZ_theologos_nikoloudis"
 			}
 		}
 		advisor = {
@@ -661,7 +678,8 @@ characters = {
 		name = BYZ_ioannis_sofianopoulos
 		portraits = {
 			civilian = {
-				small = "GFX_idea_generic_political_advisor_europe_2"
+				large = "GFX_Portrait_CI_BYZ_ioannis_sofianopoulos"
+				small = "GFX_idea_CI_BYZ_ioannis_sofianopoulos"
 			}
 		}
 		advisor = {
@@ -682,7 +700,8 @@ characters = {
 		name = BYZ_elias_tsirimokos
 		portraits = {
 			civilian = {
-				small = "GFX_idea_generic_political_advisor_europe_5"
+				large = "GFX_Portrait_CI_BYZ_elias_tsirimokos"
+				small = "GFX_idea_CI_BYZ_elias_tsirimokos"
 			}
 		}
 		advisor = {
@@ -696,6 +715,66 @@ characters = {
 			traits = { compassionate_gentleman }
 			cost = 150
 			ai_will_do = { factor = 6 }
+		}
+	}
+
+	BYZ_bodosakis = {
+		name = BYZ_bodosakis
+		portraits = {
+			civilian = {
+				large = "GFX_Portrait_CI_BYZ_bodosakis"
+				small = "GFX_idea_CI_BYZ_bodosakis"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = BYZ_bodosakis
+			allowed = { original_tag = GRE }
+			visible = { ROOT = { BYZ_ci_patron_bodosakis = yes } }
+			available = { ROOT = { BYZ_ci_patron_bodosakis = yes } }
+			traits = { BYZ_ci_bodosakis_expert }
+			cost = 125
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	BYZ_demirag = {
+		name = BYZ_demirag
+		portraits = {
+			civilian = {
+				large = "GFX_Portrait_CI_BYZ_demirag"
+				small = "GFX_idea_CI_BYZ_demirag"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = BYZ_demirag
+			allowed = { original_tag = GRE }
+			visible = { ROOT = { BYZ_ci_patron_demirag = yes } }
+			available = { ROOT = { BYZ_ci_patron_demirag = yes } }
+			traits = { BYZ_ci_demirag_expert }
+			cost = 125
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	BYZ_kanellopoulos = {
+		name = BYZ_kanellopoulos
+		portraits = {
+			civilian = {
+				large = "GFX_Portrait_CI_BYZ_kanellopoulos"
+				small = "GFX_idea_CI_BYZ_kanellopoulos"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = BYZ_kanellopoulos
+			allowed = { original_tag = GRE }
+			visible = { ROOT = { BYZ_ci_patron_kanellopoulos = yes } }
+			available = { ROOT = { BYZ_ci_patron_kanellopoulos = yes } }
+			traits = { BYZ_ci_kanellopoulos_expert }
+			cost = 125
+			ai_will_do = { factor = 1 }
 		}
 	}
 }

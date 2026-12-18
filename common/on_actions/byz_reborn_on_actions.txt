@@ -256,6 +256,7 @@ on_actions = {
 
 	on_weekly_GRE = {
 		effect = {
+			BYZ_ci_review = yes
 			BYZ_sync_byzantine_cosmetic_effect = yes
 			BYZ_sync_puppet_cosmetics_effect = yes
 			BYZ_auto_core_compliant_states_effect = yes

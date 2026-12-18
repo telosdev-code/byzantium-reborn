@@ -425,6 +425,7 @@ BYZ_nr_works_office = {
 		}
 		remove_effect = {
 			set_country_flag = BYZ_nr_power
+			custom_effect_tooltip = BYZ_ci_power_tt
 			add_to_variable = { BYZ_nr_works = 1 tooltip = BYZ_nr_works_tt }
 			add_to_variable = { BYZ_nr_sectors = 1 tooltip = BYZ_nr_sectors_tt }
 			add_resource = { type = coal amount = 8 state = 347 }
@@ -465,6 +466,7 @@ BYZ_nr_works_office = {
 		}
 		remove_effect = {
 			set_country_flag = BYZ_nr_steel
+			custom_effect_tooltip = BYZ_ci_steel_tt
 			add_to_variable = { BYZ_nr_works = 1 tooltip = BYZ_nr_works_tt }
 			add_to_variable = { BYZ_nr_sectors = 1 tooltip = BYZ_nr_sectors_tt }
 			add_resource = { type = steel amount = 8 state = 731 }
@@ -500,6 +502,7 @@ BYZ_nr_works_office = {
 		}
 		remove_effect = {
 			set_country_flag = BYZ_nr_consumer
+			custom_effect_tooltip = BYZ_ci_consumer_tt
 			add_to_variable = { BYZ_nr_works = 1 tooltip = BYZ_nr_works_tt }
 			add_to_variable = { BYZ_nr_sectors = 1 tooltip = BYZ_nr_sectors_tt }
 			BYZ_build_home_industry = { STATE = 339 SLOTS = 3 TYPE = industrial_complex LEVEL = 2 }
@@ -534,6 +537,7 @@ BYZ_nr_works_office = {
 		}
 		remove_effect = {
 			set_country_flag = BYZ_nr_transport
+			custom_effect_tooltip = BYZ_ci_transport_tt
 			add_to_variable = { BYZ_nr_works = 1 tooltip = BYZ_nr_works_tt }
 			add_to_variable = { BYZ_nr_sectors = 1 tooltip = BYZ_nr_sectors_tt }
 			add_equipment_to_stockpile = { type = train_equipment_1 amount = 15 producer = GRE }
@@ -569,6 +573,7 @@ BYZ_nr_works_office = {
 		}
 		remove_effect = {
 			set_country_flag = BYZ_nr_defence
+			custom_effect_tooltip = BYZ_ci_defence_tt
 			add_to_variable = { BYZ_nr_works = 1 tooltip = BYZ_nr_works_tt }
 			add_to_variable = { BYZ_nr_sectors = 1 tooltip = BYZ_nr_sectors_tt }
 			BYZ_build_home_industry = { STATE = 47 SLOTS = 2 TYPE = arms_factory LEVEL = 1 }
@@ -604,6 +609,7 @@ BYZ_nr_works_office = {
 		}
 		remove_effect = {
 			set_country_flag = BYZ_nr_education
+			custom_effect_tooltip = BYZ_ci_education_tt
 			add_to_variable = { BYZ_nr_works = 1 tooltip = BYZ_nr_works_tt }
 			add_to_variable = { BYZ_nr_sectors = 1 tooltip = BYZ_nr_sectors_tt }
 			add_tech_bonus = { name = BYZ_nr_education bonus = 1.0 uses = 1 category = electronics }
@@ -641,6 +647,7 @@ BYZ_nr_works_office = {
 		}
 		remove_effect = {
 			set_country_flag = BYZ_nr_power2
+			custom_effect_tooltip = BYZ_ci_power2_tt
 			add_to_variable = { BYZ_nr_works = 1 tooltip = BYZ_nr_works_tt }
 			BYZ_build_home_industry = { STATE = 347 SLOTS = 3 TYPE = industrial_complex LEVEL = 2 }
 			add_resource = { type = coal amount = 6 state = 347 }
@@ -677,6 +684,7 @@ BYZ_nr_works_office = {
 		}
 		remove_effect = {
 			set_country_flag = BYZ_nr_steel2
+			custom_effect_tooltip = BYZ_ci_steel2_tt
 			add_to_variable = { BYZ_nr_works = 1 tooltip = BYZ_nr_works_tt }
 			BYZ_build_home_industry = { STATE = 731 SLOTS = 3 TYPE = arms_factory LEVEL = 2 }
 			add_tech_bonus = { name = BYZ_nr_steel2 bonus = 1.0 uses = 1 category = armor }
@@ -713,6 +721,7 @@ BYZ_nr_works_office = {
 		}
 		remove_effect = {
 			set_country_flag = BYZ_nr_consumer2
+			custom_effect_tooltip = BYZ_ci_consumer2_tt
 			add_to_variable = { BYZ_nr_works = 1 tooltip = BYZ_nr_works_tt }
 			BYZ_build_home_industry = { STATE = 339 SLOTS = 3 TYPE = industrial_complex LEVEL = 2 }
 			add_tech_bonus = { name = BYZ_nr_consumer2 bonus = 1.0 uses = 1 category = industry }
@@ -749,6 +758,7 @@ BYZ_nr_works_office = {
 		}
 		remove_effect = {
 			set_country_flag = BYZ_nr_transport2
+			custom_effect_tooltip = BYZ_ci_transport2_tt
 			add_to_variable = { BYZ_nr_works = 1 tooltip = BYZ_nr_works_tt }
 			BYZ_build_home_industry = { STATE = 340 SLOTS = 3 TYPE = arms_factory LEVEL = 2 }
 			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 250 producer = GRE }
@@ -785,6 +795,7 @@ BYZ_nr_works_office = {
 		}
 		remove_effect = {
 			set_country_flag = BYZ_nr_defence2
+			custom_effect_tooltip = BYZ_ci_defence2_tt
 			add_to_variable = { BYZ_nr_works = 1 tooltip = BYZ_nr_works_tt }
 			BYZ_build_home_industry = { STATE = 47 SLOTS = 3 TYPE = arms_factory LEVEL = 2 }
 			air_experience = 30
@@ -821,6 +832,7 @@ BYZ_nr_works_office = {
 		}
 		remove_effect = {
 			set_country_flag = BYZ_nr_education2
+			custom_effect_tooltip = BYZ_ci_education2_tt
 			add_to_variable = { BYZ_nr_works = 1 tooltip = BYZ_nr_works_tt }
 			BYZ_build_home_industry = { STATE = 797 SLOTS = 2 TYPE = industrial_complex LEVEL = 1 }
 			add_tech_bonus = { name = BYZ_nr_education2 bonus = 1.0 uses = 1 category = electronics }

@@ -1,137 +1,485 @@
-#####################
+# Static country and DLC filter only. The owner can change government mid-campaign.
 
-###  ##  #  # # #  ## 
- #  #  # ## # # # #   
- #  #### # ## ##   #  
- #  #  # #  # # #   # 
- #  #  # #  # # # ## 
-
- #################### 
-
-
-GRE_biamax_organization = {
-	include = generic_mobile_tank_organization
-	icon = GFX_idea_gre_biamax
-	allowed = {	
-		tag = GRE
-		has_dlc = "Battle for the Bosporus"
-	}
-}
-### Foreign Subsidiaries
-
-### ITA_fiat_organization - Greek Fiat -> see ITA_organizations.txt 
-### GER_man_organization - Greek MAN -> see GER_organizations.txt 
-### ENG_vickers_armstrong_eng_organization - Greek VA -> see ENG_organizations.txt 
-
-#####################
-
- ## #  # ### ###   ## 
-#   #  #  #  #  # #   
- #  ####  #  ###   #  
-  # #  #  #  #      # 
-##  #  # ### #    ##  
- 
-#####################
-
-GRE_royal_hellenic_naval_shipyard_organization = {
-	include = generic_task_force_ship_organization
-	icon = GFX_idea_generic_air_manufacturer_1
-	allowed = {	
-		tag = GRE
-		NOT = { has_dlc = "Battle for the Bosporus" }
-	}
-}
-GRE_royal_hellenic_naval_shipyard_bftb_organization = {
-	name = GRE_royal_hellenic_naval_shipyard_organization
-	include = generic_battle_line_ship_organization
-	icon = GFX_idea_gre_royal_hellenic_naval_shipyard
-	allowed = {	
-		tag = GRE
-		has_dlc = "Battle for the Bosporus"
-	}
-}
-GRE_basileiades_organization = {
-	include = generic_raider_ship_organization
-	icon = GFX_idea_gre_basileiades
-	allowed = {	
-		tag = GRE
-		has_dlc = "Battle for the Bosporus"
-	}
-}
-GRE_astilleros_onassis_organization = {
-	include = generic_escort_ship_organization
-	icon = GFX_idea_gre_astilleros_onassis
-	allowed = {	
-		tag = GRE
-		has_dlc = "Battle for the Bosporus"
-	}
-}
-
-
-###########################
-
-###  #    ##  #  # ###  ## 
-#  # #   #  # ## # #   #   
-###  #   #### # ## ##   #  
-#    #   #  # #  # #     # 
-#    ### #  # #  # ### ##  
-
-###########################
-
-GRE_gnaf_organization = {
-	include = generic_light_aircraft_organization
-	icon = GFX_idea_generic_air_manufacturer_3
-	allowed = {	
-		tag = GRE
-	}
-}
-GRE_aekkea_organization = {
-	include = generic_medium_aircraft_organization
-	icon = GFX_idea_gre_phaliron_aekka
-	allowed = {	
-		tag = GRE
-		has_dlc = "Battle for the Bosporus"
-	}
-}
-GRE_phaliron_aircraft_organization = {
-	include = generic_cas_aircraft_organization
-	icon = GFX_idea_gre_phaliron_aircraft
-	allowed = {	
-		tag = GRE
-		has_dlc = "Battle for the Bosporus"
-	}
-}
-
-################################### 
-
-#   #  ##  ### ### ###  ### ### #   
-## ## #  #  #  #   #  #  #  #   #   
-# # # ####  #  ##  ###   #  ##  #   
-#   # #  #  #  #   #  #  #  #   #   
-#   # #  #  #  ### #  # ### ### ### 
-
-
-###################################
-
-GRE_pyrkal_organization = {
+BYZ_ci_pyrkal_organization = {
 	include = generic_infantry_equipment_organization
-	icon = GFX_idea_gre_pyrkal
-	allowed = {	
-		tag = GRE
-		has_dlc = "Battle for the Bosporus"
-	}
-}
-GRE_petropoulos_organization = {
-	include = generic_motorized_mechanized_organization
-	icon = GFX_idea_gre_petropoulos
-	allowed = {	
-		tag = GRE
-		has_dlc = "Battle for the Bosporus"
-	}
-}
-### Foreign Subsidiaries
+	name = BYZ_ci_pyrkal
+	icon = GFX_idea_BYZ_ci_pyrkal
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_metaxas = yes BYZ_ci_staff = yes } } }
+	available = { FROM = { BYZ_ci_allow_pyrkal = yes } }
 
-### ENG_rsaf_enfield_organization - RSAF Enfield -> see ENG_organizations.txt 
-### GER_rheinmetall_organization - Rheinmetall -> see GER_organizations.txt 
-### USA_ford_motor_company_organization - FORD -> see USA_organizations.txt 
-### SOV_grabin_design_bureau_organization - Grabin -> see SOV_organizations.txt 
+	add_trait = {
+		token = BYZ_ci_pyrkal_trait
+		name = BYZ_ci_pyrkal_trait
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+		position = { x = 8 y = 1 }
+		available = {
+			has_mio_size > 1
+			FROM = { BYZ_ci_allow_pyrkal = yes custom_trigger_tooltip = { tooltip = BYZ_ci_defence_completed_tt has_country_flag = BYZ_nr_defence } }
+		}
+		production_bonus = { production_efficiency_gain_factor = 0.08 }
+		ai_will_do = { base = 2 }
+	}
+}
+
+BYZ_ci_public_powder_organization = {
+	include = generic_infantry_equipment_organization
+	name = BYZ_ci_public_powder
+	icon = GFX_idea_BYZ_ci_public_powder
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { BYZ_ci_workers = yes } }
+	available = { FROM = { BYZ_ci_allow_public_powder = yes } }
+
+	add_trait = {
+		token = BYZ_ci_public_powder_trait
+		name = BYZ_ci_public_powder_trait
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+		position = { x = 8 y = 1 }
+		available = {
+			has_mio_size > 1
+			FROM = { BYZ_ci_allow_public_powder = yes custom_trigger_tooltip = { tooltip = BYZ_ci_defence_completed_tt has_country_flag = BYZ_nr_defence } }
+		}
+		production_bonus = { production_capacity_factor = 0.05 }
+		ai_will_do = { base = 2 }
+	}
+}
+
+BYZ_ci_imperial_arms_organization = {
+	include = generic_infantry_equipment_organization
+	name = BYZ_ci_imperial_arms
+	icon = GFX_idea_BYZ_ci_imperial_arms
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { BYZ_ci_palace = yes } }
+	available = { FROM = { BYZ_ci_allow_imperial_arms = yes } }
+}
+
+BYZ_ci_defence_organization = {
+	include = generic_infantry_equipment_organization
+	name = BYZ_ci_defence
+	icon = GFX_idea_BYZ_ci_defence
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { BYZ_ci_staff = yes } }
+	available = { FROM = { BYZ_ci_allow_defence = yes } }
+}
+
+BYZ_ci_piraeus_organization = {
+	include = generic_artillery_organization
+	name = BYZ_ci_piraeus
+	icon = GFX_idea_BYZ_ci_piraeus
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { BYZ_ci_workers = yes } }
+	available = { FROM = { BYZ_ci_allow_piraeus = yes } }
+}
+
+BYZ_ci_salonika_organization = {
+	include = generic_artillery_organization
+	name = BYZ_ci_salonika
+	icon = GFX_idea_BYZ_ci_salonika
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_metaxas = yes BYZ_ci_staff = yes } } }
+	available = { FROM = { BYZ_ci_allow_salonika = yes } }
+
+	add_trait = {
+		token = BYZ_ci_salonika_trait
+		name = BYZ_ci_salonika_trait
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+		position = { x = 8 y = 1 }
+		available = {
+			has_mio_size > 1
+			FROM = { BYZ_ci_allow_salonika = yes custom_trigger_tooltip = { tooltip = BYZ_ci_steel2_completed_tt has_country_flag = BYZ_nr_steel2 } }
+		}
+		production_bonus = { production_capacity_factor = 0.05 }
+		ai_will_do = { base = 2 }
+	}
+}
+
+BYZ_ci_plate_organization = {
+	include = generic_medium_tank_organization
+	name = BYZ_ci_plate
+	icon = GFX_idea_BYZ_ci_plate
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_staff = yes } } }
+	available = { FROM = { BYZ_ci_allow_plate = yes } }
+}
+
+BYZ_ci_metal_organization = {
+	include = generic_heavy_tank_organization
+	name = BYZ_ci_metal
+	icon = GFX_idea_BYZ_ci_metal
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { BYZ_ci_workers = yes } }
+	available = { FROM = { BYZ_ci_allow_metal = yes } }
+
+	add_trait = {
+		token = BYZ_ci_metal_trait
+		name = BYZ_ci_metal_trait
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+		position = { x = 8 y = 1 }
+		available = {
+			has_mio_size > 1
+			FROM = { BYZ_ci_allow_metal = yes custom_trigger_tooltip = { tooltip = BYZ_ci_power2_completed_tt has_country_flag = BYZ_nr_power2 } }
+		}
+		production_bonus = { production_efficiency_gain_factor = 0.08 }
+		ai_will_do = { base = 2 }
+	}
+}
+
+BYZ_ci_armour_organization = {
+	include = generic_mobile_tank_organization
+	name = BYZ_ci_armour
+	icon = GFX_idea_BYZ_ci_armour
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { BYZ_ci_metaxas = yes } }
+	available = { FROM = { BYZ_ci_allow_armour = yes } }
+}
+
+BYZ_ci_vickers_organization = {
+	include = generic_medium_tank_organization
+	name = BYZ_ci_vickers
+	icon = GFX_idea_BYZ_ci_vickers
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { BYZ_ci_liberals = yes } }
+	available = { FROM = { BYZ_ci_allow_vickers = yes } }
+}
+
+BYZ_ci_man_organization = {
+	include = generic_heavy_tank_organization
+	name = BYZ_ci_man
+	icon = GFX_idea_BYZ_ci_man
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { BYZ_ci_metaxas = yes } }
+	available = { FROM = { BYZ_ci_allow_man = yes } }
+}
+
+BYZ_ci_fiat_organization = {
+	include = generic_infantry_tank_organization
+	name = BYZ_ci_fiat
+	icon = GFX_idea_BYZ_ci_fiat
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { BYZ_ci_metaxas = yes } }
+	available = { FROM = { BYZ_ci_allow_fiat = yes } }
+}
+
+BYZ_ci_petro_organization = {
+	include = generic_motorized_mechanized_organization
+	name = BYZ_ci_petro
+	icon = GFX_idea_BYZ_ci_petro
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes BYZ_ci_metaxas = yes } } }
+	available = { FROM = { BYZ_ci_allow_petro = yes } }
+}
+
+BYZ_ci_motor_organization = {
+	include = generic_motorized_mechanized_organization
+	name = BYZ_ci_motor
+	icon = GFX_idea_BYZ_ci_motor
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { BYZ_ci_palace = yes } }
+	available = { FROM = { BYZ_ci_allow_motor = yes } }
+}
+
+BYZ_ci_army_organization = {
+	include = generic_motorized_mechanized_organization
+	name = BYZ_ci_army
+	icon = GFX_idea_BYZ_ci_army
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { BYZ_ci_staff = yes } }
+	available = { FROM = { BYZ_ci_allow_army = yes } }
+}
+
+BYZ_ci_tractor_organization = {
+	include = generic_motorized_mechanized_organization
+	name = BYZ_ci_tractor
+	icon = GFX_idea_BYZ_ci_tractor
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { BYZ_ci_workers = yes } }
+	available = { FROM = { BYZ_ci_allow_tractor = yes } }
+}
+
+BYZ_ci_coop_organization = {
+	include = generic_motorized_mechanized_organization
+	name = BYZ_ci_coop
+	icon = GFX_idea_BYZ_ci_coop
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { BYZ_ci_labour = yes } }
+	available = { FROM = { BYZ_ci_allow_coop = yes } }
+
+	add_trait = {
+		token = BYZ_ci_coop_trait
+		name = BYZ_ci_coop_trait
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+		position = { x = 8 y = 1 }
+		available = {
+			has_mio_size > 1
+			FROM = { BYZ_ci_allow_coop = yes has_completed_focus = BYZ_nr_tractors }
+		}
+		production_bonus = { production_efficiency_gain_factor = 0.08 }
+		ai_will_do = { base = 2 }
+	}
+}
+
+BYZ_ci_bursa_organization = {
+	include = generic_motorized_mechanized_organization
+	name = BYZ_ci_bursa
+	icon = GFX_idea_BYZ_ci_bursa
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { OR = { BYZ_ci_labour = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_metaxas = yes BYZ_ci_workers = yes BYZ_ci_staff = yes } OR = { NOT = { has_country_flag = BYZ_ci_bursa_set } custom_trigger_tooltip = { tooltip = BYZ_ci_military_contract_completed_tt has_country_flag = BYZ_ci_military_contract } } } }
+	available = { FROM = { BYZ_ci_allow_bursa = yes } }
+
+	add_trait = {
+		token = BYZ_ci_bursa_trait
+		name = BYZ_ci_bursa_trait
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+		position = { x = 8 y = 1 }
+		available = {
+			has_mio_size > 1
+			FROM = { BYZ_ci_allow_bursa = yes custom_trigger_tooltip = { tooltip = BYZ_ci_transport2_completed_tt has_country_flag = BYZ_nr_transport2 } }
+		}
+		production_bonus = { production_efficiency_cap_factor = 0.05 }
+		ai_will_do = { base = 2 }
+	}
+}
+
+BYZ_ci_bursa_armour_organization = {
+	include = generic_mobile_tank_organization
+	name = BYZ_ci_bursa_armour
+	icon = GFX_idea_BYZ_ci_bursa_armour
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { OR = { BYZ_ci_liberals = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_metaxas = yes BYZ_ci_staff = yes } OR = { NOT = { has_country_flag = BYZ_ci_bursa_set } custom_trigger_tooltip = { tooltip = BYZ_ci_armoured_contract_completed_tt has_country_flag = BYZ_ci_armoured_contract } } } }
+	available = { FROM = { BYZ_ci_allow_bursa_armour = yes } }
+
+	add_trait = {
+		token = BYZ_ci_bursa_armour_trait
+		name = BYZ_ci_bursa_armour_trait
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+		position = { x = 8 y = 1 }
+		available = {
+			has_mio_size > 1
+			FROM = { BYZ_ci_allow_bursa_armour = yes custom_trigger_tooltip = { tooltip = BYZ_ci_steel2_completed_tt has_country_flag = BYZ_nr_steel2 } }
+		}
+		production_bonus = { production_capacity_factor = 0.05 }
+		ai_will_do = { base = 2 }
+	}
+}
+
+BYZ_ci_kea_organization = {
+	include = generic_light_aircraft_organization
+	name = BYZ_ci_kea
+	icon = GFX_idea_BYZ_ci_kea
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_palace = yes BYZ_ci_metaxas = yes BYZ_ci_staff = yes } } }
+	available = { FROM = { BYZ_ci_allow_kea = yes } }
+
+	add_trait = {
+		token = BYZ_ci_kea_trait
+		name = BYZ_ci_kea_trait
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+		position = { x = 8 y = 1 }
+		available = {
+			has_mio_size > 1
+			FROM = { BYZ_ci_allow_kea = yes custom_trigger_tooltip = { tooltip = BYZ_ci_defence2_completed_tt has_country_flag = BYZ_nr_defence2 } }
+		}
+		production_bonus = { production_efficiency_cap_factor = 0.05 }
+		ai_will_do = { base = 2 }
+	}
+}
+
+BYZ_ci_raab_organization = {
+	include = generic_medium_aircraft_organization
+	name = BYZ_ci_raab
+	icon = GFX_idea_BYZ_ci_raab
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { BYZ_ci_liberals = yes } }
+	available = { FROM = { BYZ_ci_allow_raab = yes } }
+}
+
+BYZ_ci_phaliron_organization = {
+	include = generic_cas_aircraft_organization
+	name = BYZ_ci_phaliron
+	icon = GFX_idea_BYZ_ci_phaliron
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { OR = { BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_metaxas = yes } } }
+	available = { FROM = { BYZ_ci_allow_phaliron = yes } }
+}
+
+BYZ_ci_demirag_organization = {
+	include = generic_light_aircraft_organization
+	name = BYZ_ci_demirag
+	icon = GFX_idea_BYZ_ci_demirag
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes } } }
+	available = { FROM = { BYZ_ci_allow_demirag = yes } }
+
+	add_trait = {
+		token = BYZ_ci_demirag_trait
+		name = BYZ_ci_demirag_trait
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+		position = { x = 8 y = 1 }
+		available = {
+			has_mio_size > 1
+			FROM = { BYZ_ci_allow_demirag = yes custom_trigger_tooltip = { tooltip = BYZ_ci_education2_completed_tt has_country_flag = BYZ_nr_education2 } }
+		}
+		production_bonus = { production_efficiency_cap_factor = 0.05 }
+		ai_will_do = { base = 2 }
+	}
+}
+
+BYZ_ci_anglo_organization = {
+	include = generic_medium_aircraft_organization
+	name = BYZ_ci_anglo
+	icon = GFX_idea_BYZ_ci_anglo
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { BYZ_ci_liberals = yes } }
+	available = { FROM = { BYZ_ci_allow_anglo = yes } }
+}
+
+BYZ_ci_royal_air_organization = {
+	include = generic_light_aircraft_organization
+	name = BYZ_ci_royal_air
+	icon = GFX_idea_BYZ_ci_royal_air
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { BYZ_ci_constitutional = yes } }
+	available = { FROM = { BYZ_ci_allow_royal_air = yes } }
+
+	add_trait = {
+		token = BYZ_ci_royal_air_trait
+		name = BYZ_ci_royal_air_trait
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+		position = { x = 8 y = 1 }
+		available = {
+			has_mio_size > 1
+			FROM = { BYZ_ci_allow_royal_air = yes custom_trigger_tooltip = { tooltip = BYZ_ci_defence2_completed_tt has_country_flag = BYZ_nr_defence2 } }
+		}
+		production_bonus = { production_efficiency_cap_factor = 0.05 }
+		ai_will_do = { base = 2 }
+	}
+}
+
+BYZ_ci_red_air_organization = {
+	include = generic_light_aircraft_organization
+	name = BYZ_ci_red_air
+	icon = GFX_idea_BYZ_ci_red_air
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { BYZ_ci_workers = yes } }
+	available = { FROM = { BYZ_ci_allow_red_air = yes } }
+
+	add_trait = {
+		token = BYZ_ci_red_air_trait
+		name = BYZ_ci_red_air_trait
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+		position = { x = 8 y = 1 }
+		available = {
+			has_mio_size > 1
+			FROM = { BYZ_ci_allow_red_air = yes custom_trigger_tooltip = { tooltip = BYZ_ci_defence2_completed_tt has_country_flag = BYZ_nr_defence2 } }
+		}
+		production_bonus = { production_capacity_factor = 0.05 }
+		ai_will_do = { base = 2 }
+	}
+}
+
+BYZ_ci_staff_air_organization = {
+	include = generic_cas_aircraft_organization
+	name = BYZ_ci_staff_air
+	icon = GFX_idea_BYZ_ci_staff_air
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { BYZ_ci_staff = yes } }
+	available = { FROM = { BYZ_ci_allow_staff_air = yes } }
+
+	add_trait = {
+		token = BYZ_ci_staff_air_trait
+		name = BYZ_ci_staff_air_trait
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+		position = { x = 8 y = 1 }
+		available = {
+			has_mio_size > 1
+			FROM = { BYZ_ci_allow_staff_air = yes custom_trigger_tooltip = { tooltip = BYZ_ci_defence2_completed_tt has_country_flag = BYZ_nr_defence2 } }
+		}
+		production_bonus = { production_efficiency_gain_factor = 0.08 }
+		ai_will_do = { base = 2 }
+	}
+}
+
+BYZ_ci_horn_organization = {
+	include = generic_battle_line_ship_organization
+	name = BYZ_ci_horn
+	icon = GFX_idea_BYZ_ci_horn
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { OR = { BYZ_ci_constitutional = yes BYZ_ci_palace = yes } } }
+	available = { FROM = { BYZ_ci_allow_horn = yes } }
+
+	add_trait = {
+		token = BYZ_ci_horn_trait
+		name = BYZ_ci_horn_trait
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+		position = { x = 8 y = 1 }
+		available = {
+			has_mio_size > 1
+			FROM = { BYZ_ci_allow_horn = yes custom_trigger_tooltip = { tooltip = BYZ_ci_steel2_completed_tt has_country_flag = BYZ_nr_steel2 } }
+		}
+		production_bonus = { production_efficiency_gain_factor = 0.08 }
+		ai_will_do = { base = 2 }
+	}
+}
+
+BYZ_ci_royal_organization = {
+	include = generic_task_force_ship_organization
+	name = BYZ_ci_royal
+	icon = GFX_idea_BYZ_ci_royal
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { BYZ_ci_constitutional = yes } }
+	available = { FROM = { BYZ_ci_allow_royal = yes } }
+}
+
+BYZ_ci_neorion_organization = {
+	include = generic_escort_ship_organization
+	name = BYZ_ci_neorion
+	icon = GFX_idea_BYZ_ci_neorion
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_workers = yes BYZ_ci_staff = yes } } }
+	available = { FROM = { BYZ_ci_allow_neorion = yes } }
+
+	add_trait = {
+		token = BYZ_ci_neorion_trait
+		name = BYZ_ci_neorion_trait
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+		position = { x = 8 y = 1 }
+		available = {
+			has_mio_size > 1
+			FROM = { BYZ_ci_allow_neorion = yes custom_trigger_tooltip = { tooltip = BYZ_ci_power2_completed_tt has_country_flag = BYZ_nr_power2 } }
+		}
+		production_bonus = { production_capacity_factor = 0.05 }
+		ai_will_do = { base = 2 }
+	}
+}
+
+BYZ_ci_basileiades_organization = {
+	include = generic_raider_ship_organization
+	name = BYZ_ci_basileiades
+	icon = GFX_idea_BYZ_ci_basileiades
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { OR = { BYZ_ci_liberals = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_metaxas = yes BYZ_ci_staff = yes } } }
+	available = { FROM = { BYZ_ci_allow_basileiades = yes } }
+}
+
+BYZ_ci_onassis_organization = {
+	include = generic_escort_ship_organization
+	name = BYZ_ci_onassis
+	icon = GFX_idea_BYZ_ci_onassis
+	allowed = { tag = GRE has_dlc = "Arms Against Tyranny" }
+	visible = { FROM = { OR = { BYZ_ci_liberals = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes } has_dlc = "Battle for the Bosporus" } }
+	available = { FROM = { BYZ_ci_allow_onassis = yes } }
+}

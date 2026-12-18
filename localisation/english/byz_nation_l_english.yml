@@ -102,7 +102,7 @@
  BYZ_nr_olives:0 "Presses of the Peloponnese"
  BYZ_nr_olives_desc:0 "Roads and cold stores will keep the crop from spoiling before it reaches the coast."
  BYZ_nr_cancel_farm_tt:0 "The survey remains on file. We may restart once we recover the district."
- BYZ_nr_plan_tt:0 "Open §YRegional Works§! and §YReconstruction Finance§!. Four different sectors unlock a second round. Finish eight works in five years for a timely delivery bonus. A late programme can still be completed."
+ BYZ_nr_plan_tt:0 "Open §YRegional Works§! and §YReconstruction Finance§!. A settled government can issue its charter under §YCaptains of Industry§!. Four different sectors unlock a second round. Finish eight works in five years for a timely delivery bonus. A late programme can still be completed."
  BYZ_nr_plan:0 "The National Reconstruction Programme"
  BYZ_nr_plan_desc:0 "The engineers ask for five years. In return they will publish the cost of every contract and name the district that stands to benefit. The first appropriations will cover two works."
  BYZ_nr_bank:0 "A Bank for Provincial Industry"

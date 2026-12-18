@@ -1,0 +1,356 @@
+# An order is paid once, to the first eligible manufacturer in its field.
+# Wait for a mandate or an appropriate project if the list is empty.
+
+BYZ_ci_pay_berlin_mission = {
+	if = {
+		limit = { BYZ_ci_allow_bursa_armour = yes }
+		mio:BYZ_ci_bursa_armour_organization = { add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_berlin_mission
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_plate = yes }
+		mio:BYZ_ci_plate_organization = { add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_berlin_mission
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_armour = yes }
+		mio:BYZ_ci_armour_organization = { add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_berlin_mission
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_man = yes }
+		mio:BYZ_ci_man_organization = { add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_berlin_mission
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_metal = yes }
+		mio:BYZ_ci_metal_organization = { add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_berlin_mission
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_motor = yes }
+		mio:BYZ_ci_motor_organization = { add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_berlin_mission
+	}
+	else = { set_country_flag = BYZ_ci_await_berlin_mission custom_effect_tooltip = BYZ_ci_defer_tt }
+}
+
+BYZ_ci_pay_equipment_effort = {
+	if = {
+		limit = { BYZ_ci_allow_public_powder = yes }
+		mio:BYZ_ci_public_powder_organization = { add_mio_size = 1 add_mio_funds = 500 add_mio_research_bonus = 0.05 }
+		clr_country_flag = BYZ_ci_await_equipment_effort
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_piraeus = yes }
+		mio:BYZ_ci_piraeus_organization = { add_mio_size = 1 add_mio_funds = 500 add_mio_research_bonus = 0.05 }
+		clr_country_flag = BYZ_ci_await_equipment_effort
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_imperial_arms = yes }
+		mio:BYZ_ci_imperial_arms_organization = { add_mio_size = 1 add_mio_funds = 500 add_mio_research_bonus = 0.05 }
+		clr_country_flag = BYZ_ci_await_equipment_effort
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_defence = yes }
+		mio:BYZ_ci_defence_organization = { add_mio_size = 1 add_mio_funds = 500 add_mio_research_bonus = 0.05 }
+		clr_country_flag = BYZ_ci_await_equipment_effort
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_pyrkal = yes }
+		mio:BYZ_ci_pyrkal_organization = { add_mio_size = 1 add_mio_funds = 500 add_mio_research_bonus = 0.05 }
+		clr_country_flag = BYZ_ci_await_equipment_effort
+	}
+	else = { set_country_flag = BYZ_ci_await_equipment_effort custom_effect_tooltip = BYZ_ci_defer_tt }
+}
+
+BYZ_ci_pay_motorization_effort = {
+	if = {
+		limit = { BYZ_ci_allow_bursa = yes }
+		mio:BYZ_ci_bursa_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_motorization_effort
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_army = yes }
+		mio:BYZ_ci_army_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_motorization_effort
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_motor = yes }
+		mio:BYZ_ci_motor_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_motorization_effort
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_coop = yes }
+		mio:BYZ_ci_coop_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_motorization_effort
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_petro = yes }
+		mio:BYZ_ci_petro_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_motorization_effort
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_tractor = yes }
+		mio:BYZ_ci_tractor_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_motorization_effort
+	}
+	else = { set_country_flag = BYZ_ci_await_motorization_effort custom_effect_tooltip = BYZ_ci_defer_tt }
+}
+
+BYZ_ci_pay_dem_allied_ordnance_standards = {
+	if = {
+		limit = { BYZ_ci_allow_salonika = yes }
+		mio:BYZ_ci_salonika_organization = { add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_dem_allied_ordnance_standards
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_pyrkal = yes }
+		mio:BYZ_ci_pyrkal_organization = { add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_dem_allied_ordnance_standards
+	}
+	else = { set_country_flag = BYZ_ci_await_dem_allied_ordnance_standards custom_effect_tooltip = BYZ_ci_defer_tt }
+}
+
+BYZ_ci_pay_mr_modern_field_artillery = {
+	if = {
+		limit = { BYZ_ci_allow_salonika = yes }
+		mio:BYZ_ci_salonika_organization = { add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_mr_modern_field_artillery
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_defence = yes }
+		mio:BYZ_ci_defence_organization = { add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_mr_modern_field_artillery
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_pyrkal = yes }
+		mio:BYZ_ci_pyrkal_organization = { add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_mr_modern_field_artillery
+	}
+	else = { set_country_flag = BYZ_ci_await_mr_modern_field_artillery custom_effect_tooltip = BYZ_ci_defer_tt }
+}
+
+BYZ_ci_pay_british_instructors = {
+	if = {
+		limit = { BYZ_ci_allow_demirag = yes }
+		mio:BYZ_ci_demirag_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_british_instructors
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_royal_air = yes }
+		mio:BYZ_ci_royal_air_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_british_instructors
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_kea = yes }
+		mio:BYZ_ci_kea_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_british_instructors
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_red_air = yes }
+		mio:BYZ_ci_red_air_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_british_instructors
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_phaliron = yes }
+		mio:BYZ_ci_phaliron_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_british_instructors
+	}
+	else = { set_country_flag = BYZ_ci_await_british_instructors custom_effect_tooltip = BYZ_ci_defer_tt }
+}
+
+BYZ_ci_pay_german_instructors = {
+	if = {
+		limit = { BYZ_ci_allow_phaliron = yes }
+		mio:BYZ_ci_phaliron_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_german_instructors
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_staff_air = yes }
+		mio:BYZ_ci_staff_air_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_german_instructors
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_kea = yes }
+		mio:BYZ_ci_kea_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_german_instructors
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_royal_air = yes }
+		mio:BYZ_ci_royal_air_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_german_instructors
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_red_air = yes }
+		mio:BYZ_ci_red_air_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_german_instructors
+	}
+	else = { set_country_flag = BYZ_ci_await_german_instructors custom_effect_tooltip = BYZ_ci_defer_tt }
+}
+
+BYZ_ci_pay_russian_instructors = {
+	if = {
+		limit = { BYZ_ci_allow_raab = yes }
+		mio:BYZ_ci_raab_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_russian_instructors
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_anglo = yes }
+		mio:BYZ_ci_anglo_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_russian_instructors
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_red_air = yes }
+		mio:BYZ_ci_red_air_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_russian_instructors
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_royal_air = yes }
+		mio:BYZ_ci_royal_air_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_russian_instructors
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_kea = yes }
+		mio:BYZ_ci_kea_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_russian_instructors
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_phaliron = yes }
+		mio:BYZ_ci_phaliron_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_russian_instructors
+	}
+	else = { set_country_flag = BYZ_ci_await_russian_instructors custom_effect_tooltip = BYZ_ci_defer_tt }
+}
+
+BYZ_ci_pay_soc_mass_airframe_production = {
+	if = {
+		limit = { BYZ_ci_allow_red_air = yes }
+		mio:BYZ_ci_red_air_organization = { add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_soc_mass_airframe_production
+	}
+	else = { set_country_flag = BYZ_ci_await_soc_mass_airframe_production custom_effect_tooltip = BYZ_ci_defer_tt }
+}
+
+BYZ_ci_pay_met_air_state_aircraft_works = {
+	if = {
+		limit = { BYZ_ci_allow_phaliron = yes }
+		mio:BYZ_ci_phaliron_organization = { add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_met_air_state_aircraft_works
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_kea = yes }
+		mio:BYZ_ci_kea_organization = { add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_met_air_state_aircraft_works
+	}
+	else = { set_country_flag = BYZ_ci_await_met_air_state_aircraft_works custom_effect_tooltip = BYZ_ci_defer_tt }
+}
+
+BYZ_ci_pay_german_submarines = {
+	if = {
+		limit = { BYZ_ci_allow_basileiades = yes }
+		mio:BYZ_ci_basileiades_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_german_submarines
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_neorion = yes }
+		mio:BYZ_ci_neorion_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_german_submarines
+	}
+	else = { set_country_flag = BYZ_ci_await_german_submarines custom_effect_tooltip = BYZ_ci_defer_tt }
+}
+
+BYZ_ci_pay_russian_battleship = {
+	if = {
+		limit = { BYZ_ci_allow_horn = yes }
+		mio:BYZ_ci_horn_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_russian_battleship
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_royal = yes }
+		mio:BYZ_ci_royal_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_russian_battleship
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_basileiades = yes }
+		mio:BYZ_ci_basileiades_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_russian_battleship
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_neorion = yes }
+		mio:BYZ_ci_neorion_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_russian_battleship
+	}
+	else = { set_country_flag = BYZ_ci_await_russian_battleship custom_effect_tooltip = BYZ_ci_defer_tt }
+}
+
+BYZ_ci_pay_destroyer_effort = {
+	if = {
+		limit = { BYZ_ci_allow_onassis = yes }
+		mio:BYZ_ci_onassis_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_destroyer_effort
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_neorion = yes }
+		mio:BYZ_ci_neorion_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_destroyer_effort
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_royal = yes }
+		mio:BYZ_ci_royal_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_destroyer_effort
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_basileiades = yes }
+		mio:BYZ_ci_basileiades_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_destroyer_effort
+	}
+	else_if = {
+		limit = { BYZ_ci_allow_horn = yes }
+		mio:BYZ_ci_horn_organization = { add_mio_size = 1 add_mio_funds = 500 }
+		clr_country_flag = BYZ_ci_await_destroyer_effort
+	}
+	else = { set_country_flag = BYZ_ci_await_destroyer_effort custom_effect_tooltip = BYZ_ci_defer_tt }
+}
+
+BYZ_ci_onassis_grant = {
+	if = {
+		limit = { has_dlc = "Arms Against Tyranny" BYZ_ci_allow_onassis = yes }
+		mio:BYZ_ci_onassis_organization = { add_mio_funds = 500 }
+	}
+}
+
+BYZ_ci_review = {
+	if = {
+		limit = { has_dlc = "Arms Against Tyranny" BYZ_ci_mandate = yes }
+		if = { limit = { has_country_flag = BYZ_ci_await_berlin_mission } BYZ_ci_pay_berlin_mission = yes }
+		if = { limit = { has_country_flag = BYZ_ci_await_equipment_effort } BYZ_ci_pay_equipment_effort = yes }
+		if = { limit = { has_country_flag = BYZ_ci_await_motorization_effort } BYZ_ci_pay_motorization_effort = yes }
+		if = { limit = { has_country_flag = BYZ_ci_await_dem_allied_ordnance_standards } BYZ_ci_pay_dem_allied_ordnance_standards = yes }
+		if = { limit = { has_country_flag = BYZ_ci_await_mr_modern_field_artillery } BYZ_ci_pay_mr_modern_field_artillery = yes }
+		if = { limit = { has_country_flag = BYZ_ci_await_british_instructors } BYZ_ci_pay_british_instructors = yes }
+		if = { limit = { has_country_flag = BYZ_ci_await_german_instructors } BYZ_ci_pay_german_instructors = yes }
+		if = { limit = { has_country_flag = BYZ_ci_await_russian_instructors } BYZ_ci_pay_russian_instructors = yes }
+		if = { limit = { has_country_flag = BYZ_ci_await_soc_mass_airframe_production } BYZ_ci_pay_soc_mass_airframe_production = yes }
+		if = { limit = { has_country_flag = BYZ_ci_await_met_air_state_aircraft_works } BYZ_ci_pay_met_air_state_aircraft_works = yes }
+		if = { limit = { has_country_flag = BYZ_ci_await_german_submarines } BYZ_ci_pay_german_submarines = yes }
+		if = { limit = { has_country_flag = BYZ_ci_await_russian_battleship } BYZ_ci_pay_russian_battleship = yes }
+		if = { limit = { has_country_flag = BYZ_ci_await_destroyer_effort } BYZ_ci_pay_destroyer_effort = yes }
+	}
+	if = {
+		limit = { has_idea = BYZ_bodosakis BYZ_ci_patron_bodosakis = no }
+		remove_ideas = BYZ_bodosakis
+	}
+	if = {
+		limit = { has_idea = BYZ_demirag BYZ_ci_patron_demirag = no }
+		remove_ideas = BYZ_demirag
+	}
+	if = {
+		limit = { has_idea = BYZ_kanellopoulos BYZ_ci_patron_kanellopoulos = no }
+		remove_ideas = BYZ_kanellopoulos
+	}
+	if = {
+		limit = { has_idea = GRE_aristotle_onassis BYZ_ci_patron_onassis = no }
+		remove_ideas = GRE_aristotle_onassis
+	}
+}

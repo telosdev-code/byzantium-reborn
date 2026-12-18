@@ -1,0 +1,6 @@
+BYZ_ci_office = {
+	icon = generic_economy
+	priority = 80
+	allowed = { original_tag = GRE }
+	visible = { BYZ_ci_mandate = yes }
+}

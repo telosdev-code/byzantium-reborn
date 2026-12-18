@@ -1,0 +1,459 @@
+# Country scope. A party alone never confers a franchise.
+BYZ_ci_sovereign = {
+	tag = GRE
+	has_country_flag = BYZ_1936_crisis_resolved
+	NOT = { has_country_flag = BYZ_subordinated_regime }
+}
+
+BYZ_ci_liberals = {
+	custom_trigger_tooltip = {
+		tooltip = BYZ_ci_liberals_tt
+		BYZ_ci_sovereign = yes
+		has_government = democratic
+		OR = { has_country_flag = BYZ_branch_democratic AND = { has_country_flag = BYZ_branch_military_republic has_country_flag = BYZ_route_dem_republic NOT = { has_country_flag = BYZ_route_military_republic } } }
+	}
+}
+
+BYZ_ci_labour = {
+	custom_trigger_tooltip = {
+		tooltip = BYZ_ci_labour_tt
+		BYZ_ci_sovereign = yes
+		has_government = democratic
+		has_country_flag = BYZ_branch_socdem
+	}
+}
+
+BYZ_ci_constitutional = {
+	custom_trigger_tooltip = {
+		tooltip = BYZ_ci_constitutional_tt
+		BYZ_ci_sovereign = yes
+		has_government = neutrality
+		has_country_flag = BYZ_branch_monarchy has_country_flag = BYZ_route_const_george NOT = { has_country_flag = BYZ_route_auth_george }
+	}
+}
+
+BYZ_ci_palace = {
+	custom_trigger_tooltip = {
+		tooltip = BYZ_ci_palace_tt
+		BYZ_ci_sovereign = yes
+		has_government = neutrality
+		has_country_flag = BYZ_branch_monarchy has_country_flag = BYZ_route_auth_george NOT = { has_country_flag = BYZ_route_const_george }
+	}
+}
+
+BYZ_ci_metaxas = {
+	custom_trigger_tooltip = {
+		tooltip = BYZ_ci_metaxas_tt
+		BYZ_ci_sovereign = yes
+		OR = { has_government = neutrality has_government = fascism }
+		has_country_flag = BYZ_branch_metaxas
+	}
+}
+
+BYZ_ci_workers = {
+	custom_trigger_tooltip = {
+		tooltip = BYZ_ci_workers_tt
+		BYZ_ci_sovereign = yes
+		has_government = communism
+		has_country_flag = BYZ_branch_socialist
+	}
+}
+
+BYZ_ci_staff = {
+	custom_trigger_tooltip = {
+		tooltip = BYZ_ci_staff_tt
+		BYZ_ci_sovereign = yes
+		has_government = neutrality
+		has_country_flag = BYZ_branch_military_republic has_country_flag = BYZ_route_military_republic
+	}
+}
+
+BYZ_ci_mandate = {
+	OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_metaxas = yes BYZ_ci_workers = yes BYZ_ci_staff = yes }
+}
+
+# PYRKAL
+BYZ_ci_allow_pyrkal = {
+	OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_metaxas = yes BYZ_ci_staff = yes }
+}
+
+# Nationalised PYRKAL
+BYZ_ci_allow_public_powder = {
+	BYZ_ci_workers = yes
+	custom_trigger_tooltip = { tooltip = BYZ_ci_workers_charter_completed_tt has_country_flag = BYZ_ci_workers_charter }
+}
+
+# Imperial Armaments Combine
+BYZ_ci_allow_imperial_arms = {
+	BYZ_ci_palace = yes
+	custom_trigger_tooltip = { tooltip = BYZ_ci_palace_charter_completed_tt has_country_flag = BYZ_ci_palace_charter }
+}
+
+# National Defence Industries
+BYZ_ci_allow_defence = {
+	BYZ_ci_staff = yes
+	custom_trigger_tooltip = { tooltip = BYZ_ci_staff_charter_completed_tt has_country_flag = BYZ_ci_staff_charter }
+}
+
+# Workers’ Arsenal of Piraeus
+BYZ_ci_allow_piraeus = {
+	BYZ_ci_workers = yes
+}
+
+# Thessaloniki Iron and Steel
+BYZ_ci_allow_salonika = {
+	OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_metaxas = yes BYZ_ci_staff = yes }
+	custom_trigger_tooltip = { tooltip = BYZ_ci_steel_completed_tt has_country_flag = BYZ_nr_steel }
+}
+
+# Salonika Armour Plate Works
+BYZ_ci_allow_plate = {
+	OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_staff = yes }
+	custom_trigger_tooltip = { tooltip = BYZ_ci_steel2_completed_tt has_country_flag = BYZ_nr_steel2 }
+}
+
+# People’s Metallurgical Combine
+BYZ_ci_allow_metal = {
+	BYZ_ci_workers = yes
+	custom_trigger_tooltip = { tooltip = BYZ_ci_steel2_completed_tt has_country_flag = BYZ_nr_steel2 }
+}
+
+# National Armoured Vehicle Works
+BYZ_ci_allow_armour = {
+	BYZ_ci_metaxas = yes
+	custom_trigger_tooltip = { tooltip = BYZ_ci_metaxas_charter_completed_tt has_country_flag = BYZ_ci_metaxas_charter }
+	custom_trigger_tooltip = { tooltip = BYZ_ci_steel_completed_tt has_country_flag = BYZ_nr_steel }
+}
+
+# Vickers Armstrongs Hellas
+BYZ_ci_allow_vickers = {
+	BYZ_ci_liberals = yes
+	custom_trigger_tooltip = { tooltip = BYZ_ci_liberals_charter_completed_tt has_country_flag = BYZ_ci_liberals_charter }
+	ENG = { exists = yes } NOT = { has_war_with = ENG }
+}
+
+# Greek MAN
+BYZ_ci_allow_man = {
+	BYZ_ci_metaxas = yes
+	custom_trigger_tooltip = { tooltip = BYZ_ci_metaxas_charter_completed_tt has_country_flag = BYZ_ci_metaxas_charter }
+	GER = { exists = yes } NOT = { has_war_with = GER }
+}
+
+# Greek FIAT
+BYZ_ci_allow_fiat = {
+	BYZ_ci_metaxas = yes
+	custom_trigger_tooltip = { tooltip = BYZ_ci_metaxas_charter_completed_tt has_country_flag = BYZ_ci_metaxas_charter }
+	ITA = { exists = yes } NOT = { has_war_with = ITA }
+}
+
+# Petros Petropoulos
+BYZ_ci_allow_petro = {
+	OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes BYZ_ci_metaxas = yes }
+}
+
+# Imperial Motor Arsenal
+BYZ_ci_allow_motor = {
+	BYZ_ci_palace = yes
+}
+
+# Army Motorisation Workshops
+BYZ_ci_allow_army = {
+	BYZ_ci_staff = yes
+}
+
+# Anatolian Tractor Works
+BYZ_ci_allow_tractor = {
+	BYZ_ci_workers = yes
+	has_completed_focus = BYZ_nr_tractors
+}
+
+# Thessaloniki Cooperative Engineering
+BYZ_ci_allow_coop = {
+	BYZ_ci_labour = yes
+	custom_trigger_tooltip = { tooltip = BYZ_ci_labour_charter_completed_tt has_country_flag = BYZ_ci_labour_charter }
+}
+
+# Bursa Military Vehicles
+BYZ_ci_allow_bursa = {
+	OR = { BYZ_ci_labour = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_metaxas = yes BYZ_ci_workers = yes BYZ_ci_staff = yes }
+	custom_trigger_tooltip = { tooltip = BYZ_ci_transport2_completed_tt has_country_flag = BYZ_nr_transport2 }
+	custom_trigger_tooltip = { tooltip = BYZ_ci_military_contract_completed_tt has_country_flag = BYZ_ci_military_contract }
+}
+
+# Bursa Tracked Vehicles
+BYZ_ci_allow_bursa_armour = {
+	OR = { BYZ_ci_liberals = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_metaxas = yes BYZ_ci_staff = yes }
+	custom_trigger_tooltip = { tooltip = BYZ_ci_transport2_completed_tt has_country_flag = BYZ_nr_transport2 }
+	custom_trigger_tooltip = { tooltip = BYZ_ci_armoured_contract_completed_tt has_country_flag = BYZ_ci_armoured_contract }
+	custom_trigger_tooltip = { tooltip = BYZ_ci_steel2_completed_tt has_country_flag = BYZ_nr_steel2 }
+}
+
+# KEA State Aircraft Factory
+BYZ_ci_allow_kea = {
+	OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_palace = yes BYZ_ci_metaxas = yes BYZ_ci_staff = yes }
+}
+
+# AEKKEA–Raab
+BYZ_ci_allow_raab = {
+	BYZ_ci_liberals = yes
+}
+
+# Phaliron Aircraft Works
+BYZ_ci_allow_phaliron = {
+	OR = { BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_metaxas = yes }
+}
+
+# Nuri Demirağ Aircraft
+BYZ_ci_allow_demirag = {
+	OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes }
+	custom_trigger_tooltip = { tooltip = BYZ_ci_education_completed_tt has_country_flag = BYZ_nr_education }
+}
+
+# Anglo-Byzantine Aircraft
+BYZ_ci_allow_anglo = {
+	BYZ_ci_liberals = yes
+	custom_trigger_tooltip = { tooltip = BYZ_ci_liberals_charter_completed_tt has_country_flag = BYZ_ci_liberals_charter }
+	ENG = { exists = yes } NOT = { has_war_with = ENG }
+}
+
+# Royal Aircraft Establishment
+BYZ_ci_allow_royal_air = {
+	BYZ_ci_constitutional = yes
+	custom_trigger_tooltip = { tooltip = BYZ_ci_constitutional_charter_completed_tt has_country_flag = BYZ_ci_constitutional_charter }
+}
+
+# Workers’ Aircraft Combine
+BYZ_ci_allow_red_air = {
+	BYZ_ci_workers = yes
+	custom_trigger_tooltip = { tooltip = BYZ_ci_workers_charter_completed_tt has_country_flag = BYZ_ci_workers_charter }
+}
+
+# Republican Aviation Arsenal
+BYZ_ci_allow_staff_air = {
+	BYZ_ci_staff = yes
+	custom_trigger_tooltip = { tooltip = BYZ_ci_staff_charter_completed_tt has_country_flag = BYZ_ci_staff_charter }
+}
+
+# Golden Horn Imperial Arsenal
+BYZ_ci_allow_horn = {
+	OR = { BYZ_ci_constitutional = yes BYZ_ci_palace = yes }
+}
+
+# Royal Hellenic Shipyards
+BYZ_ci_allow_royal = {
+	BYZ_ci_constitutional = yes
+	custom_trigger_tooltip = { tooltip = BYZ_ci_constitutional_charter_completed_tt has_country_flag = BYZ_ci_constitutional_charter }
+}
+
+# Neorion of Syros
+BYZ_ci_allow_neorion = {
+	OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_workers = yes BYZ_ci_staff = yes }
+}
+
+# Basileiades
+BYZ_ci_allow_basileiades = {
+	OR = { BYZ_ci_liberals = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_metaxas = yes BYZ_ci_staff = yes }
+}
+
+# Onassis Repair Yards
+BYZ_ci_allow_onassis = {
+	OR = { BYZ_ci_liberals = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes }
+	has_dlc = "Battle for the Bosporus" custom_trigger_tooltip = { tooltip = BYZ_ci_onassis_contract_completed_tt has_country_flag = BYZ_ci_onassis_contract }
+}
+
+# TITAN Cement
+BYZ_ci_allow_titan = {
+	OR = { BYZ_ci_liberals = yes BYZ_ci_constitutional = yes }
+}
+
+# National Bank of Greece
+BYZ_ci_allow_national = {
+	BYZ_ci_liberals = yes
+}
+
+# Agricultural Bank of Greece
+BYZ_ci_allow_agrarian = {
+	BYZ_ci_labour = yes
+}
+
+# National Development Bank
+BYZ_ci_allow_development = {
+	BYZ_ci_labour = yes
+	has_completed_focus = BYZ_nr_bank
+}
+
+# Workers’ Housing Organisation
+BYZ_ci_allow_housing = {
+	BYZ_ci_labour = yes
+	custom_trigger_tooltip = { tooltip = BYZ_ci_labour_charter_completed_tt has_country_flag = BYZ_ci_labour_charter }
+}
+
+# Hellenic Agricultural Machinery
+BYZ_ci_allow_farm = {
+	BYZ_ci_labour = yes
+	has_completed_focus = BYZ_nr_tractors
+}
+
+# Pitsos
+BYZ_ci_allow_pitsos = {
+	OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes BYZ_ci_metaxas = yes }
+}
+
+# AETE
+BYZ_ci_allow_phone = {
+	OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_staff = yes }
+	custom_trigger_tooltip = { tooltip = BYZ_ci_education2_completed_tt has_country_flag = BYZ_nr_education2 }
+}
+
+# English Electric Hellas
+BYZ_ci_allow_electric = {
+	BYZ_ci_liberals = yes
+	custom_trigger_tooltip = { tooltip = BYZ_ci_liberals_charter_completed_tt has_country_flag = BYZ_ci_liberals_charter }
+	ENG = { exists = yes } NOT = { has_war_with = ENG }
+}
+
+# Public Electricity Corporation
+BYZ_ci_allow_grid = {
+	BYZ_ci_labour = yes
+	custom_trigger_tooltip = { tooltip = BYZ_ci_power2_completed_tt has_country_flag = BYZ_nr_power2 }
+}
+
+# Constantinople Electricity Company
+BYZ_ci_allow_capital = {
+	OR = { BYZ_ci_liberals = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes }
+	custom_trigger_tooltip = { tooltip = BYZ_ci_power2_completed_tt has_country_flag = BYZ_nr_power2 }
+}
+
+# Smyrna Commercial Bank
+BYZ_ci_allow_smyrna = {
+	OR = { BYZ_ci_liberals = yes BYZ_ci_constitutional = yes }
+	custom_trigger_tooltip = { tooltip = BYZ_ci_consumer_completed_tt has_country_flag = BYZ_nr_consumer }
+}
+
+# Hellenic Electric Railways
+BYZ_ci_allow_rail = {
+	OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes }
+	custom_trigger_tooltip = { tooltip = BYZ_ci_transport_completed_tt has_country_flag = BYZ_nr_transport }
+}
+
+# Hellenic Chemical Products and Fertilisers
+BYZ_ci_allow_chem = {
+	OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_metaxas = yes }
+	custom_trigger_tooltip = { tooltip = BYZ_ci_consumer2_completed_tt has_country_flag = BYZ_nr_consumer2 }
+}
+
+# Imperial Bank of Constantinople
+BYZ_ci_allow_imperial = {
+	BYZ_ci_constitutional = yes
+}
+
+# Imperial Railway Administration
+BYZ_ci_allow_crown = {
+	BYZ_ci_constitutional = yes
+	custom_trigger_tooltip = { tooltip = BYZ_ci_transport_completed_tt has_country_flag = BYZ_nr_transport }
+}
+
+# Anatolian Development Company
+BYZ_ci_allow_anatolia = {
+	BYZ_ci_constitutional = yes
+	custom_trigger_tooltip = { tooltip = BYZ_ci_constitutional_charter_completed_tt has_country_flag = BYZ_ci_constitutional_charter }
+}
+
+# Eastern Mediterranean Concessions
+BYZ_ci_allow_concession = {
+	BYZ_ci_palace = yes
+	custom_trigger_tooltip = { tooltip = BYZ_ci_palace_charter_completed_tt has_country_flag = BYZ_ci_palace_charter }
+}
+
+# Byzantine Heavy Industries
+BYZ_ci_allow_heavy = {
+	BYZ_ci_palace = yes
+}
+
+# Imperial Mining Corporation
+BYZ_ci_allow_mines = {
+	BYZ_ci_palace = yes
+	custom_trigger_tooltip = { tooltip = BYZ_ci_steel_completed_tt has_country_flag = BYZ_nr_steel }
+}
+
+# Hellenic National Industrial Corporation
+BYZ_ci_allow_corporation = {
+	BYZ_ci_metaxas = yes
+	custom_trigger_tooltip = { tooltip = BYZ_ci_metaxas_charter_completed_tt has_country_flag = BYZ_ci_metaxas_charter }
+}
+
+# Siemens Hellas
+BYZ_ci_allow_siemens = {
+	BYZ_ci_metaxas = yes
+	custom_trigger_tooltip = { tooltip = BYZ_ci_metaxas_charter_completed_tt has_country_flag = BYZ_ci_metaxas_charter }
+	GER = { exists = yes } NOT = { has_war_with = GER }
+}
+
+# İzmit Paper Mill
+BYZ_ci_allow_paper = {
+	OR = { BYZ_ci_workers = yes BYZ_ci_metaxas = yes BYZ_ci_palace = yes }
+	custom_trigger_tooltip = { tooltip = BYZ_ci_power_completed_tt has_country_flag = BYZ_nr_power }
+}
+
+# Bursa Merinos
+BYZ_ci_allow_merinos = {
+	OR = { BYZ_ci_workers = yes BYZ_ci_labour = yes BYZ_ci_metaxas = yes }
+	custom_trigger_tooltip = { tooltip = BYZ_ci_transport2_completed_tt has_country_flag = BYZ_nr_transport2 }
+}
+
+# State Electrification Authority
+BYZ_ci_allow_state = {
+	BYZ_ci_workers = yes
+	custom_trigger_tooltip = { tooltip = BYZ_ci_power2_completed_tt has_country_flag = BYZ_nr_power2 }
+}
+
+# Federated Farm Councils
+BYZ_ci_allow_soviet = {
+	BYZ_ci_workers = yes
+}
+
+# General Staff Technical Bureau
+BYZ_ci_allow_bureau = {
+	BYZ_ci_staff = yes
+}
+
+# Military Railway Directorate
+BYZ_ci_allow_milrail = {
+	BYZ_ci_staff = yes
+	custom_trigger_tooltip = { tooltip = BYZ_ci_staff_charter_completed_tt has_country_flag = BYZ_ci_staff_charter }
+}
+
+# Constantinople Polytechnic
+BYZ_ci_allow_polytech = {
+	OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes }
+	custom_trigger_tooltip = { tooltip = BYZ_ci_education_completed_tt has_country_flag = BYZ_nr_education }
+}
+
+# Institute of Radio Engineering
+BYZ_ci_allow_radio = {
+	OR = { BYZ_ci_workers = yes BYZ_ci_metaxas = yes BYZ_ci_staff = yes }
+	custom_trigger_tooltip = { tooltip = BYZ_ci_education2_completed_tt has_country_flag = BYZ_nr_education2 }
+}
+
+# Bursa Commercial Motors
+BYZ_ci_allow_bursa_civil = {
+	OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes BYZ_ci_workers = yes }
+	custom_trigger_tooltip = { tooltip = BYZ_ci_transport2_completed_tt has_country_flag = BYZ_nr_transport2 }
+	custom_trigger_tooltip = { tooltip = BYZ_ci_civilian_contract_completed_tt has_country_flag = BYZ_ci_civilian_contract }
+}
+
+BYZ_ci_patron_bodosakis = {
+	OR = { BYZ_ci_liberals = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_metaxas = yes }
+}
+
+BYZ_ci_patron_demirag = {
+	OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes }
+}
+
+BYZ_ci_patron_kanellopoulos = {
+	OR = { BYZ_ci_liberals = yes BYZ_ci_labour = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes BYZ_ci_metaxas = yes }
+}
+
+BYZ_ci_patron_onassis = {
+	OR = { BYZ_ci_liberals = yes BYZ_ci_constitutional = yes BYZ_ci_palace = yes }
+}

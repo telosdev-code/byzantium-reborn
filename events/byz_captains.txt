@@ -1,0 +1,103 @@
+add_namespace = byzci
+
+country_event = {
+	id = byzci.1
+	title = byzci.1.t
+	desc = byzci.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = byzci.1.a
+		trigger = { BYZ_ci_patron_bodosakis = yes has_idea = BYZ_bodosakis }
+		ai_chance = { factor = 70 }
+		if = {
+			limit = { BYZ_ci_patron_bodosakis = yes has_idea = BYZ_bodosakis }
+			add_political_power = -35
+			BYZ_nr_grant_funds = { AMOUNT = 1 }
+			add_tech_bonus = { name = BYZ_ci_pyrkal bonus = 0.50 uses = 1 category = infantry_weapons }
+		}
+	}
+	option = {
+		name = byzci.1.b
+		ai_chance = { factor = 30 }
+		if = { limit = { BYZ_ci_patron_bodosakis = yes has_idea = BYZ_bodosakis } army_experience = 12 }
+	}
+}
+
+country_event = {
+	id = byzci.2
+	title = byzci.2.t
+	desc = byzci.2.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = byzci.2.a
+		trigger = { BYZ_ci_patron_demirag = yes has_idea = BYZ_demirag }
+		ai_chance = { factor = 70 }
+		if = {
+			limit = { BYZ_ci_patron_demirag = yes has_idea = BYZ_demirag }
+			add_political_power = -35
+			BYZ_nr_grant_funds = { AMOUNT = 1 }
+			air_experience = 15
+		}
+	}
+	option = {
+		name = byzci.2.b
+		ai_chance = { factor = 30 }
+		if = { limit = { BYZ_ci_patron_demirag = yes has_idea = BYZ_demirag } add_political_power = 20 }
+	}
+}
+
+country_event = {
+	id = byzci.3
+	title = byzci.3.t
+	desc = byzci.3.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = byzci.3.a
+		trigger = { BYZ_ci_patron_kanellopoulos = yes has_idea = BYZ_kanellopoulos }
+		ai_chance = { factor = 70 }
+		if = {
+			limit = { BYZ_ci_patron_kanellopoulos = yes has_idea = BYZ_kanellopoulos }
+			add_political_power = -35
+			BYZ_nr_grant_funds = { AMOUNT = 1 }
+			add_manpower = 10000
+		}
+	}
+	option = {
+		name = byzci.3.b
+		ai_chance = { factor = 30 }
+		if = { limit = { BYZ_ci_patron_kanellopoulos = yes has_idea = BYZ_kanellopoulos } add_war_support = 0.025 }
+	}
+}
+
+country_event = {
+	id = byzci.4
+	title = byzci.4.t
+	desc = byzci.4.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = byzci.4.a
+		trigger = { BYZ_ci_patron_onassis = yes has_idea = GRE_aristotle_onassis }
+		ai_chance = { factor = 70 }
+		if = {
+			limit = { BYZ_ci_patron_onassis = yes has_idea = GRE_aristotle_onassis }
+			add_political_power = -35
+			BYZ_nr_grant_funds = { AMOUNT = 1 }
+			set_country_flag = BYZ_ci_onassis_contract
+			custom_effect_tooltip = BYZ_ci_onassis_tt
+			BYZ_ci_onassis_grant = yes
+		}
+	}
+	option = {
+		name = byzci.4.b
+		ai_chance = { factor = 30 }
+		if = { limit = { BYZ_ci_patron_onassis = yes has_idea = GRE_aristotle_onassis } navy_experience = 15 }
+	}
+}

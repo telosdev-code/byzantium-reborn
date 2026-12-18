@@ -1,0 +1,20 @@
+leader_traits = {
+	BYZ_ci_bodosakis_expert = {
+		random = no
+		sprite = 13
+		production_speed_arms_factory_factor = 0.10 production_factory_efficiency_gain_factor = 0.05
+		ai_will_do = { factor = 1 }
+	}
+	BYZ_ci_demirag_expert = {
+		random = no
+		sprite = 13
+		production_speed_infrastructure_factor = 0.12 production_factory_max_efficiency_factor = 0.03
+		ai_will_do = { factor = 1 }
+	}
+	BYZ_ci_kanellopoulos_expert = {
+		random = no
+		sprite = 13
+		production_speed_industrial_complex_factor = 0.10 industry_repair_factor = 0.10
+		ai_will_do = { factor = 1 }
+	}
+}
