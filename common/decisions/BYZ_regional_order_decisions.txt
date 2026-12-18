@@ -87,6 +87,7 @@ BYZ_emto_category = {
 			original_tag = GRE
 		}
 
+		target_non_existing = yes
 		targets = { BUL YUG ALB ROM TUR KUR SER CRO BOS MNT MAC SLV KOS SYR LEB PAL JOR ISR EGY IRQ PER SAU YEM OMA KUW QAT UAE CYP GEO ARM AZR ABK CRI LBA TUN }
 
 		target_root_trigger = {
@@ -148,6 +149,7 @@ BYZ_iedc_category = {
 			original_tag = GRE
 		}
 
+		target_non_existing = yes
 		targets = { BUL YUG ALB ROM TUR KUR SER CRO BOS MNT MAC SLV KOS SYR LEB PAL JOR ISR EGY IRQ PER SAU YEM OMA KUW QAT UAE CYP GEO ARM AZR ABK CRI LBA TUN }
 
 		target_root_trigger = {
@@ -315,6 +317,7 @@ BYZ_socialist_commonwealth_category = {
 			original_tag = GRE
 		}
 
+		target_non_existing = yes
 		targets = { BUL YUG ALB ROM TUR KUR SER CRO BOS MNT MAC SLV KOS SYR LEB PAL JOR ISR EGY IRQ PER SAU YEM OMA KUW QAT UAE CYP GEO ARM AZR ABK CRI LBA TUN }
 
 		target_root_trigger = {

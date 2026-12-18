@@ -917,6 +917,38 @@ BYZ_agrarian_category = {
 ###################################
 
 BYZ_turkish_threat_category = {
+	BYZ_settle_anatolian_intervention = {
+		icon = generic_political_discourse
+		allowed = { original_tag = GRE }
+		target_root_trigger = { tag = GRE }
+		target_trigger = { FROM = { BYZ_can_leave_anatolian_war = yes } }
+		visible = { has_capitulated = no }
+		available = {
+			FROM = { BYZ_can_leave_anatolian_war = yes }
+			NOT = { has_war_with_wargoal_against = FROM }
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			if = {
+				limit = {
+					FROM = { BYZ_can_leave_anatolian_war = yes }
+					NOT = { has_war_with_wargoal_against = FROM }
+				}
+				white_peace = FROM
+				if = {
+					limit = { NOT = { has_war_with = FROM } }
+					FROM = { clr_country_flag = BYZ_separate_armistice }
+					every_subject_country = {
+						limit = { BYZ_is_provisional_theme = yes has_war_with = FROM }
+						white_peace = FROM
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 100 }
+	}
+
 
 	BYZ_turkish_war_warning_mission = {
 		icon = generic_crisis

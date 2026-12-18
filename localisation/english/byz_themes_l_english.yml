@@ -1,0 +1,11 @@
+﻿l_english:
+ BYZ_theme_office:0 "Provincial Administrations"
+ BYZ_theme_office_desc:0 "Local officials can govern occupied districts before the peace conference. The new subject receives ownership and local cores, taking over the garrison burden. After the war we may keep the administration or reintegrate it through §YRegional Order in the Eastern Mediterranean§!."
+ BYZ_organise_theme:0 "Delegate the Districts of [FROM.GetName]"
+ BYZ_organise_theme_desc:0 "Hand over all highlighted districts to a local subject. We must fully control each state. Byzantine cores, enemy capitals, allied land and contested districts remain outside the charter. An existing administration receives new districts under the same charter."
+ BYZ_theme_handover_tt:0 "§YTransfers ownership§! of the highlighted states to a new or existing puppet. It will fight the enemy owners of the transferred land. Each handover starts a fresh §Y365-day§! period of local administration."
+ BYZ_integrate_theme:0 "Integrate [FROM.GetNameDef]"
+ BYZ_integrate_theme_desc:0 "Restore direct rule once both governments are at peace, the subject controls all its territory and a year has passed since the last handover. The treasury refunds the full cost if the process is interrupted."
+ BYZ_theme_integration_tt:0 "After §Y365 days§! of local rule, spend §Y75 political power§! at peace to integrate a provisional subject over §Y180 days§!. Resistance falls by 10 points in the returning districts. Eligible claimed states retain at least §Y40%§! compliance in the standard region or §Y65%§! elsewhere. Existing core rules still apply."
+ BYZ_provisional_theme:0 "Provisional administration established by Byzantium"
+ BYZ_theme_probation:0 "The most recent handover was less than a year ago"

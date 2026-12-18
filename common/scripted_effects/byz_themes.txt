@@ -1,0 +1,148 @@
+# GRE scope. The source tag stays in the war. Only a new dynamic tag becomes
+# our subject, even if the original government still holds a distant capital.
+BYZ_delegate_theme = {
+	if = {
+		limit = { BYZ_has_theme_districts = yes }
+		# Snapshot once, before ownership changes can move a capital.
+		every_controlled_state = {
+			limit = { BYZ_may_delegate_state = yes }
+			set_state_flag = BYZ_theme_handover
+			if = {
+				limit = { NOT = { is_owned_by = GRE } }
+				owner = { set_country_flag = BYZ_theme_opponent }
+			}
+		}
+		if = {
+			limit = { any_subject_country = { original_tag = FROM BYZ_is_provisional_theme = yes } }
+			random_subject_country = {
+				limit = { original_tag = FROM BYZ_is_provisional_theme = yes }
+				save_event_target_as = BYZ_district_government
+			}
+			BYZ_assign_theme_districts = yes
+		}
+		else = {
+			create_dynamic_country = {
+				original_tag = FROM
+				save_event_target_as = BYZ_district_government
+				# A dynamic tag inherits the original's entire core map.
+				# Remove inherited cores outside its actual jurisdiction.
+				every_core_state = {
+					limit = { NOT = { has_state_flag = BYZ_theme_handover } }
+					remove_core_of = event_target:BYZ_district_government
+				}
+				GRE = { BYZ_assign_theme_districts = yes }
+				set_country_flag = BYZ_provisional_theme
+				load_focus_tree = { tree = generic_focus }
+				if = {
+					limit = { GRE = { has_government = communism } }
+					set_politics = { ruling_party = communism elections_allowed = no }
+				}
+				else_if = {
+					limit = { GRE = { has_government = democratic } }
+					set_politics = { ruling_party = democratic elections_allowed = yes }
+				}
+				else_if = {
+					limit = { GRE = { has_government = fascism } }
+					set_politics = { ruling_party = fascism elections_allowed = no }
+				}
+				else = { set_politics = { ruling_party = neutrality elections_allowed = no } }
+			}
+			puppet = event_target:BYZ_district_government
+		}
+		event_target:BYZ_district_government = {
+			# A new district needs its own full year of local administration.
+			clr_country_flag = BYZ_theme_probation
+			set_country_flag = { flag = BYZ_theme_probation days = 365 }
+			BYZ_apply_puppet_theme_effect = yes
+		}
+		# Keep the front open. The new subject fights only the former owners
+		# of its occupied districts, never countries from an unrelated war.
+		every_country = {
+			limit = { has_country_flag = BYZ_theme_opponent }
+			clr_country_flag = BYZ_theme_opponent
+			if = {
+				limit = {
+					has_war_with = GRE
+					NOT = { has_war_with = event_target:BYZ_district_government }
+				}
+				save_event_target_as = BYZ_district_enemy
+				event_target:BYZ_district_government = {
+					add_to_war = {
+						targeted_alliance = GRE
+						enemy = event_target:BYZ_district_enemy
+						single_target_only = yes
+					}
+				}
+			}
+		}
+		every_controlled_state = { limit = { has_state_flag = BYZ_theme_handover } clr_state_flag = BYZ_theme_handover }
+		BYZ_update_ethnic_tension_effect = yes
+	}
+}
+
+BYZ_assign_theme_districts = {
+	every_controlled_state = {
+		limit = {
+			has_state_flag = BYZ_theme_handover
+			is_fully_controlled_by = GRE
+			NOT = { is_core_of = GRE }
+		}
+		clr_state_flag = BYZ_theme_handover
+		if = {
+			limit = { is_claimed_by = GRE }
+			set_state_flag = BYZ_claim_before_handover
+		}
+		add_core_of = event_target:BYZ_district_government
+		transfer_state_to = event_target:BYZ_district_government
+		BYZ_preserve_district_claim = yes
+	}
+}
+
+# End direct subject rule. Only districts actually administered by this theme
+# receive a handover benefit. Neither claims nor Byzantine cores are fabricated.
+BYZ_finish_theme_integration = {
+	if = {
+		limit = { BYZ_can_integrate_theme = yes }
+		FROM = {
+			every_owned_state = {
+				limit = { is_core_of = FROM NOT = { is_core_of = GRE } }
+				set_state_flag = BYZ_returning_district
+				if = {
+					limit = { is_claimed_by = GRE }
+					set_state_flag = BYZ_claim_before_handover
+				}
+			}
+			clr_country_flag = BYZ_provisional_theme
+		}
+		annex_country = { target = FROM transfer_troops = no }
+		every_owned_state = {
+			limit = { has_state_flag = BYZ_returning_district }
+			clr_state_flag = BYZ_returning_district
+			BYZ_preserve_district_claim = yes
+			add_resistance = -10
+			if = {
+				limit = {
+					is_claimed_by = GRE
+					BYZ_state_eligible_for_core = yes
+				}
+				if = {
+					limit = { BYZ_is_megali_standard_core_state = yes }
+					if = { limit = { compliance < 40 } set_compliance = 40 }
+				}
+				else_if = { limit = { compliance < 65 } set_compliance = 65 }
+			}
+		}
+		BYZ_auto_core_compliant_states_effect = yes
+		BYZ_update_ethnic_tension_effect = yes
+		BYZ_sync_regional_order_effect = yes
+	}
+	else = { add_political_power = 75 }
+}
+
+BYZ_preserve_district_claim = {
+	if = {
+		limit = { has_state_flag = BYZ_claim_before_handover }
+		clr_state_flag = BYZ_claim_before_handover
+		if = { limit = { NOT = { is_claimed_by = GRE } } add_claim_by = GRE }
+	}
+}

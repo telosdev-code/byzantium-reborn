@@ -2,6 +2,27 @@
 
 A Hearts of Iron IV **1.20.1** (`supported_version="1.20.*"`) overhaul and alternate-history mod featuring a restored **Byzantium** centered on Constantinople in 1936.
 
+## Imperial Themes
+
+### Keeping the Anatolian war local
+
+The 120-day clock now decides who won the offensive. Choosing to march inland or suffering a Turkish breakthrough leaves the **Anatolian Protocol** in force until peace or capitulation. Guarantees of both sides are suspended, faction entry and calls are restricted, and the AI is discouraged from joining. Normal volunteer rules still apply. Independent declarations, human players and other scripted wars can still affect the region.
+
+If a minor like Romania joins Turkey anyway, look under the **Turkish Border Crisis** decisions after Turkey falls. **Sign a Separate Armistice** is free for 180 days. It targets an independent AI minor recorded fighting alongside Turkey against Byzantium, without prior hostilities or a bilateral war goal. Major powers, outside factions and opponents fighting unrelated enemies are excluded. The offer needs a campaign that recorded the intervention. An old save already stuck at war cannot reconstruct that history.
+
+### Finding the eastern campaigns
+
+Search the focus tree for **Regional Order in the Eastern Mediterranean** below the territorial claims, two rows below **Low Countries Claims**. It requires a settled government and resolution of the debt crisis. The **Imperial Economic Development Council** and **Mandate of the Autokrator** remain mutually exclusive.
+
+Authoritarian George can now take **The Road to Antioch** directly to the right of **Northern Balkan Claims** under **Justinian’s Dream**, including after choosing the economic council. It grants the same eight claims as **Themes of the Levant** under **Mandate of the Autokrator**. The other focus can be bypassed. Use the existing territory demand decision for the claims.
+
+### Governing occupied land
+
+1. Open **Decisions → Provincial Administrations** after settling the government. Spend **35 political power** to give a local subject ownership of the highlighted districts, including during war. Each district must be fully controlled, outside your cores and a core of the selected country. It must belong to Byzantium or a current enemy. The source country must be absent or at war with Byzantium. Enemy capitals are reserved. Overlapping claims go to whichever administration receives the land first.
+2. The administration gets local cores and takes over garrison duties. It joins the fight against the former enemy owners of its districts. The original enemy government remains separate. Later handovers expand the same subject and restart the one-year waiting period. These 32 administrative templates use the existing puppet names and colours. The AI does not initiate transfers or integration.
+3. Complete **Regional Order in the Eastern Mediterranean**. After a year of local rule and once both sides are at peace, spend **75 political power** to integrate the provisional administration in **180 days**. It must still be your direct subject, control its lands and have no subjects. Interruption refunds the cost. Ordinary puppets and supervised states retain their own autonomy rules.
+4. Integration returns the territory to direct rule. Returning districts lose 10 resistance points. Eligible claimed states get a compliance floor of 40% in the standard belt or 65% elsewhere. The existing political limits and automatic core thresholds of 50% and 80% still apply. Unclaimed land and ineligible territory can require garrisons again.
+
 ## Captains of Industry
 
 Start a fresh 1936 game. The crisis determines your initial firms. George’s royalists must also settle the powers of the Crown. **The National Reconstruction Programme** opens a government charter in **Decisions → Captains of Industry**.
@@ -12,7 +33,7 @@ See the [full company and project guide](CAPTAINS.md) for the seven charters, in
 
 ## A Nation of Romans
 
-Start in **1936** for the full story. The new focuses sit below the economic and regional trees. After the election or change of government, open the Imperial Treasury & Senate panel to track identity, rural projects, development finance, works, arrivals and independent treaty partners.
+Start in **1936** for the full story. The citizenship and development focuses sit below the economic branches. After the election or change of government, open the Imperial Treasury & Senate panel to track identity, rural projects, development finance, works, arrivals and independent treaty partners.
 
 ### An opening for a small democracy
 
@@ -31,7 +52,7 @@ After the old debt is settled, choose bonds at 50 credit, British credit at 40 o
 
 ### After the campaign
 
-Holding out for 120 days or forcing Turkey to capitulate during the offensive opens **The Miracle of Anatolia**. Accept indemnities for civilian reconstruction, waive them for a frontier pact, or continue inland at a risk of wider intervention. **The Terms of Victory** pays the corresponding reward. A Turkish breakthrough gives a surviving government a choice between troops and workshops. The domestic programme also works when Turkey never attacks.
+Holding out for 120 days or forcing Turkey to capitulate during the offensive opens **The Miracle of Anatolia**. Accept indemnities for civilian reconstruction, waive them for a frontier pact, or continue inland under the Anatolian Protocol. **The Terms of Victory** pays the corresponding reward. A Turkish breakthrough gives a surviving government a choice between troops and workshops. The domestic programme also works when Turkey never attacks.
 
 For a democratic endgame, found the Eastern Mediterranean Treaty Organization (EMTO), complete Joint Readiness and convene **The Salonika Congress**. Independent members count towards the Common Market at two and the Defence Council at three. The bonuses follow membership each week. Optional bilateral guarantees are real commitments and can outlast EMTO membership. **A Seat at the Peace Table** requires three independent partners, national identity, industrial maturity and the year 1940 or later. It confers influence and a reserve allocation event. Vanilla peace conference rules still apply.
 
@@ -44,7 +65,7 @@ Run `python3 tests/test_nation.py` for static checks. See [campaign checks](test
   - Vanilla Battle for the Bosporus Greek parliamentary loyalty/debt/election decision chains and hidden modifiers disabled cleanly, with political-alignment advisor/company/MIO checks.
   - Byzantium knows how to build civilian trains and receives 40 in the 1936 stockpile. With By Blood Alone, domestic interwar fighter, close support, naval bomber and tactical bomber designs are available immediately. Legacy aircraft use the existing fighter and bomber technology.
 - **The Anatolian Protocol**
-  - Turkey's scripted offensive suspends guarantees of Byzantium before the declaration. Both sides retain existing faction membership but cannot call allies, form factions or join new ones during the challenge. The protocol ends on a Turkish breakthrough, an early peace or the Byzantine reply to the armistice. Continuing the war after that choice risks intervention.
+  - Turkey’s scripted offensive suspends guarantees on both sides before the declaration. The Anatolian Protocol continues through a prolonged campaign until peace or capitulation.
 - **Democratic development**
   - Either elected democratic cabinet can open **Count Every Household** and **One Register of Citizens** for 25,000 manpower and an extra 0.5 percentage points of recruitable population in 70 days. **Title to the Tiller** also helps resolve an active agrarian crisis.
   - Take **The Commonwealth Schools** for recurring recruits. Cooperative loans at the development bank add more recruits, while arsenal loans favour military production. The first borrowers determine the extra reward from **The First Public Dividend**. Completing that focus satisfies the industrial requirement for the fifth research slot even with 45 or fewer factories.

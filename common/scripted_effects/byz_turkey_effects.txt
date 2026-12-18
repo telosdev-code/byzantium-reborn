@@ -2,7 +2,7 @@
 # and Islamist Collapse + Kurdish Rebellion.
 
 # Keep existing allies in their factions. Only the two belligerents
-# lose the ability to issue calls, for the duration of the mission.
+# lose the ability to issue calls, until peace or capitulation.
 BYZ_apply_anatolian_protocol = {
 	add_ideas = BYZ_anatolian_nonintervention
 	if = {
@@ -17,13 +17,40 @@ BYZ_begin_anatolian_protocol = {
 	if = {
 		limit = { NOT = { has_global_flag = BYZ_anatolian_protocol_active } }
 		set_global_flag = BYZ_anatolian_protocol_active
-		GRE = { BYZ_apply_anatolian_protocol = yes }
+		GRE = {
+			BYZ_apply_anatolian_protocol = yes
+			# Existing wars can never qualify for the separate armistice.
+			every_enemy_country = {
+				limit = { NOT = { tag = TUR } }
+				set_country_flag = BYZ_prior_enemy
+			}
+		}
 		TUR = { BYZ_apply_anatolian_protocol = yes }
 		every_country = {
 			limit = { has_guaranteed = GRE NOT = { tag = TUR } }
 			set_country_flag = BYZ_suspended_guarantee
 			diplomatic_relation = { country = GRE relation = guarantee active = no }
 		}
+		every_country = {
+			limit = { has_guaranteed = TUR NOT = { tag = GRE } }
+			set_country_flag = BYZ_suspended_turkish_guarantee
+			diplomatic_relation = { country = TUR relation = guarantee active = no }
+		}
+	}
+}
+
+# GRE scope. Volunteers do not enter the war and are never affected.
+BYZ_record_anatolian_intervention = {
+	every_enemy_country = {
+		limit = {
+			NOT = { tag = TUR }
+			NOT = { has_country_flag = BYZ_prior_enemy }
+			NOT = { has_country_flag = BYZ_intervened_for_turkey }
+			has_war_together_with = TUR
+			NOT = { has_war_with_wargoal_against = GRE }
+			GRE = { NOT = { has_war_with_wargoal_against = PREV } }
+		}
+		set_country_flag = BYZ_intervened_for_turkey
 	}
 }
 
@@ -33,7 +60,6 @@ BYZ_end_anatolian_protocol = {
 		clr_global_flag = BYZ_anatolian_protocol_active
 		GRE = { remove_ideas = BYZ_anatolian_nonintervention }
 		TUR = {
-			clr_country_flag = TUR_armistice_pending
 			remove_ideas = BYZ_anatolian_nonintervention
 		}
 		every_country = {
@@ -41,7 +67,7 @@ BYZ_end_anatolian_protocol = {
 			clr_country_flag = BYZ_suspended_guarantee
 			if = {
 				limit = {
-					GRE = { exists = yes is_subject = no }
+					GRE = { exists = yes is_subject = no has_capitulated = no }
 					is_subject = no
 					NOT = { has_war_with = GRE }
 					NOT = { has_guaranteed = GRE }
@@ -49,6 +75,41 @@ BYZ_end_anatolian_protocol = {
 				}
 				give_guarantee = GRE
 			}
+		}
+		every_country = {
+			limit = { has_country_flag = BYZ_suspended_turkish_guarantee }
+			clr_country_flag = BYZ_suspended_turkish_guarantee
+			if = {
+				limit = {
+					TUR = { exists = yes is_subject = no has_capitulated = no }
+					is_subject = no
+					NOT = { has_war_with = TUR }
+					NOT = { has_guaranteed = TUR }
+					NOT = { is_in_faction_with = TUR }
+				}
+				give_guarantee = TUR
+			}
+		}
+		every_country = {
+			limit = { has_country_flag = BYZ_intervened_for_turkey }
+			clr_country_flag = BYZ_intervened_for_turkey
+			if = {
+				limit = {
+					has_war_with = GRE
+					GRE = { exists = yes has_capitulated = no }
+					OR = {
+						has_global_flag = BYZ_ankara_fell
+						TUR = { has_capitulated = yes }
+						NOT = { country_exists = TUR }
+					}
+				}
+				set_country_flag = { flag = BYZ_separate_armistice days = 180 }
+			}
+		}
+		clr_global_flag = BYZ_ankara_fell
+		every_country = {
+			limit = { has_country_flag = BYZ_prior_enemy }
+			clr_country_flag = BYZ_prior_enemy
 		}
 	}
 }
@@ -89,8 +150,6 @@ BYZ_TUR_trigger_collapse_and_kurdish_revolt_effect = {
 			NOT = { has_country_flag = TUR_anatolian_offensive_succeeded }
 		}
 		set_country_flag = TUR_islamist_collapse
-		# Allow time for the reply even if the event is delayed or lost.
-		set_country_flag = { flag = TUR_armistice_pending days = 30 }
 		clr_country_flag = TUR_preparing_byzantine_war
 
 		if = {

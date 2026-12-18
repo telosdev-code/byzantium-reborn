@@ -1,0 +1,14 @@
+# Both focus routes use the same territorial settlement.
+BYZ_proclaim_levant_claims = {
+	set_country_flag = BYZ_auth_levant_coring_unlocked
+	453 = { add_claim_by = ROOT }
+	454 = { add_claim_by = ROOT }
+	455 = { add_claim_by = ROOT }
+	553 = { add_claim_by = ROOT }
+	554 = { add_claim_by = ROOT }
+	677 = { add_claim_by = ROOT }
+	680 = { add_claim_by = ROOT }
+	799 = { add_claim_by = ROOT }
+	custom_effect_tooltip = BYZ_auth_auto_core_80_tt
+	custom_effect_tooltip = BYZ_unlocks_demand_claims_tt
+}

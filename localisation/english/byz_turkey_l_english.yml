@@ -134,11 +134,11 @@
  TUR_offer_kurdish_autonomy_truce_desc:0 "End the costly eastern war by recognizing Kurdish self-rule."
 
  BYZ_turkish_threat_category:0 "Turkish Border Crisis"
- BYZ_turkish_threat_category_desc:0 "Intelligence reports massed Directorate forces and imminent offensive preparations across the Anatolian border."
+ BYZ_turkish_threat_category_desc:0 "Follow the offensive in western Anatolia here. If Turkey falls, separate armistices with eligible intervening powers remain available for 180 days."
  BYZ_turkish_war_warning_mission:0 "Imminent Turkish Invasion"
  BYZ_turkish_war_warning_mission_desc:0 "Ankara has begun final preparations to declare war on Byzantium! Rush divisions to Smyrna, Bursa, and Izmit before their focus completes."
  BYZ_hold_anatolia_mission:0 "Hold Western Anatolia (120 Days)"
- BYZ_hold_anatolia_mission_desc:0 "Keep at least one of Smyrna, Bursa or Izmit out of Turkish hands for §Y120 days§! to bring down the Directorate. The §YAnatolian Protocol§! suspends outside guarantees, new alliances and calls to arms until a Turkish victory, our reply to an armistice offer, or an earlier peace."
+ BYZ_hold_anatolia_mission_desc:0 "Keep at least one of Smyrna, Bursa or Izmit out of Turkish hands for §Y120 days§! to bring down the Directorate. The §YAnatolian Protocol§! suspends outside guarantees, new alliances and calls to arms until peace or capitulation, even if the fighting lasts beyond day 120."
 
  ################
  #### EVENTS ####
@@ -156,9 +156,9 @@
  byz_tur.15.a:0 "The Directorate is finished!"
 
  byz_tur.20.t:0 "Ankara in Chaos: Regency Sues for Armistice"
- byz_tur.20.d:0 "The Directorate has fallen. The new regency offers an immediate ceasefire on the pre-war borders. Our negotiators can demand indemnities for the ruined workshops or trade that claim for a frontier pact. The generals still want to march inland.\n\nOur reply ends the Anatolian Protocol. Continuing the war allows foreign intervention. Our choice determines the reward from §YThe Terms of Victory§!."
+ byz_tur.20.d:0 "The Directorate has fallen. The new regency offers an immediate ceasefire on the pre-war borders. Our negotiators can demand indemnities for the ruined workshops or trade that claim for a frontier pact. The generals still want to march inland.\n\nThe Anatolian Protocol will remain in force if we march inland. Foreign powers may still send volunteers. Our choice determines the reward from §YThe Terms of Victory§!."
  byz_tur.20.a:0 "Accept the Anatolian Armistice and collect indemnities."
- byz_tur.20.b:0 "Press on, even at the risk of a wider war."
+ byz_tur.20.b:0 "Press on under the Anatolian Protocol."
 
  byz_tur.25.t:0 "Turkish Directorate Collapses Amid Kurdish Revolt"
  byz_tur.25.d:0 "Following the failure of Ankara's high-stakes 120-day offensive against Byzantium, Turkey's fascist Nationalist Directorate has been swept from power by a Traditionalist Islamist Regency under Caliph Abdülmecid II, even as the Eastern Inspectorate breaks away in a full Kurdish uprising."
@@ -354,4 +354,9 @@
  BYZ_anatolian_protocol:0 "No Calls to Arms in Anatolia"
  BYZ_anatolian_protocol_desc:0 "The signatories must fight the Anatolian campaign with their own forces."
  BYZ_anatolian_nonintervention:0 "The Anatolian Protocol"
- BYZ_anatolian_nonintervention_desc:0 "The powers have agreed to localise the war. Byzantium and Turkey cannot enter or form factions or call in their allies. Existing guarantees of Byzantium are suspended. The protocol lapses on a Turkish breakthrough, a decision on the armistice, or an earlier peace."
+ BYZ_anatolian_nonintervention_desc:0 "The powers have agreed to localise the war. Byzantium and Turkey cannot enter or form factions or call in their allies. Guarantees of both governments are suspended. Foreign volunteers may serve under the usual rules. The protocol ends at peace or when either side capitulates."
+
+ BYZ_continue_protocol_tt:0 "§YThe Anatolian Protocol§! remains in force until peace or capitulation."
+ BYZ_settle_anatolian_intervention:0 "Sign a Separate Armistice with [FROM.GetNameDef]"
+ BYZ_settle_anatolian_intervention_desc:0 "Ankara has fallen. For 180 days we can offer a white peace to a minor power that joined Turkey against us without a war goal of its own. Neither side takes territory from the other. The settlement with Turkey is separate."
+ BYZ_separate_armistice:0 "Intervened on Turkey’s behalf and still within the 180-day settlement period"

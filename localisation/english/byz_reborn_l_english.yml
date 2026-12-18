@@ -953,8 +953,8 @@
  BYZ_soc_econ_nuclear_effort:0 "Collective Atomic Research"
  BYZ_soc_econ_nuclear_effort_desc:0 "Construct an atomic facility under cooperative scientific supervision."
 
- BYZ_regional_order_root:0 "Shape the Eastern Mediterranean"
- BYZ_regional_order_root_desc:0 "With the 1923 reconstruction debt resolved and domestic authority settled, Byzantium can architect a new political and economic order across the Eastern Mediterranean and Black Sea."
+ BYZ_regional_order_root:0 "Regional Order in the Eastern Mediterranean"
+ BYZ_regional_order_root_desc:0 "Once the reconstruction debt is settled, we can decide how to govern our neighbours, from independent treaty partners to provinces administered from Constantinople."
  BYZ_found_emto:0 "Eastern Mediterranean Treaty Organization"
  BYZ_found_emto_desc:0 "Found the EMTO as a cooperative security and reconstruction framework tying together free nations and supervised partners without forfeiting our broader Allied alignment."
  BYZ_emto_balkan_anatolian_charter:0 "Balkan & Anatolian Charter"
@@ -974,7 +974,7 @@
  BYZ_authoritarian_imperial_mandate:0 "Mandate of the Autokrator"
  BYZ_authoritarian_imperial_mandate_desc:0 "Reject indirect economic hegemony in favor of direct imperial conquest and long-term provincial pacification across the Eastern Mediterranean and Pontic basin."
  BYZ_auth_levant_campaign:0 "Themes of the Levant"
- BYZ_auth_levant_campaign_desc:0 "Claim Sinai, Palestine, Jordan, Lebanon, and Syria; once firmly held and pacified to 80% compliance, they will be integrated into the Empire."
+ BYZ_auth_levant_campaign_desc:0 "Claim Sinai, Palestine, Jordan, Lebanon, Syria and Hatay. The Road to Antioch grants the same claims. Completing either route satisfies the other."
  BYZ_auth_black_sea_caucasus:0 "Cherson & Transcaucasia"
  BYZ_auth_black_sea_caucasus_desc:0 "Reassert ancient Pontic and Caucasian claims across Crimea, Abkhazia, Georgia, Armenia, and Baku; once pacified to 80% compliance, they will become full imperial themes."
  BYZ_auth_egypt_libya:0 "Exarchate of Egypt & Libya"
@@ -1017,7 +1017,7 @@
  ##################
 
  megali_focus_tooltip:0 "Requires resolving the §Y1923 Reconstruction Debt Crisis§! (locked for §YParliamentary Democracy§!). Opens the Megali Idea branches to establish regional claims and demand them diplomatically or by force. Controlled claimed states integrate §Gautomatically§! once they reach §Y50% compliance§!."
- justinian_focus_tooltip:0 "Unlocks the late-game Western Mediterranean §YJustinian's Dream§! branches (exclusive to an §YAuthoritarian Emperor§! after resolving the debt crisis). Each focus grants regional claims that may be demanded via decision."
+ justinian_focus_tooltip:0 "Unlocks the western campaigns and §YThe Road to Antioch§! in the Levant (exclusive to an §YAuthoritarian Emperor§! after resolving the debt crisis). Each focus grants regional claims that may be demanded via decision."
  BYZ_unlocks_demand_claims_tt:0 "Unlocks decisions to §YDemand Claimed Territory§! from current holders; controlled eligible claims core §Gautomatically§! upon reaching their required §Ycompliance§! threshold."
  BYZ_megali_no_democracy_tt:0 "§YParliamentary Democracy§! rejects irredentist expansion and instead builds cooperative regional security through the §YRegional Order§! tree."
  BYZ_regional_order_root_tt:0 "Unlocks your ideological §YRegional Order§! branch (blocked for all Byzantine fail states)."
@@ -3298,3 +3298,7 @@
  byz_reborn.261.t:0 "Antioch Returns"
  byz_reborn.261.d:0 "[From.GetNameDefCap] has ceded the Sanjak of Alexandretta. For the first time in more than eight centuries, the bells of Antioch ring for an emperor in Constantinople."
  byz_reborn.261.a:0 "The road to Syria is open."
+
+ BYZ_justinian_levant:0 "The Road to Antioch"
+ BYZ_justinian_levant_desc:0 "The road from Cilicia leads through Antioch to the ports of Syria and the approaches to Sinai. Proclaim our eastern claims without committing the treasury to the Imperial Mandate. This settles the same claims as Themes of the Levant."
+ BYZ_auth_levant_coring_unlocked:0 "The imperial claims in the Levant have been proclaimed"

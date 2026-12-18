@@ -1,0 +1,74 @@
+# Country scope. A regional charter is not required to deal with an occupation.
+BYZ_can_govern_themes = {
+	tag = GRE
+	BYZ_has_settled_politics = yes
+	BYZ_is_fail_state = no
+	has_capitulated = no
+	has_civil_war = no
+}
+
+# State scope. FROM is the original national tag selected in the decision.
+# Reserve the enemy's capital and require a surviving state outside the handover.
+# A single-state mandate in a larger colonial empire is still eligible.
+BYZ_may_delegate_state = {
+	is_core_of = FROM
+	NOT = { is_core_of = GRE }
+	is_controlled_by = GRE
+	is_fully_controlled_by = GRE
+	OR = {
+		is_owned_by = GRE
+		AND = {
+			is_capital = no
+			owner = {
+				has_war_with = GRE
+				any_owned_state = {
+					OR = {
+						is_capital = yes
+						is_core_of = GRE
+						NOT = { is_fully_controlled_by = GRE }
+						NOT = { is_core_of = FROM }
+					}
+				}
+			}
+		}
+	}
+}
+
+# In a country-targeted decision FROM can be an occupied country, an absent
+# national tag or the original tag of a previously created provisional government.
+BYZ_has_theme_districts = {
+	BYZ_can_govern_themes = yes
+	FROM = {
+		OR = { exists = no has_war_with = GRE }
+	}
+	NOT = {
+		any_subject_country = {
+			original_tag = FROM
+			NOT = { has_country_flag = BYZ_provisional_theme }
+		}
+	}
+	any_controlled_state = { BYZ_may_delegate_state = yes }
+}
+
+# Subject scope. An unrelated puppet with the same cosmetic name is insufficient.
+BYZ_is_provisional_theme = {
+	exists = yes
+	is_dynamic_country = yes
+	is_subject_of = GRE
+	has_country_flag = BYZ_provisional_theme
+}
+
+# GRE scope, FROM is the actual subject. Recheck on completion as well as on start.
+BYZ_can_integrate_theme = {
+	BYZ_can_govern_themes = yes
+	has_completed_focus = BYZ_regional_order_root
+	has_war = no
+	FROM = {
+		BYZ_is_provisional_theme = yes
+		has_war = no
+		NOT = { has_country_flag = BYZ_theme_probation }
+		NOT = { any_subject_country = { always = yes } }
+		any_owned_state = { always = yes }
+		all_owned_state = { is_fully_controlled_by = FROM }
+	}
+}

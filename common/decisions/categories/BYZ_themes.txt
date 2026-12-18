@@ -1,0 +1,12 @@
+BYZ_theme_office = {
+	icon = generic_political_actions
+	priority = 91
+	allowed = { original_tag = GRE }
+	visible = {
+		BYZ_can_govern_themes = yes
+		OR = {
+			any_controlled_state = { NOT = { is_core_of = GRE } }
+			any_subject_country = { BYZ_is_provisional_theme = yes }
+		}
+	}
+}

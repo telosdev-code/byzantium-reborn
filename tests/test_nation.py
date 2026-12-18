@@ -197,9 +197,12 @@ class CampaignChecks(unittest.TestCase):
     def test_offensive(self):
         offers = list(blocks(by_id(TUR, "country_event")["byz_tur.20"], "option"))
         self.assertEqual(len(offers), 3)
+        self.assertEqual(sum("BYZ_nr_advance" in option for option in offers), 1)
         for option in offers:
-            self.assertEqual(option.count("BYZ_end_anatolian_protocol = yes"), 1)
-            self.assertEqual("white_peace = TUR" in option, "BYZ_nr_advance" not in option)
+            accepts = "BYZ_nr_advance" not in option
+            self.assertEqual("white_peace = TUR" in option, accepts)
+            self.assertEqual("BYZ_end_anatolian_protocol = yes" in option, accepts)
+            self.assertEqual("BYZ_continue_protocol_tt" in option, not accepts)
         self.assertIn("BYZ_nr_breakthrough", block(EFFECTS, "BYZ_nr_hold_the_line"))
         self.assertIn("has_war = no", block(TRIGGERS, "BYZ_nr_can_exchange"))
         self.assertIn("NOT = { has_global_flag = BYZ_anatolian_protocol_active }", TRIGGERS)

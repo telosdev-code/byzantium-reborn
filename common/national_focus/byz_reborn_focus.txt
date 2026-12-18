@@ -3248,6 +3248,26 @@ focus_tree = {
 	}
 
 	focus = {
+		id = BYZ_justinian_levant
+		icon = GFX_goal_generic_demand_territory
+		prerequisite = { focus = BYZ_justinians_dream }
+		x = 27
+		y = 4
+		cost = 8
+		bypass = { has_country_flag = BYZ_auth_levant_coring_unlocked }
+		available = {
+			has_country_flag = BYZ_route_auth_george
+			BYZ_is_fail_state = no
+		}
+		ai_will_do = { factor = 14 modifier = { factor = 0 has_war = yes } }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		completion_reward = {
+			BYZ_proclaim_levant_claims = yes
+		}
+	}
+
+	focus = {
 		id = BYZ_dalmatia
 		icon = GFX_goal_generic_territory_or_war
 		prerequisite = { focus = BYZ_justinians_dream }
@@ -8707,8 +8727,8 @@ focus_tree = {
 	focus = {
 		id = BYZ_regional_order_root
 		icon = GFX_focus_generic_treaty
-		x = 70
-		y = 0
+		x = 21
+		y = 10
 		cost = 5
 		available = {
 			NOT = { has_idea = BYZ_debt_crisis }
@@ -8722,6 +8742,7 @@ focus_tree = {
 			add_political_power = 50
 			add_stability = 0.05
 			custom_effect_tooltip = BYZ_regional_order_root_tt
+			custom_effect_tooltip = BYZ_theme_integration_tt
 		}
 	}
 
@@ -8731,8 +8752,8 @@ focus_tree = {
 		id = BYZ_found_emto
 		icon = GFX_goal_support_democracy
 		prerequisite = { focus = BYZ_regional_order_root }
-		x = 63
-		y = 1
+		x = 14
+		y = 11
 		cost = 8
 		available = {
 			has_country_flag = BYZ_route_democracy
@@ -8753,8 +8774,8 @@ focus_tree = {
 		id = BYZ_emto_balkan_anatolian_charter
 		icon = GFX_focus_generic_diplomatic_treaty
 		prerequisite = { focus = BYZ_found_emto }
-		x = 63
-		y = 2
+		x = 14
+		y = 12
 		cost = 8
 		available = {
 			BYZ_is_fail_state = no
@@ -8782,8 +8803,8 @@ focus_tree = {
 		id = BYZ_emto_joint_readiness
 		icon = GFX_goal_generic_allies_build_infantry
 		prerequisite = { focus = BYZ_emto_balkan_anatolian_charter }
-		x = 62
-		y = 3
+		x = 13
+		y = 13
 		cost = 8
 		available = {
 			BYZ_is_fail_state = no
@@ -8803,8 +8824,8 @@ focus_tree = {
 		id = BYZ_emto_levantine_extension
 		icon = GFX_goal_generic_positive_trade_relations
 		prerequisite = { focus = BYZ_emto_balkan_anatolian_charter }
-		x = 64
-		y = 3
+		x = 15
+		y = 13
 		cost = 8
 		available = {
 			BYZ_is_fail_state = no
@@ -8836,8 +8857,8 @@ focus_tree = {
 		icon = GFX_goal_generic_construct_civ_factory
 		prerequisite = { focus = BYZ_regional_order_root }
 		mutually_exclusive = { focus = BYZ_authoritarian_imperial_mandate }
-		x = 68
-		y = 1
+		x = 19
+		y = 11
 		cost = 8
 		available = {
 			OR = {
@@ -8862,8 +8883,8 @@ focus_tree = {
 		id = BYZ_iedc_resource_concessions
 		icon = GFX_goal_generic_construction2
 		prerequisite = { focus = BYZ_establish_iedc }
-		x = 67
-		y = 2
+		x = 18
+		y = 12
 		cost = 8
 		available = {
 			BYZ_is_fail_state = no
@@ -8882,8 +8903,8 @@ focus_tree = {
 		id = BYZ_iedc_industrial_quotas
 		icon = GFX_goal_generic_production2
 		prerequisite = { focus = BYZ_establish_iedc }
-		x = 69
-		y = 2
+		x = 20
+		y = 12
 		cost = 8
 		available = {
 			BYZ_is_fail_state = no
@@ -8903,8 +8924,8 @@ focus_tree = {
 		icon = GFX_goal_generic_consumer_goods
 		prerequisite = { focus = BYZ_iedc_resource_concessions }
 		prerequisite = { focus = BYZ_iedc_industrial_quotas }
-		x = 68
-		y = 3
+		x = 19
+		y = 13
 		cost = 8
 		available = {
 			BYZ_is_fail_state = no
@@ -8927,8 +8948,8 @@ focus_tree = {
 		icon = GFX_focus_rom_royal_dictatorship
 		prerequisite = { focus = BYZ_regional_order_root }
 		mutually_exclusive = { focus = BYZ_establish_iedc }
-		x = 73
-		y = 1
+		x = 24
+		y = 11
 		cost = 8
 		available = {
 			has_country_flag = BYZ_route_monarchy
@@ -8950,9 +8971,10 @@ focus_tree = {
 		id = BYZ_auth_levant_campaign
 		icon = GFX_goal_generic_demand_territory
 		prerequisite = { focus = BYZ_authoritarian_imperial_mandate }
-		x = 71
-		y = 2
+		x = 22
+		y = 12
 		cost = 8
+		bypass = { has_country_flag = BYZ_auth_levant_coring_unlocked }
 		available = {
 			has_country_flag = BYZ_route_auth_george
 			BYZ_is_fail_state = no
@@ -8961,17 +8983,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		completion_reward = {
-			set_country_flag = BYZ_auth_levant_coring_unlocked
-			453 = { add_claim_by = ROOT }
-			454 = { add_claim_by = ROOT }
-			455 = { add_claim_by = ROOT }
-			553 = { add_claim_by = ROOT }
-			554 = { add_claim_by = ROOT }
-			677 = { add_claim_by = ROOT }
-			680 = { add_claim_by = ROOT }
-			799 = { add_claim_by = ROOT }
-			custom_effect_tooltip = BYZ_auth_auto_core_80_tt
-			custom_effect_tooltip = BYZ_unlocks_demand_claims_tt
+			BYZ_proclaim_levant_claims = yes
 		}
 	}
 
@@ -8979,8 +8991,8 @@ focus_tree = {
 		id = BYZ_auth_black_sea_caucasus
 		icon = GFX_goal_generic_more_territorial_claims
 		prerequisite = { focus = BYZ_authoritarian_imperial_mandate }
-		x = 73
-		y = 2
+		x = 24
+		y = 12
 		cost = 8
 		available = {
 			has_country_flag = BYZ_route_auth_george
@@ -9005,8 +9017,8 @@ focus_tree = {
 		id = BYZ_auth_egypt_libya
 		icon = GFX_goal_generic_occupy_states_ongoing_war
 		prerequisite = { focus = BYZ_authoritarian_imperial_mandate }
-		x = 75
-		y = 2
+		x = 26
+		y = 12
 		cost = 8
 		available = {
 			has_country_flag = BYZ_route_auth_george
@@ -9041,10 +9053,11 @@ focus_tree = {
 		id = BYZ_auth_imperial_pacification_bureau
 		icon = GFX_goal_generic_political_pressure
 		prerequisite = { focus = BYZ_auth_levant_campaign focus = BYZ_auth_black_sea_caucasus focus = BYZ_auth_egypt_libya }
-		x = 73
-		y = 3
+		x = 24
+		y = 13
 		cost = 8
 		available = {
+			has_completed_focus = BYZ_authoritarian_imperial_mandate
 			has_country_flag = BYZ_route_auth_george
 			BYZ_is_fail_state = no
 		}
@@ -9065,8 +9078,8 @@ focus_tree = {
 		id = BYZ_socialist_commonwealth_root
 		icon = GFX_goal_support_communism
 		prerequisite = { focus = BYZ_regional_order_root }
-		x = 78
-		y = 1
+		x = 29
+		y = 11
 		cost = 8
 		available = {
 			has_country_flag = BYZ_route_soc_autonomous
@@ -9087,8 +9100,8 @@ focus_tree = {
 		id = BYZ_socialist_demographic_plan
 		icon = GFX_focus_generic_manpower
 		prerequisite = { focus = BYZ_socialist_commonwealth_root }
-		x = 77
-		y = 2
+		x = 28
+		y = 12
 		cost = 8
 		available = {
 			BYZ_is_fail_state = no
@@ -9107,8 +9120,8 @@ focus_tree = {
 		id = BYZ_socialist_metropole_planning
 		icon = GFX_focus_generic_soviet_politics
 		prerequisite = { focus = BYZ_socialist_commonwealth_root }
-		x = 79
-		y = 2
+		x = 30
+		y = 12
 		cost = 8
 		available = {
 			BYZ_is_fail_state = no
@@ -9128,8 +9141,8 @@ focus_tree = {
 		icon = GFX_goal_byz_faction
 		prerequisite = { focus = BYZ_socialist_demographic_plan }
 		prerequisite = { focus = BYZ_socialist_metropole_planning }
-		x = 78
-		y = 3
+		x = 29
+		y = 13
 		cost = 8
 		available = {
 			BYZ_is_fail_state = no

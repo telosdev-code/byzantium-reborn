@@ -98,6 +98,7 @@ BYZ_turkish_threat_category = {
 		OR = {
 			has_active_mission = BYZ_turkish_war_warning_mission
 			has_active_mission = BYZ_hold_anatolia_mission
+			any_enemy_country = { BYZ_can_leave_anatolian_war = yes }
 		}
 	}
 }

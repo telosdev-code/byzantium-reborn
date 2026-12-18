@@ -1,0 +1,39 @@
+BYZ_theme_office = {
+	BYZ_organise_theme = {
+		icon = generic_political_discourse
+		allowed = { original_tag = GRE }
+		targets = { ITA BUL YUG SER CRO MNT ALB ROM HUN TUR KUR SYR LEB PAL JOR IRQ EGY LBA TUN ALG MOR SPR POR FRA ENG ARM GEO AZR ABK CYP CRI UKR }
+		target_non_existing = yes
+		target_root_trigger = { BYZ_can_govern_themes = yes }
+		target_trigger = { BYZ_has_theme_districts = yes }
+		visible = { BYZ_has_theme_districts = yes }
+		available = { BYZ_has_theme_districts = yes }
+		highlight_states = { highlight_states_trigger = { BYZ_may_delegate_state = yes } }
+		cost = 35
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = BYZ_theme_handover_tt
+			hidden_effect = { BYZ_delegate_theme = yes }
+		}
+		# This permanently assigns ownership, so the player chooses the district.
+		ai_will_do = { factor = 0 }
+	}
+
+	BYZ_integrate_theme = {
+		icon = generic_political_discourse
+		allowed = { original_tag = GRE }
+		targets_dynamic = yes
+		target_root_trigger = { tag = GRE }
+		target_trigger = { FROM = { BYZ_is_provisional_theme = yes } }
+		visible = { FROM = { BYZ_is_provisional_theme = yes } }
+		available = { BYZ_can_integrate_theme = yes }
+		cost = 75
+		fire_only_once = no
+		days_remove = 180
+		cancel_trigger = { BYZ_can_integrate_theme = no }
+		cancel_effect = { add_political_power = 75 }
+		complete_effect = { custom_effect_tooltip = BYZ_theme_integration_tt }
+		remove_effect = { BYZ_finish_theme_integration = yes }
+		ai_will_do = { factor = 0 }
+	}
+}

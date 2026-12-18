@@ -525,3 +525,25 @@ BYZ_turkey_is_hostile = {
 		}
 	}
 }
+
+# Target scope. Never settle a prior conflict, a major war or a human opponent by fiat.
+BYZ_can_leave_anatolian_war = {
+	has_country_flag = BYZ_separate_armistice
+	has_war_with = GRE
+	is_ai = yes
+	is_major = no
+	is_subject = no
+	NOT = { tag = TUR }
+	NOT = { has_war_with_wargoal_against = GRE }
+	NOT = {
+		any_enemy_country = {
+			NOT = { tag = GRE }
+			NOT = { BYZ_is_provisional_theme = yes }
+			NOT = { AND = { tag = KUR has_idea = KUR_kurdish_uprising_spirit has_war_with = TUR } }
+		}
+	}
+	OR = {
+		is_in_faction = no
+		AND = { is_in_faction_with = TUR TUR = { has_capitulated = yes } }
+	}
+}

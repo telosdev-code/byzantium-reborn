@@ -69,7 +69,7 @@ country_event = {
 			idea = BYZ_turkish_war_reparations
 			days = 180
 		}
-		BYZ_end_anatolian_protocol = yes
+		if = { limit = { NOT = { has_war_with = TUR } } BYZ_end_anatolian_protocol = yes }
 	}
 
 	option = {
@@ -78,7 +78,7 @@ country_event = {
 		set_country_flag = BYZ_nr_advance
 		add_war_support = 0.05
 		add_political_power = 50
-		BYZ_end_anatolian_protocol = yes
+		custom_effect_tooltip = BYZ_continue_protocol_tt
 	}
 
 	option = {
@@ -86,7 +86,7 @@ country_event = {
 		ai_chance = { factor = 25 }
 		set_country_flag = BYZ_nr_frontier
 		white_peace = TUR
-		BYZ_end_anatolian_protocol = yes
+		if = { limit = { NOT = { has_war_with = TUR } } BYZ_end_anatolian_protocol = yes }
 		if = {
 			limit = { TUR = { exists = yes NOT = { has_war_with = GRE } } }
 			diplomatic_relation = { country = TUR relation = non_aggression_pact active = yes }
